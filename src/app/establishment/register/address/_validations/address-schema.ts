@@ -1,11 +1,12 @@
-import z from 'zod';
+import { commonFieldSchema } from '@/validations/common-schemas';
+import { z } from 'zod';
 
 export const addressSchema = z.object({
-  zipCode: z.string().min(8, 'CEP inválido'),
-  state: z.string().min(1, 'Selecione um estado'),
-  city: z.string().min(1, 'Selecione uma cidade'),
-  neighborhood: z.string().min(1, 'Bairro é obrigatório'),
-  street: z.string().min(1, 'Rua é obrigatória'),
-  number: z.string().min(1, 'Número é obrigatório'),
+  zipCode: commonFieldSchema('O CEP é obrigatório.').min(8, 'CEP inválido'),
+  state: commonFieldSchema('Selecione um Estado.'),
+  city: commonFieldSchema('Selecione uma cidade.'),
+  neighborhood: commonFieldSchema('Bairro é obrigatório.'),
+  street: commonFieldSchema('Rua é obrigatória.'),
+  number: commonFieldSchema('Número é obrigatório.'),
   complement: z.string().optional(),
 });

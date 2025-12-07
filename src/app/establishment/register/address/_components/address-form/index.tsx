@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+import { Masks } from '@/constants/masks';
 import FormActionButtons from '../../../_components/form-action-buttons';
 import { useAddressForm } from './address-form';
 
@@ -33,7 +34,11 @@ export default function AddressForm() {
             <FormItem>
               <FormLabel className="text-muted-foreground">CEP</FormLabel>
               <FormControl>
-                <Input placeholder="00000-000" {...field} />
+                <Input
+                  placeholder="00000-000"
+                  mask={Masks.ZipCode}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
