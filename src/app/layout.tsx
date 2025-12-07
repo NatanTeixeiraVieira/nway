@@ -1,3 +1,4 @@
+import Providers from '@/providers/providers';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
@@ -13,7 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NWay',
+  title: {
+    template: '%s - NWay',
+    default: 'NWay',
+  },
   description:
     'NWay é uma plataforma flexível e personalizável que se adapta a diferentes tipos de negócios, oferecendo gestão moderna, fluxos otimizados e ferramentas que facilitam o dia a dia das empresas.',
 };
@@ -28,7 +32,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
