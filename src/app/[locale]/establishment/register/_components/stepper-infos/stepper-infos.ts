@@ -1,4 +1,6 @@
+import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname, useRouter } from 'next/navigation';
+import { TranslationRegisterEstablishmentConstants } from '../../_constants/translation';
 
 const stepsKeys = [
   'address',
@@ -45,6 +47,9 @@ export const useStepperInfos = () => {
   const segments = pathname.split('/').filter(Boolean);
   const lastSegment = segments.at(-1) as (typeof stepsKeys)[number];
   const currentStepNumber = stepsKeys.indexOf(lastSegment) + 1;
+  const t = useGetTranslations(
+    TranslationRegisterEstablishmentConstants.CommonPath,
+  );
 
   const handleStepClick = (step: string) => {
     let clickedStepNumber = null;
@@ -61,13 +66,15 @@ export const useStepperInfos = () => {
       !stepRoute ||
       !clickedStepNumber ||
       clickedStepNumber > currentStepNumber
-    )
+    ) {
       return;
+    }
 
     router.push(`/establishment/register/${stepRoute.path}`);
   };
 
   return {
+    t,
     lastSegment,
     currentStepNumber,
     handleStepClick,

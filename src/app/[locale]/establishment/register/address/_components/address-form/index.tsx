@@ -22,7 +22,7 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useAddressForm } from './address-form';
 
 export default function AddressForm() {
-  const { form, mutation, onSubmit } = useAddressForm();
+  const { form, t, mutation, onSubmit } = useAddressForm();
 
   return (
     <Form onSubmit={onSubmit} className="space-y-4" form={form}>
@@ -32,7 +32,9 @@ export default function AddressForm() {
           name="zipCode"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">CEP</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('zipCode')}
+              </FormLabel>
               <FormControl>
                 <Input
                   placeholder="00000-000"
@@ -50,11 +52,13 @@ export default function AddressForm() {
           name="state"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">Estado</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('state')}
+              </FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Selecione" />
+                    <SelectValue placeholder={t('placeholders.state')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -73,11 +77,13 @@ export default function AddressForm() {
           name="city"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">Cidade</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('city')}
+              </FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Selecione" />
+                    <SelectValue placeholder={t('placeholders.city')} />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -98,9 +104,14 @@ export default function AddressForm() {
           name="neighborhood"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">Bairro</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('neighborhood')}
+              </FormLabel>
               <FormControl>
-                <Input placeholder="Copacabana" {...field} />
+                <Input
+                  placeholder={t('placeholders.neighborhood')}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -112,9 +123,11 @@ export default function AddressForm() {
           name="street"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">Rua</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('street')}
+              </FormLabel>
               <FormControl>
-                <Input placeholder="Avenida Paulista" {...field} />
+                <Input placeholder={t('placeholders.street')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -128,9 +141,11 @@ export default function AddressForm() {
           name="number"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">Número</FormLabel>
+              <FormLabel className="text-muted-foreground">
+                {t('number')}
+              </FormLabel>
               <FormControl>
-                <Input placeholder="1234" {...field} />
+                <Input placeholder={t('placeholders.number')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -143,10 +158,10 @@ export default function AddressForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-muted-foreground">
-                Complemento
+                {t('complement')}
               </FormLabel>
               <FormControl>
-                <Input placeholder="Bloco B" {...field} />
+                <Input placeholder={t('placeholders.complement')} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

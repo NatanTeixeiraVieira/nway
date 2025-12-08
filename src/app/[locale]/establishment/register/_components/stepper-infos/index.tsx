@@ -3,18 +3,19 @@
 import { Store } from 'lucide-react';
 
 import Stepper from '../stepper';
-import { stepsInfos, useStepperInfos } from './stepper-infos';
+import { useStepperInfos } from './stepper-infos';
 
 const steps = [
-  'Endereço',
-  'Responsável',
-  'Estabelecimento',
-  'Login',
-  'Confirmação',
+  'address',
+  'responsible',
+  'establishment',
+  'login',
+  'confirmation',
 ];
 
 export default function StepperInfos() {
-  const { currentStepNumber, lastSegment, handleStepClick } = useStepperInfos();
+  const { currentStepNumber, t, lastSegment, handleStepClick } =
+    useStepperInfos();
 
   return (
     <>
@@ -23,10 +24,10 @@ export default function StepperInfos() {
           <Store className="size-7 text-primary-foreground" />
         </div>
         <h1 className="text-xl font-semibold text-card-foreground mb-2">
-          Cadastro de Estabelecimento - {stepsInfos[lastSegment].title}
+          {t('title')} - {t(`steps.${lastSegment}.title`)}{' '}
         </h1>
         <p className="text-sm text-muted-foreground text-center">
-          {stepsInfos[lastSegment].subtitle}
+          {t(`steps.${lastSegment}.subtitle`)}
         </p>
       </div>
 

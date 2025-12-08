@@ -1,0 +1,53 @@
+{
+  "register": {
+    "common": {
+      "nextStepButton": "Próximo",
+      "loadingButton": "Enviando...",
+      "backButton": "Voltar",
+      "restartButton": "Reiniciar",
+      "title": "Cadastro de Estabelecimento",
+      "steps": {
+        "address": {
+          "title": "Endereço",
+          "subtitle": "Adicione as informações do endereço do seu comércio."
+        },
+        "responsible": {
+          "title": "Responsável",
+          "subtitle": "Adicione as informações do responsável do seu comércio."
+        },
+        "establishment": {
+          "title": "Estabelecimento",
+          "subtitle": "Adicione as informações do seu comércio."
+        },
+        "login": {
+          "title": "Login",
+          "subtitle": "Adicione as informações de acesso ao seu comércio."
+        },
+        "confirmation": {
+          "title": "Confirmação",
+          "subtitle": "Adicione o código de confirmação do email informado."
+        }
+      }
+    },
+
+    "address": {
+      "loginQuestion": "Já tem uma conta?",
+      "loginLink": "Faça login",
+      "zipCode": "CEP",
+      "state": "Estado",
+      "city": "Cidade",
+      "neighborhood": "Bairro",
+      "street": "Rua",
+      "number": "Número",
+      "complement": "Complemento",
+      "placeholders": {
+        "state": "Selecione",
+        "city": "Selecione",
+        "neighborhood": "Copacabana",
+        "street": "Avenida Paulista",
+        "number": "1234",
+        "complement": "Bloco B"
+      }
+    }
+  }
+}

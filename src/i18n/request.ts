@@ -1,0 +1,20 @@
+import { getRequestConfig } from 'next-intl/server';
+
+const locale = 'br';
+
+const getFile = async (path: string) => {
+  return (await import(`../../messages/${locale}/${path}.json`)).default;
+};
+
+export default getRequestConfig(async () => {
+  const messages = {
+    establishment: {
+      ...(await getFile('establishment/register')),
+    },
+  };
+
+  return {
+    locale,
+    messages,
+  };
+});

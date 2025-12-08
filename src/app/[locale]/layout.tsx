@@ -1,6 +1,10 @@
+import { routing } from '@/i18n/routing';
 import Providers from '@/providers/providers';
+import { LayoutProps } from '@/types/utils';
 import type { Metadata } from 'next';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { notFound } from 'next/navigation';
 import './globals.css';
 
 const geistSans = Geist({
@@ -22,17 +26,28 @@ export const metadata: Metadata = {
     'NWay é uma plataforma flexível e personalizável que se adapta a diferentes tipos de negócios, oferecendo gestão moderna, fluxos otimizados e ferramentas que facilitam o dia a dia das empresas.',
 };
 
-export default function RootLayout({
+type Params = {
+  locale: string;
+};
+
+export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+  params,
+}: LayoutProps<Params>) {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   return (
-    <html lang="pt-br">
+    <html lang={locale}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Providers>{children}</Providers>
+        <NextIntlClientProvider>
+          <Providers>{children}</Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );

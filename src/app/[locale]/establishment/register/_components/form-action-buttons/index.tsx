@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { useRouter } from 'next/navigation';
 
 type FormActionButtonsProps = {
@@ -13,6 +14,8 @@ export default function FormActionButtons({
   isPending,
 }: FormActionButtonsProps) {
   const router = useRouter();
+
+  const t = useGetTranslations('establishment.register.common');
 
   const handleBack = () => {
     router.back();
@@ -29,11 +32,11 @@ export default function FormActionButtons({
           disabled={isPending}
           onClick={handleBack}
         >
-          Voltar
+          {t('backButton')}
         </Button>
       )}
       <Button type="submit" className="px-8" disabled={isPending}>
-        {isPending ? 'Enviando...' : 'Próximo'}
+        {isPending ? t('loadingButton') : t('nextStepButton')}
       </Button>
     </div>
   );
