@@ -1,3 +1,3 @@
 export const TranslationRegisterEstablishmentAddressConstants = {
-  Path: 'establishment.register.address',
+  path: 'establishment.register.address',
 } as const;

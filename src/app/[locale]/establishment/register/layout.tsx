@@ -8,7 +8,7 @@ export default async function RegisterEstablishmentLayout({
   children,
 }: LayoutProps) {
   const t = await getTranslations(
-    TranslationRegisterEstablishmentConstants.CommonPath,
+    TranslationRegisterEstablishmentConstants.commonPath,
   );
 
   return (

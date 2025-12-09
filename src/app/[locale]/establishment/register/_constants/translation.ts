@@ -1,4 +1,4 @@
 export const TranslationRegisterEstablishmentConstants = {
-  Path: 'establishment.register',
-  CommonPath: 'establishment.register.common',
+  path: 'establishment.register',
+  commonPath: 'establishment.register.common',
 } as const;

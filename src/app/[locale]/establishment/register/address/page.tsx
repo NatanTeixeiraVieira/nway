@@ -5,7 +5,7 @@ import { TranslationRegisterEstablishmentAddressConstants } from './_constants/t
 
 export default async function RegisterEstablishmentAddress() {
   const t = await getTranslations(
-    TranslationRegisterEstablishmentAddressConstants.Path,
+    TranslationRegisterEstablishmentAddressConstants.path,
   );
 
   return (

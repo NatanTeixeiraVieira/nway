@@ -22,10 +22,10 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useAddressForm } from './address-form';
 
 export default function AddressForm() {
-  const { form, t, mutation, onSubmit } = useAddressForm();
+  const { form, t, mutation, handleSubmit } = useAddressForm();
 
   return (
-    <Form onSubmit={onSubmit} className="space-y-4" form={form}>
+    <Form onSubmit={handleSubmit} className="space-y-4" form={form}>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <FormField
           control={form.control}
@@ -38,7 +38,7 @@ export default function AddressForm() {
               <FormControl>
                 <Input
                   placeholder="00000-000"
-                  mask={Masks.ZipCode}
+                  mask={Masks.zipCode}
                   {...field}
                 />
               </FormControl>

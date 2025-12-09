@@ -2,16 +2,9 @@
 
 import { Store } from 'lucide-react';
 
+import { StepsStringsList } from '../../_constants/steps';
 import Stepper from '../stepper';
 import { useStepperInfos } from './stepper-infos';
-
-const steps = [
-  'address',
-  'responsible',
-  'establishment',
-  'login',
-  'confirmation',
-];
 
 export default function StepperInfos() {
   const { currentStepNumber, t, lastSegment, handleStepClick } =
@@ -33,7 +26,7 @@ export default function StepperInfos() {
 
       <div className="mb-8">
         <Stepper
-          steps={steps}
+          steps={StepsStringsList}
           currentStep={currentStepNumber}
           onStepClick={handleStepClick}
         />

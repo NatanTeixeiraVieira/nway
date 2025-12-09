@@ -4,7 +4,7 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { TranslationRegisterEstablishmentConstants } from '../../_constants/translation';
 
 type StepperProps = {
-  steps: string[];
+  steps: readonly string[];
   currentStep: number;
   onStepClick: (step: string) => void;
 };
@@ -15,7 +15,7 @@ export default function Stepper({
   onStepClick,
 }: StepperProps) {
   const t = useGetTranslations(
-    TranslationRegisterEstablishmentConstants.CommonPath,
+    TranslationRegisterEstablishmentConstants.commonPath,
   );
 
   return (
