@@ -3,7 +3,7 @@ import { getTranslations } from '@/i18n/get-translations';
 import AddressForm from './_components/address-form';
 import { TranslationRegisterEstablishmentAddressConstants } from './_constants/translation';
 
-export default async function RegisterEstablishmentAddress() {
+export default async function RegisterEstablishmentAddressPage() {
   const t = await getTranslations(
     TranslationRegisterEstablishmentAddressConstants.path,
   );

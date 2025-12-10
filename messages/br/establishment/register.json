@@ -48,6 +48,17 @@
         "number": "1234",
         "complement": "Bloco B"
       }
+    },
+
+    "responsible": {
+      "responsibleName": "Nome do responsável",
+      "responsibleCpf": "CPF do responsável",
+      "responsiblePhoneNumber": "Telefone do responsável",
+      "placeholders": {
+        "responsibleName": "João da Silva",
+        "responsibleCpf": "999.888.777-66",
+        "responsiblePhoneNumber": "(99) 98888-7777"
+      }
     }
   }
 }

@@ -27,7 +27,7 @@ export default function FormActionButtons({
       {!hiddeBack && (
         <Button
           variant="secondary"
-          type="submit"
+          type="button"
           className="px-8"
           disabled={isPending}
           onClick={handleBack}

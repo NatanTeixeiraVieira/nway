@@ -30,7 +30,7 @@ export default function Stepper({
               className={`relative z-20 flex flex-col items-center flex-1`}
             >
               <div
-                onClick={() => onStepClick(stepTranslate)}
+                onClick={() => onStepClick(step)}
                 className="w-fit flex flex-col items-center cursor-pointer"
               >
                 <div

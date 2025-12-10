@@ -1,4 +1,4 @@
 import { z } from 'zod';
 
-export const commonFieldSchema = (requiredMessage: string) =>
+export const requiredCommonFieldSchema = (requiredMessage: string) =>
   z.string({ error: requiredMessage }).trim().min(1, requiredMessage);

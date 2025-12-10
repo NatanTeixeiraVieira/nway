@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import { Options, withMask } from 'use-mask-input';
 
 type InputProps = React.ComponentProps<'input'> & {
-  mask?: string;
+  mask?: string | string[];
   maskOptions?: Options;
 };
 

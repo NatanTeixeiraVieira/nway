@@ -32,7 +32,7 @@ export const useStepperInfos = () => {
       return;
     }
 
-    router.push(`/establishment/register/${stepRoute.path}`);
+    router.push(stepRoute.path);
   };
 
   return {
