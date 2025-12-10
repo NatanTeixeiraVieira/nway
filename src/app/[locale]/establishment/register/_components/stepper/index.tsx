@@ -48,7 +48,7 @@ export default function Stepper({
         })}
       </div>
 
-      <div className="absolute top-4 left-16 right-16 -translate-y-1/2 flex">
+      <div className="absolute top-4 left-12 right-12 -translate-y-1/2 flex">
         {steps.slice(0, -1).map((step, index) => (
           <div
             key={step}
