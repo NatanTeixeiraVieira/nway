@@ -75,6 +75,17 @@
         "phoneNumber": "(99) 98888-7777",
         "url": "pizzaria-do-joao"
       }
+    },
+
+    "login": {
+      "email": "Email",
+      "password": "Senha",
+      "confirmPassword": "Confirmação de senha",
+      "placeholders": {
+        "email": "joao@gmail.com",
+        "password": "",
+        "confirmPassword": ""
+      }
     }
   }
 }

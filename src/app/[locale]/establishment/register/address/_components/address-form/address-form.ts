@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { StepsList } from '../../../_constants/steps';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
-import { AddressFormData } from '../../_types/register-address';
+import { AddressFormData } from '../../_types/address';
 import { addressSchema } from '../../_validations/address-schema';
 
 export const useAddressForm = () => {

@@ -1,14 +1,14 @@
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { StepsList } from '../../../_constants/steps';
 import { TranslationRegisterEstablishmentConstants } from '../../_constants/translation';
 import { EstablishmentFormData } from '../../_types/establishment';
-import { establishmentFormSchema } from '../../_validations/establishment-form-schema';
+import { establishmentFormSchema } from '../../_validations/establishment-schema';
 
 export const useEstablishmentForm = () => {
-  const t = useTranslations(TranslationRegisterEstablishmentConstants.path);
+  const t = useGetTranslations(TranslationRegisterEstablishmentConstants.path);
   const router = useRouter();
 
   const form = useForm<EstablishmentFormData>({
