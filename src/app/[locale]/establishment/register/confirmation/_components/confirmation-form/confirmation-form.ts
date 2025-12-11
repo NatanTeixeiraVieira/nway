@@ -1,0 +1,54 @@
+import { useGetTranslations } from '@/i18n/get-translations';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { ConfirmationFormData } from '../../_types/confirmation';
+import { confirmationSchema } from '../../_validations/confirmation-schema';
+
+export const useConfirmationForm = () => {
+  const t = useGetTranslations('establishment.register.confirmation');
+
+  const form = useForm<ConfirmationFormData>({
+    resolver: zodResolver(confirmationSchema),
+    defaultValues: {
+      pin: '',
+    },
+  });
+
+  const [resendDisabled, setResendDisabled] = useState<boolean>(false);
+  const [countdown, setCountdown] = useState<number>(30);
+
+  useEffect(() => {
+    if (resendDisabled && countdown > 0) {
+      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
+      return () => clearTimeout(timer);
+    }
+
+    if (countdown === 0) {
+      setResendDisabled(false);
+    }
+  }, [resendDisabled, countdown]);
+
+  const handleResendCode = async (): Promise<void> => {
+    form.setValue('pin', '');
+
+    setResendDisabled(true);
+    setCountdown(30);
+
+    // Simulate API call to resend code
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  };
+
+  const handleSubmit = form.handleSubmit(async (data) => {
+    console.log('🚀 ~ useConfirmationForm ~ data:', data);
+  });
+
+  return {
+    form,
+    resendDisabled,
+    countdown,
+    t,
+    handleSubmit,
+    handleResendCode,
+  };
+};

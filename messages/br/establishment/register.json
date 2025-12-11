@@ -86,6 +86,14 @@
         "password": "",
         "confirmPassword": ""
       }
+    },
+
+    "confirmation": {
+      "title": "Verifique seu email",
+      "subtitle": "Enviamos um código de 6 dígitos para ",
+      "resendCode": "Reenviar código",
+      "loadingButton": "Concluindo...",
+      "finishButton": "Concluir"
     }
   }
 }
