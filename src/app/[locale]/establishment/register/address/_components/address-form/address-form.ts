@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { StepsList } from '../../../_constants/steps';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
 import { AddressFormData } from '../../_types/address';
-import { addressSchema } from '../../_validations/address-schema';
+import { useAddressSchema } from '../../_validations/address-schema';
 
 export const useAddressForm = () => {
   const t = useGetTranslations(
@@ -14,6 +14,7 @@ export const useAddressForm = () => {
   );
 
   const router = useRouter();
+  const { addressSchema } = useAddressSchema();
 
   const form = useForm<AddressFormData>({
     resolver: zodResolver(addressSchema),

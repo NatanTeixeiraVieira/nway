@@ -47,6 +47,15 @@
         "street": "Avenida Paulista",
         "number": "1234",
         "complement": "Bloco B"
+      },
+      "errors": {
+        "zipCodeRequired": "O CEP é obrigatório.",
+        "zipCodeInvalid": "CEP inválido.",
+        "stateRequired": "Selecione um Estado.",
+        "cityRequired": "Selecione uma cidade.",
+        "neighborhoodRequired": "Bairro é obrigatório.",
+        "streetRequired": "Rua é obrigatória.",
+        "numberRequired": "Número é obrigatório."
       }
     },
 
