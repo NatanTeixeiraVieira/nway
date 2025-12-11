@@ -1,0 +1,119 @@
+'use client';
+
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { Masks } from '@/constants/masks';
+import FormActionButtons from '../../../_components/form-action-buttons';
+import { useEstablishmentForm } from './establishment-form';
+
+export default function EstablishmentForm() {
+  const { form, t, handleSubmit } = useEstablishmentForm();
+
+  return (
+    <Form form={form} onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid gap-6 md:grid-cols-2">
+        <FormField
+          control={form.control}
+          name={'cnpj'}
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('cnpj')}</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder={t('placeholders.cnpj')}
+                  mask={Masks.cnpj}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="companyName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('socialReason')}</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder={t('placeholders.socialReason')}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <FormField
+          control={form.control}
+          name="establishmentName"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('name')}</FormLabel>
+              <FormControl>
+                <Input placeholder={t('placeholders.name')} {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('phoneNumber')}</FormLabel>
+              <FormControl>
+                <Input
+                  placeholder={t('placeholders.phoneNumber')}
+                  mask={Masks.phoneNumber}
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </div>
+
+      <FormField
+        control={form.control}
+        name="urlSlug"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>{t('url')}</FormLabel>
+            <div className="flex items-stretch overflow-hidden rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
+              <div className="flex items-center bg-muted px-3 text-sm text-muted-foreground">
+                https://nway.com.br/
+              </div>
+              <Input
+                placeholder={t('placeholders.url')}
+                {...field}
+                className="flex-1 border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+            </div>
+            <p className="text-sm text-muted-foreground">
+              {t('urlHelperText')}
+            </p>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormActionButtons isPending={false} />
+    </Form>
+  );
+}

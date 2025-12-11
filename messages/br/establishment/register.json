@@ -59,6 +59,22 @@
         "responsibleCpf": "999.888.777-66",
         "responsiblePhoneNumber": "(99) 98888-7777"
       }
+    },
+
+    "company": {
+      "cnpj": "CNPJ",
+      "socialReason": "Razão social",
+      "name": "Nome do estabelecimento",
+      "phoneNumber": "Telefone do estabelecimento",
+      "url": "URL do estabelecimento",
+      "urlHelperText": "Esse é o nome que aparecerá no endereço da página",
+      "placeholders": {
+        "cnpj": "11.222.333/0001-44",
+        "socialReason": "Razão social",
+        "name": "Pizzaria do João",
+        "phoneNumber": "(99) 98888-7777",
+        "url": "pizzaria-do-joao"
+      }
     }
   }
 }
