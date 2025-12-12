@@ -2,11 +2,15 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { TranslationRegisterEstablishmentConfirmationConstants } from '../../_constants/translation';
 import { ConfirmationFormData } from '../../_types/confirmation';
-import { confirmationSchema } from '../../_validations/confirmation-schema';
+import { useConfirmationSchema } from '../../_validations/confirmation-schema';
 
 export const useConfirmationForm = () => {
-  const t = useGetTranslations('establishment.register.confirmation');
+  const t = useGetTranslations(
+    TranslationRegisterEstablishmentConfirmationConstants.path,
+  );
+  const { confirmationSchema } = useConfirmationSchema();
 
   const form = useForm<ConfirmationFormData>({
     resolver: zodResolver(confirmationSchema),

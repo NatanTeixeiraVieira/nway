@@ -1,7 +1,25 @@
-import z from 'zod';
+import { useGetTranslations } from '@/i18n/get-translations';
+import { Translator } from '@/types/validations';
+import { defaultSchemaTranslator } from '@/validations/common-schemas';
+import { z } from 'zod';
+import { TranslationRegisterEstablishmentConfirmationConstants } from '../_constants/translation';
 
-export const confirmationSchema = z.object({
-  pin: z.string().length(6, {
-    message: 'O código precisa conter 6 dígitos.',
-  }),
-});
+const getSchema = (t: Translator) => {
+  return z.object({
+    pin: z.string().length(6, {
+      message: t('errors.pinLength'),
+    }),
+  });
+};
+
+export const confirmationSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const useConfirmationSchema = () => {
+  const t = useGetTranslations(
+    TranslationRegisterEstablishmentConfirmationConstants.path,
+  );
+
+  return {
+    confirmationSchema: getSchema(t),
+  };
+};

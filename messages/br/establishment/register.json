@@ -124,7 +124,10 @@
       "subtitle": "Enviamos um código de 6 dígitos para ",
       "resendCode": "Reenviar código",
       "loadingButton": "Concluindo...",
-      "finishButton": "Concluir"
+      "finishButton": "Concluir",
+      "errors": {
+        "pinLength": "O código precisa conter 6 dígitos."
+      }
     }
   }
 }
