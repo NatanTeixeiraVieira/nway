@@ -1,4 +1,4 @@
 import z from 'zod';
-import { loginFormSchema } from '../_validations/login-schema';
+import { loginSchemaInfer } from '../_validations/login-schema';
 
-export type LoginFormData = z.infer<typeof loginFormSchema>;
+export type LoginFormData = z.infer<typeof loginSchemaInfer>;

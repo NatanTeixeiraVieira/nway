@@ -109,6 +109,13 @@
         "email": "joao@gmail.com",
         "password": "",
         "confirmPassword": ""
+      },
+      "errors": {
+        "emailInvalid": "Email inválido.",
+        "passwordRequired": "A senha é obrigatória.",
+        "passwordMinLength": "A senha deve ter no mínimo 8 caracteres.",
+        "confirmPasswordRequired": "A confirmação de senha é obrigatória.",
+        "passwordsDoNotMatch": "As senhas não conferem."
       }
     },
 

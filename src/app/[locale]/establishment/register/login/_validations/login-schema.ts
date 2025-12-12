@@ -1,18 +1,38 @@
-import { requiredCommonFieldSchema } from '@/validations/common-schemas';
-import z from 'zod';
+import { useGetTranslations } from '@/i18n/get-translations';
+import { Translator } from '@/types/validations';
+import {
+  defaultSchemaTranslator,
+  requiredCommonFieldSchema,
+} from '@/validations/common-schemas';
+import { z } from 'zod';
+import { TranslationRegisterEstablishmentLoginConstants } from '../_constants/translation';
 
-export const loginFormSchema = z
-  .object({
-    email: z.email('Email inválido.'),
-    password: requiredCommonFieldSchema('A senha é obrigatória.').min(
-      6,
-      'A senha deve ter no mínimo 6 caracteres.',
-    ),
-    confirmPassword: requiredCommonFieldSchema(
-      'A confirmação de senha é obrigatória.',
-    ),
-  })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: 'As senhas não conferem',
-    path: ['confirmPassword'],
-  });
+const getSchema = (t: Translator) => {
+  return z
+    .object({
+      email: z.email(t('errors.emailInvalid')),
+      password: requiredCommonFieldSchema(t('errors.passwordRequired')).min(
+        8,
+        t('errors.passwordMinLength'),
+      ),
+      confirmPassword: requiredCommonFieldSchema(
+        t('errors.confirmPasswordRequired'),
+      ),
+    })
+    .refine((data) => data.password === data.confirmPassword, {
+      message: t('errors.passwordsDoNotMatch'),
+      path: ['confirmPassword'],
+    });
+};
+
+export const loginSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const useLoginSchema = () => {
+  const t = useGetTranslations(
+    TranslationRegisterEstablishmentLoginConstants.path,
+  );
+
+  return {
+    loginSchema: getSchema(t),
+  };
+};
