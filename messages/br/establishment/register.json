@@ -90,6 +90,14 @@
         "name": "Pizzaria do João",
         "phoneNumber": "(99) 98888-7777",
         "url": "pizzaria-do-joao"
+      },
+      "errors": {
+        "cnpjRequired": "O CNPJ é obrigatório.",
+        "cnpjInvalid": "CNPJ inválido.",
+        "companyNameRequired": "A razão social é obrigatória.",
+        "establishmentNameRequired": "Nome do estabelecimento é obrigatório.",
+        "phoneRequired": "Telefone é obrigatório.",
+        "urlSlugRequired": "URL é obrigatória."
       }
     },
 

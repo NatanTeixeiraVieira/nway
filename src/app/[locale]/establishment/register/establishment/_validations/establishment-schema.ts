@@ -1,14 +1,32 @@
-import { requiredCommonFieldSchema } from '@/validations/common-schemas';
-import z from 'zod';
+import { useGetTranslations } from '@/i18n/get-translations';
+import { Translator } from '@/types/validations';
+import {
+  defaultSchemaTranslator,
+  requiredCommonFieldSchema,
+} from '@/validations/common-schemas';
+import { z } from 'zod';
+import { TranslationRegisterEstablishmentConstants } from '../_constants/translation';
 
-export const establishmentFormSchema = z.object({
-  cnpj: requiredCommonFieldSchema('O CNPJ é obrigatório.')
-    .min(14, 'CNPJ inválido.')
-    .max(14, 'CNPJ inválido.'),
-  companyName: requiredCommonFieldSchema('A razão social é obrigatória.'),
-  establishmentName: requiredCommonFieldSchema(
-    'Nome do estabelecimento é obrigatório.',
-  ),
-  phone: requiredCommonFieldSchema('Telefone é obrigatório.'),
-  urlSlug: requiredCommonFieldSchema('URL é obrigatória.'),
-});
+const getSchema = (t: Translator) => {
+  return z.object({
+    cnpj: requiredCommonFieldSchema(t('errors.cnpjRequired'))
+      .min(14, t('errors.cnpjInvalid'))
+      .max(14, t('errors.cnpjInvalid')),
+    companyName: requiredCommonFieldSchema(t('errors.companyNameRequired')),
+    establishmentName: requiredCommonFieldSchema(
+      t('errors.establishmentNameRequired'),
+    ),
+    phone: requiredCommonFieldSchema(t('errors.phoneRequired')),
+    urlSlug: requiredCommonFieldSchema(t('errors.urlSlugRequired')),
+  });
+};
+
+export const establishmentSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const useEstablishmentSchema = () => {
+  const t = useGetTranslations(TranslationRegisterEstablishmentConstants.path);
+
+  return {
+    establishmentSchema: getSchema(t),
+  };
+};
