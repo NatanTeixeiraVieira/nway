@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { StepsList } from '../../../_constants/steps';
 import { TranslationRegisterEstablishmentResponsibleConstants } from '../../_constants/translation';
 import { ResponsibleFormData } from '../../_types/responsible';
-import { responsibleSchema } from '../../_validations/responsible-schema';
+import { useResponsibleSchema } from '../../_validations/responsible-schema';
 
 export const useResponsibleForm = () => {
   const t = useGetTranslations(
@@ -13,6 +13,7 @@ export const useResponsibleForm = () => {
   );
 
   const router = useRouter();
+  const { responsibleSchema } = useResponsibleSchema();
 
   const form = useForm<ResponsibleFormData>({
     resolver: zodResolver(responsibleSchema),

@@ -67,6 +67,13 @@
         "responsibleName": "João da Silva",
         "responsibleCpf": "999.888.777-66",
         "responsiblePhoneNumber": "(99) 98888-7777"
+      },
+      "errors": {
+        "nameRequired": "O nome é obrigatório.",
+        "nameMinLength": "O nome deve conter pelo menos 3 caracteres.",
+        "cpfInvalid": "CPF inválido.",
+        "phoneRequired": "O telefone é obrigatório.",
+        "phoneInvalid": "Telefone inválido."
       }
     },
 

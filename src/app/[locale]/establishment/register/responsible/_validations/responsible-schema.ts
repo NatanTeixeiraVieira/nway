@@ -1,13 +1,36 @@
-import { requiredCommonFieldSchema } from '@/validations/common-schemas';
-import z from 'zod';
+import { useGetTranslations } from '@/i18n/get-translations';
+import { Translator } from '@/types/validations';
+import {
+  defaultSchemaTranslator,
+  requiredCommonFieldSchema,
+} from '@/validations/common-schemas';
+import { z } from 'zod';
+import { TranslationRegisterEstablishmentResponsibleConstants } from '../_constants/translation';
 
-export const responsibleSchema = z.object({
-  name: requiredCommonFieldSchema('O nome é obrigatório.').min(
-    3,
-    'O nome deve conter pelo menos 3 caracteres.',
-  ),
-  cpf: z.string().min(11, 'CPF inválido.').max(11, 'CPF inválido.'),
-  phone: requiredCommonFieldSchema('O telefone é obrigatório.')
-    .min(10, 'Telefone inválido.')
-    .max(11, 'Telefone inválido.'),
-});
+const getSchema = (t: Translator) => {
+  return z.object({
+    name: requiredCommonFieldSchema(t('errors.nameRequired')).min(
+      3,
+      t('errors.nameMinLength'),
+    ),
+    cpf: z
+      .string()
+      .min(11, t('errors.cpfInvalid'))
+      .max(11, t('errors.cpfInvalid')),
+    phone: requiredCommonFieldSchema(t('errors.phoneRequired'))
+      .min(10, t('errors.phoneInvalid'))
+      .max(11, t('errors.phoneInvalid')),
+  });
+};
+
+export const responsibleSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const useResponsibleSchema = () => {
+  const t = useGetTranslations(
+    TranslationRegisterEstablishmentResponsibleConstants.path,
+  );
+
+  return {
+    responsibleSchema: getSchema(t),
+  };
+};
