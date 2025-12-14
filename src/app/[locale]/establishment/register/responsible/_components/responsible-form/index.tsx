@@ -14,7 +14,7 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useResponsibleForm } from './responsible-form';
 
 export default function ResponsibleForm() {
-  const { form, t, handleSubmit } = useResponsibleForm();
+  const { form, mutation, t, handleSubmit } = useResponsibleForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
@@ -56,7 +56,7 @@ export default function ResponsibleForm() {
 
         <FormField
           control={form.control}
-          name="phone"
+          name="phoneNumber"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('responsiblePhoneNumber')}</FormLabel>
@@ -73,7 +73,7 @@ export default function ResponsibleForm() {
         />
       </div>
 
-      <FormActionButtons isPending={false} />
+      <FormActionButtons isPending={mutation.isPending} />
     </Form>
   );
 }

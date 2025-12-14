@@ -14,7 +14,7 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useEstablishmentForm } from './establishment-form';
 
 export default function EstablishmentForm() {
-  const { form, t, handleSubmit } = useEstablishmentForm();
+  const { form, mutation, t, handleSubmit } = useEstablishmentForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
@@ -97,7 +97,7 @@ export default function EstablishmentForm() {
             <FormLabel>{t('url')}</FormLabel>
             <div className="flex items-stretch overflow-hidden rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <div className="flex items-center bg-muted px-3 text-sm text-muted-foreground">
-                https://nway.com.br/
+                https://usenway.com/br/
               </div>
               <Input
                 placeholder={t('placeholders.url')}
@@ -113,7 +113,7 @@ export default function EstablishmentForm() {
         )}
       />
 
-      <FormActionButtons isPending={false} />
+      <FormActionButtons isPending={mutation.isPending} />
     </Form>
   );
 }

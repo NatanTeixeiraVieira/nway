@@ -2,11 +2,12 @@
 
 import { useGetTranslations } from '@/i18n/get-translations';
 import { TranslationRegisterEstablishmentConstants } from '../../_constants/translation';
+import { StepName } from '../../_types/steps';
 
 type StepperProps = {
-  steps: readonly string[];
+  steps: StepName[];
   currentStep: number;
-  onStepClick: (step: string) => void;
+  onStepClick: (step: StepName) => void;
 };
 
 export default function Stepper({

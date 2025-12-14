@@ -1,4 +1,4 @@
-import { useGetTranslations } from '@/i18n/get-translations';
+import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
@@ -22,6 +22,16 @@ const getSchema = (t: Translator) => {
 };
 
 export const establishmentSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const getEstablishmentSchema = async () => {
+  const t = await getTranslations(
+    TranslationRegisterEstablishmentConstants.path,
+  );
+
+  return {
+    establishmentSchema: getSchema(t),
+  };
+};
 
 export const useEstablishmentSchema = () => {
   const t = useGetTranslations(TranslationRegisterEstablishmentConstants.path);

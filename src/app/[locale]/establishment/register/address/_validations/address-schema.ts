@@ -1,4 +1,4 @@
-import { useGetTranslations } from '@/i18n/get-translations';
+import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
@@ -17,12 +17,22 @@ const getSchema = (t: Translator) => {
     city: requiredCommonFieldSchema(t('errors.cityRequired')),
     neighborhood: requiredCommonFieldSchema(t('errors.neighborhoodRequired')),
     street: requiredCommonFieldSchema(t('errors.streetRequired')),
-    number: requiredCommonFieldSchema(t('errors.numberRequired')),
+    streetNumber: requiredCommonFieldSchema(t('errors.numberRequired')),
     complement: z.string().optional(),
   });
 };
 
 export const addressSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const getAddressSchema = async () => {
+  const t = await getTranslations(
+    TranslationRegisterEstablishmentAddressConstants.path,
+  );
+
+  return {
+    addressSchema: getSchema(t),
+  };
+};
 
 export const useAddressSchema = () => {
   const t = useGetTranslations(

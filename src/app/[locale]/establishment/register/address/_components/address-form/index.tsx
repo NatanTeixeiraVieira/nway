@@ -138,14 +138,17 @@ export default function AddressForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <FormField
           control={form.control}
-          name="number"
+          name="streetNumber"
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-muted-foreground">
-                {t('number')}
+                {t('streetNumber')}
               </FormLabel>
               <FormControl>
-                <Input placeholder={t('placeholders.number')} {...field} />
+                <Input
+                  placeholder={t('placeholders.streetNumber')}
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

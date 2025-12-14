@@ -6,6 +6,9 @@
       "backButton": "Voltar",
       "restartButton": "Reiniciar",
       "title": "Cadastro de Estabelecimento",
+      "errors": {
+        "forbiddenStepError": "Por favor, preencha os passos anteriores para acessar este passo"
+      },
       "steps": {
         "address": {
           "title": "Endereço",
@@ -38,14 +41,14 @@
       "city": "Cidade",
       "neighborhood": "Bairro",
       "street": "Rua",
-      "number": "Número",
+      "streetNumber": "Número",
       "complement": "Complemento",
       "placeholders": {
         "state": "Selecione",
         "city": "Selecione",
         "neighborhood": "Copacabana",
         "street": "Avenida Paulista",
-        "number": "1234",
+        "streetNumber": "1234",
         "complement": "Bloco B"
       },
       "errors": {

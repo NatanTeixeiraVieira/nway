@@ -1,8 +1,8 @@
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
-import { StepsList } from '../../../_constants/steps';
+import { useMutateStepsForm } from '../../../_hooks/use-mutate-steps-form';
+import { useStepsFormData } from '../../../_hooks/use-steps-form-data';
 import { TranslationRegisterEstablishmentResponsibleConstants } from '../../_constants/translation';
 import { ResponsibleFormData } from '../../_types/responsible';
 import { useResponsibleSchema } from '../../_validations/responsible-schema';
@@ -12,7 +12,6 @@ export const useResponsibleForm = () => {
     TranslationRegisterEstablishmentResponsibleConstants.path,
   );
 
-  const router = useRouter();
   const { responsibleSchema } = useResponsibleSchema();
 
   const form = useForm<ResponsibleFormData>({
@@ -20,16 +19,21 @@ export const useResponsibleForm = () => {
     defaultValues: {
       name: '',
       cpf: '',
-      phone: '',
+      phoneNumber: '',
     },
   });
 
-  const handleSubmit = form.handleSubmit((data: ResponsibleFormData) => {
-    router.push(StepsList[2].path);
+  const { mutation } = useMutateStepsForm({ nextStepIndex: 2 });
+
+  useStepsFormData({ form, dataKey: 'responsible' });
+
+  const handleSubmit = form.handleSubmit((responsible: ResponsibleFormData) => {
+    mutation.mutate({ responsible });
   });
 
   return {
     form,
+    mutation,
     t,
     handleSubmit,
   };

@@ -1,9 +1,8 @@
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
-import { StepsList } from '../../../_constants/steps';
+import { useMutateStepsForm } from '../../../_hooks/use-mutate-steps-form';
+import { useStepsFormData } from '../../../_hooks/use-steps-form-data';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
 import { AddressFormData } from '../../_types/address';
 import { useAddressSchema } from '../../_validations/address-schema';
@@ -13,7 +12,6 @@ export const useAddressForm = () => {
     TranslationRegisterEstablishmentAddressConstants.path,
   );
 
-  const router = useRouter();
   const { addressSchema } = useAddressSchema();
 
   const form = useForm<AddressFormData>({
@@ -24,25 +22,17 @@ export const useAddressForm = () => {
       city: '',
       neighborhood: '',
       street: '',
-      number: '',
+      streetNumber: '',
       complement: '',
     },
   });
 
-  const mutation = useMutation({
-    mutationFn: async (data: AddressFormData) => {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      console.log('Form data submitted:', data);
-      return data;
-    },
-    onSuccess: () => {
-      console.log('Registration successful!');
-      router.push(StepsList[1].path);
-    },
-  });
+  const { mutation } = useMutateStepsForm({ nextStepIndex: 1 });
 
-  const handleSubmit = form.handleSubmit((data: AddressFormData) => {
-    mutation.mutate(data);
+  useStepsFormData({ form, dataKey: 'address' });
+
+  const handleSubmit = form.handleSubmit((address: AddressFormData) => {
+    mutation.mutate({ address });
   });
 
   return {

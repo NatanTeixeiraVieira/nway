@@ -1,4 +1,4 @@
-import { useGetTranslations } from '@/i18n/get-translations';
+import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
@@ -17,13 +17,23 @@ const getSchema = (t: Translator) => {
       .string()
       .min(11, t('errors.cpfInvalid'))
       .max(11, t('errors.cpfInvalid')),
-    phone: requiredCommonFieldSchema(t('errors.phoneRequired'))
+    phoneNumber: requiredCommonFieldSchema(t('errors.phoneRequired'))
       .min(10, t('errors.phoneInvalid'))
       .max(11, t('errors.phoneInvalid')),
   });
 };
 
 export const responsibleSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const getResponsibleSchema = async () => {
+  const t = await getTranslations(
+    TranslationRegisterEstablishmentResponsibleConstants.path,
+  );
+
+  return {
+    responsibleSchema: getSchema(t),
+  };
+};
 
 export const useResponsibleSchema = () => {
   const t = useGetTranslations(
