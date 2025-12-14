@@ -18,7 +18,7 @@ const buttonVariants = cva(
           'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost:
           'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
-        link: 'text-primary',
+        link: 'text-primary text-sm opacity-80 hover:opacity-100',
       },
       size: {
         default: 'h-9 px-4 py-2 has-[>svg]:px-3',
@@ -29,6 +29,12 @@ const buttonVariants = cva(
         'icon-lg': 'size-10',
       },
     },
+    compoundVariants: [
+      {
+        variant: 'link',
+        class: 'p-0 px-0 py-0 [&_svg]:px-0 h-fit font-normal',
+      },
+    ],
     defaultVariants: {
       variant: 'default',
       size: 'default',
@@ -39,6 +45,7 @@ const buttonVariants = cva(
 export type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
+    animated?: boolean;
   };
 
 function Button({
@@ -46,6 +53,7 @@ function Button({
   variant,
   size,
   asChild = false,
+  animated = true,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot : 'button';
@@ -53,7 +61,12 @@ function Button({
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-animated={animated}
+      className={cn(
+        buttonVariants({ variant, size }),
+        variant === 'link' && animated && 'link-animated',
+        className,
+      )}
       {...props}
     />
   );
