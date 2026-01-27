@@ -9,9 +9,9 @@ import { TranslationRegisterEstablishmentAddressConstants } from '../_constants/
 
 const getSchema = (t: Translator) => {
   return z.object({
-    zipCode: requiredCommonFieldSchema(t('errors.zipCodeRequired')).min(
+    postalCode: requiredCommonFieldSchema(t('errors.postalCodeRequired')).min(
       8,
-      t('errors.zipCodeInvalid'),
+      t('errors.postalCodeInvalid'),
     ),
     state: requiredCommonFieldSchema(t('errors.stateRequired')),
     city: requiredCommonFieldSchema(t('errors.cityRequired')),

@@ -17,7 +17,7 @@ export const useAddressForm = () => {
   const form = useForm<AddressFormData>({
     resolver: zodResolver(addressSchema),
     defaultValues: {
-      zipCode: '',
+      postalCode: '',
       state: '',
       city: '',
       neighborhood: '',

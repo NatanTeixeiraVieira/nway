@@ -29,16 +29,16 @@ export default function AddressForm() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <FormField
           control={form.control}
-          name="zipCode"
+          name="postalCode"
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-muted-foreground">
-                {t('zipCode')}
+                {t('postalCode')}
               </FormLabel>
               <FormControl>
                 <Input
                   placeholder="00000-000"
-                  mask={Masks.zipCode}
+                  mask={Masks.postalCode}
                   {...field}
                 />
               </FormControl>

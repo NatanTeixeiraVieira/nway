@@ -36,7 +36,7 @@
     "address": {
       "loginQuestion": "Já tem uma conta?",
       "loginLink": "Faça login",
-      "zipCode": "CEP",
+      "postalCode": "CEP",
       "state": "Estado",
       "city": "Cidade",
       "neighborhood": "Bairro",
@@ -52,8 +52,8 @@
         "complement": "Bloco B"
       },
       "errors": {
-        "zipCodeRequired": "O CEP é obrigatório.",
-        "zipCodeInvalid": "CEP inválido.",
+        "postalCodeRequired": "O CEP é obrigatório.",
+        "postalCodeInvalid": "CEP inválido.",
         "stateRequired": "Selecione um Estado.",
         "cityRequired": "Selecione uma cidade.",
         "neighborhoodRequired": "Bairro é obrigatório.",

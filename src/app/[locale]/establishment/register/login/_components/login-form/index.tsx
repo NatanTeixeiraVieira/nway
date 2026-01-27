@@ -13,7 +13,7 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useLoginForm } from './login-form';
 
 export default function LoginForm() {
-  const { form, t, handleSubmit } = useLoginForm();
+  const { form, isPending, t, handleSubmit } = useLoginForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-6">
@@ -71,7 +71,7 @@ export default function LoginForm() {
         )}
       />
 
-      <FormActionButtons isPending={false} />
+      <FormActionButtons isPending={isPending} />
     </Form>
   );
 }
