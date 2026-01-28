@@ -22,7 +22,7 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useAddressForm } from './address-form';
 
 export default function AddressForm() {
-  const { form, t, mutation, handleSubmit } = useAddressForm();
+  const { form, mutation, t, handleCepBlur, handleSubmit } = useAddressForm();
 
   return (
     <Form onSubmit={handleSubmit} className="space-y-4" form={form}>
@@ -40,6 +40,7 @@ export default function AddressForm() {
                   placeholder="00000-000"
                   mask={Masks.postalCode}
                   {...field}
+                  onBlur={handleCepBlur}
                 />
               </FormControl>
               <FormMessage />
