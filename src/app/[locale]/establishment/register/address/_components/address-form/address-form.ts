@@ -1,17 +1,23 @@
+import { QueryKeys } from '@/constants/query-keys';
 import { useGetTranslations } from '@/i18n/get-translations';
+import { cityService } from '@/services/city';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { FocusEvent, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { AddressFormProps } from '.';
 import { useMutateStepsForm } from '../../../_hooks/use-mutate-steps-form';
 import { useStepsFormData } from '../../../_hooks/use-steps-form-data';
-import { QueryKeys } from '../../_constants/query-keys';
+import { useStepsStore } from '../../../_store/steps';
+import { AddressQueryKeys } from '../../_constants/query-keys';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
 import { postalCodeInfosService } from '../../_services/postal-code-infos';
 import { AddressFormData } from '../../_types/address';
 import { useAddressSchema } from '../../_validations/address-schema';
 
-export const useAddressForm = () => {
+type Props = Pick<AddressFormProps, 'states'>;
+
+export const useAddressForm = ({ states }: Props) => {
   const t = useGetTranslations(
     TranslationRegisterEstablishmentAddressConstants.path,
   );
@@ -31,19 +37,59 @@ export const useAddressForm = () => {
     },
   });
 
+  const state = form.watch('state');
+
   const { mutation } = useMutateStepsForm({ nextStepIndex: 1 });
   const [postalCode, setPostalCode] = useState('');
 
+  const {
+    state: { stepsData },
+  } = useStepsStore();
+
   const { data: postalCodeInfosData } = useQuery({
-    queryKey: QueryKeys.postalCodeInfos(postalCode),
+    queryKey: AddressQueryKeys.postalCodeInfos(postalCode),
     queryFn: () => postalCodeInfosService.findByPostalCode(postalCode),
+    enabled: postalCode.length === 8,
   });
+
+  const { data: citiesData } = useQuery({
+    queryKey: QueryKeys.citiesByState(state),
+    queryFn: () => cityService.findCityByState(state),
+    enabled: !!state,
+  });
+
+  useEffect(() => {
+    if (!citiesData?.data?.items?.[0].id) return;
+
+    if (postalCodeInfosData) {
+      const city = citiesData.data.items.find(
+        ({ name }) => name === postalCodeInfosData.city,
+      );
+      console.log('🚀 ~ useAddressForm ~ city:', city);
+
+      if (city) {
+        form.setValue('city', city?.id);
+        return;
+      }
+    }
+
+    form.setValue(
+      'city',
+      stepsData.address?.city ?? citiesData?.data.items[0].id,
+    );
+  }, [citiesData]);
 
   useEffect(() => {
     if (!postalCodeInfosData) return;
 
-    form.setValue('state', postalCodeInfosData.state);
-    form.setValue('city', postalCodeInfosData.city);
+    const state = states.items.find(
+      ({ name }) => postalCodeInfosData.state === name,
+    );
+
+    if (state) {
+      form.setValue('state', state?.id);
+    }
+
     form.setValue('neighborhood', postalCodeInfosData.neighborhood);
     form.setValue('street', postalCodeInfosData.street);
   }, [postalCodeInfosData]);
@@ -65,6 +111,7 @@ export const useAddressForm = () => {
   return {
     form,
     mutation,
+    citiesData,
     handleCepBlur,
     t,
     handleSubmit,

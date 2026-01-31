@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
 import { FieldValues, UseFormReturn } from 'react-hook-form';
 import { useStepsStore } from '../_store/steps';
-import { StepName } from '../_types/steps';
 
 type Props<T extends FieldValues> = {
   form: UseFormReturn<T>;
-  dataKey: StepName;
+  dataKey: 'address' | 'responsible' | 'establishment';
 };
 
 export const useStepsFormData = <T extends FieldValues>({
@@ -15,12 +14,13 @@ export const useStepsFormData = <T extends FieldValues>({
   const {
     state: { stepsData },
   } = useStepsStore();
+  console.log('🚀 ~ useStepsFormData ~ stepsData:', stepsData);
 
   useEffect(() => {
     if (!stepsData[dataKey]) return;
 
     const id = requestAnimationFrame(() => {
-      form.reset(stepsData[dataKey] as T, {
+      form.reset(stepsData[dataKey] as unknown as T, {
         keepDefaultValues: true,
         keepDirty: true,
       });

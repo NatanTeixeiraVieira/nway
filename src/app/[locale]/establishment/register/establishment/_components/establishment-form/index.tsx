@@ -46,6 +46,7 @@ export default function EstablishmentForm() {
               <FormControl>
                 <Input
                   placeholder={t('placeholders.socialReason')}
+                  readOnly
                   {...field}
                 />
               </FormControl>

@@ -18,11 +18,17 @@ import {
 } from '@/components/ui/select';
 
 import { Masks } from '@/constants/masks';
+import { FindAllStatesReponse } from '@/types/states';
 import FormActionButtons from '../../../_components/form-action-buttons';
 import { useAddressForm } from './address-form';
 
-export default function AddressForm() {
-  const { form, mutation, t, handleCepBlur, handleSubmit } = useAddressForm();
+export type AddressFormProps = {
+  states: FindAllStatesReponse;
+};
+
+export default function AddressForm({ states }: AddressFormProps) {
+  const { form, mutation, citiesData, t, handleCepBlur, handleSubmit } =
+    useAddressForm({ states });
 
   return (
     <Form onSubmit={handleSubmit} className="space-y-4" form={form}>
@@ -63,9 +69,11 @@ export default function AddressForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="SP">São Paulo</SelectItem>
-                  <SelectItem value="RJ">Rio de Janeiro</SelectItem>
-                  <SelectItem value="MG">Minas Gerais</SelectItem>
+                  {states.items.map(({ id, name }) => (
+                    <SelectItem key={id} value={id}>
+                      {name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <FormMessage />
@@ -88,9 +96,11 @@ export default function AddressForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  <SelectItem value="sao-paulo">São Paulo</SelectItem>
-                  <SelectItem value="rio">Rio de Janeiro</SelectItem>
-                  <SelectItem value="belo-horizonte">Belo Horizonte</SelectItem>
+                  {citiesData?.data.items.map(({ id, name }) => (
+                    <SelectItem key={id} value={id}>
+                      {name}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <FormMessage />
