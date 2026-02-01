@@ -14,7 +14,6 @@ export default function RegisterEstablishmentError({ error }: ErrorBoundary) {
 
   const handleBackButtonClick = () => {
     const lastStep = getLastStep(stepsData);
-    console.log('🚀 ~ handleBackButtonClick ~ lastStep:', lastStep);
 
     router.replace(lastStep.path);
 

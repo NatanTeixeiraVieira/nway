@@ -65,7 +65,6 @@ export const useAddressForm = ({ states }: Props) => {
       const city = citiesData.data.items.find(
         ({ name }) => name === postalCodeInfosData.city,
       );
-      console.log('🚀 ~ useAddressForm ~ city:', city);
 
       if (city) {
         form.setValue('city', city?.id);

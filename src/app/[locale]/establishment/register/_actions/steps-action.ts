@@ -22,7 +22,6 @@ export const setStepsData = async (
     cookies(),
     getStepsData(),
   ]);
-  console.log('🚀 ~ setStepsData ~ formData:', formData);
 
   cookieStore.set(cookieName, JSON.stringify({ ...formData, ...data }), {
     maxAge: 60 * 30, // 30 minutes

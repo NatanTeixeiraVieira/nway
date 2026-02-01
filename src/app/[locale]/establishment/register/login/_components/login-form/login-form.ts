@@ -47,7 +47,7 @@ export const useLoginForm = () => {
 
         cnpj: steps.establishment.cnpj,
 
-        establishmentName: steps.establishment.companyName,
+        establishmentName: steps.establishment.legalName,
         establishmentPhoneNumber: `55${steps.establishment.phone}`,
         slug: steps.establishment.urlSlug,
         email: loginData.email,

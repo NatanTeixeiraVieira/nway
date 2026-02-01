@@ -15,7 +15,7 @@ export type RegisterEstablishmentFormSteps = Partial<{
   };
   establishment: {
     cnpj: string;
-    companyName: string;
+    legalName: string;
     establishmentName: string;
     phone: string;
     urlSlug: string;

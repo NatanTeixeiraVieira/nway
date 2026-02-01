@@ -43,9 +43,7 @@ export const useConfirmationForm = () => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
   };
 
-  const handleSubmit = form.handleSubmit(async (data) => {
-    console.log('🚀 ~ useConfirmationForm ~ data:', data);
-  });
+  const handleSubmit = form.handleSubmit(async (data) => {});
 
   return {
     form,

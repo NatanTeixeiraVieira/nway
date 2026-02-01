@@ -14,7 +14,6 @@ export const useStepsFormData = <T extends FieldValues>({
   const {
     state: { stepsData },
   } = useStepsStore();
-  console.log('🚀 ~ useStepsFormData ~ stepsData:', stepsData);
 
   useEffect(() => {
     if (!stepsData[dataKey]) return;

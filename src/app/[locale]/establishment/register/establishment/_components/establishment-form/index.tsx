@@ -14,7 +14,8 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useEstablishmentForm } from './establishment-form';
 
 export default function EstablishmentForm() {
-  const { form, mutation, t, handleSubmit } = useEstablishmentForm();
+  const { form, mutation, handleCnpjBlur, t, handleSubmit } =
+    useEstablishmentForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
@@ -30,6 +31,7 @@ export default function EstablishmentForm() {
                   placeholder={t('placeholders.cnpj')}
                   mask={Masks.cnpj}
                   {...field}
+                  onBlur={handleCnpjBlur}
                 />
               </FormControl>
               <FormMessage />
@@ -39,7 +41,7 @@ export default function EstablishmentForm() {
 
         <FormField
           control={form.control}
-          name="companyName"
+          name="legalName"
           render={({ field }) => (
             <FormItem>
               <FormLabel>{t('socialReason')}</FormLabel>

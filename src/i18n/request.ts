@@ -8,6 +8,9 @@ const getFile = async (path: string) => {
 
 export default getRequestConfig(async () => {
   const messages = {
+    common: {
+      ...(await getFile('common/error-messages')),
+    },
     establishment: {
       ...(await getFile('establishment/register')),
     },

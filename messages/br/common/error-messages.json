@@ -1,0 +1,8 @@
+{
+  "errorMessages": {
+    "CNPJ_NOT_FOUND": {
+      "title": "Erro ao buscar CNPJ",
+      "description": "O CNPJ fornecido não foi encontrado."
+    }
+  }
+}

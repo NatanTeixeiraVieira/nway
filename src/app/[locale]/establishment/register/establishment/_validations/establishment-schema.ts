@@ -12,7 +12,7 @@ const getSchema = (t: Translator) => {
     cnpj: requiredCommonFieldSchema(t('errors.cnpjRequired'))
       .min(14, t('errors.cnpjInvalid'))
       .max(14, t('errors.cnpjInvalid')),
-    companyName: requiredCommonFieldSchema(t('errors.companyNameRequired')),
+    legalName: requiredCommonFieldSchema(t('errors.legalNameRequired')),
     establishmentName: requiredCommonFieldSchema(
       t('errors.establishmentNameRequired'),
     ),
