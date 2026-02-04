@@ -17,8 +17,15 @@ import { RefreshCw } from 'lucide-react';
 import { useConfirmationForm } from './confirmation-form';
 
 export default function ConfirmationForm() {
-  const { countdown, t, form, handleResendCode, handleSubmit, resendDisabled } =
-    useConfirmationForm();
+  const {
+    countdown,
+    isPending,
+    form,
+    resendDisabled,
+    t,
+    handleResendCode,
+    handleSubmit,
+  } = useConfirmationForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit}>
@@ -72,8 +79,12 @@ export default function ConfirmationForm() {
       </div>
 
       <div className="flex justify-center">
-        <Button type="submit" className="w-sm py-6 rounded-lg" disabled={false}>
-          {false ? t('loadingButton') : t('finishButton')}
+        <Button
+          type="submit"
+          className="w-sm py-6 rounded-lg"
+          disabled={isPending}
+        >
+          {isPending ? t('loadingButton') : t('finishButton')}
         </Button>
       </div>
     </Form>

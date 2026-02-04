@@ -1,4 +1,5 @@
 import { AppError } from '@/errors/app-error';
+import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
@@ -18,7 +19,7 @@ export const useLoginForm = () => {
   const router = useRouter();
   const { loginSchema } = useLoginSchema();
 
-  const { mutate, isPending } = useMutation({
+  const { mutate, isPending, error } = useMutation({
     mutationFn: async (loginData: LoginFormData) => {
       const steps = await registerEstablishmentStepsService.getData();
       if (
@@ -58,6 +59,8 @@ export const useLoginForm = () => {
       router.push(StepsList[4].path);
     },
   });
+
+  useErrorHandling({ error });
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),

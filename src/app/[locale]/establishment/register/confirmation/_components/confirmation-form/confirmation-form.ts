@@ -1,8 +1,11 @@
+import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { TranslationRegisterEstablishmentConfirmationConstants } from '../../_constants/translation';
+import { checkEmailService } from '../../_services/check-email';
 import { ConfirmationFormData } from '../../_types/confirmation';
 import { useConfirmationSchema } from '../../_validations/confirmation-schema';
 
@@ -18,6 +21,18 @@ export const useConfirmationForm = () => {
       pin: '',
     },
   });
+
+  const { mutate, isPending, error } = useMutation({
+    mutationFn: async (loginData: ConfirmationFormData) => {
+      return await checkEmailService.checkEmail({
+        checkEmailCode: loginData.pin,
+      });
+    },
+
+    onSuccess: () => {},
+  });
+
+  useErrorHandling({ error });
 
   const [resendDisabled, setResendDisabled] = useState<boolean>(false);
   const [countdown, setCountdown] = useState<number>(30);
@@ -43,12 +58,15 @@ export const useConfirmationForm = () => {
     await new Promise((resolve) => setTimeout(resolve, 1000));
   };
 
-  const handleSubmit = form.handleSubmit(async (data) => {});
+  const handleSubmit = form.handleSubmit(async ({ pin }) => {
+    mutate({ pin });
+  });
 
   return {
     form,
     resendDisabled,
     countdown,
+    isPending,
     t,
     handleSubmit,
     handleResendCode,

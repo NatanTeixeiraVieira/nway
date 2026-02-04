@@ -1,4 +1,5 @@
 import { api } from '@/services/api';
+import { setStepsData } from '../../_actions/steps-action';
 import {
   RegisterEstablishmentRequest,
   RegisterEstablishmentResponse,
@@ -12,6 +13,9 @@ export const registerEstablishmnentService = {
       '/v1/establishment/register',
       steps,
     );
+
+    await setStepsData({ login: { email: steps.email } });
+
     return response.data;
   },
 };

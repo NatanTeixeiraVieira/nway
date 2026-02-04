@@ -176,7 +176,12 @@ const responseHandling = async <Res = unknown>(
     );
   }
 
-  const response = await res.json();
+  const contentType = res.headers.get('content-type');
+
+  const response =
+    contentType && contentType.includes('application/json')
+      ? await res.json()
+      : null;
 
   return {
     response: res,
@@ -218,7 +223,6 @@ const handleAuthError = async (
   return mainRequestResponse;
 };
 
-// TODO Add test to the base url override
 const applyInitialConfigs = ({ url }: { url?: string }) => {
   if (!url) return;
 

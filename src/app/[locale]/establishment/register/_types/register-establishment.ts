@@ -20,6 +20,10 @@ export type RegisterEstablishmentFormSteps = Partial<{
     phone: string;
     urlSlug: string;
   };
+  login: {
+    email: string;
+  };
+  confirmation: {};
 }>;
 
 export type RegisterEstablishmentRequest = {
