@@ -14,7 +14,10 @@ export const registerEstablishmnentService = {
       steps,
     );
 
-    await setStepsData({ login: { email: steps.email } });
+    await setStepsData({
+      login: { email: steps.email },
+      confirmation: { establishmentId: response.data.id },
+    });
 
     return response.data;
   },

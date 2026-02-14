@@ -1,9 +1,6 @@
 import { AppError } from '@/errors/app-error';
 import { api } from '@/services/api';
-import {
-  getStepsData,
-  resetFormDataCookies,
-} from '../../_actions/steps-action';
+import { getStepsData } from '../../_actions/steps-action';
 import { CheckEmailRequest } from '../_types/check-email';
 
 export const checkEmailService = {
@@ -16,8 +13,8 @@ export const checkEmailService = {
 
     const { email } = data.login;
 
-    await api.post('/v1/collaborator/check-email', { checkEmailCode, email });
+    console.log(`🚀 ~ { checkEmailCode, email }:`, { checkEmailCode, email });
 
-    await resetFormDataCookies();
+    await api.post('/v1/collaborator/check-email', { checkEmailCode, email });
   },
 };

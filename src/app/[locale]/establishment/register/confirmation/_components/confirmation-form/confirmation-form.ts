@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { TranslationRegisterEstablishmentConfirmationConstants } from '../../_constants/translation';
 import { checkEmailService } from '../../_services/check-email';
+import { paymentService } from '../../_services/payment';
 import { ConfirmationFormData } from '../../_types/confirmation';
 import { useConfirmationSchema } from '../../_validations/confirmation-schema';
 
@@ -22,17 +23,37 @@ export const useConfirmationForm = () => {
     },
   });
 
-  const { mutate, isPending, error } = useMutation({
+  const {
+    mutate: mutateCheckEmail,
+    isPending: isCheckEmailPending,
+    error: checkEmailError,
+  } = useMutation({
     mutationFn: async (loginData: ConfirmationFormData) => {
       return await checkEmailService.checkEmail({
         checkEmailCode: loginData.pin,
       });
     },
 
-    onSuccess: () => {},
+    onSuccess: () => {
+      mutateInitCheckout();
+    },
   });
 
-  useErrorHandling({ error });
+  useErrorHandling({ error: checkEmailError });
+
+  const {
+    mutate: mutateInitCheckout,
+    isPending: isInitCheckoutPending,
+    error: errorInitCheckout,
+  } = useMutation({
+    mutationFn: paymentService.initCheckout,
+
+    onSuccess: async ({ data }) => {
+      window.location.href = data.url;
+    },
+  });
+
+  useErrorHandling({ error: errorInitCheckout });
 
   const [resendDisabled, setResendDisabled] = useState<boolean>(false);
   const [countdown, setCountdown] = useState<number>(30);
@@ -59,14 +80,14 @@ export const useConfirmationForm = () => {
   };
 
   const handleSubmit = form.handleSubmit(async ({ pin }) => {
-    mutate({ pin });
+    mutateCheckEmail({ pin });
   });
 
   return {
     form,
     resendDisabled,
     countdown,
-    isPending,
+    isPending: isCheckEmailPending || isInitCheckoutPending,
     t,
     handleSubmit,
     handleResendCode,

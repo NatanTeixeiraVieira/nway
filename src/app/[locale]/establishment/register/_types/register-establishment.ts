@@ -23,7 +23,9 @@ export type RegisterEstablishmentFormSteps = Partial<{
   login: {
     email: string;
   };
-  confirmation: {};
+  confirmation: {
+    establishmentId: string;
+  };
 }>;
 
 export type RegisterEstablishmentRequest = {
