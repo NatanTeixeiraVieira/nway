@@ -3,6 +3,10 @@
     "CNPJ_NOT_FOUND": {
       "title": "Erro ao buscar CNPJ",
       "description": "O CNPJ fornecido não foi encontrado."
+    },
+    "INVALID_EMAIL_OR_PASSWORD": {
+      "title": "Email ou senha inválidos",
+      "description": "Por favor, verifique o email e a senha digitados e tente novamente."
     }
   }
 }

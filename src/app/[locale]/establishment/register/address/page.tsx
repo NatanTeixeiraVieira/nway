@@ -19,7 +19,7 @@ export default async function RegisterEstablishmentAddressPage() {
         <span className="text-sm text-muted-foreground">
           {t('loginQuestion')}{' '}
         </span>
-        <Link href="/login" className="text-primary">
+        <Link href="/establishment/login" className="text-primary">
           {t('loginLink')}
         </Link>
       </div>

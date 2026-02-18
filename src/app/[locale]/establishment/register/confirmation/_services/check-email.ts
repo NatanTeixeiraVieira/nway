@@ -13,8 +13,6 @@ export const checkEmailService = {
 
     const { email } = data.login;
 
-    console.log(`🚀 ~ { checkEmailCode, email }:`, { checkEmailCode, email });
-
     await api.post('/v1/collaborator/check-email', { checkEmailCode, email });
   },
 };

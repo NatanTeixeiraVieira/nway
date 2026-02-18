@@ -1,9 +1,6 @@
 import { AppError } from '@/errors/app-error';
 import { api, FetcherResponse } from '@/services/api';
-import {
-  getStepsData,
-  resetFormDataCookies,
-} from '../../_actions/steps-action';
+import { getStepsData } from '../../_actions/steps-action';
 import { InitEstablishmentCheckoutResponse } from '../_types/payment';
 
 export const paymentService = {
@@ -22,8 +19,6 @@ export const paymentService = {
         establishmentId: stepsData.confirmation.establishmentId,
       },
     );
-
-    await resetFormDataCookies();
 
     return response;
   },

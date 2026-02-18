@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import FormActionButtons from '../../../_components/form-action-buttons';
 import { useLoginForm } from './login-form';
 
-export default function LoginForm() {
+export default function EstablishmentRegisterLoginForm() {
   const { form, isPending, t, handleSubmit } = useLoginForm();
 
   return (

@@ -1,0 +1,23 @@
+{
+  "login": {
+    "email": "Email",
+    "password": "Senha",
+    "title": "Login Estabelecimento",
+    "enterButton": "Entrar",
+    "enterButtonLoading": "Entrando...",
+    "registerLinkQuestion": "Não tem uma conta?",
+    "registerLink": "Cadastre-se aqui",
+    "customerLoginLinkQuestion": "É cliente?",
+    "customerLoginLink": "Faça login aqui",
+    "subtitle": "Acesse sua conta para gerenciar sua loja virtual",
+    "placeholders": {
+      "email": "joao@gmail.com",
+      "password": ""
+    },
+    "errors": {
+      "emailInvalid": "Email inválido.",
+      "passwordRequired": "A senha é obrigatória.",
+      "passwordMinLength": "A senha deve ter no mínimo 8 caracteres."
+    }
+  }
+}

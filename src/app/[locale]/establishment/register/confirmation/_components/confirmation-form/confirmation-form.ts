@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { resetFormDataCookies } from '../../../_actions/steps-action';
 import { TranslationRegisterEstablishmentConfirmationConstants } from '../../_constants/translation';
 import { checkEmailService } from '../../_services/check-email';
 import { paymentService } from '../../_services/payment';
@@ -49,6 +50,7 @@ export const useConfirmationForm = () => {
     mutationFn: paymentService.initCheckout,
 
     onSuccess: async ({ data }) => {
+      resetFormDataCookies();
       window.location.href = data.url;
     },
   });
