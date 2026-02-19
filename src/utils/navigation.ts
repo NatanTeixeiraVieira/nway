@@ -7,3 +7,7 @@ export const getPathname = async () => {
   const pathname = headersList.get(pathnameKey);
   return pathname;
 };
+
+export const comparePathnames = (pathname: string, compare: string) => {
+  return pathname.split('/').slice(1).join('/') === compare;
+};
