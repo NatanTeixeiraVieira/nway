@@ -19,7 +19,7 @@ export function DashboardHeader() {
           <SidebarTrigger />
           <div className="hidden md:block">
             <h2 className="text-lg font-semibold">Painel Administrativo</h2>
-            <p className="text-sm text-muted-foreground">Minha Loja Virtual</p>
+            {/* <p className="text-sm text-muted-foreground">Minha Loja Virtual</p> */}
           </div>
         </div>
 

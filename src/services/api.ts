@@ -195,7 +195,7 @@ const handleAuthError = async (
 ) => {
   if (res.status !== 401) return res;
 
-  const refreshResponse = await fetch(`${baseUrl}/user/v1/refresh`, {
+  const refreshResponse = await fetch(`${baseUrl}/v1/establishment/refresh`, {
     method: 'POST',
     credentials: 'include',
   });

@@ -1,12 +1,40 @@
 import createMiddleware from 'next-intl/middleware';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { StepsList } from './app/[locale]/establishment/register/_constants/steps';
 import { currentStepKey } from './app/[locale]/establishment/register/_utils/get-current-step';
+import { CookiesConstants } from './constants/cookies';
 import { routing } from './i18n/routing';
 import { pathnameKey } from './utils/navigation';
 
+const redirectWhenNotAuthenticated = '/establishment/login';
+const redirectWhenAuthenticated = '/establishment/admin/categories';
+
+type RouteConfig = {
+  path: string;
+  redirectTo?: string;
+  includes?: boolean;
+};
+
+const publicRoutes: RouteConfig[] = [
+  {
+    path: '/establishment/register',
+    includes: true,
+  },
+  {
+    path: '/establishment/login',
+    redirectTo: redirectWhenAuthenticated,
+    includes: true,
+  },
+];
+
 export function proxy(request: NextRequest) {
   const response = createMiddleware(routing)(request);
+
+  const authResponse = establishmentAuth(request);
+
+  if (authResponse) {
+    return authResponse;
+  }
 
   const { pathname } = request.nextUrl;
 
@@ -15,11 +43,49 @@ export function proxy(request: NextRequest) {
   const currentStep = StepsList.find(({ path }) => pathname.endsWith(path));
 
   if (currentStep) {
-    response.headers.set(currentStepKey, currentStep?.name);
+    response.headers.set(currentStepKey, currentStep.name);
   }
 
   return response;
 }
+
+const establishmentAuth = (request: NextRequest) => {
+  const path = request.nextUrl.pathname;
+  const publicRoute = publicRoutes.find((route) => {
+    if (route.includes) {
+      return path.includes(route.path);
+    }
+
+    return path === route.path;
+  });
+  const establishmentAccessToken = request.cookies.get(
+    CookiesConstants.ESTABLISHMENT_ACCESS_TOKEN,
+  )?.value;
+
+  if (!establishmentAccessToken && publicRoute) {
+    return null;
+  }
+
+  if (!establishmentAccessToken && !publicRoute) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = redirectWhenNotAuthenticated;
+
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (establishmentAccessToken && publicRoute && publicRoute.redirectTo) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = publicRoute.redirectTo;
+
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  if (establishmentAccessToken && !publicRoute) {
+    return null;
+  }
+
+  return null;
+};
 
 export const config = {
   // Match all pathnames except for

@@ -4,3 +4,14 @@ export type FindAll<T> = {
     totalItems: number;
   };
 };
+
+export type Pagination<T> = {
+  items: T[];
+  meta: {
+    itemCount: number;
+    totalItems: number;
+    itemsPerPage: number;
+    totalPages: number;
+    currentPage: number;
+  };
+};

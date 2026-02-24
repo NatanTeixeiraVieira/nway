@@ -2,17 +2,25 @@
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import {
   Pagination,
   PaginationContent,
@@ -29,362 +37,163 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   ArrowUpDown,
   Edit,
   GripVertical,
-  Package,
   Plus,
   Save,
   Search,
-  ShoppingCart,
   Trash2,
-  X,
 } from 'lucide-react';
-import Image from 'next/image';
-import { useCategoryContent } from './categories-content';
+import { useCategories } from '../../_hooks/use-categories';
 
 export default function CategoriesContent() {
   const {
-    editingCategory,
-    formData,
-    searchTerm,
-    categoriaSelecionada,
-    draggedItem,
-    sortConfig,
-    startIndex,
-    totalPages,
-    isDialogOpen,
-    hasUnsavedChanges,
-    currentPage,
-    filteredAndSortedCategorias,
-    hasUnsavedProductChanges,
-    isProdutosDialogOpen,
-    itemsPerPage,
-    paginatedCategorias,
-    produtosDraggedOrder,
-    openProdutosDialog,
-    removerProdutoDaCategoria,
-    handleCancelOrder,
-    handleSaveOrder,
-    adicionarProdutoNaCategoria,
-    setCurrentPage,
-    setFormData,
-    getProdutosDaCategoria,
-    getProdutosDisponiveis,
-    handleSort,
-    setSearchTerm,
+    form,
     handleSubmit,
-    resetDialog,
+    isSubmitting,
+    isDialogOpen,
     setIsDialogOpen,
-    handleDelete,
-    handleDragOver,
+    editingCategory,
+    resetDialog,
+    isLoadingCategories,
+    paginatedCategories,
+    searchTerm,
+    setSearchTerm,
+    sortConfig,
+    handleSort,
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    startIndex,
+    itemsPerPage,
+    filteredAndSortedCategories,
+    draggedItem,
+    hasUnsavedChanges,
     handleDragStart,
+    handleDragOver,
     handleDrop,
+    handleSaveOrder,
+    handleCancelOrder,
+    isUpdatingOrder,
     handleEdit,
-    handleProductDragStart,
-    handleProductDrop,
-    salvarOrdemProdutos,
-    setIsProdutosDialogOpen,
-  } = useCategoryContent();
+    handleRequestDelete,
+    handleConfirmDelete,
+    isDeleting,
+    isDeleteDialogOpen,
+    setIsDeleteDialogOpen,
+    categoryToDelete,
+    resetDeleteDialog,
+    t,
+  } = useCategories();
+
+  if (isLoadingCategories) {
+    return (
+      <div className="flex items-center justify-center p-8">
+        <p className="text-muted-foreground">{t('loading')}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Categorias</h1>
+          <h1 className="text-3xl font-bold">{t('title')}</h1>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={resetDialog}>
               <Plus className="h-4 w-4 mr-2" />
-              Nova Categoria
+              {t('newCategory')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {editingCategory ? 'Editar Categoria' : 'Nova Categoria'}
+                {editingCategory ? t('editCategory') : t('newCategory')}
               </DialogTitle>
             </DialogHeader>
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div>
-                <Label htmlFor="nome">Nome da Categoria</Label>
-                <Input
-                  id="nome"
-                  value={formData.nome}
-                  onChange={(e) =>
-                    setFormData({ ...formData, nome: e.target.value })
-                  }
-                  placeholder="Digite o nome da categoria"
-                  required
+            <Form form={form} onSubmit={handleSubmit}>
+              <div className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="name"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('categoryName')}</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder={t('categoryNamePlaceholder')}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
-              </div>
-              <DialogFooter>
-                <Button type="button" variant="outline" onClick={resetDialog}>
-                  Cancelar
-                </Button>
-                <Button type="submit">
-                  {editingCategory ? 'Atualizar' : 'Criar'}
-                </Button>
-              </DialogFooter>
-            </form>
-
-            {/* Seção de produtos (opcional) */}
-            {(editingCategory || formData.nome.trim()) && (
-              <div className="space-y-4 pt-6 border-t">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-medium">Produtos na Categoria</h3>
-                  <Badge variant="outline">
-                    {editingCategory
-                      ? getProdutosDaCategoria(editingCategory.id).length
-                      : 0}{' '}
-                    produtos
-                  </Badge>
-                </div>
-
-                {editingCategory && (
-                  <div className="max-h-40 overflow-y-auto">
-                    {getProdutosDaCategoria(editingCategory.id).length === 0 ? (
-                      <p className="text-sm text-muted-foreground text-center py-4">
-                        Nenhum produto nesta categoria
-                      </p>
-                    ) : (
-                      <div className="space-y-2">
-                        {getProdutosDaCategoria(editingCategory.id)
-                          .slice(0, 3)
-                          .map((produto) => (
-                            <div
-                              key={produto.id}
-                              className="flex items-center gap-3 p-2 border rounded"
-                            >
-                              <div className="h-8 w-8 rounded border overflow-hidden">
-                                <Image
-                                  width={32}
-                                  height={32}
-                                  src={produto.imagem}
-                                  alt={produto.nome}
-                                  className="h-full w-full object-cover"
-                                />
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="text-sm font-medium truncate">
-                                  {produto.nome}
-                                </p>
-                                <p className="text-xs text-muted-foreground">
-                                  R$ {produto.preco.toFixed(2)}
-                                </p>
-                              </div>
-                            </div>
-                          ))}
-                        {getProdutosDaCategoria(editingCategory.id).length >
-                          3 && (
-                          <p className="text-xs text-muted-foreground text-center">
-                            +
-                            {getProdutosDaCategoria(editingCategory.id).length -
-                              3}{' '}
-                            produtos
-                          </p>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {editingCategory && (
+                <DialogFooter>
                   <Button
                     type="button"
                     variant="outline"
-                    size="sm"
-                    onClick={() => openProdutosDialog(editingCategory)}
-                    className="w-full"
+                    onClick={resetDialog}
+                    disabled={isSubmitting}
                   >
-                    <Package className="h-4 w-4 mr-2" />
-                    Gerenciar Produtos
+                    {t('cancel')}
                   </Button>
-                )}
+                  <Button type="submit" disabled={isSubmitting}>
+                    {isSubmitting
+                      ? t('saving')
+                      : editingCategory
+                        ? t('update')
+                        : t('create')}
+                  </Button>
+                </DialogFooter>
               </div>
-            )}
+            </Form>
           </DialogContent>
         </Dialog>
       </div>
 
-      {/* Dialog para gerenciar produtos na categoria */}
       <Dialog
-        open={isProdutosDialogOpen}
-        onOpenChange={setIsProdutosDialogOpen}
+        open={isDeleteDialogOpen}
+        onOpenChange={(open) => {
+          if (!open) resetDeleteDialog();
+          else setIsDeleteDialogOpen(true);
+        }}
       >
-        <DialogContent className="max-w-6xl max-h-[90vh]">
+        <DialogContent>
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Package className="h-5 w-5" />
-              Produtos na categoria: {categoriaSelecionada?.nome}
-            </DialogTitle>
+            <DialogTitle>{t('deleteDialog.title')}</DialogTitle>
+            <DialogDescription>{t('deleteDialog.description')}</DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-6">
-            {hasUnsavedProductChanges && (
-              <Card className="border-warning">
-                <CardContent className="pt-4">
-                  <div className="flex items-center justify-between">
-                    <Badge variant="outline" className="bg-warning/10">
-                      Alterações não salvas
-                    </Badge>
-                    <Button size="sm" onClick={salvarOrdemProdutos}>
-                      <Save className="h-4 w-4 mr-2" />
-                      Salvar Ordem
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+          {categoryToDelete && (
+            <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
+              <span className="text-muted-foreground">{t('categoryName')}:</span>{' '}
+              <span className="font-medium">{categoryToDelete.name}</span>
+            </div>
+          )}
 
-            <Tabs defaultValue="produtos-categoria" className="w-full">
-              <TabsList>
-                <TabsTrigger value="produtos-categoria">
-                  Produtos na Categoria
-                </TabsTrigger>
-                <TabsTrigger value="adicionar-produtos">
-                  Adicionar Produtos
-                </TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="produtos-categoria" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">
-                      Produtos da Categoria
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground">
-                      Arraste para reordenar os produtos
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    {produtosDraggedOrder.length === 0 ? (
-                      <div className="text-center py-8 text-muted-foreground">
-                        <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>Nenhum produto nesta categoria</p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
-                        {produtosDraggedOrder.map((produto, index) => (
-                          <div
-                            key={produto.id}
-                            draggable
-                            onDragStart={(e) =>
-                              handleProductDragStart(e, produto.id)
-                            }
-                            onDragOver={(e) => e.preventDefault()}
-                            onDrop={(e) => handleProductDrop(e, produto.id)}
-                            className={`flex items-center gap-4 p-4 border rounded-lg cursor-move hover:bg-muted/50 ${
-                              draggedItem === produto.id ? 'opacity-50' : ''
-                            }`}
-                          >
-                            <GripVertical className="h-4 w-4 text-muted-foreground" />
-                            <Badge variant="outline">{index + 1}</Badge>
-                            <div className="h-12 w-12 rounded border overflow-hidden">
-                              <Image
-                                width={32}
-                                height={32}
-                                src={produto.imagem}
-                                alt={produto.nome}
-                                className="h-full w-full object-cover"
-                              />
-                            </div>
-                            <div className="flex-1">
-                              <h4 className="font-medium">{produto.nome}</h4>
-                              <p className="text-sm text-muted-foreground">
-                                R$ {produto.preco.toFixed(2)}
-                              </p>
-                            </div>
-                            <Badge
-                              variant={produto.ativo ? 'default' : 'secondary'}
-                            >
-                              {produto.ativo ? 'Ativo' : 'Inativo'}
-                            </Badge>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() =>
-                                removerProdutoDaCategoria(produto.id)
-                              }
-                              className="text-destructive hover:text-destructive"
-                            >
-                              <X className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="adicionar-produtos" className="space-y-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="text-lg">
-                      Produtos Disponíveis
-                    </CardTitle>
-                    <p className="text-sm text-muted-foreground">
-                      {
-                        'Clique em "Adicionar" para incluir produtos nesta categoria'
-                      }
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    {getProdutosDisponiveis().length === 0 ? (
-                      <div className="text-center py-8 text-muted-foreground">
-                        <ShoppingCart className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>Todos os produtos já estão nesta categoria</p>
-                      </div>
-                    ) : (
-                      <div className="space-y-2">
-                        {getProdutosDisponiveis().map((produto) => (
-                          <div
-                            key={produto.id}
-                            className="flex items-center gap-4 p-4 border rounded-lg hover:bg-muted/50"
-                          >
-                            <div className="h-12 w-12 rounded border overflow-hidden">
-                              <Image
-                                width={32}
-                                height={32}
-                                src={produto.imagem}
-                                alt={produto.nome}
-                                className="h-full w-full object-cover"
-                              />
-                            </div>
-                            <div className="flex-1">
-                              <h4 className="font-medium">{produto.nome}</h4>
-                              <p className="text-sm text-muted-foreground">
-                                R$ {produto.preco.toFixed(2)}
-                              </p>
-                            </div>
-                            <Badge
-                              variant={produto.ativo ? 'default' : 'secondary'}
-                            >
-                              {produto.ativo ? 'Ativo' : 'Inativo'}
-                            </Badge>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() =>
-                                adicionarProdutoNaCategoria(produto.id)
-                              }
-                            >
-                              <Plus className="h-4 w-4 mr-2" />
-                              Adicionar
-                            </Button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          </div>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={resetDeleteDialog}
+              disabled={isDeleting}
+            >
+              {t('cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={isDeleting || !categoryToDelete}
+            >
+              {isDeleting ? t('deleting') : t('deleteDialog.confirm')}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
 
@@ -394,19 +203,28 @@ export default function CategoriesContent() {
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
                 <Badge variant="outline" className="bg-warning/10">
-                  Alterações não salvas
+                  {t('unsavedChanges')}
                 </Badge>
                 <span className="text-sm text-muted-foreground">
-                  Você alterou a ordem das categorias
+                  {t('orderChangedMessage')}
                 </span>
               </div>
               <div className="flex space-x-2">
-                <Button variant="outline" size="sm" onClick={handleCancelOrder}>
-                  Cancelar
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCancelOrder}
+                  disabled={isUpdatingOrder}
+                >
+                  {t('cancel')}
                 </Button>
-                <Button size="sm" onClick={handleSaveOrder}>
+                <Button
+                  size="sm"
+                  onClick={handleSaveOrder}
+                  disabled={isUpdatingOrder}
+                >
                   <Save className="h-4 w-4 mr-2" />
-                  Salvar Ordem
+                  {isUpdatingOrder ? t('saving') : t('saveOrder')}
                 </Button>
               </div>
             </div>
@@ -420,7 +238,7 @@ export default function CategoriesContent() {
             <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
-                placeholder="Pesquisar categorias..."
+                placeholder={t('searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => {
                   setSearchTerm(e.target.value);
@@ -436,51 +254,51 @@ export default function CategoriesContent() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[50px]">Ordem</TableHead>
+                  <TableHead className="w-[50px]">{t('order')}</TableHead>
                   <TableHead>
                     <Button
                       variant="ghost"
-                      onClick={() => handleSort('nome')}
+                      onClick={() => handleSort('name')}
                       className="h-auto p-0 font-medium"
                     >
-                      Nome
+                      {t('name')}
                       <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                   </TableHead>
-                  <TableHead>
+                  {/* <TableHead>
                     <Button
                       variant="ghost"
-                      onClick={() => handleSort('dataCriacao')}
+                      onClick={() => handleSort('createdAt')}
                       className="h-auto p-0 font-medium"
                     >
-                      Data de Criação
+                      {t('creationDate')}
                       <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
-                  </TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
+                  </TableHead> */}
+                  <TableHead className="text-right">{t('actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {paginatedCategorias.length === 0 ? (
+                {paginatedCategories.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center py-8">
                       <div className="text-muted-foreground">
                         {searchTerm
-                          ? 'Nenhuma categoria encontrada'
-                          : 'Nenhuma categoria cadastrada'}
+                          ? t('noCategoriesFound')
+                          : t('noCategoriesRegistered')}
                       </div>
                     </TableCell>
                   </TableRow>
                 ) : (
-                  paginatedCategorias.map((categoria) => (
+                  paginatedCategories.map((category) => (
                     <TableRow
-                      key={categoria.id}
+                      key={category.id}
                       draggable={!searchTerm && !sortConfig}
-                      onDragStart={(e) => handleDragStart(e, categoria.id)}
+                      onDragStart={(e) => handleDragStart(e, category.id)}
                       onDragOver={handleDragOver}
-                      onDrop={(e) => handleDrop(e, categoria.id)}
+                      onDrop={(e) => handleDrop(e, category.id)}
                       className={`${
-                        draggedItem === categoria.id ? 'opacity-50' : ''
+                        draggedItem === category.id ? 'opacity-50' : ''
                       } ${!searchTerm && !sortConfig ? 'cursor-move' : ''}`}
                     >
                       <TableCell>
@@ -491,32 +309,28 @@ export default function CategoriesContent() {
                         </div>
                       </TableCell>
                       <TableCell className="font-medium">
-                        {categoria.nome}
+                        {category.name}
                       </TableCell>
-                      <TableCell>
-                        {categoria.dataCriacao.toLocaleDateString('pt-BR')}
-                      </TableCell>
+                      {/* <TableCell>
+                        {new Date(category.createdAt).toLocaleDateString(
+                          'pt-BR',
+                        )}
+                      </TableCell> */}
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end space-x-2">
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => openProdutosDialog(categoria)}
-                            title="Gerenciar produtos da categoria"
-                          >
-                            <Package className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleEdit(categoria)}
+                            onClick={() => handleEdit(category)}
+                            disabled={isDeleting}
                           >
                             <Edit className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="ghost"
                             size="sm"
-                            onClick={() => handleDelete(categoria.id)}
+                            onClick={() => handleRequestDelete(category)}
+                            disabled={isDeleting}
                             className="text-destructive hover:text-destructive"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -533,12 +347,12 @@ export default function CategoriesContent() {
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-4">
               <div className="text-sm text-muted-foreground">
-                Mostrando {startIndex + 1} a{' '}
+                {t('showing')} {startIndex + 1} {t('to')}{' '}
                 {Math.min(
                   startIndex + itemsPerPage,
-                  filteredAndSortedCategorias.length,
+                  filteredAndSortedCategories.length,
                 )}{' '}
-                de {filteredAndSortedCategorias.length} categorias
+                {t('of')} {filteredAndSortedCategories.length} {t('categories')}
               </div>
               <Pagination>
                 <PaginationContent>
