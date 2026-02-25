@@ -7,6 +7,14 @@
     "INVALID_EMAIL_OR_PASSWORD": {
       "title": "Email ou senha inválidos",
       "description": "Por favor, verifique o email e a senha digitados e tente novamente."
+    },
+    "CNPJ_ALREADY_EXISTS": {
+      "title": "CNPJ em uso",
+      "description": "O CNPJ fornecido já está sendo usado por outro estabelecimento. "
+    },
+    "EMAIL_ALREADY_IN_USE": {
+      "title": "Email em uso",
+      "description": "O Email fornecido já está sendo usado por outro estabelecimento. "
     }
   }
 }

@@ -46,7 +46,7 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import { useCategories } from '../../_hooks/use-categories';
+import { useCategories } from './categories-content';
 
 export default function CategoriesContent() {
   const {
@@ -166,12 +166,16 @@ export default function CategoriesContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{t('deleteDialog.title')}</DialogTitle>
-            <DialogDescription>{t('deleteDialog.description')}</DialogDescription>
+            <DialogDescription>
+              {t('deleteDialog.description')}
+            </DialogDescription>
           </DialogHeader>
 
           {categoryToDelete && (
             <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
-              <span className="text-muted-foreground">{t('categoryName')}:</span>{' '}
+              <span className="text-muted-foreground">
+                {t('categoryName')}:
+              </span>{' '}
               <span className="font-medium">{categoryToDelete.name}</span>
             </div>
           )}

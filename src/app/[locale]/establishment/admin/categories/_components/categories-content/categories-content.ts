@@ -7,15 +7,15 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { TranslationAdminCategoriesConstants } from '../_constants/translation';
-import { categoryService } from '../_services/category.service';
+import { TranslationAdminCategoriesConstants } from '../../_constants/translation';
+import { categoryService } from '../../_services/category.service';
 import {
   Category,
   FindCategoriesPaginated,
   UpdateCategoryOrderRequest,
-} from '../_types/category';
-import { CategoryFormData } from '../_types/category-form-data';
-import { useCategorySchema } from '../_validations/category-schema';
+} from '../../_types/category';
+import { CategoryFormData } from '../../_types/category-form-data';
+import { useCategorySchema } from '../../_validations/category-schema';
 
 const ITEMS_PER_PAGE = 5;
 
@@ -27,7 +27,9 @@ export const useCategories = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
+  const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(
+    null,
+  );
   const [searchTerm, setSearchTerm] = useState('');
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Category;
