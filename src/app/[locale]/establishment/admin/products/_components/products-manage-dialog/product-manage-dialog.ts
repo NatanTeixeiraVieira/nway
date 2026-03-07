@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { Product } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
-import { productSchemaInfer } from '../../_validations/product-schema';
+import { useProductSchema } from '../../_validations/product-schema';
 
 interface UseProductManageDialogProps {
   editingProduct: Product | null;
@@ -21,9 +21,10 @@ export const useProductManageDialog = ({
 }: UseProductManageDialogProps) => {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [openCategories, setOpenCategories] = useState(false);
+  const { productSchema } = useProductSchema();
 
   const form = useForm<ProductFormData>({
-    resolver: zodResolver(productSchemaInfer),
+    resolver: zodResolver(productSchema),
     defaultValues: {
       name: '',
       description: '',

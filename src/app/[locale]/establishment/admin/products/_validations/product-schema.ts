@@ -1,28 +1,23 @@
+import { useGetTranslations } from '@/i18n/get-translations';
 import { requiredCommonFieldSchema } from '@/validations/common-schemas';
 import { z } from 'zod';
+import { TranslationAdminProductsConstants } from '../_constants/translation';
 
-const createProductSchema = (t?: (key: string) => string) => {
-  const translate = t || ((key: string) => key);
+type Translator = ReturnType<typeof useGetTranslations>;
+
+const createProductSchema = (t?: Translator) => {
+  const translate = t ? (key: string) => t(key) : (key: string) => key;
 
   return z.object({
-    name: requiredCommonFieldSchema(
-      translate('establishment.admin.products.errors.nameRequired'),
-    ),
+    name: requiredCommonFieldSchema(translate('errors.nameRequired')),
     description: requiredCommonFieldSchema(
-      translate('establishment.admin.products.errors.descriptionRequired'),
+      translate('errors.descriptionRequired'),
     ),
-    price: z
-      .number()
-      .min(0, translate('establishment.admin.products.errors.pricePositive')),
+    price: z.number().min(0, translate('errors.pricePositive')),
     active: z.boolean(),
     categories: z
       .array(z.string())
-      .min(
-        1,
-        translate(
-          'establishment.admin.products.errors.selectAtLeastOneCategory',
-        ),
-      ),
+      .min(1, translate('errors.selectAtLeastOneCategory')),
     promotion: z
       .object({
         active: z.boolean(),
@@ -42,6 +37,8 @@ export const productSchemaInfer = createProductSchema();
 export const getProductSchema = createProductSchema;
 
 export const useProductSchema = () => {
-  // TODO: implement with useGetTranslations when translations are added
-  return productSchemaInfer;
+  const t = useGetTranslations(TranslationAdminProductsConstants.path);
+  return {
+    productSchema: createProductSchema(t),
+  };
 };

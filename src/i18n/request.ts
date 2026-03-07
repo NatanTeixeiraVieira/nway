@@ -14,7 +14,10 @@ export default getRequestConfig(async () => {
     establishment: {
       ...(await getFile('establishment/register')),
       ...(await getFile('establishment/login')),
-      ...(await getFile('establishment/admin')),
+      admin: {
+        ...(await getFile('establishment/admin/categories')),
+        ...(await getFile('establishment/admin/products')),
+      },
     },
   };
 

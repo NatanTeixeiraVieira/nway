@@ -41,6 +41,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import {
@@ -53,6 +54,7 @@ import {
   X,
 } from 'lucide-react';
 import Image from 'next/image';
+import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { Product } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductManageDialog } from './product-manage-dialog';
@@ -63,6 +65,7 @@ interface ProductManageDialogProps {
   editingProduct: Product | null;
   categories: { id: string; name: string }[];
   onSubmit: (data: ProductFormData, images: string[], isEdit: boolean) => void;
+  isLoading?: boolean;
 }
 
 export default function ProductManageDialog({
@@ -71,7 +74,9 @@ export default function ProductManageDialog({
   categories,
   onOpenChange,
   onSubmit,
+  isLoading = false,
 }: ProductManageDialogProps) {
+  const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const {
     form,
     uploadedImages,
@@ -90,16 +95,16 @@ export default function ProductManageDialog({
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editingProduct ? 'Editar Produto' : 'Novo Produto'}
+            {editingProduct ? t('editProduct') : t('newProduct')}
           </DialogTitle>
         </DialogHeader>
 
         <Form form={form} onSubmit={handleSubmit} className="space-y-6">
           <Tabs defaultValue="produto" className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="produto">Produto</TabsTrigger>
-              <TabsTrigger value="imagens">Imagens</TabsTrigger>
-              <TabsTrigger value="promocao">Promoção</TabsTrigger>
+              <TabsTrigger value="produto">{t('form.productName')}</TabsTrigger>
+              <TabsTrigger value="imagens">{t('form.images')}</TabsTrigger>
+              <TabsTrigger value="promocao">{t('form.promotion')}</TabsTrigger>
             </TabsList>
 
             <TabsContent value="produto" className="space-y-4">
@@ -109,9 +114,12 @@ export default function ProductManageDialog({
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome</FormLabel>
+                      <FormLabel>{t('form.productName')}</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input
+                          {...field}
+                          placeholder={t('form.productNamePlaceholder')}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -123,11 +131,12 @@ export default function ProductManageDialog({
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Preço</FormLabel>
+                      <FormLabel>{t('form.price')}</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
                           step="0.01"
+                          placeholder={t('form.pricePlaceholder')}
                           {...field}
                           onChange={(e) =>
                             field.onChange(parseFloat(e.target.value))
@@ -145,9 +154,13 @@ export default function ProductManageDialog({
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Descrição</FormLabel>
+                    <FormLabel>{t('form.description')}</FormLabel>
                     <FormControl>
-                      <Textarea {...field} rows={3} />
+                      <Textarea
+                        {...field}
+                        rows={3}
+                        placeholder={t('form.descriptionPlaceholder')}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -162,10 +175,10 @@ export default function ProductManageDialog({
                     <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                       <div className="space-y-0.5">
                         <FormLabel className="text-base">
-                          Produto Ativo
+                          {t('form.status')}
                         </FormLabel>
                         <div className="text-sm text-muted-foreground">
-                          Produto visível no site
+                          {t('form.status')}
                         </div>
                       </div>
                       <FormControl>
@@ -183,7 +196,7 @@ export default function ProductManageDialog({
                   name="categories"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Categorias</FormLabel>
+                      <FormLabel>{t('form.categories')}</FormLabel>
                       <Popover
                         open={openCategories}
                         onOpenChange={setOpenCategories}
@@ -304,7 +317,7 @@ export default function ProductManageDialog({
                           className="cursor-pointer"
                         >
                           <span className="mt-2 block text-sm font-medium text-primary hover:text-primary/80">
-                            Clique para fazer upload
+                            {t('form.addImages')}
                           </span>
                           <input
                             id="image-upload"
@@ -369,7 +382,7 @@ export default function ProductManageDialog({
                             className="absolute top-2 left-2"
                             variant="secondary"
                           >
-                            Principal
+                            {t('form.primaryImage')}
                           </Badge>
                         )}
                       </div>
@@ -387,10 +400,10 @@ export default function ProductManageDialog({
                   <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                     <div className="space-y-0.5">
                       <FormLabel className="text-base">
-                        Promoção Ativa
+                        {t('form.enablePromotion')}
                       </FormLabel>
                       <div className="text-sm text-muted-foreground">
-                        Ativar promoção para este produto
+                        {t('form.promotion')}
                       </div>
                     </div>
                     <FormControl>
@@ -411,7 +424,7 @@ export default function ProductManageDialog({
                       name="promotion.type"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Tipo de Desconto</FormLabel>
+                          <FormLabel>{t('form.promotionType')}</FormLabel>
                           <Select
                             onValueChange={field.onChange}
                             defaultValue={field.value}
@@ -425,13 +438,13 @@ export default function ProductManageDialog({
                               <SelectItem value="percentage">
                                 <div className="flex items-center gap-2">
                                   <Percent className="w-4 h-4" />
-                                  Porcentagem
+                                  {t('form.percentage')}
                                 </div>
                               </SelectItem>
                               <SelectItem value="value">
                                 <div className="flex items-center gap-2">
                                   <DollarSign className="w-4 h-4" />
-                                  Valor fixo
+                                  {t('form.fixedValue')}
                                 </div>
                               </SelectItem>
                             </SelectContent>
@@ -448,8 +461,8 @@ export default function ProductManageDialog({
                         <FormItem>
                           <FormLabel>
                             {form.watch('promotion.type') === 'percentage'
-                              ? 'Desconto (%)'
-                              : 'Desconto (R$)'}
+                              ? `${t('form.discount')} (%)`
+                              : `${t('form.discount')} (R$)`}
                           </FormLabel>
                           <FormControl>
                             <Input
@@ -477,7 +490,7 @@ export default function ProductManageDialog({
                       name="promotion.startDate"
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
-                          <FormLabel>Data de Início (opcional)</FormLabel>
+                          <FormLabel>{t('form.startDate')}</FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
@@ -491,7 +504,7 @@ export default function ProductManageDialog({
                                   {field.value ? (
                                     format(field.value, 'dd/MM/yyyy')
                                   ) : (
-                                    <span>Selecione a data</span>
+                                    <span>{t('form.startDate')}</span>
                                   )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
@@ -520,7 +533,7 @@ export default function ProductManageDialog({
                       name="promotion.endDate"
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
-                          <FormLabel>Data de Fim (opcional)</FormLabel>
+                          <FormLabel>{t('form.endDate')}</FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
@@ -534,7 +547,7 @@ export default function ProductManageDialog({
                                   {field.value ? (
                                     format(field.value, 'dd/MM/yyyy')
                                   ) : (
-                                    <span>Selecione a data</span>
+                                    <span>{t('form.endDate')}</span>
                                   )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
@@ -566,10 +579,10 @@ export default function ProductManageDialog({
                       <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
                           <FormLabel className="text-base">
-                            Mostrar Preço Antigo
+                            {t('form.showOldPrice')}
                           </FormLabel>
                           <div className="text-sm text-muted-foreground">
-                            Exibir preço original riscado
+                            {t('form.showOldPrice')}
                           </div>
                         </div>
                         <FormControl>
@@ -587,7 +600,7 @@ export default function ProductManageDialog({
                       <Card>
                         <CardHeader>
                           <CardTitle className="text-sm">
-                            Preview da Promoção
+                            {t('form.promotion')} Preview
                           </CardTitle>
                         </CardHeader>
                         <CardContent>
@@ -622,11 +635,20 @@ export default function ProductManageDialog({
           </Tabs>
 
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={resetDialog}>
-              Cancelar
+            <Button
+              type="button"
+              variant="outline"
+              onClick={resetDialog}
+              disabled={isLoading}
+            >
+              {t('cancel')}
             </Button>
-            <Button type="submit">
-              {editingProduct ? 'Atualizar' : 'Criar'} Produto
+            <Button type="submit" disabled={isLoading}>
+              {isLoading
+                ? t('saving')
+                : editingProduct
+                  ? `${t('update')} ${t('form.productName')}`
+                  : `${t('create')} ${t('form.productName')}`}
             </Button>
           </div>
         </Form>

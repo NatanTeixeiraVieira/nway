@@ -1,0 +1,45 @@
+{
+  "categories": {
+    "title": "Categorias",
+    "loading": "Carregando categorias...",
+    "newCategory": "Nova Categoria",
+    "editCategory": "Editar Categoria",
+    "categoryName": "Nome da Categoria",
+    "categoryNamePlaceholder": "Digite o nome da categoria",
+    "create": "Criar",
+    "update": "Atualizar",
+    "cancel": "Cancelar",
+    "saving": "Salvando...",
+    "deleting": "Removendo...",
+    "searchPlaceholder": "Pesquisar categorias...",
+    "order": "Ordem",
+    "name": "Nome",
+    "creationDate": "Data de Criação",
+    "actions": "Ações",
+    "deleteDialog": {
+      "title": "Remover categoria",
+      "description": "Tem certeza que deseja remover esta categoria? Essa ação não pode ser desfeita.",
+      "confirm": "Remover"
+    },
+    "noCategoriesFound": "Nenhuma categoria encontrada",
+    "noCategoriesRegistered": "Nenhuma categoria cadastrada",
+    "showing": "Mostrando",
+    "to": "a",
+    "of": "de",
+    "categories": "categorias",
+    "unsavedChanges": "Alterações não salvas",
+    "orderChangedMessage": "Você alterou a ordem das categorias",
+    "saveOrder": "Salvar Ordem",
+    "errors": {
+      "nameRequired": "O nome é obrigatório.",
+      "nameMinLength": "O nome deve conter pelo menos 2 caracteres."
+    },
+    "toasts": {
+      "createSuccess": "Categoria criada com sucesso!",
+      "updateSuccess": "Categoria atualizada com sucesso!",
+      "deleteSuccess": "Categoria removida com sucesso!",
+      "orderSaveSuccess": "Ordem das categorias salva com sucesso!",
+      "orderCanceled": "Alterações na ordem canceladas"
+    }
+  }
+}
