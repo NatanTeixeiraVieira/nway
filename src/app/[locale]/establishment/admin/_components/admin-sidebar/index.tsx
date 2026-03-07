@@ -30,7 +30,7 @@ import {
 } from 'lucide-react';
 
 const mainItems = [
-  { title: 'Produtos', url: '/establishment/admin/produtos', icon: Package },
+  { title: 'Produtos', url: '/establishment/admin/products', icon: Package },
   {
     title: 'Categorias',
     url: '/establishment/admin/categories',
