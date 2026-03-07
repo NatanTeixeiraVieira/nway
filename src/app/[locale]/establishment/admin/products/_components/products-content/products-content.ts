@@ -160,21 +160,6 @@ export const useProductsContent = () => {
     },
   });
 
-  // Mutation for delete product
-  const { mutate: mutateDelete, isPending: isDeleting } = useMutation({
-    mutationFn: async (id: string) => {
-      return await productService.delete(id);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ProductQueryKeys.lists() });
-      toast.success(t('toasts.deleteSuccess'));
-    },
-    onError: () => {
-      toast.error(t('toasts.deleteError'));
-    },
-  });
-
-  // Mutation for toggle status
   const { mutate: mutateToggleStatus, isPending: isTogglingStatus } =
     useMutation({
       mutationFn: async (id: string) => {
@@ -211,10 +196,6 @@ export const useProductsContent = () => {
   const handleEdit = (product: Product) => {
     setEditingProduct(product);
     setIsDialogOpen(true);
-  };
-
-  const handleDelete = async (id: string) => {
-    mutateDelete(id);
   };
 
   const toggleStatus = async (id: string) => {
@@ -254,7 +235,6 @@ export const useProductsContent = () => {
     productsError,
     isCreating,
     isUpdating,
-    isDeleting,
     isTogglingStatus,
 
     // Handlers
@@ -266,7 +246,6 @@ export const useProductsContent = () => {
     setIsPromotionDialogOpen,
     handleSubmit,
     handleEdit,
-    handleDelete,
     toggleStatus,
     openPromotionDialog,
     calculatePromotionalPrice,

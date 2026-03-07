@@ -40,14 +40,12 @@ import {
 import { useGetTranslations } from '@/i18n/get-translations';
 import {
   Edit,
-  Eye,
-  EyeOff,
   Image as ImageIcon,
   Plus,
+  Power,
+  PowerOff,
   Search,
   Settings,
-  Tag,
-  Trash2,
 } from 'lucide-react';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import ProductManageDialog from '../products-manage-dialog';
@@ -71,7 +69,6 @@ export default function ProductsContent() {
     isLoadingProducts,
     isCreating,
     isUpdating,
-    isDeleting,
     isTogglingStatus,
     setEditingProduct,
     setSearchTerm,
@@ -82,9 +79,7 @@ export default function ProductsContent() {
     setIsPromotionDialogOpen,
     handleSubmit,
     handleEdit,
-    handleDelete,
     toggleStatus,
-    openPromotionDialog,
     calculatePromotionalPrice,
   } = useProductsContent();
 
@@ -274,30 +269,8 @@ export default function ProductsContent() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => toggleStatus(product.id)}
-                            disabled={
-                              isTogglingStatus || isDeleting || isUpdating
-                            }
-                          >
-                            {product.active ? (
-                              <EyeOff className="w-4 h-4" />
-                            ) : (
-                              <Eye className="w-4 h-4" />
-                            )}
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={() => openPromotionDialog(product)}
-                            disabled={isUpdating || isDeleting}
-                          >
-                            <Tag className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
                             onClick={() => handleEdit(product)}
-                            disabled={isUpdating || isDeleting}
+                            disabled={isUpdating || isTogglingStatus}
                           >
                             <Edit className="w-4 h-4" />
                           </Button>
@@ -306,18 +279,22 @@ export default function ProductsContent() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                disabled={isDeleting || isUpdating}
+                                disabled={isTogglingStatus || isUpdating}
                               >
-                                <Trash2 className="w-4 h-4" />
+                                {product.active ? (
+                                  <PowerOff className="w-4 h-4" />
+                                ) : (
+                                  <Power className="w-4 h-4" />
+                                )}
                               </Button>
                             </AlertDialogTrigger>
                             <AlertDialogContent>
                               <AlertDialogHeader>
                                 <AlertDialogTitle>
-                                  {t('deleteDialog.title')}
+                                  {t('statusDialog.title')}
                                 </AlertDialogTitle>
                                 <AlertDialogDescription>
-                                  {t('deleteDialog.description')}
+                                  {t('statusDialog.description')}
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
@@ -325,12 +302,12 @@ export default function ProductsContent() {
                                   {t('cancel')}
                                 </AlertDialogCancel>
                                 <AlertDialogAction
-                                  onClick={() => handleDelete(product.id)}
-                                  disabled={isDeleting}
+                                  onClick={() => toggleStatus(product.id)}
+                                  disabled={isTogglingStatus}
                                 >
-                                  {isDeleting
+                                  {isTogglingStatus
                                     ? t('deleting')
-                                    : t('deleteDialog.confirm')}
+                                    : t('statusDialog.confirm')}
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
@@ -344,7 +321,6 @@ export default function ProductsContent() {
             </>
           )}
 
-          {/* Paginação */}
           {totalPages > 1 && (
             <div className="flex items-center justify-between mt-4">
               <div className="text-sm text-muted-foreground">

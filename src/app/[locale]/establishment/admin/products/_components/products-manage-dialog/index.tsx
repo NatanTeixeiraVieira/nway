@@ -92,15 +92,19 @@ export default function ProductManageDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl!">
         <DialogHeader>
           <DialogTitle>
             {editingProduct ? t('editProduct') : t('newProduct')}
           </DialogTitle>
         </DialogHeader>
 
-        <Form form={form} onSubmit={handleSubmit} className="space-y-6">
-          <Tabs defaultValue="produto" className="w-full">
+        <Form
+          form={form}
+          onSubmit={handleSubmit}
+          className="space-y-6 overflow-y-auto"
+        >
+          <Tabs defaultValue="produto" className="w-full h-145">
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="produto">{t('form.productName')}</TabsTrigger>
               <TabsTrigger value="imagens">{t('form.images')}</TabsTrigger>
