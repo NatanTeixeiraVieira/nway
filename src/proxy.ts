@@ -61,19 +61,29 @@ const establishmentAuth = (request: NextRequest) => {
   const establishmentAccessToken = request.cookies.get(
     CookiesConstants.ESTABLISHMENT_ACCESS_TOKEN,
   )?.value;
+  const establishmentSessionCookie = request.cookies.get(
+    CookiesConstants.ESTABLISHMENT_SESSION,
+  )?.value;
+  const establishmentSession: boolean = JSON.parse(
+    establishmentSessionCookie ?? '{}',
+  ).active;
 
-  if (!establishmentAccessToken && publicRoute) {
+  if ((!establishmentAccessToken || !establishmentSession) && publicRoute) {
     return null;
   }
 
-  if (!establishmentAccessToken && !publicRoute) {
+  if (!establishmentAccessToken && !establishmentSession && !publicRoute) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = redirectWhenNotAuthenticated;
 
     return NextResponse.redirect(redirectUrl);
   }
 
-  if (establishmentAccessToken && publicRoute && publicRoute.redirectTo) {
+  if (
+    (establishmentAccessToken || establishmentSession) &&
+    publicRoute &&
+    publicRoute.redirectTo
+  ) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = publicRoute.redirectTo;
 
