@@ -55,7 +55,7 @@ export const useCategories = () => {
     queryKey: ['categories', currentPage, ITEMS_PER_PAGE],
     queryFn: async () => {
       // Backend returns a paginated response (items + meta)
-      const response = await categoryService.getAll({
+      const response = await categoryService.findAllPaginated({
         page: currentPage,
         limit: ITEMS_PER_PAGE,
       });

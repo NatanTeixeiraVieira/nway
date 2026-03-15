@@ -8,7 +8,7 @@ import {
 } from '../_types/category';
 
 export const categoryService = {
-  getAll: async (params?: {
+  findAllPaginated: async (params?: {
     page?: number;
     limit?: number;
   }): Promise<FetcherResponse<FindCategoriesPaginated>> => {

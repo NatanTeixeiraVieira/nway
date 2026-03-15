@@ -170,7 +170,7 @@ export default function ProductsContent() {
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar className="h-12 w-12">
-                            <AvatarImage src={product.images[0]} />
+                            <AvatarImage src={product.mainImageUrl} />
                             <AvatarFallback>
                               <ImageIcon className="h-6 w-6" />
                             </AvatarFallback>
@@ -183,8 +183,8 @@ export default function ProductsContent() {
                                 : product.description}
                             </div>
                             <div className="text-xs text-muted-foreground">
-                              {product.images.length} imagem
-                              {product.images.length !== 1 ? 's' : ''}
+                              {product.imagesQuantity} imagem
+                              {product.imagesQuantity !== 1 ? 's' : ''}
                             </div>
                           </div>
                         </div>
@@ -193,7 +193,7 @@ export default function ProductsContent() {
                         <div className="space-y-1">
                           {product.promotion?.active ? (
                             <>
-                              {product.promotion.showOldPrice && (
+                              {product.promotion.showOriginal && (
                                 <div className="text-sm text-muted-foreground line-through">
                                   R$ {product.price.toFixed(2)}
                                 </div>
@@ -203,7 +203,7 @@ export default function ProductsContent() {
                                 {calculatePromotionalPrice(
                                   product.price,
                                   product.promotion.type,
-                                  product.promotion.discount,
+                                  product.promotion.value,
                                 ).toFixed(2)}
                               </div>
                             </>
@@ -216,20 +216,15 @@ export default function ProductsContent() {
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
-                          {product.categories.map((catId) => {
-                            const category = categories.find(
-                              (c) => c.id === catId,
-                            );
-                            return category ? (
-                              <Badge
-                                key={catId}
-                                variant="secondary"
-                                className="text-xs"
-                              >
-                                {category.name}
-                              </Badge>
-                            ) : null;
-                          })}
+                          {product.categories.map((category) => (
+                            <Badge
+                              key={category.id}
+                              variant="secondary"
+                              className="text-xs"
+                            >
+                              {category.name}
+                            </Badge>
+                          ))}
                         </div>
                       </TableCell>
                       <TableCell>
@@ -244,9 +239,9 @@ export default function ProductsContent() {
                       <TableCell>
                         {product.promotion?.active ? (
                           <Badge variant="destructive" className="text-xs">
-                            {product.promotion.type === 'percentage'
-                              ? `${product.promotion.discount}${t('promotion.discountPercentage')}`
-                              : `R$ ${product.promotion.discount} ${t('promotion.discountValue')}`}
+                            {product.promotion.type === 'percent'
+                              ? `${product.promotion.value}${t('promotion.discountPercentage')}`
+                              : `R$ ${product.promotion.value} ${t('promotion.discountValue')}`}
                           </Badge>
                         ) : (
                           <span className="text-sm text-muted-foreground">

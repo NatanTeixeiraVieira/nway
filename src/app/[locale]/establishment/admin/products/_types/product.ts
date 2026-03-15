@@ -1,4 +1,6 @@
-type PromotionType = 'percent' | 'value';
+import { Pagination } from '@/types/pagination';
+
+export type PromotionType = 'percent' | 'value';
 
 type CreateProductRequestDto = {
   name: string;
@@ -49,23 +51,24 @@ export type UpdateProductRequest = {
   images: File[];
 };
 
-export type Product = {
+export type Promotion = {
+  type: PromotionType;
+  value: number;
+  showOriginal: boolean;
+  active: boolean;
+};
+
+export type FindProductsPaginated = Pagination<{
   id: string;
   name: string;
   description: string;
   price: number;
-  images: string[];
+  imagesQuantity: number;
+  promotion: Promotion | null;
+  mainImageUrl: string;
   active: boolean;
-  categories: string[];
-  order: number;
-  promotion?: {
-    active: boolean;
-    type: 'percentage' | 'value';
-    discount: number;
-    promotionalPrice?: number;
-    showOldPrice: boolean;
-    startDate?: Date;
-    endDate?: Date;
-  };
-  createdAt: Date;
-};
+  categories: {
+    id: 'bf64f4bd-9854-4fe4-9dbb-919b07e1806b';
+    name: 'teste';
+  }[];
+}>;

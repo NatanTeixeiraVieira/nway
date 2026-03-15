@@ -2,7 +2,7 @@
 
 import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { categoryService } from '../../../categories/_services/category.service';
 import { ProductQueryKeys } from '../../_constants/query-keys';
@@ -10,12 +10,15 @@ import { TranslationAdminProductsConstants } from '../../_constants/translation'
 import { productService } from '../../_services/product.service';
 import {
   CreateProductRequest,
-  Product,
+  FindProductsPaginated,
+  PromotionType,
   UpdateProductRequest,
 } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 
 export type StatusFilter = 'all' | 'active' | 'inactive';
+
+type Product = FindProductsPaginated['items'][number];
 
 export const useProductsContent = () => {
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
@@ -37,15 +40,19 @@ export const useProductsContent = () => {
   } = useQuery({
     queryKey: ProductQueryKeys.list(currentPage, itemsPerPage),
     queryFn: async () => {
-      const response = await productService.getAll(currentPage, itemsPerPage);
-      return response;
+      const response = await productService.findAllPaginated({
+        page: currentPage,
+        limit: itemsPerPage,
+      });
+      console.log('🚀 ~ useProductsContent ~ response:', response);
+      return response.data;
     },
   });
 
   const { data: categoriesData } = useQuery({
     queryKey: ['categories', currentPage],
     queryFn: async () => {
-      const response = await categoryService.getAll({
+      const response = await categoryService.findAllPaginated({
         page: currentPage,
       });
       return response.data;
@@ -55,21 +62,22 @@ export const useProductsContent = () => {
   const products = productsResponse?.items || [];
 
   // Filters and pagination
-  const filteredProducts = useMemo(() => {
-    return products.filter((product) => {
-      const matchesSearch =
-        product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        product.description.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesStatus =
-        statusFilter === 'all' ||
-        (statusFilter === 'active' && product.active) ||
-        (statusFilter === 'inactive' && !product.active);
-      const matchesCategory =
-        categoryFilter === 'all' || product.categories.includes(categoryFilter);
+  // const filteredProducts = useMemo(() => {
+  //   return products.filter((product) => {
+  //     const matchesSearch =
+  //       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+  //       product.description.toLowerCase().includes(searchTerm.toLowerCase());
+  //     const matchesStatus =
+  //       statusFilter === 'all' ||
+  //       (statusFilter === 'active' && product.active) ||
+  //       (statusFilter === 'inactive' && !product.active);
+  //     const matchesCategory =
+  //       categoryFilter === 'all' || product.categories.includes(categoryFilter);
 
-      return matchesSearch && matchesStatus && matchesCategory;
-    });
-  }, [products, searchTerm, statusFilter, categoryFilter]);
+  //     return matchesSearch && matchesStatus && matchesCategory;
+  //   });
+  // }, [products, searchTerm, statusFilter, categoryFilter]);
+  const filteredProducts = products;
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const paginatedProducts = filteredProducts.slice(
@@ -220,10 +228,10 @@ export const useProductsContent = () => {
 
   const calculatePromotionalPrice = (
     price: number,
-    type: 'percentage' | 'value',
+    type: PromotionType,
     discount: number,
   ) => {
-    return type === 'percentage'
+    return type === 'percent'
       ? price - (price * discount) / 100
       : price - discount;
   };

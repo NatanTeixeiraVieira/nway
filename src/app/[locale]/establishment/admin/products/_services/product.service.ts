@@ -3,82 +3,29 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   CreateProductRequest,
   CreateProductResponse,
+  FindProductsPaginated,
   UpdateProductRequest,
 } from '../_types/product';
 
-// Mock data for categories
-const mockCategories = [
-  { id: '1', name: 'Eletrônicos', order: 1 },
-  { id: '2', name: 'Roupas', order: 2 },
-  { id: '3', name: 'Casa e Jardim', order: 3 },
-  { id: '4', name: 'Esportes', order: 4 },
-];
-
-// Mock data for products
-let mockProducts = [
-  {
-    id: '1',
-    name: 'iPhone 15 Pro',
-    description: 'Smartphone Apple com câmera profissional',
-    price: 8999.99,
-    images: ['/placeholder.svg', '/placeholder.svg'],
-    active: true,
-    categories: ['1'],
-    order: 1,
-    promotion: {
-      active: true,
-      type: 'percentage',
-      discount: 10,
-      promotionalPrice: 8099.99,
-      showOldPrice: true,
-      startDate: new Date(),
-      endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-    },
-    createdAt: new Date(),
-  },
-  {
-    id: '2',
-    name: 'Camiseta Básica',
-    description: 'Camiseta 100% algodão',
-    price: 49.99,
-    images: ['/placeholder.svg'],
-    active: true,
-    categories: ['2'],
-    order: 1,
-    createdAt: new Date(),
-  },
-  {
-    id: '3',
-    name: 'Mesa de Jantar',
-    description: 'Mesa de madeira para 6 pessoas',
-    price: 1299.99,
-    images: ['/placeholder.svg', '/placeholder.svg', '/placeholder.svg'],
-    active: false,
-    categories: ['3'],
-    order: 1,
-    createdAt: new Date(),
-  },
-];
-
 export const productService = {
-  async getAll(page = 1, limit = 10): Promise<any> {
-    const startIndex = (page - 1) * limit;
-    const endIndex = startIndex + limit;
-    const items = mockProducts.slice(startIndex, endIndex);
+  async findAllPaginated(params?: {
+    page?: number;
+    limit?: number;
+  }): Promise<FetcherResponse<FindProductsPaginated>> {
+    const searchParams = new URLSearchParams();
+    if (params?.page) searchParams.set('page', String(params.page));
+    if (params?.limit) searchParams.set('limit', String(params.limit));
 
-    return {
-      items,
-      meta: {
-        total: mockProducts.length,
-        page,
-        limit,
-        totalPages: Math.ceil(mockProducts.length / limit),
-      },
-    };
+    const query = searchParams.toString();
+    const url = query ? `/v1/product?${query}` : '/v1/product';
+
+    const response = await api.get<FindProductsPaginated>(url);
+
+    return response;
   },
 
   async getById(id: string): Promise<any | null> {
-    return mockProducts.find((p) => p.id === id) || null;
+    // return mockProducts.find((p) => p.id === id) || null;
   },
 
   create: async (
@@ -162,19 +109,10 @@ export const productService = {
     };
   },
 
-  async delete(id: string): Promise<void> {
-    mockProducts = mockProducts.filter((p) => p.id !== id);
-  },
-
   async toggleStatus(id: string): Promise<any> {
-    const product = mockProducts.find((p) => p.id === id);
-    if (!product) throw new Error('Product not found');
-
-    product.active = !product.active;
-    return product;
-  },
-
-  getCategories() {
-    return mockCategories;
+    // const product = mockProducts.find((p) => p.id === id);
+    // if (!product) throw new Error('Product not found');
+    // product.active = !product.active;
+    // return product;
   },
 };
