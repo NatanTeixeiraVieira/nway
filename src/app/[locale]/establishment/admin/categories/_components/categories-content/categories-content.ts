@@ -47,7 +47,6 @@ export const useCategories = () => {
     },
   });
 
-  // Query to fetch all categories
   const {
     data: categoriesData,
     isLoading: isLoadingCategories,

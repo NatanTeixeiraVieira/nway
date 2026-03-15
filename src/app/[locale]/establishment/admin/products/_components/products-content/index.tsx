@@ -15,12 +15,6 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -45,7 +39,6 @@ import {
   Power,
   PowerOff,
   Search,
-  Settings,
 } from 'lucide-react';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import ProductManageDialog from '../products-manage-dialog';
@@ -63,8 +56,6 @@ export default function ProductsContent() {
     totalPages,
     isDialogOpen,
     editingProduct,
-    isPromotionDialogOpen,
-    productForPromotion,
     categories,
     isLoadingProducts,
     isCreating,
@@ -76,7 +67,6 @@ export default function ProductsContent() {
     setCategoryFilter,
     setCurrentPage,
     setIsDialogOpen,
-    setIsPromotionDialogOpen,
     handleSubmit,
     handleEdit,
     toggleStatus,
@@ -353,52 +343,6 @@ export default function ProductsContent() {
           )}
         </CardContent>
       </Card>
-
-      {/* Dialog de Promoção Rápida */}
-      <Dialog
-        open={isPromotionDialogOpen}
-        onOpenChange={setIsPromotionDialogOpen}
-      >
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('promotion.title')}</DialogTitle>
-          </DialogHeader>
-          {productForPromotion && (
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 p-4 border rounded-lg">
-                <Avatar>
-                  <AvatarImage src={productForPromotion.images[0]} />
-                  <AvatarFallback>
-                    <ImageIcon className="h-4 w-4" />
-                  </AvatarFallback>
-                </Avatar>
-                <div>
-                  <div className="font-medium">{productForPromotion.name}</div>
-                  <div className="text-sm text-muted-foreground">
-                    R$ {productForPromotion.price.toFixed(2)}
-                  </div>
-                </div>
-              </div>
-
-              <div className="text-center space-y-2">
-                <p className="text-sm text-muted-foreground">
-                  {t('form.promotion')}
-                </p>
-                <Button
-                  onClick={() => {
-                    setIsPromotionDialogOpen(false);
-                    handleEdit(productForPromotion);
-                  }}
-                  disabled={isUpdating}
-                >
-                  <Settings className="w-4 h-4 mr-2" />
-                  {t('form.enablePromotion')}
-                </Button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

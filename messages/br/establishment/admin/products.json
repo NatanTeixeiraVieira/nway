@@ -56,7 +56,8 @@
       "showOldPrice": "Mostrar Preço Antigo",
       "startDate": "Data de Início",
       "endDate": "Data de Término",
-      "status": "Status"
+      "status": "Status",
+      "canBeReviewed": "Permitir avaliação"
     },
     "promotion": {
       "title": "Gerenciar Promoção",

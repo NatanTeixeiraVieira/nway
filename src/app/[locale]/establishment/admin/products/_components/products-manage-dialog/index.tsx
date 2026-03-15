@@ -54,6 +54,7 @@ import {
   X,
 } from 'lucide-react';
 import Image from 'next/image';
+import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { Product } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
@@ -63,8 +64,8 @@ interface ProductManageDialogProps {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
   editingProduct: Product | null;
-  categories: { id: string; name: string }[];
-  onSubmit: (data: ProductFormData, images: string[], isEdit: boolean) => void;
+  categories: Category[];
+  onSubmit: (data: ProductFormData, images: File[], isEdit: boolean) => void;
   isLoading?: boolean;
 }
 
@@ -171,19 +172,16 @@ export default function ProductManageDialog({
                 )}
               />
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 items-center">
                 <FormField
                   control={form.control}
                   name="active"
                   render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                    <FormItem className="flex h-fit flex-row items-center justify-between rounded-lg border p-4 py-3">
                       <div className="space-y-0.5">
                         <FormLabel className="text-base">
                           {t('form.status')}
                         </FormLabel>
-                        <div className="text-sm text-muted-foreground">
-                          {t('form.status')}
-                        </div>
                       </div>
                       <FormControl>
                         <Switch
@@ -300,6 +298,27 @@ export default function ProductManageDialog({
                   )}
                 />
               </div>
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="canBeReviewed"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 py-3">
+                      <div className="space-y-0.5">
+                        <FormLabel className="text-base">
+                          {t('form.canBeReviewed')}
+                        </FormLabel>
+                      </div>
+                      <FormControl>
+                        <Switch
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
+              </div>
             </TabsContent>
 
             <TabsContent value="imagens" className="space-y-4">
@@ -333,7 +352,7 @@ export default function ProductManageDialog({
                           />
                         </label>
                         <p className="mt-2 text-xs text-muted-foreground">
-                          PNG, JPG até 10MB (máximo 8 imagens)
+                          PNG, JPG e SVG até 5MB (máximo 8 imagens)
                         </p>
                       </div>
                     </div>

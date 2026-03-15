@@ -1,4 +1,55 @@
-export interface Product {
+type PromotionType = 'percent' | 'value';
+
+type CreateProductRequestDto = {
+  name: string;
+  price: number;
+  description: string | null;
+  active: boolean;
+  canBeReviewed: boolean;
+  categories: string[];
+  promotion: {
+    type: PromotionType;
+    value: number;
+    showOriginal: boolean;
+    startAt: Date;
+    endAt: Date;
+    active: boolean;
+  } | null;
+};
+
+export type CreateProductRequest = {
+  dto: CreateProductRequestDto;
+  images: File[];
+};
+
+export type CreateProductResponse = {
+  id: string;
+};
+
+type UpdateProductRequestDto = {
+  name: string;
+  price: number;
+  description: string | null;
+  active: boolean;
+  canBeReviewed: boolean;
+  categories: string[];
+  promotion: {
+    type: PromotionType;
+    value: number;
+    showOriginal: boolean;
+    startAt: Date;
+    endAt: Date;
+    active: boolean;
+  } | null;
+};
+
+export type UpdateProductRequest = {
+  id: string;
+  dto: UpdateProductRequestDto;
+  images: File[];
+};
+
+export type Product = {
   id: string;
   name: string;
   description: string;
@@ -17,40 +68,4 @@ export interface Product {
     endDate?: Date;
   };
   createdAt: Date;
-}
-
-export interface FindProductsPaginated {
-  items: Product[];
-  meta: {
-    total: number;
-    page: number;
-    limit: number;
-    totalPages: number;
-  };
-}
-
-export interface CreateProductRequest {
-  name: string;
-  description: string;
-  price: number;
-  active: boolean;
-  categories: string[];
-  images: string[];
-  promotion?: {
-    active: boolean;
-    type: 'percentage' | 'value';
-    discount: number;
-    showOldPrice: boolean;
-    startDate?: Date;
-    endDate?: Date;
-  };
-}
-
-export interface UpdateProductRequest extends Partial<CreateProductRequest> {
-  id: string;
-}
-
-export interface UpdateProductOrderRequest {
-  id: string;
-  order: number;
-}
+};

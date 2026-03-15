@@ -4,6 +4,7 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { categoryService } from '../../../categories/_services/category.service';
 import { ProductQueryKeys } from '../../_constants/query-keys';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { productService } from '../../_services/product.service';
@@ -28,11 +29,7 @@ export const useProductsContent = () => {
   const [itemsPerPage] = useState(10);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [isPromotionDialogOpen, setIsPromotionDialogOpen] = useState(false);
-  const [productForPromotion, setProductForPromotion] =
-    useState<Product | null>(null);
 
-  // Fetch products with TanStack Query
   const {
     data: productsResponse,
     isLoading: isLoadingProducts,
@@ -42,6 +39,16 @@ export const useProductsContent = () => {
     queryFn: async () => {
       const response = await productService.getAll(currentPage, itemsPerPage);
       return response;
+    },
+  });
+
+  const { data: categoriesData } = useQuery({
+    queryKey: ['categories', currentPage],
+    queryFn: async () => {
+      const response = await categoryService.getAll({
+        page: currentPage,
+      });
+      return response.data;
     },
   });
 
@@ -72,33 +79,36 @@ export const useProductsContent = () => {
 
   // Mutation for create product
   const { mutate: mutateCreate, isPending: isCreating } = useMutation({
-    mutationFn: async (data: {
-      formData: ProductFormData;
-      images: string[];
-    }) => {
+    mutationFn: async (data: { formData: ProductFormData; images: File[] }) => {
       const promotionActive =
         data.formData.promotion?.active &&
         data.formData.promotion?.type &&
         data.formData.promotion?.discount !== undefined;
       const promotionData = promotionActive
         ? {
+            type:
+              data.formData.promotion!.type === 'percentage'
+                ? 'percent'
+                : ('value' as 'percent' | 'value'),
+            value: data.formData.promotion!.discount,
+            showOriginal: data.formData.promotion!.showOldPrice,
+            startAt: data.formData.promotion!.startDate || new Date(),
+            endAt: data.formData.promotion!.endDate || new Date(),
             active: data.formData.promotion!.active,
-            type: data.formData.promotion!.type,
-            discount: data.formData.promotion!.discount,
-            showOldPrice: data.formData.promotion!.showOldPrice,
-            startDate: data.formData.promotion!.startDate,
-            endDate: data.formData.promotion!.endDate,
           }
-        : undefined;
+        : null;
 
       const createData: CreateProductRequest = {
-        name: data.formData.name,
-        description: data.formData.description,
-        price: data.formData.price,
-        active: data.formData.active,
-        categories: data.formData.categories,
+        dto: {
+          name: data.formData.name,
+          description: data.formData.description || null,
+          price: data.formData.price,
+          active: data.formData.active,
+          canBeReviewed: data.formData.canBeReviewed ?? true,
+          categories: data.formData.categories,
+          promotion: promotionData,
+        },
         images: data.images,
-        promotion: promotionData,
       };
 
       return await productService.create(createData);
@@ -117,7 +127,7 @@ export const useProductsContent = () => {
   const { mutate: mutateUpdate, isPending: isUpdating } = useMutation({
     mutationFn: async (data: {
       formData: ProductFormData;
-      images: string[];
+      images: File[];
       productId: string;
     }) => {
       const promotionActive =
@@ -126,25 +136,30 @@ export const useProductsContent = () => {
         data.formData.promotion?.discount !== undefined;
       const promotionData = promotionActive
         ? {
+            type:
+              data.formData.promotion!.type === 'percentage'
+                ? 'percent'
+                : ('value' as 'percent' | 'value'),
+            value: data.formData.promotion!.discount,
+            showOriginal: data.formData.promotion!.showOldPrice,
+            startAt: data.formData.promotion!.startDate || new Date(),
+            endAt: data.formData.promotion!.endDate || new Date(),
             active: data.formData.promotion!.active,
-            type: data.formData.promotion!.type,
-            discount: data.formData.promotion!.discount,
-            showOldPrice: data.formData.promotion!.showOldPrice,
-            startDate: data.formData.promotion!.startDate,
-            endDate: data.formData.promotion!.endDate,
           }
-        : undefined;
+        : null;
 
       const updateData: UpdateProductRequest = {
         id: data.productId,
-        name: data.formData.name,
-        description: data.formData.description,
-        price: data.formData.price,
-        active: data.formData.active,
-        categories: data.formData.categories,
-        images:
-          data.images.length > 0 ? data.images : editingProduct?.images || [],
-        promotion: promotionData,
+        dto: {
+          name: data.formData.name,
+          description: data.formData.description || null,
+          price: data.formData.price,
+          active: data.formData.active,
+          canBeReviewed: data.formData.canBeReviewed ?? true,
+          categories: data.formData.categories,
+          promotion: promotionData,
+        },
+        images: data.images,
       };
 
       return await productService.update(updateData);
@@ -176,7 +191,7 @@ export const useProductsContent = () => {
 
   const handleSubmit = async (
     data: ProductFormData,
-    images: string[],
+    images: File[],
     isEdit: boolean,
   ) => {
     if (isEdit && editingProduct) {
@@ -185,12 +200,13 @@ export const useProductsContent = () => {
         images,
         productId: editingProduct.id,
       });
-    } else {
-      mutateCreate({
-        formData: data,
-        images,
-      });
+      return;
     }
+
+    mutateCreate({
+      formData: data,
+      images,
+    });
   };
 
   const handleEdit = (product: Product) => {
@@ -200,11 +216,6 @@ export const useProductsContent = () => {
 
   const toggleStatus = async (id: string) => {
     mutateToggleStatus(id);
-  };
-
-  const openPromotionDialog = (product: Product) => {
-    setProductForPromotion(product);
-    setIsPromotionDialogOpen(true);
   };
 
   const calculatePromotionalPrice = (
@@ -229,8 +240,6 @@ export const useProductsContent = () => {
     isDialogOpen,
     editingProduct,
     setEditingProduct,
-    isPromotionDialogOpen,
-    productForPromotion,
     isLoadingProducts,
     productsError,
     isCreating,
@@ -243,14 +252,12 @@ export const useProductsContent = () => {
     setCategoryFilter,
     setCurrentPage,
     setIsDialogOpen,
-    setIsPromotionDialogOpen,
     handleSubmit,
     handleEdit,
     toggleStatus,
-    openPromotionDialog,
     calculatePromotionalPrice,
 
     // Data
-    categories: productService.getCategories(),
+    categories: categoriesData?.items ?? [],
   };
 };

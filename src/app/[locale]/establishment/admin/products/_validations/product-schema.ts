@@ -15,6 +15,7 @@ const createProductSchema = (t?: Translator) => {
     ),
     price: z.number().min(0, translate('errors.pricePositive')),
     active: z.boolean(),
+    canBeReviewed: z.boolean(),
     categories: z
       .array(z.string())
       .min(1, translate('errors.selectAtLeastOneCategory')),

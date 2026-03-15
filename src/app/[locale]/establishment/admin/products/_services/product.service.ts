@@ -1,7 +1,8 @@
+import { AppError } from '@/errors/app-error';
+import { api, FetcherResponse } from '@/services/api';
 import {
   CreateProductRequest,
-  FindProductsPaginated,
-  Product,
+  CreateProductResponse,
   UpdateProductRequest,
 } from '../_types/product';
 
@@ -14,7 +15,7 @@ const mockCategories = [
 ];
 
 // Mock data for products
-let mockProducts: Product[] = [
+let mockProducts = [
   {
     id: '1',
     name: 'iPhone 15 Pro',
@@ -60,7 +61,7 @@ let mockProducts: Product[] = [
 ];
 
 export const productService = {
-  async getAll(page = 1, limit = 10): Promise<FindProductsPaginated> {
+  async getAll(page = 1, limit = 10): Promise<any> {
     const startIndex = (page - 1) * limit;
     const endIndex = startIndex + limit;
     const items = mockProducts.slice(startIndex, endIndex);
@@ -76,44 +77,96 @@ export const productService = {
     };
   },
 
-  async getById(id: string): Promise<Product | null> {
+  async getById(id: string): Promise<any | null> {
     return mockProducts.find((p) => p.id === id) || null;
   },
 
-  async create(data: CreateProductRequest): Promise<Product> {
-    const newProduct: Product = {
-      id: Date.now().toString(),
-      name: data.name,
-      description: data.description,
-      price: data.price,
-      active: data.active,
-      categories: data.categories,
-      images: data.images,
-      order:
-        mockProducts.filter((p) =>
-          data.categories.some((cat) => p.categories.includes(cat)),
-        ).length + 1,
-      createdAt: new Date(),
-      promotion: data.promotion,
-    };
-    mockProducts.push(newProduct);
-    return newProduct;
+  create: async (
+    data: CreateProductRequest,
+  ): Promise<FetcherResponse<CreateProductResponse>> => {
+    console.log('🚀 ~ data:', data);
+    const formData = new FormData();
+    console.log(JSON.stringify(data.dto));
+    formData.append('dto', JSON.stringify(data.dto));
+    data.images.forEach((file) => formData.append('images', file));
+    console.log('🚀 ~ formData:', formData);
+
+    return await api.post<CreateProductResponse>('/v1/product', formData);
   },
 
-  async update(data: UpdateProductRequest): Promise<Product> {
-    const index = mockProducts.findIndex((p) => p.id === data.id);
-    if (index === -1) throw new Error('Product not found');
+  async update(
+    data: UpdateProductRequest,
+  ): Promise<FetcherResponse<CreateProductResponse>> {
+    const formData = new FormData();
 
-    const updatedProduct = { ...mockProducts[index], ...data };
-    mockProducts[index] = updatedProduct;
-    return updatedProduct;
+    // Adicionar o DTO como JSON string
+    formData.append('dto', JSON.stringify(data.dto));
+
+    // Adicionar os arquivos de imagem
+    data.images.forEach((file) => {
+      formData.append('images', file);
+    });
+
+    const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || '';
+    let res = await fetch(`${baseUrl}/v1/product/${data.id}`, {
+      method: 'PUT',
+      body: formData,
+      credentials: 'include',
+      // Não definir Content-Type, deixar o browser definir com boundary
+    });
+
+    // Tratar refresh token se necessário
+    if (res.status === 401) {
+      const refreshResponse = await fetch(
+        `${baseUrl}/v1/establishment/refresh`,
+        {
+          method: 'POST',
+          credentials: 'include',
+        },
+      );
+
+      if (!refreshResponse.ok) {
+        const errorData = await refreshResponse.json();
+        throw new AppError(
+          errorData.statusCode,
+          errorData.error,
+          errorData.message,
+        );
+      }
+
+      res = await fetch(`${baseUrl}/v1/product/${data.id}`, {
+        method: 'PUT',
+        body: formData,
+        credentials: 'include',
+      });
+    }
+
+    if (!res.ok) {
+      const errorData = await res.json();
+      throw new AppError(
+        errorData.statusCode,
+        errorData.error,
+        errorData.message,
+      );
+    }
+
+    const contentType = res.headers.get('content-type');
+    const responseData =
+      contentType && contentType.includes('application/json')
+        ? await res.json()
+        : null;
+
+    return {
+      response: res,
+      data: responseData,
+    };
   },
 
   async delete(id: string): Promise<void> {
     mockProducts = mockProducts.filter((p) => p.id !== id);
   },
 
-  async toggleStatus(id: string): Promise<Product> {
+  async toggleStatus(id: string): Promise<any> {
     const product = mockProducts.find((p) => p.id === id);
     if (!product) throw new Error('Product not found');
 

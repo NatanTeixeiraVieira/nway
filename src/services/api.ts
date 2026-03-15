@@ -7,7 +7,7 @@ export type FetcherResponse<R = unknown> = {
   response: Response;
 };
 
-type Body = Record<string, unknown>;
+type Body = Record<string, unknown> | object;
 
 type Options = Omit<RequestInit, 'method'> & {
   disableRefresh?: boolean;
@@ -133,7 +133,6 @@ const initHandling = (options?: Options): RequestInit => {
   };
 
   if (Object.keys(init.headers ?? {}).length === 0) {
-    // biome-ignore lint/performance/noDelete: It's necessary remove the headers case undefined
     delete init.headers;
   }
 
@@ -144,6 +143,10 @@ const upsertInitHandling = (body?: Body, upsertOptions?: UpsertOptions) => {
   let defaultHeaders: HeadersInit = {
     'Content-Type': 'application/json',
   };
+
+  if (body instanceof FormData) {
+    delete defaultHeaders['Content-Type'];
+  }
 
   if (!body) {
     defaultHeaders = {};
@@ -156,7 +159,7 @@ const upsertInitHandling = (body?: Body, upsertOptions?: UpsertOptions) => {
 
   const init: RequestInit = {
     ...upsertOptions,
-    body: JSON.stringify(body),
+    body: body instanceof FormData ? body : JSON.stringify(body),
     headers,
     credentials: 'include',
   };
