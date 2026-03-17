@@ -3,6 +3,7 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   CreateProductRequest,
   CreateProductResponse,
+  FindProductById,
   FindProductsPaginated,
   UpdateProductRequest,
 } from '../_types/product';
@@ -24,19 +25,18 @@ export const productService = {
     return response;
   },
 
-  async getById(id: string): Promise<any | null> {
-    // return mockProducts.find((p) => p.id === id) || null;
+  async findById(id: string): Promise<FetcherResponse<FindProductById>> {
+    const response = await api.get<FindProductById>(`/v1/product/${id}`);
+
+    return response;
   },
 
   create: async (
     data: CreateProductRequest,
   ): Promise<FetcherResponse<CreateProductResponse>> => {
-    console.log('🚀 ~ data:', data);
     const formData = new FormData();
-    console.log(JSON.stringify(data.dto));
     formData.append('dto', JSON.stringify(data.dto));
     data.images.forEach((file) => formData.append('images', file));
-    console.log('🚀 ~ formData:', formData);
 
     return await api.post<CreateProductResponse>('/v1/product', formData);
   },
@@ -46,10 +46,8 @@ export const productService = {
   ): Promise<FetcherResponse<CreateProductResponse>> {
     const formData = new FormData();
 
-    // Adicionar o DTO como JSON string
     formData.append('dto', JSON.stringify(data.dto));
 
-    // Adicionar os arquivos de imagem
     data.images.forEach((file) => {
       formData.append('images', file);
     });
@@ -59,10 +57,8 @@ export const productService = {
       method: 'PUT',
       body: formData,
       credentials: 'include',
-      // Não definir Content-Type, deixar o browser definir com boundary
     });
 
-    // Tratar refresh token se necessário
     if (res.status === 401) {
       const refreshResponse = await fetch(
         `${baseUrl}/v1/establishment/refresh`,

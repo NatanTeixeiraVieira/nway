@@ -56,22 +56,21 @@ import {
 import Image from 'next/image';
 import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
-import { Product } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductManageDialog } from './product-manage-dialog';
 
-interface ProductManageDialogProps {
+export type ProductManageDialogProps = {
   isOpen: boolean;
   onOpenChange: (open: boolean) => void;
-  editingProduct: Product | null;
+  editingProductId: string | null;
   categories: Category[];
   onSubmit: (data: ProductFormData, images: File[], isEdit: boolean) => void;
   isLoading?: boolean;
-}
+};
 
 export default function ProductManageDialog({
   isOpen,
-  editingProduct,
+  editingProductId,
   categories,
   onOpenChange,
   onSubmit,
@@ -89,14 +88,14 @@ export default function ProductManageDialog({
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
-  } = useProductManageDialog({ editingProduct, categories, onSubmit });
+  } = useProductManageDialog({ editingProductId, onSubmit });
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl!">
         <DialogHeader>
           <DialogTitle>
-            {editingProduct ? t('editProduct') : t('newProduct')}
+            {editingProductId ? t('editProduct') : t('newProduct')}
           </DialogTitle>
         </DialogHeader>
 
@@ -479,11 +478,11 @@ export default function ProductManageDialog({
 
                     <FormField
                       control={form.control}
-                      name="promotion.discount"
+                      name="promotion.value"
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            {form.watch('promotion.type') === 'percentage'
+                            {form.watch('promotion.type') === 'percent'
                               ? `${t('form.discount')} (%)`
                               : `${t('form.discount')} (R$)`}
                           </FormLabel>
@@ -491,7 +490,7 @@ export default function ProductManageDialog({
                             <Input
                               type="number"
                               step={
-                                form.watch('promotion.type') === 'percentage'
+                                form.watch('promotion.type') === 'percent'
                                   ? '1'
                                   : '0.01'
                               }
@@ -510,10 +509,10 @@ export default function ProductManageDialog({
                   <div className="grid grid-cols-2 gap-4">
                     <FormField
                       control={form.control}
-                      name="promotion.startDate"
+                      name="promotion.startAt"
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
-                          <FormLabel>{t('form.startDate')}</FormLabel>
+                          <FormLabel>{t('form.startAt')}</FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
@@ -527,7 +526,7 @@ export default function ProductManageDialog({
                                   {field.value ? (
                                     format(field.value, 'dd/MM/yyyy')
                                   ) : (
-                                    <span>{t('form.startDate')}</span>
+                                    <span>{t('form.startAt')}</span>
                                   )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
@@ -553,10 +552,10 @@ export default function ProductManageDialog({
 
                     <FormField
                       control={form.control}
-                      name="promotion.endDate"
+                      name="promotion.endAt"
                       render={({ field }) => (
                         <FormItem className="flex flex-col">
-                          <FormLabel>{t('form.endDate')}</FormLabel>
+                          <FormLabel>{t('form.endAt')}</FormLabel>
                           <Popover>
                             <PopoverTrigger asChild>
                               <FormControl>
@@ -570,7 +569,7 @@ export default function ProductManageDialog({
                                   {field.value ? (
                                     format(field.value, 'dd/MM/yyyy')
                                   ) : (
-                                    <span>{t('form.endDate')}</span>
+                                    <span>{t('form.endAt')}</span>
                                   )}
                                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
@@ -597,15 +596,15 @@ export default function ProductManageDialog({
 
                   <FormField
                     control={form.control}
-                    name="promotion.showOldPrice"
+                    name="promotion.showOriginal"
                     render={({ field }) => (
                       <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                         <div className="space-y-0.5">
                           <FormLabel className="text-base">
-                            {t('form.showOldPrice')}
+                            {t('form.showOriginal')}
                           </FormLabel>
                           <div className="text-sm text-muted-foreground">
-                            {t('form.showOldPrice')}
+                            {t('form.showOriginal')}
                           </div>
                         </div>
                         <FormControl>
@@ -618,7 +617,7 @@ export default function ProductManageDialog({
                     )}
                   />
 
-                  {(form.watch('promotion.discount') ?? 0) > 0 &&
+                  {(form.watch('promotion.value') ?? 0) > 0 &&
                     form.watch('price') > 0 && (
                       <Card>
                         <CardHeader>
@@ -629,7 +628,7 @@ export default function ProductManageDialog({
                         <CardContent>
                           <div className="space-y-2">
                             <div className="flex items-center gap-2">
-                              {form.watch('promotion.showOldPrice') && (
+                              {form.watch('promotion.showOriginal') && (
                                 <span className="text-sm text-muted-foreground line-through">
                                   R$ {form.watch('price').toFixed(2)}
                                 </span>
@@ -639,14 +638,14 @@ export default function ProductManageDialog({
                                 {calculatePromotionalPrice(
                                   form.watch('price'),
                                   form.watch('promotion.type')!,
-                                  form.watch('promotion.discount')!,
+                                  form.watch('promotion.value')!,
                                 ).toFixed(2)}
                               </span>
                             </div>
                             <Badge variant="destructive">
-                              {form.watch('promotion.type') === 'percentage'
-                                ? `${form.watch('promotion.discount')}% OFF`
-                                : `R$ ${form.watch('promotion.discount')} OFF`}
+                              {form.watch('promotion.type') === 'percent'
+                                ? `${form.watch('promotion.value')}% OFF`
+                                : `R$ ${form.watch('promotion.value')} OFF`}
                             </Badge>
                           </div>
                         </CardContent>
@@ -669,7 +668,7 @@ export default function ProductManageDialog({
             <Button type="submit" disabled={isLoading}>
               {isLoading
                 ? t('saving')
-                : editingProduct
+                : editingProductId
                   ? `${t('update')} ${t('form.productName')}`
                   : `${t('create')} ${t('form.productName')}`}
             </Button>

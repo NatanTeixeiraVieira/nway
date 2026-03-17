@@ -61,7 +61,7 @@ export type Promotion = {
 export type FindProductsPaginated = Pagination<{
   id: string;
   name: string;
-  description: string;
+  description: string | null;
   price: number;
   imagesQuantity: number;
   promotion: Promotion | null;
@@ -72,3 +72,30 @@ export type FindProductsPaginated = Pagination<{
     name: 'teste';
   }[];
 }>;
+
+export type FindProductById = {
+  id: string;
+  name: string;
+  description: string | undefined;
+  price: number;
+  promotion: {
+    type: PromotionType | undefined;
+    value: number | undefined;
+    showOriginal: boolean;
+    active: boolean;
+    startAt: Date | undefined;
+    endAt: Date | undefined;
+  };
+
+  active: boolean;
+  canBeReviewed: boolean;
+  images: {
+    id: string;
+    imagePath: string;
+    position: number;
+  }[];
+  categories: {
+    id: string;
+    name: string;
+  }[];
+};

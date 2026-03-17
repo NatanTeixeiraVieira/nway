@@ -1,28 +1,42 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import { Product } from '../../_types/product';
+import { ProductManageDialogProps } from '.';
+import { ProductQueryKeys } from '../../_constants/query-keys';
+import { productService } from '../../_services/product.service';
+import { PromotionType } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductSchema } from '../../_validations/product-schema';
 
-interface UseProductManageDialogProps {
-  editingProduct: Product | null;
-  categories: { id: string; name: string }[];
-  onSubmit: (data: ProductFormData, images: File[], isEdit: boolean) => void;
-}
+type UseProductManageDialogProps = Pick<
+  ProductManageDialogProps,
+  'editingProductId' | 'onSubmit'
+>;
 
 export const useProductManageDialog = ({
-  editingProduct,
-  categories,
+  editingProductId,
   onSubmit,
 }: UseProductManageDialogProps) => {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [openCategories, setOpenCategories] = useState(false);
   const { productSchema } = useProductSchema();
+
+  const { data: editingProduct, isLoading: isLoadingEditingProduct } = useQuery(
+    {
+      queryKey: ProductQueryKeys.findById(editingProductId),
+      queryFn: async () => {
+        if (!editingProductId) return;
+        const response = await productService.findById(editingProductId);
+        return response.data;
+      },
+      enabled: !!editingProductId,
+    },
+  );
 
   const form = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
@@ -34,9 +48,9 @@ export const useProductManageDialog = ({
       categories: [],
       promotion: {
         active: false,
-        type: 'percentage',
-        discount: 0,
-        showOldPrice: true,
+        type: 'percent',
+        value: 0,
+        showOriginal: true,
       },
     },
   });
@@ -45,36 +59,36 @@ export const useProductManageDialog = ({
     if (editingProduct) {
       form.reset({
         name: editingProduct.name,
+        active: editingProduct.active,
+        canBeReviewed: editingProduct.canBeReviewed,
         description: editingProduct.description,
         price: editingProduct.price,
-        active: editingProduct.active,
-        categories: editingProduct.categories,
-        promotion: editingProduct.promotion || {
-          active: false,
-          type: 'percentage',
-          discount: 0,
-          showOldPrice: true,
-        },
+        promotion: editingProduct.promotion,
+        categories: editingProduct.categories.map(({ id }) => id),
       });
-      setUploadedImages(editingProduct.images);
+      setUploadedImages(
+        editingProduct.images.map(({ imagePath }) => imagePath),
+      );
       setUploadedFiles([]);
-    } else {
-      form.reset({
-        name: '',
-        description: '',
-        price: 0,
-        active: true,
-        categories: [],
-        promotion: {
-          active: false,
-          type: 'percentage',
-          discount: 0,
-          showOldPrice: true,
-        },
-      });
-      setUploadedImages([]);
-      setUploadedFiles([]);
+      return;
     }
+
+    form.reset({
+      name: '',
+      description: '',
+      price: 0,
+      active: true,
+      categories: [],
+      promotion: {
+        active: false,
+        type: 'percent',
+        value: 0,
+        showOriginal: true,
+      },
+      canBeReviewed: true,
+    });
+    setUploadedImages([]);
+    setUploadedFiles([]);
   }, [editingProduct, form]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -138,30 +152,27 @@ export const useProductManageDialog = ({
 
   const calculatePromotionalPrice = (
     price: number,
-    type: 'percentage' | 'value',
+    type: PromotionType,
     discount: number,
   ) => {
-    return type === 'percentage'
+    return type === 'percent'
       ? price - (price * discount) / 100
       : price - discount;
   };
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
-      // Se estiver editando e não houver novos arquivos, precisamos converter URLs para File
-      // ou passar array vazio se não houver imagens novas
       let filesToSubmit: File[] = uploadedFiles;
-      
-      // Se estiver editando e houver imagens existentes (URLs de servidor), 
-      // precisamos buscar essas imagens ou passar apenas os novos arquivos
-      if (editingProduct && uploadedFiles.length === 0 && uploadedImages.length > 0) {
-        // Se não há novos arquivos, mas há imagens existentes, 
-        // vamos tentar buscar as imagens do servidor ou passar array vazio
-        // Por enquanto, passamos array vazio para não enviar imagens antigas
+
+      if (
+        editingProductId &&
+        uploadedFiles.length === 0 &&
+        uploadedImages.length > 0
+      ) {
         filesToSubmit = [];
       }
-      
-      onSubmit(data, filesToSubmit, !!editingProduct);
+
+      onSubmit(data, filesToSubmit, !!editingProductId);
       resetDialog();
     } catch (error) {
       toast.error('Erro ao salvar produto');

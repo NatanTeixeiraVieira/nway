@@ -10,9 +10,7 @@ const createProductSchema = (t?: Translator) => {
 
   return z.object({
     name: requiredCommonFieldSchema(translate('errors.nameRequired')),
-    description: requiredCommonFieldSchema(
-      translate('errors.descriptionRequired'),
-    ),
+    description: z.string().optional(),
     price: z.number().min(0, translate('errors.pricePositive')),
     active: z.boolean(),
     canBeReviewed: z.boolean(),
@@ -21,13 +19,13 @@ const createProductSchema = (t?: Translator) => {
       .min(1, translate('errors.selectAtLeastOneCategory')),
     promotion: z
       .object({
+        type: z.enum(['percent', 'value']),
         active: z.boolean(),
-        type: z.enum(['percentage', 'value']),
-        discount: z.number().min(0),
+        value: z.number().min(0),
         promotionalPrice: z.number().optional(),
-        showOldPrice: z.boolean(),
-        startDate: z.date().optional(),
-        endDate: z.date().optional(),
+        showOriginal: z.boolean(),
+        startAt: z.date().optional(),
+        endAt: z.date().optional(),
       })
       .optional(),
   });

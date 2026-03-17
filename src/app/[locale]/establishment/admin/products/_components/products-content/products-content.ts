@@ -31,7 +31,7 @@ export const useProductsContent = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
 
   const {
     data: productsResponse,
@@ -44,7 +44,6 @@ export const useProductsContent = () => {
         page: currentPage,
         limit: itemsPerPage,
       });
-      console.log('🚀 ~ useProductsContent ~ response:', response);
       return response.data;
     },
   });
@@ -91,17 +90,17 @@ export const useProductsContent = () => {
       const promotionActive =
         data.formData.promotion?.active &&
         data.formData.promotion?.type &&
-        data.formData.promotion?.discount !== undefined;
+        data.formData.promotion?.value !== undefined;
       const promotionData = promotionActive
         ? {
             type:
-              data.formData.promotion!.type === 'percentage'
+              data.formData.promotion!.type === 'percent'
                 ? 'percent'
                 : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.discount,
-            showOriginal: data.formData.promotion!.showOldPrice,
-            startAt: data.formData.promotion!.startDate || new Date(),
-            endAt: data.formData.promotion!.endDate || new Date(),
+            value: data.formData.promotion!.value,
+            showOriginal: data.formData.promotion!.showOriginal,
+            startAt: data.formData.promotion!.startAt || new Date(),
+            endAt: data.formData.promotion!.endAt || new Date(),
             active: data.formData.promotion!.active,
           }
         : null;
@@ -141,17 +140,17 @@ export const useProductsContent = () => {
       const promotionActive =
         data.formData.promotion?.active &&
         data.formData.promotion?.type &&
-        data.formData.promotion?.discount !== undefined;
+        data.formData.promotion?.value !== undefined;
       const promotionData = promotionActive
         ? {
             type:
-              data.formData.promotion!.type === 'percentage'
+              data.formData.promotion!.type === 'percent'
                 ? 'percent'
                 : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.discount,
-            showOriginal: data.formData.promotion!.showOldPrice,
-            startAt: data.formData.promotion!.startDate || new Date(),
-            endAt: data.formData.promotion!.endDate || new Date(),
+            value: data.formData.promotion!.value,
+            showOriginal: data.formData.promotion!.showOriginal,
+            startAt: data.formData.promotion!.startAt || new Date(),
+            endAt: data.formData.promotion!.endAt || new Date(),
             active: data.formData.promotion!.active,
           }
         : null;
@@ -176,7 +175,7 @@ export const useProductsContent = () => {
       queryClient.invalidateQueries({ queryKey: ProductQueryKeys.lists() });
       toast.success(t('toasts.updateSuccess'));
       setIsDialogOpen(false);
-      setEditingProduct(null);
+      setEditingProductId(null);
     },
     onError: () => {
       toast.error(t('toasts.updateError'));
@@ -202,11 +201,11 @@ export const useProductsContent = () => {
     images: File[],
     isEdit: boolean,
   ) => {
-    if (isEdit && editingProduct) {
+    if (isEdit && editingProductId) {
       mutateUpdate({
         formData: data,
         images,
-        productId: editingProduct.id,
+        productId: editingProductId,
       });
       return;
     }
@@ -217,8 +216,8 @@ export const useProductsContent = () => {
     });
   };
 
-  const handleEdit = (product: Product) => {
-    setEditingProduct(product);
+  const handleEdit = (productId: string) => {
+    setEditingProductId(productId);
     setIsDialogOpen(true);
   };
 
@@ -246,8 +245,8 @@ export const useProductsContent = () => {
     currentPage,
     totalPages,
     isDialogOpen,
-    editingProduct,
-    setEditingProduct,
+    editingProduct: editingProductId,
+    setEditingProduct: setEditingProductId,
     isLoadingProducts,
     productsError,
     isCreating,

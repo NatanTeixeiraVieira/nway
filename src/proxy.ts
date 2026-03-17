@@ -3,11 +3,12 @@ import { NextRequest, NextResponse } from 'next/server';
 import { StepsList } from './app/[locale]/establishment/register/_constants/steps';
 import { currentStepKey } from './app/[locale]/establishment/register/_utils/get-current-step';
 import { CookiesConstants } from './constants/cookies';
+import {
+  redirectWhenAuthenticated,
+  redirectWhenNotAuthenticated,
+} from './constants/redirects';
 import { routing } from './i18n/routing';
 import { pathnameKey } from './utils/navigation';
-
-const redirectWhenNotAuthenticated = '/establishment/login';
-const redirectWhenAuthenticated = '/establishment/admin/categories';
 
 type RouteConfig = {
   path: string;

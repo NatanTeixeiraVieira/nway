@@ -92,7 +92,7 @@ export default function ProductsContent() {
       <ProductManageDialog
         isOpen={isDialogOpen}
         onOpenChange={setIsDialogOpen}
-        editingProduct={editingProduct}
+        editingProductId={editingProduct}
         categories={categories}
         onSubmit={handleSubmit}
         isLoading={isCreating || isUpdating}
@@ -178,7 +178,8 @@ export default function ProductsContent() {
                           <div>
                             <div className="font-medium">{product.name}</div>
                             <div className="text-sm text-muted-foreground">
-                              {product.description.length > 50
+                              {product.description &&
+                              product.description?.length > 50
                                 ? `${product.description.substring(0, 50)}...`
                                 : product.description}
                             </div>
@@ -254,7 +255,7 @@ export default function ProductsContent() {
                           <Button
                             size="sm"
                             variant="ghost"
-                            onClick={() => handleEdit(product)}
+                            onClick={() => handleEdit(product.id)}
                             disabled={isUpdating || isTogglingStatus}
                           >
                             <Edit className="w-4 h-4" />

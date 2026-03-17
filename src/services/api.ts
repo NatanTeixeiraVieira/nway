@@ -1,4 +1,6 @@
+import { redirectWhenNotAuthenticated } from '@/constants/redirects';
 import { AppError } from '@/errors/app-error';
+import { redirect } from 'next/navigation';
 
 let baseUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}`;
 
@@ -204,12 +206,17 @@ const handleAuthError = async (
   });
 
   if (!refreshResponse.ok) {
-    const errorData = await refreshResponse.json();
-    throw new AppError(
-      errorData.statusCode,
-      errorData.error,
-      errorData.message,
-    );
+    if (typeof window === 'undefined') {
+      redirect(redirectWhenNotAuthenticated);
+    }
+
+    window.location.href = redirectWhenNotAuthenticated;
+    // const errorData = await refreshResponse.json();
+    // throw new AppError(
+    //   errorData.statusCode,
+    //   errorData.error,
+    //   errorData.message,
+    // );
   }
 
   const mainRequestResponse = await request();
