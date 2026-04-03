@@ -97,11 +97,11 @@ export const useProductsContent = () => {
               data.formData.promotion!.type === 'percent'
                 ? 'percent'
                 : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.value,
-            showOriginal: data.formData.promotion!.showOriginal,
+            value: data.formData.promotion!.value!,
+            showOriginal: !!data.formData.promotion!.showOriginal,
             startAt: data.formData.promotion!.startAt || new Date(),
             endAt: data.formData.promotion!.endAt || new Date(),
-            active: data.formData.promotion!.active,
+            active: !!data.formData.promotion!.active,
           }
         : null;
 
@@ -147,11 +147,11 @@ export const useProductsContent = () => {
               data.formData.promotion!.type === 'percent'
                 ? 'percent'
                 : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.value,
-            showOriginal: data.formData.promotion!.showOriginal,
+            value: data.formData.promotion!.value!,
+            showOriginal: data.formData.promotion!.showOriginal!,
             startAt: data.formData.promotion!.startAt || new Date(),
             endAt: data.formData.promotion!.endAt || new Date(),
-            active: data.formData.promotion!.active,
+            active: !!data.formData.promotion!.active,
           }
         : null;
 
@@ -182,19 +182,19 @@ export const useProductsContent = () => {
     },
   });
 
-  const { mutate: mutateToggleStatus, isPending: isTogglingStatus } =
-    useMutation({
-      mutationFn: async (id: string) => {
-        return await productService.toggleStatus(id);
-      },
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: ProductQueryKeys.lists() });
-        toast.success(t('toasts.statusSuccess'));
-      },
-      onError: () => {
-        toast.error(t('toasts.statusError'));
-      },
-    });
+  // const { mutate: mutateToggleStatus, isPending: isTogglingStatus } =
+  //   useMutation({
+  //     mutationFn: async (id: string) => {
+  //       return await productService.toggleStatus(id);
+  //     },
+  //     onSuccess: () => {
+  //       queryClient.invalidateQueries({ queryKey: ProductQueryKeys.lists() });
+  //       toast.success(t('toasts.statusSuccess'));
+  //     },
+  //     onError: () => {
+  //       toast.error(t('toasts.statusError'));
+  //     },
+  //   });
 
   const handleSubmit = async (
     data: ProductFormData,
@@ -221,9 +221,9 @@ export const useProductsContent = () => {
     setIsDialogOpen(true);
   };
 
-  const toggleStatus = async (id: string) => {
-    mutateToggleStatus(id);
-  };
+  // const toggleStatus = async (id: string) => {
+  //   mutateToggleStatus(id);
+  // };
 
   const calculatePromotionalPrice = (
     price: number,
@@ -251,7 +251,7 @@ export const useProductsContent = () => {
     productsError,
     isCreating,
     isUpdating,
-    isTogglingStatus,
+    // isTogglingStatus,
 
     // Handlers
     setSearchTerm,
@@ -261,7 +261,7 @@ export const useProductsContent = () => {
     setIsDialogOpen,
     handleSubmit,
     handleEdit,
-    toggleStatus,
+    // toggleStatus,
     calculatePromotionalPrice,
 
     // Data

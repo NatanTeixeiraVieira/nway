@@ -1,16 +1,5 @@
 'use client';
 
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -32,14 +21,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useGetTranslations } from '@/i18n/get-translations';
-import {
-  Edit,
-  Image as ImageIcon,
-  Plus,
-  Power,
-  PowerOff,
-  Search,
-} from 'lucide-react';
+import { Edit, Image as ImageIcon, Plus, Search } from 'lucide-react';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import ProductManageDialog from '../products-manage-dialog';
 import { StatusFilter, useProductsContent } from './products-content';
@@ -60,7 +42,6 @@ export default function ProductsContent() {
     isLoadingProducts,
     isCreating,
     isUpdating,
-    isTogglingStatus,
     setEditingProduct,
     setSearchTerm,
     setStatusFilter,
@@ -69,7 +50,6 @@ export default function ProductsContent() {
     setIsDialogOpen,
     handleSubmit,
     handleEdit,
-    toggleStatus,
     calculatePromotionalPrice,
   } = useProductsContent();
 
@@ -256,11 +236,11 @@ export default function ProductsContent() {
                             size="sm"
                             variant="ghost"
                             onClick={() => handleEdit(product.id)}
-                            disabled={isUpdating || isTogglingStatus}
+                            disabled={isUpdating}
                           >
                             <Edit className="w-4 h-4" />
                           </Button>
-                          <AlertDialog>
+                          {/* <AlertDialog>
                             <AlertDialogTrigger asChild>
                               <Button
                                 size="sm"
@@ -297,7 +277,7 @@ export default function ProductsContent() {
                                 </AlertDialogAction>
                               </AlertDialogFooter>
                             </AlertDialogContent>
-                          </AlertDialog>
+                          </AlertDialog> */}
                         </div>
                       </TableCell>
                     </TableRow>

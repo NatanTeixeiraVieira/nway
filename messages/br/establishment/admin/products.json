@@ -35,6 +35,7 @@
       "inactive": "Inativo"
     },
     "form": {
+      "product": "Produto",
       "productName": "Nome do Produto",
       "productNamePlaceholder": "Digite o nome do produto",
       "description": "Descrição",
@@ -56,7 +57,7 @@
       "showOldPrice": "Mostrar Preço Antigo",
       "startDate": "Data de Início",
       "endDate": "Data de Término",
-      "status": "Status",
+      "status": "Ativo",
       "canBeReviewed": "Permitir avaliação"
     },
     "promotion": {

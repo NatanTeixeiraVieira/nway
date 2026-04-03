@@ -19,11 +19,11 @@ const createProductSchema = (t?: Translator) => {
       .min(1, translate('errors.selectAtLeastOneCategory')),
     promotion: z
       .object({
-        type: z.enum(['percent', 'value']),
-        active: z.boolean(),
-        value: z.number().min(0),
+        type: z.enum(['percent', 'value']).optional(),
+        active: z.boolean().optional(),
+        value: z.number().min(0).optional(),
         promotionalPrice: z.number().optional(),
-        showOriginal: z.boolean(),
+        showOriginal: z.boolean().optional(),
         startAt: z.date().optional(),
         endAt: z.date().optional(),
       })

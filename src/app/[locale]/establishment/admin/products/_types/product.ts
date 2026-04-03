@@ -85,7 +85,7 @@ export type FindProductById = {
     active: boolean;
     startAt: Date | undefined;
     endAt: Date | undefined;
-  };
+  } | null;
 
   active: boolean;
   canBeReviewed: boolean;

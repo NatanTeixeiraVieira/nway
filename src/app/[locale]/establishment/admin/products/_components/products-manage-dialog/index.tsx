@@ -174,12 +174,12 @@ export default function ProductManageDialog({
               <div className="grid grid-cols-2 gap-4 items-center">
                 <FormField
                   control={form.control}
-                  name="active"
+                  name="canBeReviewed"
                   render={({ field }) => (
-                    <FormItem className="flex h-fit flex-row items-center justify-between rounded-lg border p-4 py-3">
+                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 py-3">
                       <div className="space-y-0.5">
                         <FormLabel className="text-base">
-                          {t('form.status')}
+                          {t('form.canBeReviewed')}
                         </FormLabel>
                       </div>
                       <FormControl>
@@ -300,12 +300,12 @@ export default function ProductManageDialog({
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
-                  name="canBeReviewed"
+                  name="active"
                   render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 py-3">
+                    <FormItem className="flex h-fit flex-row items-center justify-between rounded-lg border p-4 py-3">
                       <div className="space-y-0.5">
                         <FormLabel className="text-base">
-                          {t('form.canBeReviewed')}
+                          {t('form.status')}
                         </FormLabel>
                       </div>
                       <FormControl>
@@ -669,8 +669,8 @@ export default function ProductManageDialog({
               {isLoading
                 ? t('saving')
                 : editingProductId
-                  ? `${t('update')} ${t('form.productName')}`
-                  : `${t('create')} ${t('form.productName')}`}
+                  ? `${t('update')} ${t('form.product')}`
+                  : `${t('create')} ${t('form.product')}`}
             </Button>
           </div>
         </Form>

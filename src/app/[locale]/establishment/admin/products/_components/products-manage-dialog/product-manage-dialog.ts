@@ -1,10 +1,10 @@
 'use client';
 
+import { urlToFile } from '@/utils/file';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
 import { productService } from '../../_services/product.service';
@@ -46,49 +46,47 @@ export const useProductManageDialog = ({
       price: 0,
       active: true,
       categories: [],
-      promotion: {
-        active: false,
-        type: 'percent',
-        value: 0,
-        showOriginal: true,
-      },
     },
   });
 
   useEffect(() => {
-    if (editingProduct) {
-      form.reset({
-        name: editingProduct.name,
-        active: editingProduct.active,
-        canBeReviewed: editingProduct.canBeReviewed,
-        description: editingProduct.description,
-        price: editingProduct.price,
-        promotion: editingProduct.promotion,
-        categories: editingProduct.categories.map(({ id }) => id),
-      });
-      setUploadedImages(
-        editingProduct.images.map(({ imagePath }) => imagePath),
-      );
-      setUploadedFiles([]);
-      return;
-    }
+    const loadInitialData = async () => {
+      if (editingProduct) {
+        form.reset({
+          name: editingProduct.name,
+          active: editingProduct.active,
+          canBeReviewed: editingProduct.canBeReviewed,
+          description: editingProduct.description,
+          price: editingProduct.price,
+          promotion: editingProduct.promotion ?? undefined,
+          categories: editingProduct.categories.map(({ id }) => id),
+        });
+        setUploadedImages(
+          editingProduct.images.map(({ imagePath }) => imagePath),
+        );
+        const files = await Promise.all(
+          editingProduct.images.map(async (img) => {
+            return await urlToFile(img.imagePath);
+          }),
+        );
+        setUploadedFiles(files);
+        return;
+      }
 
-    form.reset({
-      name: '',
-      description: '',
-      price: 0,
-      active: true,
-      categories: [],
-      promotion: {
-        active: false,
-        type: 'percent',
-        value: 0,
-        showOriginal: true,
-      },
-      canBeReviewed: true,
-    });
-    setUploadedImages([]);
-    setUploadedFiles([]);
+      form.reset({
+        name: '',
+        description: '',
+        price: 0,
+        active: true,
+        categories: [],
+        promotion: undefined,
+        canBeReviewed: true,
+      });
+      setUploadedImages([]);
+      setUploadedFiles([]);
+    };
+
+    loadInitialData();
   }, [editingProduct, form]);
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,7 +137,6 @@ export const useProductManageDialog = ({
 
   const resetDialog = () => {
     form.reset();
-    // Revogar todas as blob URLs antes de limpar
     uploadedImages.forEach((url) => {
       if (url?.startsWith('blob:')) {
         URL.revokeObjectURL(url);
@@ -160,23 +157,9 @@ export const useProductManageDialog = ({
       : price - discount;
   };
 
-  const handleSubmit = form.handleSubmit(async (data) => {
-    try {
-      let filesToSubmit: File[] = uploadedFiles;
-
-      if (
-        editingProductId &&
-        uploadedFiles.length === 0 &&
-        uploadedImages.length > 0
-      ) {
-        filesToSubmit = [];
-      }
-
-      onSubmit(data, filesToSubmit, !!editingProductId);
-      resetDialog();
-    } catch (error) {
-      toast.error('Erro ao salvar produto');
-    }
+  const handleSubmit = form.handleSubmit((data) => {
+    onSubmit(data, uploadedFiles, !!editingProductId);
+    resetDialog();
   });
 
   return {
