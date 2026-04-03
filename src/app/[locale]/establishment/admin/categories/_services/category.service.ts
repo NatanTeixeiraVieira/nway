@@ -2,6 +2,7 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   Category,
   CreateCategoryRequest,
+  FindAllCategoryProducts,
   FindCategoriesPaginated,
   UpdateCategoryOrderRequest,
   UpdateCategoryRequest,
@@ -20,6 +21,16 @@ export const categoryService = {
     const url = query ? `/v1/category?${query}` : '/v1/category';
 
     const response = await api.get<FindCategoriesPaginated>(url);
+
+    return response;
+  },
+
+  getCategoryProducts: async (
+    categoryId: string,
+  ): Promise<FetcherResponse<FindAllCategoryProducts>> => {
+    const response = await api.get<FindAllCategoryProducts>(
+      `/v1/category/${categoryId}/products`,
+    );
 
     return response;
   },
@@ -43,6 +54,18 @@ export const categoryService = {
   ): Promise<FetcherResponse<Category>> => {
     const response = await api.put<Category>(`/v1/category/${data.id}`, {
       name: data.name,
+    });
+
+    return response;
+  },
+
+  reorderProducts: async (
+    categoryId: string,
+    products: { id: string; position: number }[],
+  ): Promise<FetcherResponse<void>> => {
+    const response = await api.put<void>(`/v1/category/products/reorder`, {
+      products,
+      categoryId,
     });
 
     return response;

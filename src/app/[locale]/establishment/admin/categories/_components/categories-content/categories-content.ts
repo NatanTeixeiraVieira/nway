@@ -4,14 +4,17 @@ import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { productService } from '../../../products/_services/product.service';
 import { TranslationAdminCategoriesConstants } from '../../_constants/translation';
 import { categoryService } from '../../_services/category.service';
 import {
   Category,
+  CategoryProducts,
   FindCategoriesPaginated,
+  ProductItem,
   UpdateCategoryOrderRequest,
 } from '../../_types/category';
 import { CategoryFormData } from '../../_types/category-form-data';
@@ -24,12 +27,15 @@ export const useCategories = () => {
   const queryClient = useQueryClient();
   const t = useGetTranslations(TranslationAdminCategoriesConstants.path);
 
+  // ─── Category dialog state ────────────────────────────────────────────────
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(
     null,
   );
+
+  // ─── Category drag-and-drop state ─────────────────────────────────────────
   const [searchTerm, setSearchTerm] = useState('');
   const [sortConfig, setSortConfig] = useState<{
     key: keyof Category;
@@ -40,13 +46,31 @@ export const useCategories = () => {
   const [originalOrder, setOriginalOrder] = useState<Category[]>([]);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
+  // ─── Products dialog state ────────────────────────────────────────────────
+  const [isReorderProductDialogOpen, setIsReorderProductDialogOpen] =
+    useState(false);
+  const [reorderingCategory, setReorderingCategory] = useState<Category | null>(
+    null,
+  );
+  const [produtosDraggedOrder, setProdutosDraggedOrder] = useState<
+    CategoryProducts[]
+  >([]);
+  const [originalProductOrder, setOriginalProductOrder] = useState<
+    CategoryProducts[]
+  >([]);
+  const [draggedProductItem, setDraggedProductItem] = useState<string | null>(
+    null,
+  );
+  const [hasUnsavedProductChanges, setHasUnsavedProductChanges] =
+    useState(false);
+
+  // ─── Form ─────────────────────────────────────────────────────────────────
   const form = useForm<CategoryFormData>({
     resolver: zodResolver(categorySchema),
-    defaultValues: {
-      name: '',
-    },
+    defaultValues: { name: '' },
   });
 
+  // ─── Query: categories ────────────────────────────────────────────────────
   const {
     data: categoriesData,
     isLoading: isLoadingCategories,
@@ -54,7 +78,6 @@ export const useCategories = () => {
   } = useQuery({
     queryKey: ['categories', currentPage, ITEMS_PER_PAGE],
     queryFn: async () => {
-      // Backend returns a paginated response (items + meta)
       const response = await categoryService.findAllPaginated({
         page: currentPage,
         limit: ITEMS_PER_PAGE,
@@ -69,77 +92,118 @@ export const useCategories = () => {
     categoriesData;
   const categories = categoriesPaginated?.items || [];
 
-  // Mutation to create category
+  // ─── Query: all products (for "Adicionar Produtos" tab) ───────────────────
+  // productService.findAllPaginated() → FetcherResponse<FindProductsPaginated>
+  // FindProductsPaginated is Pagination<ProductItem>, so items are at .data.items
+  const {
+    data: allProductsData,
+    isLoading: isLoadingProducts,
+    error: productsError,
+  } = useQuery({
+    queryKey: ['products-all'],
+    queryFn: async () => {
+      const response = await productService.findAllPaginated();
+      return response.data.items;
+    },
+    enabled: isReorderProductDialogOpen,
+  });
+
+  useErrorHandling({ error: productsError });
+
+  const allProducts: ProductItem[] = allProductsData ?? [];
+
+  // ─── Query: products of the selected category ─────────────────────────────
+  // categoryService.getCategoryProducts returns CategoryProduct[] (ProductItem + position)
+  const {
+    data: categoryProductsData,
+    isLoading: isLoadingCategoryProducts,
+    error: categoryProductsError,
+  } = useQuery({
+    queryKey: ['category-products', reorderingCategory?.id],
+    queryFn: async () => {
+      const response = await categoryService.getCategoryProducts(
+        reorderingCategory!.id,
+      );
+      return response.data.items as CategoryProducts[];
+    },
+    enabled: !!reorderingCategory?.id && isReorderProductDialogOpen,
+  });
+
+  useErrorHandling({ error: categoryProductsError });
+
+  // Sync server data → local drag state whenever the query result changes
+  useEffect(() => {
+    if (categoryProductsData) {
+      const sorted = [...categoryProductsData].sort(
+        (a, b) => (a.position ?? 0) - (b.position ?? 0),
+      );
+      setProdutosDraggedOrder(sorted);
+      setOriginalProductOrder(sorted);
+      setHasUnsavedProductChanges(false);
+    }
+  }, [categoryProductsData, isReorderProductDialogOpen]);
+
+  // Reset product state when dialog closes
+  useEffect(() => {
+    if (!isReorderProductDialogOpen) {
+      setProdutosDraggedOrder([]);
+      setOriginalProductOrder([]);
+      setHasUnsavedProductChanges(false);
+      setDraggedProductItem(null);
+    }
+  }, [isReorderProductDialogOpen]);
+
+  // ─── Category mutations ───────────────────────────────────────────────────
   const {
     mutate: mutateCreate,
     isPending: isCreating,
     error: createError,
   } = useMutation({
-    mutationFn: async (data: CategoryFormData) => {
-      return await categoryService.create(data);
-    },
+    mutationFn: (data: CategoryFormData) => categoryService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       toast.success(t('toasts.createSuccess'));
       resetDialog();
     },
   });
-
   useErrorHandling({ error: createError });
 
-  // Mutation to update category
   const {
     mutate: mutateUpdate,
     isPending: isUpdating,
     error: updateError,
   } = useMutation({
-    mutationFn: async (data: CategoryFormData & { id: string }) => {
-      return await categoryService.update({
-        id: data.id,
-        name: data.name,
-      });
-    },
+    mutationFn: (data: CategoryFormData & { id: string }) =>
+      categoryService.update({ id: data.id, name: data.name }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       toast.success(t('toasts.updateSuccess'));
       resetDialog();
     },
   });
-
   useErrorHandling({ error: updateError });
 
-  const resetDeleteDialog = () => {
-    setCategoryToDelete(null);
-    setIsDeleteDialogOpen(false);
-  };
-
-  // Mutation to delete category
   const {
     mutate: mutateDelete,
     isPending: isDeleting,
     error: deleteError,
   } = useMutation({
-    mutationFn: async (id: string) => {
-      return await categoryService.delete(id);
-    },
+    mutationFn: (id: string) => categoryService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       toast.success(t('toasts.deleteSuccess'));
       resetDeleteDialog();
     },
   });
-
   useErrorHandling({ error: deleteError });
 
-  // Mutation to update categories order
   const {
     mutate: mutateUpdateOrder,
     isPending: isUpdatingOrder,
     error: updateOrderError,
   } = useMutation({
-    mutationFn: async (data: UpdateCategoryOrderRequest) => {
-      return await categoryService.updateOrder(data);
-    },
+    mutationFn: (data: UpdateCategoryOrderRequest) =>
+      categoryService.updateOrder(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] });
       setHasUnsavedChanges(false);
@@ -147,9 +211,55 @@ export const useCategories = () => {
       toast.success(t('toasts.orderSaveSuccess'));
     },
   });
-
   useErrorHandling({ error: updateOrderError });
 
+  // ─── Product mutations ────────────────────────────────────────────────────
+  const {
+    mutate: mutateUpdateProductOrder,
+    isPending: isUpdatingProductOrder,
+    error: updateProductOrderError,
+  } = useMutation({
+    mutationFn: (payload: {
+      categoryId: string;
+      products: { id: string; position: number }[];
+    }) => categoryService.reorderProducts(payload.categoryId, payload.products),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ['category-products', reorderingCategory?.id],
+      });
+      setHasUnsavedProductChanges(false);
+      setOriginalProductOrder([...produtosDraggedOrder]);
+      toast.success('Ordem dos produtos salva com sucesso!');
+    },
+  });
+  useErrorHandling({ error: updateProductOrderError });
+
+  // const { mutate: mutateAddProduct, error: addProductError } = useMutation({
+  //   mutationFn: (productId: string) =>
+  //     categoryService.addProduct(reorderingCategory!.id, productId),
+  //   onSuccess: () => {
+  //     queryClient.invalidateQueries({
+  //       queryKey: ['category-products', reorderingCategory?.id],
+  //     });
+  //     toast.success('Produto adicionado à categoria!');
+  //   },
+  // });
+  // useErrorHandling({ error: addProductError });
+
+  // const { mutate: mutateRemoveProduct, error: removeProductError } =
+  //   useMutation({
+  //     mutationFn: (productId: string) =>
+  //       categoryService.removeProduct(reorderingCategory!.id, productId),
+  //     onSuccess: () => {
+  //       queryClient.invalidateQueries({
+  //         queryKey: ['category-products', reorderingCategory?.id],
+  //       });
+  //       toast.success('Produto removido da categoria!');
+  //     },
+  //   });
+  // useErrorHandling({ error: removeProductError });
+
+  // ─── Filtered / sorted categories ────────────────────────────────────────
   const filteredAndSortedCategories = useMemo(() => {
     let result = [...categories];
 
@@ -161,23 +271,10 @@ export const useCategories = () => {
 
     if (sortConfig) {
       result.sort((a, b) => {
-        // if (sortConfig.key === 'createdAt') {
-        //   const aValue = new Date(a.createdAt).getTime();
-        //   const bValue = new Date(b.createdAt).getTime();
-        //   return sortConfig.direction === 'asc'
-        //     ? aValue - bValue
-        //     : bValue - aValue;
-        // }
-
         const aValue = a[sortConfig.key];
         const bValue = b[sortConfig.key];
-
-        if (aValue < bValue) {
-          return sortConfig.direction === 'asc' ? -1 : 1;
-        }
-        if (aValue > bValue) {
-          return sortConfig.direction === 'asc' ? 1 : -1;
-        }
+        if (aValue < bValue) return sortConfig.direction === 'asc' ? -1 : 1;
+        if (aValue > bValue) return sortConfig.direction === 'asc' ? 1 : -1;
         return 0;
       });
     } else {
@@ -187,12 +284,12 @@ export const useCategories = () => {
     return result;
   }, [categories, searchTerm, sortConfig]);
 
-  // Server pagination (meta) - do not paginate again on the client
   const itemsPerPage = categoriesPaginated?.meta.itemsPerPage ?? ITEMS_PER_PAGE;
   const totalPages = categoriesPaginated?.meta.totalPages ?? 1;
   const startIndex = (currentPage - 1) * itemsPerPage;
   const paginatedCategories = filteredAndSortedCategories;
 
+  // ─── Category handlers ────────────────────────────────────────────────────
   const handleSort = (key: keyof Category) => {
     let direction: 'asc' | 'desc' = 'asc';
     if (
@@ -231,11 +328,7 @@ export const useCategories = () => {
 
   const handleDragStart = (e: React.DragEvent, id: string) => {
     setDraggedItem(id);
-
-    if (!hasUnsavedChanges) {
-      setOriginalOrder([...filteredAndSortedCategories]);
-    }
-
+    if (!hasUnsavedChanges) setOriginalOrder([...filteredAndSortedCategories]);
     e.dataTransfer.effectAllowed = 'move';
   };
 
@@ -246,31 +339,28 @@ export const useCategories = () => {
 
   const handleDrop = (e: React.DragEvent, targetId: string) => {
     e.preventDefault();
-
     if (!draggedItem || draggedItem === targetId) return;
 
-    // ✅ Usar a lista na ordem visual da tabela, não o array cru
     const currentList = filteredAndSortedCategories;
-
     const draggedIndex = currentList.findIndex((cat) => cat.id === draggedItem);
     const targetIndex = currentList.findIndex((cat) => cat.id === targetId);
-
     if (draggedIndex === -1 || targetIndex === -1) return;
 
     const newCategories = [...currentList];
     const [draggedCategory] = newCategories.splice(draggedIndex, 1);
     newCategories.splice(targetIndex, 0, draggedCategory);
 
-    const updatedCategories = newCategories.map((cat, index) => ({
-      ...cat,
-      position: index + 1,
-    }));
-
     queryClient.setQueryData<FindCategoriesPaginated>(
       ['categories', currentPage, ITEMS_PER_PAGE],
       (current) => {
         if (!current) return current as never;
-        return { ...current, items: updatedCategories };
+        return {
+          ...current,
+          items: newCategories.map((cat, index) => ({
+            ...cat,
+            position: index + 1,
+          })),
+        };
       },
     );
 
@@ -287,12 +377,12 @@ export const useCategories = () => {
       ]) || categoriesPaginated;
     const currentItems = currentPaginated?.items || categories;
 
-    const categoriesToUpdate = currentItems.map((cat, index) => ({
-      id: cat.id,
-      position: index + 1,
-    }));
-
-    mutateUpdateOrder({ categories: categoriesToUpdate });
+    mutateUpdateOrder({
+      categories: currentItems.map((cat, index) => ({
+        id: cat.id,
+        position: index + 1,
+      })),
+    });
   };
 
   const handleCancelOrder = () => {
@@ -316,13 +406,91 @@ export const useCategories = () => {
     setIsDialogOpen(false);
   };
 
+  const resetDeleteDialog = () => {
+    setCategoryToDelete(null);
+    setIsDeleteDialogOpen(false);
+  };
+
+  const handleOpenProductsDialog = (category: Category) => {
+    setReorderingCategory(category);
+    setIsReorderProductDialogOpen(true);
+  };
+
+  // ─── Product drag-and-drop handlers ──────────────────────────────────────
+  const handleProductDragStart = (e: React.DragEvent, productId: string) => {
+    setDraggedProductItem(productId);
+    e.dataTransfer.effectAllowed = 'move';
+  };
+
+  const handleProductDragOver = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  };
+
+  const handleProductDrop = (e: React.DragEvent, targetId: string) => {
+    e.preventDefault();
+    if (!draggedProductItem || draggedProductItem === targetId) return;
+
+    const draggedIndex = produtosDraggedOrder.findIndex(
+      (p) => p.id === draggedProductItem,
+    );
+    const targetIndex = produtosDraggedOrder.findIndex(
+      (p) => p.id === targetId,
+    );
+    if (draggedIndex === -1 || targetIndex === -1) return;
+
+    const newOrder = [...produtosDraggedOrder];
+    const [dragged] = newOrder.splice(draggedIndex, 1);
+    newOrder.splice(targetIndex, 0, dragged);
+
+    setProdutosDraggedOrder(
+      newOrder.map((p, i) => ({ ...p, position: i + 1 })),
+    );
+    setHasUnsavedProductChanges(true);
+    setDraggedProductItem(null);
+  };
+
+  const salvarOrdemProdutos = () => {
+    if (!reorderingCategory) return;
+    mutateUpdateProductOrder({
+      categoryId: reorderingCategory.id,
+      products: produtosDraggedOrder.map((p, index) => ({
+        id: p.id,
+        position: index + 1,
+      })),
+    });
+  };
+
+  const cancelarOrdemProdutos = () => {
+    setProdutosDraggedOrder([...originalProductOrder]);
+    setHasUnsavedProductChanges(false);
+    toast.info('Alterações na ordem dos produtos canceladas.');
+  };
+
+  // const removerProdutoDaCategoria = (productId: string) => {
+  //   // Optimistic: remove from local list immediately
+  //   setProdutosDraggedOrder((prev) => prev.filter((p) => p.id !== productId));
+  //   mutateRemoveProduct(productId);
+  // };
+
+  // const adicionarProdutoNaCategoria = (productId: string) => {
+  //   mutateAddProduct(productId);
+  // };
+
+  /** Products from the global list that are NOT yet in this category */
+  const getProdutosDisponiveis = (): ProductItem[] => {
+    const linkedIds = new Set(produtosDraggedOrder.map((p) => p.id));
+    return allProducts.filter((p) => !linkedIds.has(p.id));
+  };
+
+  // ─── Return ───────────────────────────────────────────────────────────────
   return {
     // Form
     form,
     handleSubmit,
     isSubmitting: isCreating || isUpdating,
 
-    // Dialog
+    // Category dialog
     isDialogOpen,
     setIsDialogOpen,
     editingCategory,
@@ -333,6 +501,28 @@ export const useCategories = () => {
     setIsDeleteDialogOpen,
     categoryToDelete,
     resetDeleteDialog,
+
+    // Products dialog
+    isReorderProductDialogOpen,
+    setIsReorderProductDialogOpen,
+    reorderingCategory,
+    handleOpenProductsDialog,
+
+    // Product ordering
+    produtosDraggedOrder,
+    draggedProductItem,
+    hasUnsavedProductChanges,
+    handleProductDragStart,
+    handleProductDragOver,
+    handleProductDrop,
+    salvarOrdemProdutos,
+    cancelarOrdemProdutos,
+    // removerProdutoDaCategoria,
+    // adicionarProdutoNaCategoria,
+    getProdutosDisponiveis,
+    isUpdatingProductOrder,
+    isLoadingCategoryProducts,
+    isLoadingProducts,
 
     // Categories data
     categories,
@@ -353,7 +543,7 @@ export const useCategories = () => {
     startIndex,
     itemsPerPage: ITEMS_PER_PAGE,
 
-    // Drag and drop
+    // Category drag-and-drop
     draggedItem,
     hasUnsavedChanges,
     handleDragStart,

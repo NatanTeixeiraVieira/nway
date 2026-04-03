@@ -1,4 +1,5 @@
-import { Pagination } from '@/types/pagination';
+import { FindAll, Pagination } from '@/types/pagination';
+import { FindProductsPaginated } from '../../products/_types/product';
 
 export type Category = {
   id: string;
@@ -23,3 +24,9 @@ export type UpdateCategoryOrderRequest = {
     position: number;
   }>;
 };
+
+export type ProductItem = FindProductsPaginated['items'][number];
+
+export type FindAllCategoryProducts = FindAll<CategoryProducts>;
+
+export type CategoryProducts = ProductItem & { position: number };

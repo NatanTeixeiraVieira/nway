@@ -1,9 +1,9 @@
-import Produtos from './_components/products-content';
+import ProductsContent from './_components/products-content';
 
 export default function ProductsPage() {
   return (
     <>
-      <Produtos />
+      <ProductsContent />
     </>
   );
 }

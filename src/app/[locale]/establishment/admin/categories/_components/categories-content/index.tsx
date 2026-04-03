@@ -2,7 +2,7 @@
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
@@ -37,15 +37,19 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import {
   ArrowUpDown,
   Edit,
   GripVertical,
+  Loader2,
+  Package,
   Plus,
   Save,
   Search,
   Trash2,
 } from 'lucide-react';
+import Image from 'next/image';
 import { useCategories } from './categories-content';
 
 export default function CategoriesContent() {
@@ -56,6 +60,7 @@ export default function CategoriesContent() {
     isDialogOpen,
     setIsDialogOpen,
     editingCategory,
+    reorderingCategory,
     resetDialog,
     isLoadingCategories,
     paginatedCategories,
@@ -71,6 +76,7 @@ export default function CategoriesContent() {
     filteredAndSortedCategories,
     draggedItem,
     hasUnsavedChanges,
+    hasUnsavedProductChanges,
     handleDragStart,
     handleDragOver,
     handleDrop,
@@ -85,6 +91,22 @@ export default function CategoriesContent() {
     setIsDeleteDialogOpen,
     categoryToDelete,
     resetDeleteDialog,
+    handleOpenProductsDialog,
+    isReorderProductDialogOpen,
+    setIsReorderProductDialogOpen,
+    produtosDraggedOrder,
+    draggedProductItem,
+    handleProductDragStart,
+    handleProductDragOver,
+    handleProductDrop,
+    salvarOrdemProdutos,
+    cancelarOrdemProdutos,
+    // removerProdutoDaCategoria,
+    // adicionarProdutoNaCategoria,
+    getProdutosDisponiveis,
+    isUpdatingProductOrder,
+    isLoadingCategoryProducts,
+    isLoadingProducts,
     t,
   } = useCategories();
 
@@ -98,6 +120,7 @@ export default function CategoriesContent() {
 
   return (
     <div className="space-y-6">
+      {/* ── Header + Create dialog ────────────────────────────────────────── */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">{t('title')}</h1>
@@ -156,6 +179,7 @@ export default function CategoriesContent() {
         </Dialog>
       </div>
 
+      {/* ── Delete confirmation dialog ────────────────────────────────────── */}
       <Dialog
         open={isDeleteDialogOpen}
         onOpenChange={(open) => {
@@ -201,6 +225,7 @@ export default function CategoriesContent() {
         </DialogContent>
       </Dialog>
 
+      {/* ── Unsaved category-order banner ─────────────────────────────────── */}
       {hasUnsavedChanges && (
         <Card className="border-warning">
           <CardContent className="pt-6">
@@ -236,6 +261,7 @@ export default function CategoriesContent() {
         </Card>
       )}
 
+      {/* ── Categories table ──────────────────────────────────────────────── */}
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row gap-4">
@@ -269,16 +295,6 @@ export default function CategoriesContent() {
                       <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                   </TableHead>
-                  {/* <TableHead>
-                    <Button
-                      variant="ghost"
-                      onClick={() => handleSort('createdAt')}
-                      className="h-auto p-0 font-medium"
-                    >
-                      {t('creationDate')}
-                      <ArrowUpDown className="ml-2 h-4 w-4" />
-                    </Button>
-                  </TableHead> */}
                   <TableHead className="text-right">{t('actions')}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -306,22 +322,23 @@ export default function CategoriesContent() {
                       } ${!searchTerm && !sortConfig ? 'cursor-move' : ''}`}
                     >
                       <TableCell>
-                        <div className="flex items-center space-x-2">
-                          {!searchTerm && !sortConfig && (
-                            <GripVertical className="h-4 w-4 text-muted-foreground" />
-                          )}
-                        </div>
+                        {!searchTerm && !sortConfig && (
+                          <GripVertical className="h-4 w-4 text-muted-foreground" />
+                        )}
                       </TableCell>
                       <TableCell className="font-medium">
                         {category.name}
                       </TableCell>
-                      {/* <TableCell>
-                        {new Date(category.createdAt).toLocaleDateString(
-                          'pt-BR',
-                        )}
-                      </TableCell> */}
                       <TableCell className="text-right">
                         <div className="flex items-center justify-end space-x-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleOpenProductsDialog(category)}
+                            title="Gerenciar produtos da categoria"
+                          >
+                            <Package className="h-4 w-4" />
+                          </Button>
                           <Button
                             variant="ghost"
                             size="sm"
@@ -394,6 +411,129 @@ export default function CategoriesContent() {
           )}
         </CardContent>
       </Card>
+
+      {/* ── Products reorder dialog ───────────────────────────────────────── */}
+      <Dialog
+        open={!!isReorderProductDialogOpen}
+        onOpenChange={setIsReorderProductDialogOpen}
+      >
+        <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Package className="h-5 w-5" />
+              {reorderingCategory?.name}
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-6">
+            {/* Unsaved product-order banner */}
+            {hasUnsavedProductChanges && (
+              <Card className="border-warning">
+                <CardContent className="pt-4">
+                  <div className="flex items-center justify-between">
+                    <Badge variant="outline" className="bg-warning/10">
+                      Alterações não salvas
+                    </Badge>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={cancelarOrdemProdutos}
+                        disabled={isUpdatingProductOrder}
+                      >
+                        Cancelar
+                      </Button>
+                      <Button
+                        size="sm"
+                        onClick={salvarOrdemProdutos}
+                        disabled={isUpdatingProductOrder}
+                      >
+                        {isUpdatingProductOrder ? (
+                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        ) : (
+                          <Save className="h-4 w-4 mr-2" />
+                        )}
+                        Salvar Ordem
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            <Tabs defaultValue="produtos-categoria" className="w-full">
+              <TabsContent value="produtos-categoria" className="space-y-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-lg">
+                      Produtos da Categoria
+                    </CardTitle>
+                    <p className="text-sm text-muted-foreground">
+                      Arraste para reordenar os produtos
+                    </p>
+                  </CardHeader>
+                  <CardContent>
+                    {isLoadingCategoryProducts ? (
+                      <div className="flex items-center justify-center py-8">
+                        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                      </div>
+                    ) : produtosDraggedOrder.length === 0 ? (
+                      <div className="text-center py-8 text-muted-foreground">
+                        <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <p>Nenhum produto nesta categoria</p>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
+                        {produtosDraggedOrder.map((produto) => (
+                          <div
+                            key={produto.id}
+                            draggable
+                            onDragStart={(e) =>
+                              handleProductDragStart(e, produto.id)
+                            }
+                            onDragOver={handleProductDragOver}
+                            onDrop={(e) => handleProductDrop(e, produto.id)}
+                            className={`flex items-center gap-4 p-4 border rounded-lg cursor-move hover:bg-muted/50 transition-opacity ${
+                              draggedProductItem === produto.id
+                                ? 'opacity-50'
+                                : ''
+                            }`}
+                          >
+                            <GripVertical className="h-4 w-4 text-muted-foreground shrink-0" />
+                            <div className="h-12 w-12 rounded border overflow-hidden shrink-0">
+                              <Image
+                                width={48}
+                                height={48}
+                                src={produto.mainImageUrl}
+                                alt={produto.name}
+                                className="h-full w-full object-cover"
+                              />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <h4 className="font-medium truncate">
+                                {produto.name}
+                              </h4>
+                              <p className="text-sm text-muted-foreground">
+                                R$ {produto.price.toFixed(2)}
+                              </p>
+                            </div>
+                            <Badge
+                              variant={produto.active ? 'default' : 'secondary'}
+                              className="shrink-0"
+                            >
+                              {produto.active ? 'Ativo' : 'Inativo'}
+                            </Badge>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
