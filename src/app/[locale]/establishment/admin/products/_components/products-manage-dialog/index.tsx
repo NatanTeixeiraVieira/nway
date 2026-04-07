@@ -81,7 +81,14 @@ export default function ProductManageDialog({
     form,
     uploadedImages,
     openCategories,
+    isPromotionActive,
+    price,
+    promotionShowOriginal,
+    promotionStartAt,
+    promotionType,
+    promotionValue,
     setOpenCategories,
+    handlePromotionToggle,
     handleImageUpload,
     removeImage,
     moveImage,
@@ -297,6 +304,7 @@ export default function ProductManageDialog({
                   )}
                 />
               </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <FormField
                   control={form.control}
@@ -415,30 +423,22 @@ export default function ProductManageDialog({
             </TabsContent>
 
             <TabsContent value="promocao" className="space-y-4">
-              <FormField
-                control={form.control}
-                name="promotion.active"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                    <div className="space-y-0.5">
-                      <FormLabel className="text-base">
-                        {t('form.enablePromotion')}
-                      </FormLabel>
-                      <div className="text-sm text-muted-foreground">
-                        {t('form.promotion')}
-                      </div>
-                    </div>
-                    <FormControl>
-                      <Switch
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                  </FormItem>
-                )}
-              />
+              <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
+                <div className="space-y-0.5">
+                  <FormLabel className="text-base">
+                    {t('form.enablePromotion')}
+                  </FormLabel>
+                  <div className="text-sm text-muted-foreground">
+                    {t('form.promotion')}
+                  </div>
+                </div>
+                <Switch
+                  checked={isPromotionActive}
+                  onCheckedChange={handlePromotionToggle}
+                />
+              </FormItem>
 
-              {form.watch('promotion.active') && (
+              {isPromotionActive && (
                 <>
                   <div className="grid grid-cols-2 gap-4">
                     <FormField
@@ -452,15 +452,15 @@ export default function ProductManageDialog({
                             defaultValue={field.value}
                           >
                             <FormControl>
-                              <SelectTrigger>
+                              <SelectTrigger className="w-full">
                                 <SelectValue />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="percentage">
+                              <SelectItem value="percent">
                                 <div className="flex items-center gap-2">
                                   <Percent className="w-4 h-4" />
-                                  {t('form.percentage')}
+                                  {t('form.percent')}
                                 </div>
                               </SelectItem>
                               <SelectItem value="value">
@@ -482,18 +482,15 @@ export default function ProductManageDialog({
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>
-                            {form.watch('promotion.type') === 'percent'
+                            {promotionType === 'percent'
                               ? `${t('form.discount')} (%)`
                               : `${t('form.discount')} (R$)`}
                           </FormLabel>
                           <FormControl>
                             <Input
                               type="number"
-                              step={
-                                form.watch('promotion.type') === 'percent'
-                                  ? '1'
-                                  : '0.01'
-                              }
+                              min={0}
+                              step={promotionType === 'percent' ? '1' : '0.01'}
                               {...field}
                               onChange={(e) =>
                                 field.onChange(parseFloat(e.target.value))
@@ -540,7 +537,8 @@ export default function ProductManageDialog({
                                 mode="single"
                                 selected={field.value}
                                 onSelect={field.onChange}
-                                initialFocus
+                                autoFocus
+                                disabled={{ before: new Date() }}
                                 className="pointer-events-auto"
                               />
                             </PopoverContent>
@@ -583,7 +581,10 @@ export default function ProductManageDialog({
                                 mode="single"
                                 selected={field.value}
                                 onSelect={field.onChange}
-                                initialFocus
+                                autoFocus
+                                disabled={{
+                                  before: promotionStartAt ?? new Date(),
+                                }}
                                 className="pointer-events-auto"
                               />
                             </PopoverContent>
@@ -617,40 +618,39 @@ export default function ProductManageDialog({
                     )}
                   />
 
-                  {(form.watch('promotion.value') ?? 0) > 0 &&
-                    form.watch('price') > 0 && (
-                      <Card>
-                        <CardHeader>
-                          <CardTitle className="text-sm">
-                            {t('form.promotion')} Preview
-                          </CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                          <div className="space-y-2">
-                            <div className="flex items-center gap-2">
-                              {form.watch('promotion.showOriginal') && (
-                                <span className="text-sm text-muted-foreground line-through">
-                                  R$ {form.watch('price').toFixed(2)}
-                                </span>
-                              )}
-                              <span className="text-lg font-bold text-primary">
-                                R${' '}
-                                {calculatePromotionalPrice(
-                                  form.watch('price'),
-                                  form.watch('promotion.type')!,
-                                  form.watch('promotion.value')!,
-                                ).toFixed(2)}
+                  {(promotionValue ?? 0) > 0 && price > 0 && (
+                    <Card>
+                      <CardHeader>
+                        <CardTitle className="text-sm">
+                          {t('form.promotion')} Preview
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2">
+                            {promotionShowOriginal && (
+                              <span className="text-sm text-muted-foreground line-through">
+                                R$ {price.toFixed(2)}
                               </span>
-                            </div>
-                            <Badge variant="destructive">
-                              {form.watch('promotion.type') === 'percent'
-                                ? `${form.watch('promotion.value')}% OFF`
-                                : `R$ ${form.watch('promotion.value')} OFF`}
-                            </Badge>
+                            )}
+                            <span className="text-lg font-bold text-primary">
+                              R${' '}
+                              {calculatePromotionalPrice(
+                                price,
+                                promotionType!,
+                                promotionValue!,
+                              ).toFixed(2)}
+                            </span>
                           </div>
-                        </CardContent>
-                      </Card>
-                    )}
+                          <Badge variant="destructive">
+                            {promotionType === 'percent'
+                              ? `${promotionValue}% OFF`
+                              : `R$ ${promotionValue} OFF`}
+                          </Badge>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
                 </>
               )}
             </TabsContent>

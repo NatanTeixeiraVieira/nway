@@ -1,10 +1,8 @@
-'use client';
-
 import { urlToFile } from '@/utils/file';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
 import { productService } from '../../_services/product.service';
@@ -24,19 +22,18 @@ export const useProductManageDialog = ({
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [openCategories, setOpenCategories] = useState(false);
+  const [isPromotionActive, setIsPromotionActive] = useState(false);
   const { productSchema } = useProductSchema();
 
-  const { data: editingProduct, isLoading: isLoadingEditingProduct } = useQuery(
-    {
-      queryKey: ProductQueryKeys.findById(editingProductId),
-      queryFn: async () => {
-        if (!editingProductId) return;
-        const response = await productService.findById(editingProductId);
-        return response.data;
-      },
-      enabled: !!editingProductId,
+  const { data: editingProduct } = useQuery({
+    queryKey: ProductQueryKeys.findById(editingProductId),
+    queryFn: async () => {
+      if (!editingProductId) return;
+      const response = await productService.findById(editingProductId);
+      return response.data;
     },
-  );
+    enabled: !!editingProductId,
+  });
 
   const form = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
@@ -46,12 +43,37 @@ export const useProductManageDialog = ({
       price: 0,
       active: true,
       categories: [],
+      promotion: undefined,
     },
+  });
+
+  const promotionType = useWatch({
+    control: form.control,
+    name: 'promotion.type',
+  });
+  const promotionValue = useWatch({
+    control: form.control,
+    name: 'promotion.value',
+  });
+  const promotionStartAt = useWatch({
+    control: form.control,
+    name: 'promotion.startAt',
+  });
+  const promotionShowOriginal = useWatch({
+    control: form.control,
+    name: 'promotion.showOriginal',
+  });
+  const price = useWatch({
+    control: form.control,
+    name: 'price',
   });
 
   useEffect(() => {
     const loadInitialData = async () => {
       if (editingProduct) {
+        const hasPromotion = !!editingProduct.promotion;
+        setIsPromotionActive(hasPromotion);
+
         form.reset({
           name: editingProduct.name,
           active: editingProduct.active,
@@ -61,9 +83,11 @@ export const useProductManageDialog = ({
           promotion: editingProduct.promotion ?? undefined,
           categories: editingProduct.categories.map(({ id }) => id),
         });
+
         setUploadedImages(
           editingProduct.images.map(({ imagePath }) => imagePath),
         );
+
         const files = await Promise.all(
           editingProduct.images.map(async (img) => {
             return await urlToFile(img.imagePath);
@@ -73,6 +97,7 @@ export const useProductManageDialog = ({
         return;
       }
 
+      setIsPromotionActive(false);
       form.reset({
         name: '',
         description: '',
@@ -89,6 +114,15 @@ export const useProductManageDialog = ({
     loadInitialData();
   }, [editingProduct, form]);
 
+  const handlePromotionToggle = (active: boolean) => {
+    setIsPromotionActive(active);
+    if (!active) {
+      form.setValue('promotion', undefined);
+    } else {
+      form.setValue('promotion.type', 'percent');
+    }
+  };
+
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     const newImages = files.map((file) => URL.createObjectURL(file));
@@ -100,15 +134,12 @@ export const useProductManageDialog = ({
     setUploadedImages((prev) => {
       const newImages = [...prev];
       const imageToRemove = newImages[index];
-      // Revogar URL do objeto removido se for blob URL
       if (imageToRemove?.startsWith('blob:')) {
         URL.revokeObjectURL(imageToRemove);
       }
       return newImages.filter((_, i) => i !== index);
     });
-    // Remover arquivo correspondente apenas se existir
     setUploadedFiles((prev) => {
-      // Se o índice está dentro do range de arquivos, remover
       if (index < prev.length) {
         return prev.filter((_, i) => i !== index);
       }
@@ -124,7 +155,6 @@ export const useProductManageDialog = ({
       return newArr;
     });
     setUploadedFiles((prev) => {
-      // Só mover arquivo se existir no índice especificado
       if (from < prev.length && to <= prev.length) {
         const newArr = [...prev];
         const [moved] = newArr.splice(from, 1);
@@ -136,7 +166,16 @@ export const useProductManageDialog = ({
   };
 
   const resetDialog = () => {
-    form.reset();
+    setIsPromotionActive(false);
+    form.reset({
+      name: '',
+      description: '',
+      price: 0,
+      active: true,
+      categories: [],
+      promotion: undefined,
+      canBeReviewed: true,
+    });
     uploadedImages.forEach((url) => {
       if (url?.startsWith('blob:')) {
         URL.revokeObjectURL(url);
@@ -166,7 +205,14 @@ export const useProductManageDialog = ({
     form,
     uploadedImages,
     openCategories,
+    isPromotionActive,
+    promotionType,
+    promotionValue,
+    promotionStartAt,
+    promotionShowOriginal,
+    price,
     setOpenCategories,
+    handlePromotionToggle,
     handleImageUpload,
     removeImage,
     moveImage,
