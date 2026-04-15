@@ -15,3 +15,10 @@ export type Pagination<T> = {
     currentPage: number;
   };
 };
+
+export type PaginationParams = {
+  page: number;
+  limit: number;
+  orderBy?: string;
+  orderDirection?: 'ASC ' | 'DESC';
+};

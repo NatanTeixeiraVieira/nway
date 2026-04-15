@@ -18,6 +18,4 @@ export const useErrorHandling = ({ error, onError }: Props) => {
       description: t(`${error.message}.description`),
     });
   }, [error]);
-
-  return {};
 };

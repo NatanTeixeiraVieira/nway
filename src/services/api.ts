@@ -65,7 +65,12 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () => fetch(`${baseUrl}${url}`, init));
+      res = await handleAuthError(res, () =>
+        fetch(`${baseUrl}${url}`, {
+          ...init,
+          method: 'POST',
+        }),
+      );
     }
 
     return await responseHandling(res);
@@ -85,7 +90,12 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () => fetch(`${baseUrl}${url}`, init));
+      res = await handleAuthError(res, () =>
+        fetch(`${baseUrl}${url}`, {
+          ...init,
+          method: 'PUT',
+        }),
+      );
     }
 
     return await responseHandling(res);
@@ -120,7 +130,12 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () => fetch(`${baseUrl}${url}`, init));
+      res = await handleAuthError(res, () =>
+        fetch(`${baseUrl}${url}`, {
+          ...init,
+          method: 'DELETE',
+        }),
+      );
     }
 
     return await responseHandling(res);

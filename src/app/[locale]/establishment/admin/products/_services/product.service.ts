@@ -40,17 +40,12 @@ export const productService = {
     return await api.post<CreateProductResponse>('/v1/product', formData);
   },
 
-  async update(
-    data: UpdateProductRequest,
-  ): Promise<FetcherResponse<CreateProductResponse>> {
+  async update(data: UpdateProductRequest): Promise<FetcherResponse<void>> {
     const formData = new FormData();
     formData.append('dto', JSON.stringify(data.dto));
     data.images.forEach((file) => formData.append('images', file));
 
-    return await api.put<CreateProductResponse>(
-      `/v1/product/${data.id}`,
-      formData,
-    );
+    return await api.put<void>(`/v1/product/${data.id}`, formData);
   },
 
   async toggleStatus(id: string): Promise<any> {

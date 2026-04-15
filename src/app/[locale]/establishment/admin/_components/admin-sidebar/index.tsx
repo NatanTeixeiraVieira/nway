@@ -65,7 +65,7 @@ const configItems = [
   //   url: '/establishment/admin/relatorios',
   //   icon: BarChart3,
   // },
-  { title: 'Usuários', url: '/establishment/admin/usuarios', icon: Users },
+  { title: 'Usuários', url: '/establishment/admin/users', icon: Users },
 ];
 
 export function DashboardSidebar() {

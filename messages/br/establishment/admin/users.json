@@ -1,0 +1,10 @@
+{
+  "users": {
+    "cancel": "Cancelar",
+    "deleteDialog": {
+      "confirm": "Remover",
+      "title": "Remover role",
+      "description": "Tem certeza que deseja remover esta role? Essa ação não pode ser desfeita."
+    }
+  }
+}

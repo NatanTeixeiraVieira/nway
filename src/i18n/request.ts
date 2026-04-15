@@ -17,6 +17,7 @@ export default getRequestConfig(async () => {
       admin: {
         ...(await getFile('establishment/admin/categories')),
         ...(await getFile('establishment/admin/products')),
+        ...(await getFile('establishment/admin/users')),
       },
     },
   };

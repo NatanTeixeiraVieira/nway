@@ -352,7 +352,6 @@ export default function CategoriesContent() {
                             size="sm"
                             onClick={() => handleRequestDelete(category)}
                             disabled={isDeleting}
-                            className="text-destructive hover:text-destructive"
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
