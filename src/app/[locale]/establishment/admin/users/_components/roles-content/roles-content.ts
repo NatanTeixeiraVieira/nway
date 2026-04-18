@@ -24,7 +24,7 @@ export const useRolesContent = () => {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const { rolesSchema } = useRolesSchema();
   const queryClient = useQueryClient();
-  const t = useGetTranslations(TranslationAdminUsersConstants.path);
+  const t = useGetTranslations(TranslationAdminUsersConstants.pathRoles);
 
   const {
     data: roles,

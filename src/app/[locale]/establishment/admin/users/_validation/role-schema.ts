@@ -20,7 +20,7 @@ export const roleSchemaInfer = createRoleSchema();
 export const getRoleSchema = createRoleSchema;
 
 export const useRolesSchema = () => {
-  const t = useGetTranslations(TranslationAdminUsersConstants.path);
+  const t = useGetTranslations(TranslationAdminUsersConstants.pathRoles);
   return {
     rolesSchema: createRoleSchema(t),
   };

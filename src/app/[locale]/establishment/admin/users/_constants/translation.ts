@@ -1,3 +1,4 @@
 export const TranslationAdminUsersConstants = {
-  path: 'establishment.admin.users',
+  pathRoles: 'establishment.admin.roles',
+  pathUsers: 'establishment.admin.users',
 } as const;
