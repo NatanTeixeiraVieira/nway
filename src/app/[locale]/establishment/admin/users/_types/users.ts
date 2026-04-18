@@ -25,9 +25,11 @@ export type CreateUsersResponse = {
   id: string;
 };
 
-// export type UpdateUserRequest = {
-//   id: string;
-//   name: string;
-//   description?: string;
-//   functionalities: string[];
-// };
+export type UpdateUserRequest = {
+  id: string;
+  name: string;
+  email: string;
+  password?: string;
+  active: boolean;
+  roleId: string;
+};

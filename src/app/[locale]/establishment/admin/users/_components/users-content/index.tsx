@@ -48,6 +48,8 @@ export default function UsersContent() {
     users,
     isDeleteDialogOpen,
     userToDelete,
+    isCreating,
+    isUpdating,
     isDeleting,
     handleRequestDelete,
     handleConfirmDelete,
@@ -228,11 +230,12 @@ export default function UsersContent() {
               <Button
                 type="button"
                 variant="outline"
+                disabled={isUpdating || isCreating}
                 onClick={() => setIsUserDialogOpen(false)}
               >
                 Cancelar
               </Button>
-              <Button type="submit">
+              <Button type="submit" disabled={isUpdating || isCreating}>
                 {selectedUser ? 'Atualizar' : 'Criar'} Usuário
               </Button>
             </DialogFooter>

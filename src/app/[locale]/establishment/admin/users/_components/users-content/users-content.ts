@@ -10,17 +10,20 @@ import { usersQueryKeys } from '../../_constants/query-keys';
 import { TranslationAdminUsersConstants } from '../../_constants/translation';
 import { rolesService } from '../../_services/roles.service';
 import { usersService } from '../../_services/users.service';
-import { CreateUserRequest, FindUser } from '../../_types/users';
+import {
+  CreateUserRequest,
+  FindUser,
+  UpdateUserRequest,
+} from '../../_types/users';
 import { UsersFormData } from '../../_types/users-form-data';
 import { useUsersSchema } from '../../_validation/users-schema';
 
 export const useUsersContent = () => {
-  const { usersSchema } = useUsersSchema();
-
   const [isUserDialogOpen, setIsUserDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState<FindUser | null>(null);
   const [userToDelete, setUserToDelete] = useState<FindUser | null>(null);
+  const { usersSchema } = useUsersSchema(!!selectedUser);
 
   const t = useGetTranslations(TranslationAdminUsersConstants.pathUsers);
 
@@ -62,6 +65,25 @@ export const useUsersContent = () => {
   useErrorHandling({ error: createError });
 
   const {
+    mutate: mutateUpdate,
+    isPending: isUpdating,
+    error: updateError,
+  } = useMutation({
+    mutationFn: (data: UpdateUserRequest) => usersService.update(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: usersQueryKeys.findAllUsersPaginated({
+          page: 1,
+          limit: 10,
+        }),
+      });
+      toast.success(t('toasts.updateSuccess'));
+      handleResetDialog();
+    },
+  });
+  useErrorHandling({ error: updateError });
+
+  const {
     mutate: mutateDelete,
     isPending: isDeleting,
     error: deleteError,
@@ -85,7 +107,7 @@ export const useUsersContent = () => {
     defaultValues: {
       name: '',
       email: '',
-      password: '',
+      password: undefined,
       roleId: '',
       active: false,
     },
@@ -147,12 +169,12 @@ export const useUsersContent = () => {
   };
 
   const handleSubmit = form.handleSubmit((data) => {
-    //    if (selectedUser) {
-    //   mutateUpdate({ id: selectedUser.id, ...data });
-    //   return;
-    // }
+    if (selectedUser) {
+      mutateUpdate({ id: selectedUser.id, ...data });
+      return;
+    }
 
-    mutateCreate(data);
+    mutateCreate(data as CreateUserRequest);
   });
 
   return {
@@ -164,6 +186,8 @@ export const useUsersContent = () => {
     isDeleteDialogOpen,
     userToDelete,
     isDeleting,
+    isUpdating,
+    isCreating,
     handleRequestDelete,
     handleConfirmDelete,
     setIsDeleteDialogOpen,

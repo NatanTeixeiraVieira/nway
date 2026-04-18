@@ -4,6 +4,7 @@ import {
   CreateUserRequest,
   CreateUsersResponse,
   FindUsersPaginated,
+  UpdateUserRequest,
 } from '../_types/users';
 
 export const usersService = {
@@ -28,12 +29,12 @@ export const usersService = {
     return await api.post<CreateUsersResponse>('/v1/collaborator', data);
   },
 
-  // async update({
-  //   id,
-  //   ...body
-  // }: UpdateRoleRequest): Promise<FetcherResponse<void>> {
-  //   return await api.put<void>(`/v1/collaborator/${id}`, body);
-  // },
+  async update({
+    id,
+    ...body
+  }: UpdateUserRequest): Promise<FetcherResponse<void>> {
+    return await api.put<void>(`/v1/collaborator/${id}`, body);
+  },
 
   async delete(id: string): Promise<FetcherResponse<void>> {
     return await api.delete<void>(`/v1/collaborator/${id}`);
