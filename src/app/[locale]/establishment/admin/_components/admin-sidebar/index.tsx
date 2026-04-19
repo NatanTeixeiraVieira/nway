@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
 import {
   Clock,
@@ -28,50 +29,78 @@ import {
   Truck,
   Users,
 } from 'lucide-react';
-
-const mainItems = [
-  { title: 'Produtos', url: '/establishment/admin/products', icon: Package },
-  {
-    title: 'Categorias',
-    url: '/establishment/admin/categories',
-    icon: FolderOpen,
-  },
-  { title: 'Pedidos', url: '/establishment/admin/pedidos', icon: ShoppingCart },
-  { title: 'Avaliações', url: '/establishment/admin/avaliacoes', icon: Star },
-  // { title: 'Estoque', url: '/establishment/admin/estoque', icon: Archive },
-];
-
-const marketingItems = [
-  { title: 'Banners', url: '/establishment/admin/banners', icon: Image },
-  { title: 'Promoções', url: '/establishment/admin/promocoes', icon: Percent },
-  { title: 'Páginas', url: '/establishment/admin/paginas', icon: FileText },
-];
-
-const configItems = [
-  {
-    title: 'Personalização',
-    url: '/establishment/admin/personalizacao',
-    icon: Palette,
-  },
-  { title: 'Horários', url: '/establishment/admin/horarios', icon: Clock },
-  { title: 'Frete', url: '/establishment/admin/frete', icon: Truck },
-  {
-    title: 'Configurações',
-    url: '/establishment/admin/configuracoes',
-    icon: Settings,
-  },
-  // {
-  //   title: 'Relatórios',
-  //   url: '/establishment/admin/relatorios',
-  //   icon: BarChart3,
-  // },
-  { title: 'Usuários', url: '/establishment/admin/users', icon: Users },
-];
+import { TranslationAdminSidebarConstants } from './_constants/translation';
 
 export function DashboardSidebar() {
+  const t = useGetTranslations(TranslationAdminSidebarConstants.path);
   const { open } = useSidebar();
   const pathname = usePathname();
   const collapsed = !open;
+
+  const mainItems = [
+    {
+      title: t('menu.products'),
+      url: '/establishment/admin/products',
+      icon: Package,
+    },
+    {
+      title: t('menu.categories'),
+      url: '/establishment/admin/categories',
+      icon: FolderOpen,
+    },
+    {
+      title: t('menu.pedidos'),
+      url: '/establishment/admin/pedidos',
+      icon: ShoppingCart,
+    },
+    {
+      title: t('menu.avaliacoes'),
+      url: '/establishment/admin/avaliacoes',
+      icon: Star,
+    },
+  ];
+
+  const marketingItems = [
+    {
+      title: t('menu.banners'),
+      url: '/establishment/admin/banners',
+      icon: Image,
+    },
+    {
+      title: t('menu.promocoes'),
+      url: '/establishment/admin/promocoes',
+      icon: Percent,
+    },
+    {
+      title: t('menu.paginas'),
+      url: '/establishment/admin/paginas',
+      icon: FileText,
+    },
+  ];
+
+  const configItems = [
+    {
+      title: t('menu.personalizacao'),
+      url: '/establishment/admin/personalizacao',
+      icon: Palette,
+    },
+    {
+      title: t('menu.horarios'),
+      url: '/establishment/admin/horarios',
+      icon: Clock,
+    },
+    { title: t('menu.frete'), url: '/establishment/admin/frete', icon: Truck },
+    {
+      title: t('menu.configuracoes'),
+      url: '/establishment/admin/configuracoes',
+      icon: Settings,
+    },
+    {
+      title: t('menu.usuarios'),
+      url: '/establishment/admin/users',
+      icon: Users,
+    },
+  ];
 
   const isActive = (path: string) => pathname === path;
 
@@ -95,11 +124,11 @@ export function DashboardSidebar() {
         </div>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Principal</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('sections.main')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild>
                     <Link href={item.url} className={getNavClass(item.url)}>
                       <item.icon className="mr-3 h-5 w-5" />
@@ -113,11 +142,11 @@ export function DashboardSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Marketing</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('sections.marketing')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {marketingItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild>
                     <Link href={item.url} className={getNavClass(item.url)}>
                       <item.icon className="mr-3 h-5 w-5" />
@@ -131,11 +160,11 @@ export function DashboardSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Configuração</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('sections.config')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {configItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild>
                     <Link href={item.url} className={getNavClass(item.url)}>
                       <item.icon className="mr-3 h-5 w-5" />

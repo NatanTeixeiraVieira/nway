@@ -30,6 +30,24 @@
     "unsavedChanges": "Alterações não salvas",
     "orderChangedMessage": "Você alterou a ordem das categorias",
     "saveOrder": "Salvar Ordem",
+    "products": {
+      "manageButton": "Gerenciar produtos da categoria",
+      "dialogTitle": "Produtos da Categoria",
+      "dragInstructions": "Arraste para reordenar os produtos",
+      "noProducts": "Nenhum produto nesta categoria",
+      "unsavedChanges": "Alterações não salvas",
+      "saveOrder": "Salvar Ordem",
+      "cancel": "Cancelar",
+      "saving": "Salvando...",
+      "status": {
+        "active": "Ativo",
+        "inactive": "Inativo"
+      },
+      "toasts": {
+        "orderSaveSuccess": "Ordem dos produtos salva com sucesso!",
+        "orderCanceled": "Alterações na ordem dos produtos canceladas."
+      }
+    },
     "errors": {
       "nameRequired": "O nome é obrigatório.",
       "nameMinLength": "O nome deve conter pelo menos 2 caracteres."

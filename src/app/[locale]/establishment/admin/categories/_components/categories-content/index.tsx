@@ -335,7 +335,7 @@ export default function CategoriesContent() {
                             variant="ghost"
                             size="sm"
                             onClick={() => handleOpenProductsDialog(category)}
-                            title="Gerenciar produtos da categoria"
+                            title={t('products.manageButton')}
                           >
                             <Package className="h-4 w-4" />
                           </Button>
@@ -431,7 +431,7 @@ export default function CategoriesContent() {
                 <CardContent className="pt-4">
                   <div className="flex items-center justify-between">
                     <Badge variant="outline" className="bg-warning/10">
-                      Alterações não salvas
+                      {t('products.unsavedChanges')}
                     </Badge>
                     <div className="flex gap-2">
                       <Button
@@ -440,7 +440,7 @@ export default function CategoriesContent() {
                         onClick={cancelarOrdemProdutos}
                         disabled={isUpdatingProductOrder}
                       >
-                        Cancelar
+                        {t('products.cancel')}
                       </Button>
                       <Button
                         size="sm"
@@ -452,7 +452,7 @@ export default function CategoriesContent() {
                         ) : (
                           <Save className="h-4 w-4 mr-2" />
                         )}
-                        Salvar Ordem
+                        {t('products.saveOrder')}
                       </Button>
                     </div>
                   </div>
@@ -465,10 +465,10 @@ export default function CategoriesContent() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="text-lg">
-                      Produtos da Categoria
+                      {t('products.dialogTitle')}
                     </CardTitle>
                     <p className="text-sm text-muted-foreground">
-                      Arraste para reordenar os produtos
+                      {t('products.dragInstructions')}
                     </p>
                   </CardHeader>
                   <CardContent>
@@ -479,7 +479,7 @@ export default function CategoriesContent() {
                     ) : produtosDraggedOrder.length === 0 ? (
                       <div className="text-center py-8 text-muted-foreground">
                         <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
-                        <p>Nenhum produto nesta categoria</p>
+                        <p>{t('products.noProducts')}</p>
                       </div>
                     ) : (
                       <div className="space-y-2">
@@ -520,7 +520,9 @@ export default function CategoriesContent() {
                               variant={produto.active ? 'default' : 'secondary'}
                               className="shrink-0"
                             >
-                              {produto.active ? 'Ativo' : 'Inativo'}
+                              {produto.active
+                                ? t('products.status.active')
+                                : t('products.status.inactive')}
                             </Badge>
                           </div>
                         ))}

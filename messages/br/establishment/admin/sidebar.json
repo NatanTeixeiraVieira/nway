@@ -1,0 +1,23 @@
+{
+  "sidebar": {
+    "sections": {
+      "main": "Principal",
+      "marketing": "Marketing",
+      "config": "Configuração"
+    },
+    "menu": {
+      "products": "Produtos",
+      "categories": "Categorias",
+      "pedidos": "Pedidos",
+      "avaliacoes": "Avaliações",
+      "banners": "Banners",
+      "promocoes": "Promoções",
+      "paginas": "Páginas",
+      "personalizacao": "Personalização",
+      "horarios": "Horários",
+      "frete": "Frete",
+      "configuracoes": "Configurações",
+      "usuarios": "Usuários"
+    }
+  }
+}

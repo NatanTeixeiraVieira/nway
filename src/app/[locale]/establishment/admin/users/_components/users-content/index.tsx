@@ -65,14 +65,12 @@ export default function UsersContent() {
     <>
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-semibold">Usuários</h2>
-          <p className="text-muted-foreground">
-            Gerencie os usuários e suas roles
-          </p>
+          <h2 className="text-2xl font-semibold">{t('title')}</h2>
+          <p className="text-muted-foreground">{t('description')}</p>
         </div>
         <Button onClick={() => handleOpenUserDialog()}>
           <Plus className="h-4 w-4 mr-2" />
-          Novo Usuário
+          {t('newUser')}
         </Button>
       </div>
 
@@ -80,11 +78,11 @@ export default function UsersContent() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Nome</TableHead>
-              <TableHead>Email</TableHead>
-              <TableHead>Role</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Ações</TableHead>
+              <TableHead>{t('table.name')}</TableHead>
+              <TableHead>{t('table.email')}</TableHead>
+              <TableHead>{t('table.role')}</TableHead>
+              <TableHead>{t('table.status')}</TableHead>
+              <TableHead>{t('table.actions')}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -95,7 +93,7 @@ export default function UsersContent() {
                 <TableCell>{user.role.name}</TableCell>
                 <TableCell>
                   <Badge variant={user.active ? 'default' : 'secondary'}>
-                    {user.active ? 'Ativo' : 'Inativo'}
+                    {user.active ? t('status.active') : t('status.inactive')}
                   </Badge>
                 </TableCell>
                 <TableCell>
@@ -126,11 +124,9 @@ export default function UsersContent() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {selectedUser ? 'Editar Usuário' : 'Novo Usuário'}
+              {selectedUser ? t('dialog.editTitle') : t('dialog.newTitle')}
             </DialogTitle>
-            <DialogDescription>
-              Configure os dados do usuário e sua role
-            </DialogDescription>
+            <DialogDescription>{t('dialog.description')}</DialogDescription>
           </DialogHeader>
 
           <Form form={form} onSubmit={handleSubmit} className="space-y-4">
@@ -139,9 +135,12 @@ export default function UsersContent() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome Completo</FormLabel>
+                  <FormLabel>{t('dialog.fullName')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Nome do usuário" {...field} />
+                    <Input
+                      placeholder={t('dialog.fullNamePlaceholder')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -153,11 +152,11 @@ export default function UsersContent() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>{t('dialog.email')}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
-                      placeholder="email@empresa.com"
+                      placeholder={t('dialog.emailPlaceholder')}
                       {...field}
                     />
                   </FormControl>
@@ -171,11 +170,11 @@ export default function UsersContent() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Senha</FormLabel>
+                  <FormLabel>{t('dialog.password')}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
-                      placeholder="Senha do usuário"
+                      placeholder={t('dialog.passwordPlaceholder')}
                       {...field}
                     />
                   </FormControl>
@@ -189,11 +188,13 @@ export default function UsersContent() {
               name="roleId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel>{t('dialog.role')}</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Selecione uma role" />
+                        <SelectValue
+                          placeholder={t('dialog.rolePlaceholder')}
+                        />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -220,7 +221,9 @@ export default function UsersContent() {
                       onCheckedChange={field.onChange}
                     />
                   </FormControl>
-                  <FormLabel className="cursor-pointer">Ativo</FormLabel>
+                  <FormLabel className="cursor-pointer">
+                    {t('dialog.active')}
+                  </FormLabel>
                   <FormMessage />
                 </FormItem>
               )}
@@ -233,10 +236,10 @@ export default function UsersContent() {
                 disabled={isUpdating || isCreating}
                 onClick={() => setIsUserDialogOpen(false)}
               >
-                Cancelar
+                {t('dialog.cancel')}
               </Button>
               <Button type="submit" disabled={isUpdating || isCreating}>
-                {selectedUser ? 'Atualizar' : 'Criar'} Usuário
+                {selectedUser ? t('dialog.update') : t('dialog.create')}
               </Button>
             </DialogFooter>
           </Form>
@@ -260,7 +263,7 @@ export default function UsersContent() {
 
           {userToDelete && (
             <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
-              <span className="text-muted-foreground">{t('userName')}:</span>{' '}
+              <span className="text-muted-foreground">{t('table.name')}:</span>{' '}
               <span className="font-medium">{userToDelete.name}</span>
             </div>
           )}
@@ -272,7 +275,7 @@ export default function UsersContent() {
               onClick={resetDeleteDialog}
               disabled={isDeleting}
             >
-              {t('cancel')}
+              {t('deleteDialog.cancel')}
             </Button>
             <Button
               type="button"
@@ -280,7 +283,7 @@ export default function UsersContent() {
               onClick={handleConfirmDelete}
               disabled={isDeleting || !userToDelete}
             >
-              {isDeleting ? t('deleting') : t('deleteDialog.confirm')}
+              {isDeleting ? 'Removendo...' : t('deleteDialog.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>

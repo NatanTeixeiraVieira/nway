@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import {
@@ -9,16 +11,19 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { SidebarTrigger } from '@/components/ui/sidebar';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { LogOut, User } from 'lucide-react';
+import { TranslationAdminHeaderConstants } from './_constants/translation';
 
 export function DashboardHeader() {
+  const t = useGetTranslations(TranslationAdminHeaderConstants.path);
   return (
     <header className="border-b bg-background/80 backdrop-blur-sm">
       <div className="flex h-16 items-center justify-between px-6">
         <div className="flex items-center space-x-4">
           <SidebarTrigger />
           <div className="hidden md:block">
-            <h2 className="text-lg font-semibold">Painel Administrativo</h2>
+            <h2 className="text-lg font-semibold">{t('title')}</h2>
             {/* <p className="text-sm text-muted-foreground">Minha Loja Virtual</p> */}
           </div>
         </div>

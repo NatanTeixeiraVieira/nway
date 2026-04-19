@@ -1,11 +1,60 @@
 {
-  "roles": {
-    "cancel": "Cancelar",
+  "users": {
+    "page": {
+      "title": "Usuários e Permissões",
+      "description": "Gerencie roles e usuários do sistema"
+    },
+    "tabs": {
+      "roles": "Roles",
+      "usuarios": "Usuários"
+    },
+    "title": "Usuários",
+    "description": "Gerencie os usuários e suas roles",
+    "newUser": "Novo Usuário",
+    "table": {
+      "name": "Nome",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "status": {
+      "active": "Ativo",
+      "inactive": "Inativo"
+    },
+    "dialog": {
+      "editTitle": "Editar Usuário",
+      "newTitle": "Novo Usuário",
+      "description": "Configure os dados do usuário e sua role",
+      "fullName": "Nome Completo",
+      "fullNamePlaceholder": "Nome do usuário",
+      "email": "Email",
+      "emailPlaceholder": "email@empresa.com",
+      "password": "Senha",
+      "passwordPlaceholder": "Senha do usuário",
+      "role": "Role",
+      "rolePlaceholder": "Selecione uma role",
+      "active": "Ativo",
+      "cancel": "Cancelar",
+      "create": "Criar Usuário",
+      "update": "Atualizar Usuário"
+    },
     "deleteDialog": {
+      "title": "Remover usuário",
+      "description": "Tem certeza que deseja remover este usuário? Essa ação não pode ser desfeita.",
       "confirm": "Remover",
-      "title": "Remover role",
-      "description": "Tem certeza que deseja remover esta role? Essa ação não pode ser desfeita."
+      "cancel": "Cancelar"
+    },
+    "errors": {
+      "nameRequired": "O nome do usuário é obrigatório.",
+      "passwordRequired": "A senha é obrigatória.",
+      "passwordMin": "A senha deve conter pelo menos 8 caracteres.",
+      "roleRequired": "A role é obrigatória."
+    },
+    "toasts": {
+      "createSuccess": "Usuário criado com sucesso.",
+      "updateSuccess": "Usuário atualizado com sucesso.",
+      "deleteSuccess": "Usuário removido com sucesso."
     }
-  },
-  "users": {}
+  }
 }

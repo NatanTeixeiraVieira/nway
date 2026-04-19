@@ -57,14 +57,12 @@ export default function RolesContent() {
     <>
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-2xl font-semibold">Roles</h2>
-          <p className="text-muted-foreground">
-            Gerencie as funções e permissões do sistema
-          </p>
+          <h2 className="text-2xl font-semibold">{t('title')}</h2>
+          <p className="text-muted-foreground">{t('description')}</p>
         </div>
         <Button onClick={() => handleOpenRoleDialog()}>
           <Plus className="h-4 w-4 mr-2" />
-          Nova Role
+          {t('newRole')}
         </Button>
       </div>
 
@@ -104,7 +102,7 @@ export default function RolesContent() {
             <CardContent>
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
-                  <span>Funcionalidades:</span>
+                  <span>{t('card.functionalitiesLabel')}</span>
                   <Badge variant="secondary">
                     {role.functionalities.length}
                   </Badge>
@@ -123,11 +121,8 @@ export default function RolesContent() {
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              {selectedRole ? 'Editar Role' : 'Nova Role'}
+              {selectedRole ? t('dialog.editTitle') : t('dialog.newTitle')}
             </DialogTitle>
-            {/* <DialogDescription>
-              Configure as permissões e funcionalidades da role
-            </DialogDescription> */}
           </DialogHeader>
 
           <Form form={form} onSubmit={handleSubmit} className="space-y-6">
@@ -136,9 +131,12 @@ export default function RolesContent() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome da Role</FormLabel>
+                  <FormLabel>{t('dialog.nameLabel')}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ex: Vendedor" {...field} />
+                    <Input
+                      placeholder={t('dialog.namePlaceholder')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -150,10 +148,10 @@ export default function RolesContent() {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Descrição</FormLabel>
+                  <FormLabel>{t('dialog.descriptionLabel')}</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="Descreva as responsabilidades desta role"
+                      placeholder={t('dialog.descriptionPlaceholder')}
                       {...field}
                     />
                   </FormControl>
@@ -167,7 +165,7 @@ export default function RolesContent() {
               name="functionalities"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Funcionalidades Permitidas</FormLabel>
+                  <FormLabel>{t('dialog.functionalitiesLabel')}</FormLabel>
                   <div className="space-y-4">
                     <div className="flex items-center space-x-2 p-3 bg-muted rounded-lg">
                       <Checkbox
@@ -186,7 +184,7 @@ export default function RolesContent() {
                         }}
                       />
                       <Label htmlFor="select-all" className="font-medium">
-                        Selecionar Todas as Funcionalidades
+                        {t('dialog.selectAllLabel')}
                       </Label>
                     </div>
 
@@ -237,10 +235,12 @@ export default function RolesContent() {
                 variant="outline"
                 onClick={() => setIsRoleDialogOpen(false)}
               >
-                Cancelar
+                {t('dialog.cancel')}
               </Button>
               <Button disabled={isCreating || isUpdating} type="submit">
-                {selectedRole ? 'Atualizar' : 'Criar'} Role
+                {selectedRole
+                  ? t('dialog.updateButton')
+                  : t('dialog.createButton')}
               </Button>
             </DialogFooter>
           </Form>

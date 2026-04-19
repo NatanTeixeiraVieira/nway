@@ -229,7 +229,7 @@ export const useCategories = () => {
       });
       setHasUnsavedProductChanges(false);
       setOriginalProductOrder([...produtosDraggedOrder]);
-      toast.success('Ordem dos produtos salva com sucesso!');
+      toast.success(t('products.toasts.orderSaveSuccess'));
     },
   });
   useErrorHandling({ error: updateProductOrderError });
@@ -464,7 +464,7 @@ export const useCategories = () => {
   const cancelarOrdemProdutos = () => {
     setProdutosDraggedOrder([...originalProductOrder]);
     setHasUnsavedProductChanges(false);
-    toast.info('Alterações na ordem dos produtos canceladas.');
+    toast.info(t('products.toasts.orderCanceled'));
   };
 
   // const removerProdutoDaCategoria = (productId: string) => {

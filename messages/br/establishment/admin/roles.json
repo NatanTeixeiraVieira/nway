@@ -1,0 +1,47 @@
+{
+  "roles": {
+    "page": {
+      "title": "Usuários e Permissões",
+      "description": "Gerencie roles e usuários do sistema"
+    },
+    "tabs": {
+      "roles": "Roles",
+      "usuarios": "Usuários"
+    },
+    "title": "Roles",
+    "description": "Gerencie as funções e permissões do sistema",
+    "newRole": "Nova Role",
+    "roleName": "Nome da role",
+    "dialog": {
+      "nameLabel": "Nome da Role",
+      "namePlaceholder": "Ex: Vendedor",
+      "descriptionLabel": "Descrição",
+      "descriptionPlaceholder": "Descreva as responsabilidades desta role",
+      "functionalitiesLabel": "Funcionalidades Permitidas",
+      "selectAllLabel": "Selecionar Todas as Funcionalidades",
+      "editTitle": "Editar Role",
+      "newTitle": "Nova Role",
+      "cancel": "Cancelar",
+      "updateButton": "Atualizar Role",
+      "createButton": "Criar Role"
+    },
+    "card": {
+      "functionalitiesLabel": "Funcionalidades:"
+    },
+    "cancel": "Cancelar",
+    "deleting": "Deletando...",
+    "deleteDialog": {
+      "confirm": "Remover",
+      "title": "Remover role",
+      "description": "Tem certeza que deseja remover esta role? Essa ação não pode ser desfeita."
+    },
+    "errors": {
+      "nameRequired": "O nome da role é obrigatório."
+    },
+    "toasts": {
+      "createSuccess": "Role criada com sucesso.",
+      "updateSuccess": "Role atualizada com sucesso.",
+      "deleteSuccess": "Role removida com sucesso."
+    }
+  }
+}
