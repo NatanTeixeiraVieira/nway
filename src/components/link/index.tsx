@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils';
 import NextLink, { LinkProps as NextLinkProps } from 'next/link';
+import { ComponentProps } from 'react';
 
-type LinkProps = NextLinkProps & {
-  className?: string;
-  children?: React.ReactNode;
-  animated?: boolean;
-};
+type LinkProps = NextLinkProps &
+  ComponentProps<'a'> & {
+    animated?: boolean;
+  };
 
 export default function Link({
   className,

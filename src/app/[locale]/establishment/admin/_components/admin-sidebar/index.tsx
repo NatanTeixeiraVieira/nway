@@ -73,7 +73,7 @@ export function DashboardSidebar() {
     },
     {
       title: t('menu.paginas'),
-      url: '/establishment/admin/paginas',
+      url: '/establishment/admin/pages',
       icon: FileText,
     },
   ];
