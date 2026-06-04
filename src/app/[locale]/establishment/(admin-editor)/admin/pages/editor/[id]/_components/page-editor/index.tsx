@@ -29,10 +29,25 @@ export default function PageEditor() {
       <StudioEditor
         onReady={(editor) => {
           editorRef.current = editor;
+          const page = editor.Pages.getSelected();
 
-          editor.setComponents(``);
+          // Carregar os dados, e se o conteúdo não tiver nada, setar nome e título com base no banco de dados
+          page?.set({
+            name: 'Nome',
+            settings: {
+              title: 'Titulo',
+            },
+          });
+
+          // editor.setComponents({});
         }}
         options={{
+          pages: {
+            add: false,
+            duplicate: false,
+            remove: false,
+            showHomeIcon: false,
+          },
           i18n: {
             locales: {
               // Sobrescreve o locale 'en' diretamente com as traduções em pt-BR.

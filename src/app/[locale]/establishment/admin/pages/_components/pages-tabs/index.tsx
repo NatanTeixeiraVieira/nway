@@ -28,7 +28,7 @@ export default function PagesTabs() {
         </TabsList>
         <TabsContent value="pages">
           {/* <Link target="_blank" href="pages/editor" className="opacity-100"> */}
-          <PageTabContent pagesNumber={0} />
+          <PageTabContent />
           {/* <Button disabled={pages.length >= MAX_PAGES}>
             <Plus className="w-4 h-4 mr-2" />
             Criar Página
