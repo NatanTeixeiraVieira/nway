@@ -26,7 +26,7 @@ export type SimplePage = {
   menuPosition: number;
   templateCode: string | null;
   slug: string;
-  active: boolean;
+  isActive: boolean;
 };
 
 export type FindAllEstablishmentPages = FindAll<SimplePage>;

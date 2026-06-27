@@ -62,10 +62,10 @@ export default function SortablePageCard({
               <div className="flex items-center gap-2 mb-1">
                 <CardTitle className="truncate">{page.title}</CardTitle>
                 <Badge
-                  variant={page.active ? 'default' : 'secondary'}
+                  variant={page.isActive ? 'default' : 'secondary'}
                   className="shrink-0"
                 >
-                  {page.active ? 'Ativa' : 'Inativa'}
+                  {page.isActive ? 'Ativa' : 'Inativa'}
                 </Badge>
               </div>
               <CardDescription className="flex items-center gap-1 text-xs">
@@ -95,7 +95,7 @@ export default function SortablePageCard({
             </Label>
             <Switch
               id={`active-${page.id}`}
-              checked={page.active}
+              checked={page.isActive}
               onCheckedChange={() => onToggleActive(page)}
             />
           </div>
