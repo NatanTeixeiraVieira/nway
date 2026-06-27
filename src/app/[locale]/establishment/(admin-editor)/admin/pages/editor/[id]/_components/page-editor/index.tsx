@@ -105,25 +105,7 @@ export default function PageEditor() {
           },
           project: {
             type: 'web',
-            default: {},
-          },
-          assets: {
-            storageType: 'self',
-            onUpload: async ({ files }) => {
-              const body = new FormData();
-              for (const file of files) body.append('files', file);
-              const response = await fetch('ASSETS_UPLOAD_URL', {
-                method: 'POST',
-                body,
-              });
-              return await response.json();
-            },
-            onDelete: async ({ assets }) => {
-              await fetch('ASSETS_DELETE_URL', {
-                method: 'DELETE',
-                body: JSON.stringify(assets),
-              });
-            },
+            default: page?.content ?? {},
           },
           storage: {
             type: 'self',
@@ -131,13 +113,9 @@ export default function PageEditor() {
               handleSave(project);
             },
             onLoad: async () => {
-              throw new Error();
-              return {
-                project: JSON.parse(localStorage.getItem('projectData') ?? ''),
-              };
+              return { project: page?.content ?? {} };
             },
-            autosaveChanges: 100,
-            autosaveIntervalMs: 10000,
+            autosaveChanges: Number.MAX_SAFE_INTEGER,
           },
         }}
       />

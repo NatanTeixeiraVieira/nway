@@ -5,15 +5,15 @@ import { ProjectData } from '@grapesjs/studio-sdk';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Editor } from 'grapesjs';
 import { useParams } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pageService } from '../../_services/page.service';
 import { PagesEditorPageParams } from '../../page';
 
 export const usePageEditor = () => {
   const editorRef = useRef<Editor>(null);
+  const [editor, setEditor] = useState<Editor | null>(null);
 
   const { id } = useParams<PagesEditorPageParams>();
-
   const {
     data: page,
     isLoading: isLoadingPage,
@@ -27,19 +27,10 @@ export const usePageEditor = () => {
   });
 
   useEffect(() => {
-    if (!page) return;
+    if (!page || !editor) return;
 
-    editorRef.current?.setComponents(page.content);
-
-    if (!Object.keys(page.content).length) {
-      editorRef.current?.Pages.getSelected()?.set({
-        name: page.title,
-        settings: {
-          title: page.menuLabel,
-        },
-      });
-    }
-  }, [page]);
+    editor?.loadProjectData(page.content);
+  }, [page, editor]);
 
   const {
     mutate: mutateUpdate,
@@ -59,11 +50,7 @@ export const usePageEditor = () => {
   };
 
   const handleEditorReady = (editor: Editor) => {
-    editorRef.current = editor;
-
-    // Carregar os dados, e se o conteúdo não tiver nada, setar nome e título com base no banco de dados
-
-    // editor.setComponents({});
+    setEditor(editor);
   };
 
   return { editorRef, page, handleSave, handleEditorReady };
