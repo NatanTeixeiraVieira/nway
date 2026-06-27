@@ -2,21 +2,39 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   CreatePageRequest,
   CreatePageResponse,
-  FindAllPages,
+  FindAllEstablishmentPages,
+  FindPageById,
+  UpdatePageRequest,
 } from '../_types/page';
 
 export const pageService = {
+  async findAllEstablishmentPages(): Promise<
+    FetcherResponse<FindAllEstablishmentPages>
+  > {
+    const response = await api.get<FindAllEstablishmentPages>('/v1/page');
+
+    return response;
+  },
+
+  async findPageById(id: string): Promise<FetcherResponse<FindPageById>> {
+    const response = await api.get<FindPageById>(`/v1/page/${id}`);
+
+    return response;
+  },
+
   async create(
     dto: CreatePageRequest,
   ): Promise<FetcherResponse<CreatePageResponse>> {
-    console.log('🚀 ~ dto:', dto);
     const response = await api.post<CreatePageResponse>('/v1/page', dto);
 
     return response;
   },
 
-  async findAllEstablishmentPages(): Promise<FetcherResponse<FindAllPages>> {
-    const response = await api.get<FindAllPages>('/v1/page');
+  async update({
+    id,
+    ...dto
+  }: UpdatePageRequest): Promise<FetcherResponse<void>> {
+    const response = await api.put<void>(`/v1/page/${id}`, dto);
 
     return response;
   },

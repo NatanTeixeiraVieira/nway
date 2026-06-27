@@ -51,7 +51,6 @@ export const usePageTabContent = () => {
 
   const handleSubmit = form.handleSubmit((data) => {
     mutateCreate({
-      content: {},
       menuLabel: data.menuLabel,
       title: data.title,
     });
@@ -66,8 +65,9 @@ export const usePageTabContent = () => {
     form,
     isDialogOpen,
     isCreating,
-    pagesNumber: pages?.meta.totalItems,
+    pagesNumber: pages?.meta.totalItems ?? 0,
     pages,
+    isLoadingPages,
     handleResetDialog,
     t,
     setIsDialogOpen,

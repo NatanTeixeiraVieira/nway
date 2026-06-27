@@ -22,25 +22,12 @@ import { usePageEditor } from './page-editor';
 import { ptBR } from './pt-br';
 
 export default function PageEditor() {
-  const { editorRef, handleSave } = usePageEditor();
+  const { editorRef, page, handleSave, handleEditorReady } = usePageEditor();
 
   return (
     <>
       <StudioEditor
-        onReady={(editor) => {
-          editorRef.current = editor;
-          const page = editor.Pages.getSelected();
-
-          // Carregar os dados, e se o conteúdo não tiver nada, setar nome e título com base no banco de dados
-          page?.set({
-            name: 'Nome',
-            settings: {
-              title: 'Titulo',
-            },
-          });
-
-          // editor.setComponents({});
-        }}
+        onReady={handleEditorReady}
         options={{
           pages: {
             add: false,

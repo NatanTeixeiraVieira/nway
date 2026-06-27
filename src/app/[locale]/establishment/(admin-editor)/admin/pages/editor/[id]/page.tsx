@@ -1,7 +1,9 @@
 import PageEditor from './_components/page-editor';
 
+export type PagesEditorPageParams = { id: string };
+
 type Params = {
-  params: Promise<{ id: string }>;
+  params: Promise<PagesEditorPageParams>;
 };
 
 export default async function PagesEditorPage({ params }: Params) {

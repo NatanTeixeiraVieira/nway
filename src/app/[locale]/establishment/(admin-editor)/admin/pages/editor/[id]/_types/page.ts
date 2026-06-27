@@ -3,10 +3,16 @@ import { ProjectData } from '@grapesjs/studio-sdk';
 
 export type Content = ProjectData;
 
+type PageContent = Record<string, unknown>;
+
 export type CreatePageRequest = {
   title: string;
   menuLabel: string;
-  content: Record<string, unknown>;
+};
+
+export type UpdatePageRequest = {
+  id: string;
+  content: PageContent;
 };
 
 export type CreatePageResponse = {
@@ -23,4 +29,13 @@ export type SimplePage = {
   active: boolean;
 };
 
-export type FindAllPages = FindAll<SimplePage>;
+export type FindAllEstablishmentPages = FindAll<SimplePage>;
+
+export type FindPageById = {
+  id: string;
+  title: string;
+  menuLabel: string;
+  menuPosition: number;
+  templateCode: string | null;
+  content: PageContent;
+};

@@ -1,4 +1,5 @@
 import { SimplePage } from '@/app/[locale]/establishment/(admin-editor)/admin/pages/editor/[id]/_types/page';
+import Link from '@/components/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,14 +18,12 @@ import { Edit, ExternalLink, GripVertical, Trash2 } from 'lucide-react';
 
 type SortablePageCardProps = {
   page: SimplePage;
-  onEdit: (p: SimplePage) => void;
   onDelete: (p: SimplePage) => void;
   onToggleActive: (p: SimplePage) => void;
 };
 
 export default function SortablePageCard({
   page,
-  onEdit,
   onDelete,
   onToggleActive,
 }: SortablePageCardProps) {
@@ -46,7 +45,7 @@ export default function SortablePageCard({
   return (
     <div ref={setNodeRef} style={style}>
       <Card
-        className={`flex flex-col hover:shadow-lg transition-shadow ${isDragging ? 'shadow-2xl ring-2 ring-primary' : ''}`}
+        className={`flex flex-col transition-shadow ${isDragging ? 'shadow-2xl ring-2 ring-primary' : ''}`}
       >
         <CardHeader>
           <div className="flex items-start justify-between gap-2">
@@ -102,10 +101,17 @@ export default function SortablePageCard({
           </div>
         </CardContent>
         <CardFooter className="grid grid-cols-2 gap-2 pt-0">
-          <Button variant="default" size="sm" onClick={() => onEdit(page)}>
-            <Edit className="w-3.5 h-3.5 mr-1" />
-            Editar
-          </Button>
+          <Link
+            href={`pages/editor/${page.id}`}
+            target="_blank"
+            animated={false}
+            className="opacity-100"
+          >
+            <Button variant="default" size="sm" className="w-full">
+              <Edit className="w-3.5 h-3.5 mr-1" />
+              Editar
+            </Button>
+          </Link>
           <Button
             variant="outline"
             size="sm"

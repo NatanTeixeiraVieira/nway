@@ -28,6 +28,7 @@ export default function PageTabContent() {
     isCreating,
     pagesNumber,
     pages,
+    isLoadingPages,
     setIsDialogOpen,
     handleResetDialog,
     t,
@@ -38,7 +39,7 @@ export default function PageTabContent() {
     <>
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogTrigger asChild>
-          <Button disabled={!pagesNumber || pagesNumber >= MAX_PAGES}>
+          <Button disabled={isLoadingPages || pagesNumber >= MAX_PAGES}>
             <Plus className="w-4 h-4 mr-2" />
             Criar Página
           </Button>
@@ -101,7 +102,6 @@ export default function PageTabContent() {
           <SortablePageCard
             page={page}
             onDelete={() => {}}
-            onEdit={() => {}}
             onToggleActive={() => {}}
             key={page.id}
           />
