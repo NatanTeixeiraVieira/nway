@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -29,6 +30,12 @@ export default function PageTabContent() {
     pagesNumber,
     pages,
     isLoadingPages,
+    isDeleteDialogOpen,
+    isDeleting,
+    pageToDelete,
+    handleConfirmDelete,
+    handleDeleteClick,
+    setIsDeleteDialogOpen,
     setIsDialogOpen,
     handleResetDialog,
     t,
@@ -101,12 +108,42 @@ export default function PageTabContent() {
         {pages?.items.map((page) => (
           <SortablePageCard
             page={page}
-            onDelete={() => {}}
+            onDelete={handleDeleteClick}
             onToggleActive={() => {}}
             key={page.id}
           />
         ))}
       </ul>
+
+      <Dialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('deleteDialog.title')}</DialogTitle>
+            <DialogDescription>
+              {t('deleteDialog.description')}
+            </DialogDescription>
+          </DialogHeader>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsDeleteDialogOpen(false)}
+              disabled={isDeleting}
+            >
+              {t('cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={isDeleting || !pageToDelete}
+            >
+              {isDeleting ? t('deleting') : t('deleteDialog.confirm')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

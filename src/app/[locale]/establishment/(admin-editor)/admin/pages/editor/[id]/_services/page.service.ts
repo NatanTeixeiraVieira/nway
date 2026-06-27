@@ -38,4 +38,10 @@ export const pageService = {
 
     return response;
   },
+
+  async delete(id: string): Promise<FetcherResponse<void>> {
+    const response = await api.delete<void>(`/v1/page/${id}`);
+
+    return response;
+  },
 };
