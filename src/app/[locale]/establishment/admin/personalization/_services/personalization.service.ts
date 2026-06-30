@@ -2,11 +2,25 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   ConfigurePersonalizationRequest,
   FindAllFonts,
+  FindPersonalizationSettingsResponse,
 } from '../_types/personalization';
 
+type FindAllFontsOptions = {
+  Cookie: string;
+};
+
 export const personalizationService = {
-  async findAllFonts(): Promise<FetcherResponse<FindAllFonts>> {
-    const response = await api.get<FindAllFonts>(`/v1/establishment/fonts`);
+  async findAllFonts(
+    options?: FindAllFontsOptions,
+  ): Promise<FetcherResponse<FindAllFonts>> {
+    const response = await api.get<FindAllFonts>(`/v1/establishment/fonts`, {
+      credentials: 'include',
+      headers: options
+        ? {
+            Cookie: options?.Cookie,
+          }
+        : undefined,
+    });
 
     return response;
   },
@@ -31,5 +45,15 @@ export const personalizationService = {
       `/v1/establishment/configure-personalization`,
       formData,
     );
+  },
+
+  async findPersonalizationSettings(): Promise<
+    FetcherResponse<FindPersonalizationSettingsResponse>
+  > {
+    const response = await api.get<FindPersonalizationSettingsResponse>(
+      `/v1/establishment/personalization-settings`,
+    );
+
+    return response;
   },
 };

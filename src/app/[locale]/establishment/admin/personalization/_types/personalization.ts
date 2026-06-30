@@ -29,3 +29,26 @@ export type ConfigurePersonalizationRequest = {
   logoImage: File | null;
   faviconImage: File | null;
 };
+
+export type FindPersonalizationSettingsResponse = {
+  id: string;
+  name: string;
+  description: string | null;
+  logoImagePath: string | null;
+  faviconImagePath: string | null;
+  showRelatedProducts: boolean | null;
+  theme: {
+    primaryColor: string;
+    secondaryColor: string;
+    accentColor: string;
+    backgroundColor: string;
+    surfaceColor: string;
+    textPrimaryColor: string;
+    textSecondaryColor: string;
+    font: {
+      id: string;
+      name: string;
+    };
+    baseFontSize: number;
+  };
+};

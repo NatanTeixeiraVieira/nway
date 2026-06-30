@@ -239,7 +239,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   </p>
                   <div
                     style={{
-                      fontFamily: fontFamily,
+                      fontFamily: fonts.items.find(
+                        ({ id }) => id === fontFamily,
+                      )?.name,
                       fontSize: `${baseFontSize}px`,
                     }}
                   >
@@ -247,8 +249,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
                       Título de Exemplo
                     </h1>
                     <p className="mb-2">
-                      Este é um parágrafo de exemplo usando a fonte {fontFamily}{' '}
-                      com tamanho base de {baseFontSize}.
+                      Este é um parágrafo de exemplo usando a fonte{' '}
+                      {fonts.items.find(({ id }) => id === fontFamily)?.name}{' '}
+                      com tamanho base de {baseFontSize}px.
                     </p>
                     <p className="text-sm text-muted-foreground">
                       Texto secundário de exemplo.
@@ -280,6 +283,19 @@ export function Personalization({ fonts }: PersonalizationProps) {
                           {...field}
                           placeholder="Minha Loja"
                         />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="description"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Descrição do Site</FormLabel>
+                      <FormControl>
+                        <Input type="text" {...field} placeholder="Descrição" />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

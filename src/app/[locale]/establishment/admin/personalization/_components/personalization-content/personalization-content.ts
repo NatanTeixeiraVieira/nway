@@ -1,9 +1,11 @@
 import { toast } from '@/components/ui/sonner';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { PersonalizationProps } from '.';
+import { PersonalizationQueryKeys } from '../../_constants/query-keys';
 import { personalizationService } from '../../_services/personalization.service';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
 import { usePersonalizationSchema } from '../../_validation/personalization-schema';
@@ -28,21 +30,55 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
   });
   useErrorHandling({ error: updateError });
 
+  const {
+    data: personalizationSettings,
+    isLoading: isLoadingPersonalizationSettings,
+    error: personalizationSettingsError,
+  } = useQuery({
+    queryKey: PersonalizationQueryKeys.findPersonalizationSettings(),
+    queryFn: async () => {
+      const response =
+        await personalizationService.findPersonalizationSettings();
+      return response.data;
+    },
+  });
+
+  useEffect(() => {
+    if (!personalizationSettings) return;
+
+    form.reset({
+      name: personalizationSettings.name,
+      primaryColor: personalizationSettings.theme.primaryColor,
+      secondaryColor: personalizationSettings.theme.secondaryColor,
+      accentColor: personalizationSettings.theme.accentColor,
+      backgroundColor: personalizationSettings.theme.backgroundColor,
+      surfaceColor: personalizationSettings.theme.surfaceColor,
+      textPrimaryColor: personalizationSettings.theme.textPrimaryColor,
+      textSecondaryColor: personalizationSettings.theme.textSecondaryColor,
+      font: personalizationSettings.theme.font.id,
+      description: personalizationSettings.description ?? '',
+      baseFontSize: personalizationSettings.theme.baseFontSize.toString(),
+      showRelatedProducts: personalizationSettings.showRelatedProducts ?? false,
+      logo: null,
+      favicon: null,
+    });
+  }, [personalizationSettings]);
+
   const form = useForm<PersonalizationFormData>({
     resolver: zodResolver(personalizationSchema),
     defaultValues: {
       name: 'Minha Loja',
-      primaryColor: '#0066cc',
-      secondaryColor: '#6c757d',
-      accentColor: '#ff6b6b',
-      backgroundColor: '#ffffff',
-      surfaceColor: '#f8f9fa',
-      textPrimaryColor: '#212529',
-      textSecondaryColor: '#6c757d',
+      primaryColor: '',
+      secondaryColor: '',
+      accentColor: '',
+      backgroundColor: '',
+      surfaceColor: '',
+      textPrimaryColor: '',
+      textSecondaryColor: '',
       font: fonts.items[0].id,
       description: '',
-      baseFontSize: '16',
-      showRelatedProducts: true,
+      baseFontSize: '',
+      showRelatedProducts: false,
       logo: null,
       favicon: null,
     },
