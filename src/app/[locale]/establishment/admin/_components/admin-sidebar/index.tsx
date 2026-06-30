@@ -80,8 +80,8 @@ export function DashboardSidebar() {
 
   const configItems = [
     {
-      title: t('menu.personalizacao'),
-      url: '/establishment/admin/personalizacao',
+      title: t('menu.personalization'),
+      url: '/establishment/admin/personalization',
       icon: Palette,
     },
     {
