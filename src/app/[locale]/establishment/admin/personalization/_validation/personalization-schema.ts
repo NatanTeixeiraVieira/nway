@@ -1,9 +1,7 @@
 import { requiredCommonFieldSchema } from '@/validations/common-schemas';
 import z from 'zod';
 
-const colorSchema = z
-  .string()
-  .regex(/^#[0-9A-Fa-f]{6}$/, 'Use a valid hex color');
+const colorSchema = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'Cor inválida.');
 
 const fontFamilySchema = z.string();
 

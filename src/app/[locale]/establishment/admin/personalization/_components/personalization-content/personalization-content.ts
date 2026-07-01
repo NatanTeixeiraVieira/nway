@@ -1,8 +1,9 @@
 import { toast } from '@/components/ui/sonner';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { urlToFile } from '@/utils/file';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { PersonalizationProps } from '.';
 import { PersonalizationQueryKeys } from '../../_constants/query-keys';
@@ -43,6 +44,9 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     },
   });
 
+  const [logoPreview, setLogoPreview] = useState('');
+  const [faviconPreview, setFaviconPreview] = useState('');
+
   useEffect(() => {
     if (!personalizationSettings) return;
 
@@ -59,9 +63,21 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
       description: personalizationSettings.description ?? '',
       baseFontSize: personalizationSettings.theme.baseFontSize.toString(),
       showRelatedProducts: personalizationSettings.showRelatedProducts ?? false,
-      logo: null,
-      favicon: null,
     });
+    setLogoPreview(personalizationSettings.logoImagePath ?? '');
+    setFaviconPreview(personalizationSettings.faviconImagePath ?? '');
+
+    const loadInitialData = async () => {
+      const logo = await urlToFile(personalizationSettings.logoImagePath ?? '');
+      const favicon = await urlToFile(
+        personalizationSettings.faviconImagePath ?? '',
+      );
+
+      form.setValue('logo', logo);
+      form.setValue('favicon', favicon);
+    };
+
+    loadInitialData();
   }, [personalizationSettings]);
 
   const form = useForm<PersonalizationFormData>({
@@ -111,6 +127,8 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     baseFontSize,
     form,
     isCreating,
+    logoPreview,
+    faviconPreview,
     handleSubmit,
   };
 };

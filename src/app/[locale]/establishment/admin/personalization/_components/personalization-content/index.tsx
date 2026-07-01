@@ -27,7 +27,8 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Image, Palette, Type, Upload } from 'lucide-react';
+import { Image as ImageIcon, Palette, Type, Upload } from 'lucide-react';
+import Image from 'next/image';
 import { FindAllFonts } from '../../_types/personalization';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
 import { usePersonalizationContent } from './personalization-content';
@@ -86,8 +87,16 @@ export type PersonalizationProps = {
 };
 
 export function Personalization({ fonts }: PersonalizationProps) {
-  const { baseFontSize, fontFamily, form, isCreating, handleSubmit } =
-    usePersonalizationContent({ fonts });
+  const {
+    baseFontSize,
+    fontFamily,
+    form,
+    logoPreview,
+    faviconPreview,
+    isCreating,
+    handleSubmit,
+  } = usePersonalizationContent({ fonts });
+  console.log('🚀 ~ Personalization ~ faviconPreview:', faviconPreview);
 
   return (
     <div className="space-y-6">
@@ -110,7 +119,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
               Tipografia
             </TabsTrigger>
             <TabsTrigger value="visualIdentity">
-              <Image className="h-4 w-4 mr-2" />
+              <ImageIcon className="h-4 w-4 mr-2" />
               Identidade Visual
             </TabsTrigger>
             <TabsTrigger value="behavior">Comportamento</TabsTrigger>
@@ -305,26 +314,37 @@ export function Personalization({ fonts }: PersonalizationProps) {
                 <FormField
                   control={form.control}
                   name="logo"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Logo</FormLabel>
-                      <FormControl>
-                        <Input
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) =>
-                            field.onChange(e.target.files?.[0] ?? null)
-                          }
-                        />
-                      </FormControl>
-                      <FormMessage />
-                      {field.value && (
+                  render={({ field }) => {
+                    return (
+                      <FormItem>
+                        <FormLabel>Logo</FormLabel>
+                        <FormControl>
+                          <Input
+                            type="file"
+                            accept="image/*"
+                            onChange={(e) =>
+                              field.onChange(e.target.files?.[0] ?? null)
+                            }
+                          />
+                        </FormControl>
+                        <FormMessage />
                         <div className="mt-3 w-20 h-20 border rounded-lg flex items-center justify-center bg-muted/30">
-                          <Upload className="h-8 w-8 text-muted-foreground" />
+                          {logoPreview && (
+                            <Image
+                              src={logoPreview}
+                              alt="Logo"
+                              width={80}
+                              height={80}
+                              className="object-cover"
+                            />
+                          )}
+                          {!logoPreview && (
+                            <Upload className="h-8 w-8 text-muted-foreground" />
+                          )}
                         </div>
-                      )}
-                    </FormItem>
-                  )}
+                      </FormItem>
+                    );
+                  }}
                 />
 
                 <FormField
@@ -343,11 +363,20 @@ export function Personalization({ fonts }: PersonalizationProps) {
                         />
                       </FormControl>
                       <FormMessage />
-                      {field.value && (
-                        <div className="mt-3 w-12 h-12 border rounded flex items-center justify-center bg-muted/30">
-                          <Upload className="h-6 w-6 text-muted-foreground" />
-                        </div>
-                      )}
+                      <div className="mt-3 w-12 h-12 border rounded flex items-center justify-center bg-muted/30">
+                        {faviconPreview && (
+                          <Image
+                            src={faviconPreview}
+                            alt="Favicon"
+                            width={80}
+                            height={80}
+                            className="object-cover"
+                          />
+                        )}
+                        {!faviconPreview && (
+                          <Upload className="h-8 w-8 text-muted-foreground" />
+                        )}
+                      </div>
                     </FormItem>
                   )}
                 />
