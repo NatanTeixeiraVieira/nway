@@ -50,7 +50,7 @@ export function DashboardSidebar() {
     },
     {
       title: t('menu.pedidos'),
-      url: '/establishment/admin/pedidos',
+      url: '/establishment/admin/orders',
       icon: ShoppingCart,
     },
     {
