@@ -3,21 +3,22 @@
     "sections": {
       "main": "Principal",
       "marketing": "Marketing",
-      "config": "Configuração"
+      "settings": "Configuração"
     },
     "menu": {
       "products": "Produtos",
       "categories": "Categorias",
-      "pedidos": "Pedidos",
-      "avaliacoes": "Avaliações",
+      "orders": "Pedidos",
+      "paymentMethods": "Pagamentos",
+      "reviews": "Avaliações",
       "banners": "Banners",
-      "promocoes": "Promoções",
-      "paginas": "Páginas",
+      "promotions": "Promoções",
+      "pages": "Páginas",
       "personalization": "Personalização",
-      "horarios": "Horários",
-      "frete": "Frete",
-      "configuracoes": "Configurações",
-      "usuarios": "Usuários"
+      "businessHours": "Horários",
+      "shipping": "Frete",
+      "settings": "Configurações",
+      "users": "Usuários"
     }
   }
 }

@@ -16,6 +16,7 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
 import {
   Clock,
+  CreditCard,
   FileText,
   FolderOpen,
   Image,
@@ -49,12 +50,17 @@ export function DashboardSidebar() {
       icon: FolderOpen,
     },
     {
-      title: t('menu.pedidos'),
+      title: t('menu.orders'),
       url: '/establishment/admin/orders',
       icon: ShoppingCart,
     },
     {
-      title: t('menu.avaliacoes'),
+      title: t('menu.paymentMethods'),
+      url: '/establishment/admin/payment-methods',
+      icon: CreditCard,
+    },
+    {
+      title: t('menu.reviews'),
       url: '/establishment/admin/avaliacoes',
       icon: Star,
     },
@@ -67,12 +73,12 @@ export function DashboardSidebar() {
       icon: Image,
     },
     {
-      title: t('menu.promocoes'),
-      url: '/establishment/admin/promocoes',
+      title: t('menu.promotions'),
+      url: '/establishment/admin/promotions',
       icon: Percent,
     },
     {
-      title: t('menu.paginas'),
+      title: t('menu.pages'),
       url: '/establishment/admin/pages',
       icon: FileText,
     },
@@ -85,18 +91,22 @@ export function DashboardSidebar() {
       icon: Palette,
     },
     {
-      title: t('menu.horarios'),
-      url: '/establishment/admin/horarios',
+      title: t('menu.businessHours'),
+      url: '/establishment/admin/business-hours',
       icon: Clock,
     },
-    { title: t('menu.frete'), url: '/establishment/admin/frete', icon: Truck },
     {
-      title: t('menu.configuracoes'),
-      url: '/establishment/admin/configuracoes',
+      title: t('menu.shipping'),
+      url: '/establishment/admin/shipping',
+      icon: Truck,
+    },
+    {
+      title: t('menu.settings'),
+      url: '/establishment/admin/settings',
       icon: Settings,
     },
     {
-      title: t('menu.usuarios'),
+      title: t('menu.users'),
       url: '/establishment/admin/users',
       icon: Users,
     },
@@ -160,7 +170,7 @@ export function DashboardSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>{t('sections.config')}</SidebarGroupLabel>
+          <SidebarGroupLabel>{t('sections.settings')}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {configItems.map((item) => (

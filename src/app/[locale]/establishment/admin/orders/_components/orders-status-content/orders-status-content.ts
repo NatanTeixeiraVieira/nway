@@ -6,6 +6,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { OrderStatusesQueryKeys } from '../../_constants/query-keys';
 import { statusesService } from '../../_services/order-status.service';
 import {
   CreateStatusRequest,
@@ -40,7 +41,10 @@ export const useOrdersStatus = () => {
     isLoading: isLoadingStatuses,
     error: statusesError,
   } = useQuery({
-    queryKey: ['order-statuses', currentPage, ITEMS_PER_PAGE],
+    queryKey: OrderStatusesQueryKeys.findOrderStatuses({
+      page: currentPage,
+      limit: ITEMS_PER_PAGE,
+    }),
     queryFn: async () => {
       const response = await statusesService.findAllPaginated({
         page: currentPage,

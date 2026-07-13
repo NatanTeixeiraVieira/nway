@@ -34,8 +34,8 @@ export const statusesService = {
   update: async ({
     id,
     ...data
-  }: UpdateStatusRequest): Promise<FetcherResponse<Status>> => {
-    const response = await api.put<Status>(`/v1/status/${id}`, data);
+  }: UpdateStatusRequest): Promise<FetcherResponse<void>> => {
+    const response = await api.put<void>(`/v1/status/${id}`, data);
 
     return response;
   },
