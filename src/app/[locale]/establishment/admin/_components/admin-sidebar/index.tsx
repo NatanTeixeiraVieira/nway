@@ -19,13 +19,10 @@ import {
   CreditCard,
   FileText,
   FolderOpen,
-  Image,
   Package,
   Palette,
-  Percent,
   Settings,
   ShoppingCart,
-  Star,
   Store,
   Truck,
   Users,
@@ -59,24 +56,24 @@ export function DashboardSidebar() {
       url: '/establishment/admin/payment-methods',
       icon: CreditCard,
     },
-    {
-      title: t('menu.reviews'),
-      url: '/establishment/admin/avaliacoes',
-      icon: Star,
-    },
+    // {
+    //   title: t('menu.reviews'),
+    //   url: '/establishment/admin/avaliacoes',
+    //   icon: Star,
+    // },
   ];
 
   const marketingItems = [
-    {
-      title: t('menu.banners'),
-      url: '/establishment/admin/banners',
-      icon: Image,
-    },
-    {
-      title: t('menu.promotions'),
-      url: '/establishment/admin/promotions',
-      icon: Percent,
-    },
+    // {
+    //   title: t('menu.banners'),
+    //   url: '/establishment/admin/banners',
+    //   icon: Image,
+    // },
+    // {
+    //   title: t('menu.promotions'),
+    //   url: '/establishment/admin/promotions',
+    //   icon: Percent,
+    // },
     {
       title: t('menu.pages'),
       url: '/establishment/admin/pages',
