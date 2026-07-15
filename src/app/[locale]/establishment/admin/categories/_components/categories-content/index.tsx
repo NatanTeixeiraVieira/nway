@@ -513,7 +513,7 @@ export default function CategoriesContent() {
                                 {produto.name}
                               </h4>
                               <p className="text-sm text-muted-foreground">
-                                R$ {produto.price.toFixed(2)}
+                                R$ {produto.price.toFixed(2).replace('.', ',')}
                               </p>
                             </div>
                             <Badge

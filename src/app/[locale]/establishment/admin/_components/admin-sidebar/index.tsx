@@ -96,8 +96,8 @@ export function DashboardSidebar() {
       icon: Clock,
     },
     {
-      title: t('menu.shipping'),
-      url: '/establishment/admin/shipping',
+      title: t('menu.deliveryPrice'),
+      url: '/establishment/admin/delivery-price',
       icon: Truck,
     },
     {
