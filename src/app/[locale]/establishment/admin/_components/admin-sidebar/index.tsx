@@ -88,8 +88,8 @@ export function DashboardSidebar() {
       icon: Palette,
     },
     {
-      title: t('menu.businessHours'),
-      url: '/establishment/admin/business-hours',
+      title: t('menu.openingHourss'),
+      url: '/establishment/admin/opening-hour',
       icon: Clock,
     },
     {
