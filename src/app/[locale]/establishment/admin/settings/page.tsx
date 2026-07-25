@@ -33,6 +33,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, FileText, Loader2, Search, UserX } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -88,6 +89,8 @@ const Settings = () => {
     }
   }, [data, form]);
 
+  const router = useRouter();
+
   const updateMutation = useMutation({
     mutationFn: settingsService.update,
     onSuccess: async () => {
@@ -95,6 +98,18 @@ const Settings = () => {
         queryKey: ESTABLISHMENT_SETTINGS_QUERY_KEY,
       });
       toast.success('Configurações salvas com sucesso!');
+    },
+    onError: () => {
+      toast.error('Erro ao salvar configurações');
+    },
+  });
+
+  const deactivateAccountMutation = useMutation({
+    mutationFn: settingsService.deactivateAccount,
+    onSuccess: async () => {
+      setDeactivateDialogOpen(false);
+      toast.success('Conta desativada com sucesso');
+      router.push('/establishment/login');
     },
     onError: () => {
       toast.error('Erro ao salvar configurações');
@@ -111,10 +126,7 @@ const Settings = () => {
   };
 
   const handleDeactivateAccount = () => {
-    // Aqui seria feita a integração com o backend
-    toast.success('Conta desativada com sucesso. Você será redirecionado...');
-    setDeactivateDialogOpen(false);
-    // Redirecionar para logout
+    deactivateAccountMutation.mutate();
   };
 
   return (

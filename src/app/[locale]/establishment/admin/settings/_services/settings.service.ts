@@ -25,4 +25,10 @@ export const settingsService = {
 
     return response;
   },
+
+  deactivateAccount: async (): Promise<FetcherResponse<void>> => {
+    const response = await api.put<void>(`/v1/establishment/deactivate`);
+
+    return response;
+  },
 };
