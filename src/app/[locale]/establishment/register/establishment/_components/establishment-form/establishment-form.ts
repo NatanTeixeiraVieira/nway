@@ -1,6 +1,7 @@
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useQuerySuccess } from '@/hooks/use-query-success';
 import { useGetTranslations } from '@/i18n/get-translations';
+import { isValidCNPJ } from '@/validations/common-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { FocusEvent, useState } from 'react';
@@ -58,7 +59,7 @@ export const useEstablishmentForm = () => {
   const handleCnpjBlur = (event: FocusEvent<HTMLInputElement, Element>) => {
     const { value } = event.target;
 
-    if (value.length === 14) {
+    if (value.length === 14 && isValidCNPJ(value)) {
       setCnpj(value);
       return;
     }

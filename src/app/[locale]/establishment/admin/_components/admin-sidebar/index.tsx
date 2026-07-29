@@ -119,7 +119,7 @@ export function DashboardSidebar() {
   return (
     <Sidebar className={collapsed ? 'w-14' : 'w-64'}>
       <SidebarContent>
-        <div className="p-6 border-b">
+        <div className="px-6 py-3">
           <div className="flex items-center space-x-2">
             <div className="bg-primary rounded-lg p-2">
               <Store className="h-6 w-6 text-white" />

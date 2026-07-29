@@ -2,6 +2,7 @@ import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
+  isValidCNPJ,
   requiredCommonFieldSchema,
 } from '@/validations/common-schemas';
 import { z } from 'zod';
@@ -11,7 +12,13 @@ const getSchema = (t: Translator) => {
   return z.object({
     cnpj: requiredCommonFieldSchema(t('errors.cnpjRequired'))
       .min(14, t('errors.cnpjInvalid'))
-      .max(14, t('errors.cnpjInvalid')),
+      .max(14, t('errors.cnpjInvalid'))
+      .refine((value) => isValidCNPJ(value), {
+        message: t('errors.cnpjInvalid'),
+      }),
+    // cnpj: requiredCommonFieldSchema(t('errors.cnpjRequired'))
+    //   .min(14, t('errors.cnpjInvalid'))
+    //   .max(14, t('errors.cnpjInvalid')),
     legalName: requiredCommonFieldSchema(t('errors.legalNameRequired')),
     establishmentName: requiredCommonFieldSchema(
       t('errors.establishmentNameRequired'),

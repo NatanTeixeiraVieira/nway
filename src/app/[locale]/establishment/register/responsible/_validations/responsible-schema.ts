@@ -2,6 +2,7 @@ import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
+  isValidCPF,
   requiredCommonFieldSchema,
 } from '@/validations/common-schemas';
 import { z } from 'zod';
@@ -13,10 +14,11 @@ const getSchema = (t: Translator) => {
       3,
       t('errors.nameMinLength'),
     ),
-    cpf: z
-      .string()
-      .min(11, t('errors.cpfInvalid'))
-      .max(11, t('errors.cpfInvalid')),
+    cpf: requiredCommonFieldSchema(t('errors.cpfInvalid'))
+      .max(14, t('errors.cpfInvalid'))
+      .refine((value) => isValidCPF(value), {
+        message: t('errors.cpfInvalid'),
+      }),
     phoneNumber: requiredCommonFieldSchema(t('errors.phoneRequired'))
       .min(10, t('errors.phoneInvalid'))
       .max(11, t('errors.phoneInvalid')),

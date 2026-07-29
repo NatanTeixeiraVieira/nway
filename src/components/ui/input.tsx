@@ -14,6 +14,7 @@ function Input({
   maskOptions,
   placeholder,
   type,
+  maxLength = 200,
   ...props
 }: InputProps) {
   const [showPassword, setShowPassword] = useState(false);
@@ -36,6 +37,7 @@ function Input({
   return (
     <div className="relative w-full">
       <input
+        maxLength={maxLength}
         type={isPassword ? (showPassword ? 'text' : 'password') : type}
         data-slot="input"
         className={cn(
