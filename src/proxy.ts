@@ -4,8 +4,9 @@ import { StepsList } from './app/[locale]/establishment/register/_constants/step
 import { currentStepKey } from './app/[locale]/establishment/register/_utils/get-current-step';
 import { CookiesConstants } from './constants/cookies';
 import {
-  redirectWhenAuthenticated,
-  redirectWhenNotAuthenticated,
+  customerRedirectWhenAuthenticated,
+  establishmentRedirectWhenAuthenticated,
+  establishmentRedirectWhenNotAuthenticated,
 } from './constants/redirects';
 import { routing } from './i18n/routing';
 import { pathnameKey } from './utils/navigation';
@@ -23,7 +24,16 @@ const publicRoutes: RouteConfig[] = [
   },
   {
     path: '/establishment/login',
-    redirectTo: redirectWhenAuthenticated,
+    redirectTo: establishmentRedirectWhenAuthenticated,
+    includes: true,
+  },
+  {
+    path: '/customer/register',
+    includes: true,
+  },
+  {
+    path: '/customer/login',
+    redirectTo: customerRedirectWhenAuthenticated,
     includes: true,
   },
 ];
@@ -52,6 +62,7 @@ export function proxy(request: NextRequest) {
 
 const establishmentAuth = (request: NextRequest) => {
   const path = request.nextUrl.pathname;
+  console.log('🚀 ~ establishmentAuth ~ path:', path);
   const publicRoute = publicRoutes.find((route) => {
     if (route.includes) {
       return path.includes(route.path);
@@ -75,7 +86,7 @@ const establishmentAuth = (request: NextRequest) => {
 
   if (!establishmentAccessToken && !establishmentSession && !publicRoute) {
     const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = redirectWhenNotAuthenticated;
+    redirectUrl.pathname = establishmentRedirectWhenNotAuthenticated;
 
     return NextResponse.redirect(redirectUrl);
   }

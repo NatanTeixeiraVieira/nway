@@ -1,4 +1,4 @@
-import { redirectWhenNotAuthenticated } from '@/constants/redirects';
+import { establishmentRedirectWhenNotAuthenticated } from '@/constants/redirects';
 import { AppError } from '@/errors/app-error';
 import { redirect } from 'next/navigation';
 
@@ -222,10 +222,10 @@ const handleAuthError = async (
 
   if (!refreshResponse.ok) {
     if (typeof window === 'undefined') {
-      redirect(redirectWhenNotAuthenticated);
+      redirect(establishmentRedirectWhenNotAuthenticated);
     }
 
-    window.location.href = redirectWhenNotAuthenticated;
+    window.location.href = establishmentRedirectWhenNotAuthenticated;
     // const errorData = await refreshResponse.json();
     // throw new AppError(
     //   errorData.statusCode,
