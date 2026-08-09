@@ -13,6 +13,7 @@ export default getRequestConfig(async () => {
     },
     customer: {
       ...(await getFile('customer/login')),
+      ...(await getFile('customer/establishments')),
     },
     establishment: {
       ...(await getFile('establishment/register')),

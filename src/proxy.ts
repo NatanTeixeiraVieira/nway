@@ -36,6 +36,10 @@ const publicRoutes: RouteConfig[] = [
     redirectTo: customerRedirectWhenAuthenticated,
     includes: true,
   },
+  {
+    path: '/customer/establishments',
+    includes: true,
+  },
 ];
 
 export function proxy(request: NextRequest) {

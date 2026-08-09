@@ -1,0 +1,21 @@
+{
+  "establishments": {
+    "title": "Estabelecimentos",
+    "searchPlaceholder": "Buscar por nome ou descrição",
+    "filters": {
+      "state": "Estado",
+      "city": "Cidade",
+      "allStates": "Todos os estados",
+      "allCities": "Todas as cidades"
+    },
+    "badge": {
+      "open": "Aberto agora",
+      "closed": "Fechado"
+    },
+    "emptyState": {
+      "title": "Nenhum estabelecimento encontrado",
+      "description": "Tente ajustar os filtros ou a busca."
+    },
+    "loading": "Carregando estabelecimentos..."
+  }
+}
