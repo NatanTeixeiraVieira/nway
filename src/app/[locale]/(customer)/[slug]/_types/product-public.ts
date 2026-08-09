@@ -1,0 +1,25 @@
+export type ProductPublicItem = {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number;
+  finalPrice: number;
+  discountPercent: number | null;
+  mainImageUrl: string | null;
+  categories: { id: string; name: string }[];
+};
+
+export type SearchProductsParams = {
+  page: number;
+  limit: number;
+  search?: string;
+  categoryId?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sortBy?: 'price_asc' | 'price_desc';
+};
+
+export type PriceRange = {
+  min: number;
+  max: number;
+} | null;

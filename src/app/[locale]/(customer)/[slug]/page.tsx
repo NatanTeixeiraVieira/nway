@@ -1,7 +1,10 @@
-export default function CustomerStorefrontHomePage() {
-  return (
-    <div className="p-6 text-center text-muted-foreground">
-      Selecione uma página no menu acima.
-    </div>
-  );
+import CatalogContent from './_components/catalog-content';
+
+type Params = { slug: string };
+type Props = { params: Promise<Params> };
+
+export default async function CustomerStorefrontHomePage({ params }: Props) {
+  const { slug } = await params;
+
+  return <CatalogContent slug={slug} />;
 }

@@ -2,6 +2,9 @@ export type EstablishmentPublic = {
   id: string;
   name: string;
   logoImagePath: string | null;
+  isOpenNow: boolean;
+  nextBoundaryType: 'opens' | 'closes' | null;
+  nextBoundaryTime: string | null;
 };
 
 export type PublishedPage = {

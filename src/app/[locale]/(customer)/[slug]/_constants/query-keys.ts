@@ -1,0 +1,12 @@
+import { SearchProductsParams } from '../_types/product-public';
+
+export const ProductPublicQueryKeys = {
+  search: (establishmentId: string, params: SearchProductsParams) =>
+    ['product-search', establishmentId, params] as const,
+  priceRange: (establishmentId: string) =>
+    ['product-price-range', establishmentId] as const,
+  categories: (establishmentId: string) =>
+    ['product-categories', establishmentId] as const,
+  establishmentId: (slug: string) =>
+    ['catalog-establishment-id', slug] as const,
+};

@@ -1,0 +1,35 @@
+{
+  "storefront": {
+    "search": {
+      "placeholder": "Buscar produtos..."
+    },
+    "openingHours": {
+      "openWithBoundary": "Aberto agora · Fecha às '{time}'",
+      "closedWithBoundary": "Fechado · Abre às '{time}'",
+      "open": "Aberto agora",
+      "closed": "Fechado"
+    },
+    "icons": {
+      "account": "Minha conta",
+      "favorites": "Favoritos",
+      "cart": "Carrinho"
+    },
+    "catalog": {
+      "title": "Produtos",
+      "resultsCount": "'{count}' produto(s) encontrado(s)",
+      "sort": {
+        "placeholder": "Relevância",
+        "priceAsc": "Menor preço",
+        "priceDesc": "Maior preço"
+      },
+      "filters": {
+        "title": "Filtros",
+        "categories": "Categorias",
+        "allCategories": "Todas",
+        "priceRange": "Faixa de Preço"
+      },
+      "addButton": "Adicionar",
+      "emptyState": "Nenhum produto encontrado."
+    }
+  }
+}
