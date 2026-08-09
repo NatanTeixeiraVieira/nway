@@ -40,6 +40,7 @@ export default function PageTabContent() {
     handleResetDialog,
     t,
     handleSubmit,
+    handleToggleActive,
   } = usePageTabContent();
 
   return (
@@ -109,7 +110,7 @@ export default function PageTabContent() {
           <SortablePageCard
             page={page}
             onDelete={handleDeleteClick}
-            onToggleActive={() => {}}
+            onToggleActive={handleToggleActive}
             key={page.id}
           />
         ))}

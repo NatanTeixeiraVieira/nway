@@ -15,6 +15,10 @@
     "EMAIL_ALREADY_IN_USE": {
       "title": "Email em uso",
       "description": "O Email fornecido já está sendo usado por outro estabelecimento. "
+    },
+    "PAGE_CONTENT_EMPTY": {
+      "title": "Página sem conteúdo",
+      "description": "Edite a página no editor antes de ativá-la, ela ainda não tem nenhum conteúdo salvo."
     }
   }
 }

@@ -66,7 +66,11 @@ export function proxy(request: NextRequest) {
 
 const establishmentAuth = (request: NextRequest) => {
   const path = request.nextUrl.pathname;
-  console.log('🚀 ~ establishmentAuth ~ path:', path);
+
+  if (!path.includes('/establishment')) {
+    return null;
+  }
+
   const publicRoute = publicRoutes.find((route) => {
     if (route.includes) {
       return path.includes(route.path);

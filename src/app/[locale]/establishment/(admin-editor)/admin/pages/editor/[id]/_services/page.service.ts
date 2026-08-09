@@ -4,6 +4,7 @@ import {
   CreatePageResponse,
   FindAllEstablishmentPages,
   FindPageById,
+  ToggleActivePageRequest,
   UpdatePageRequest,
 } from '../_types/page';
 
@@ -41,6 +42,15 @@ export const pageService = {
 
   async delete(id: string): Promise<FetcherResponse<void>> {
     const response = await api.delete<void>(`/v1/page/${id}`);
+
+    return response;
+  },
+
+  async toggleActive({
+    id,
+    ...dto
+  }: ToggleActivePageRequest): Promise<FetcherResponse<void>> {
+    const response = await api.put<void>(`/v1/page/${id}/active`, dto);
 
     return response;
   },

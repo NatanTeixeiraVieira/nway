@@ -53,6 +53,17 @@ export const usePageTabContent = () => {
   });
   useErrorHandling({ error: deleteError });
 
+  const { mutate: mutateToggleActive, error: toggleActiveError } =
+    useMutation({
+      mutationFn: pageService.toggleActive,
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: PagesQueryKeys.findAllEstablishmentPages(),
+        });
+      },
+    });
+  useErrorHandling({ error: toggleActiveError });
+
   const {
     data: pages,
     isLoading: isLoadingPages,
@@ -93,6 +104,10 @@ export const usePageTabContent = () => {
     setIsDeleteDialogOpen(true);
   };
 
+  const handleToggleActive = (page: SimplePage) => {
+    mutateToggleActive({ id: page.id, isActive: !page.isActive });
+  };
+
   return {
     form,
     isDialogOpen,
@@ -110,5 +125,6 @@ export const usePageTabContent = () => {
     t,
     setIsDialogOpen,
     handleSubmit,
+    handleToggleActive,
   };
 };

@@ -15,6 +15,11 @@ export type UpdatePageRequest = {
   content: PageContent;
 };
 
+export type ToggleActivePageRequest = {
+  id: string;
+  isActive: boolean;
+};
+
 export type CreatePageResponse = {
   id: string;
 };
