@@ -16,8 +16,14 @@ import { Input } from '@/components/ui/input';
 import { ShoppingBag } from 'lucide-react';
 import { useCustomerRegisterContent } from './customer-register-content';
 
-export default function CustomerRegisterContent() {
-  const { form, isSubmitting, handleSubmit } = useCustomerRegisterContent();
+type Props = {
+  slug: string;
+};
+
+export default function CustomerRegisterContent({ slug }: Props) {
+  const { form, isSubmitting, handleSubmit } = useCustomerRegisterContent({
+    slug,
+  });
 
   return (
     <div className="min-h-screen bg-muted flex items-center justify-center p-4">
@@ -140,7 +146,7 @@ export default function CustomerRegisterContent() {
               <p className="text-muted-foreground">
                 Já tem uma conta?{' '}
                 <Link
-                  href="/login/cliente"
+                  href={`/${slug}/login`}
                   className="text-primary font-medium link-animated"
                 >
                   Faça login

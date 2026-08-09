@@ -12,7 +12,11 @@ import {
 
 type CustomerRegisterFormValues = z.infer<typeof customerRegisterSchemaInfer>;
 
-export const useCustomerRegisterContent = () => {
+type Props = {
+  slug: string;
+};
+
+export const useCustomerRegisterContent = ({ slug }: Props) => {
   const router = useRouter();
   const { customerRegisterSchema } = useCustomerRegisterSchema();
 
@@ -31,7 +35,7 @@ export const useCustomerRegisterContent = () => {
     mutationFn: customerService.create,
     onSuccess: () => {
       toast.success('Account created successfully!');
-      router.push('/customer/login');
+      router.push(`/${slug}/login`);
     },
     onError: () => {
       toast.error('Failed to create account.');

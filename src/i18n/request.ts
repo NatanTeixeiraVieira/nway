@@ -11,6 +11,9 @@ export default getRequestConfig(async () => {
     common: {
       ...(await getFile('common/error-messages')),
     },
+    customer: {
+      ...(await getFile('customer/login')),
+    },
     establishment: {
       ...(await getFile('establishment/register')),
       ...(await getFile('establishment/login')),
