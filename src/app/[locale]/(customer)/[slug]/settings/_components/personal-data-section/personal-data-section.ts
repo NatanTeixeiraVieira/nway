@@ -38,7 +38,9 @@ export const usePersonalDataSection = () => {
       name: profile.name,
       email: profile.email,
       cpf: profile.cpf ?? '',
-      phoneNumber: profile.phoneNumber ?? '',
+      phoneNumber: profile.phoneNumber?.startsWith('55')
+        ? profile.phoneNumber?.slice(2)
+        : (profile.phoneNumber ?? ''),
     });
   }, [profile]);
 

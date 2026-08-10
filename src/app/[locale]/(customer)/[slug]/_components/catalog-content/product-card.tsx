@@ -10,9 +10,10 @@ import { formatCurrency } from '../../_utils/format-currency';
 type Props = {
   product: ProductPublicItem;
   t: Translator;
+  onAddToCart: (product: ProductPublicItem) => void;
 };
 
-export default function ProductCard({ product, t }: Props) {
+export default function ProductCard({ product, t, onAddToCart }: Props) {
   const category = product.categories[0];
 
   return (
@@ -66,7 +67,7 @@ export default function ProductCard({ product, t }: Props) {
           </span>
         )}
 
-        <Button className="w-full">
+        <Button className="w-full" onClick={() => onAddToCart(product)}>
           <ShoppingCart className="h-4 w-4" />
           {t('catalog.addButton')}
         </Button>

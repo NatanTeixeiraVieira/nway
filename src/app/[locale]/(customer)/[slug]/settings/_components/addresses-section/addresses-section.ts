@@ -10,9 +10,9 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { SettingsQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerSettingsConstants } from '../../_constants/translation';
-import { customerAddressService } from '../../_services/customer-address.service';
+import { customerAddressService } from '../../../_services/customer-address.service';
 import { postalCodeInfosService } from '../../_services/postal-code-infos.service';
-import { CustomerAddress } from '../../_types/customer-address';
+import { CustomerAddress } from '../../../_types/customer-address';
 import { CustomerAddressFormData } from '../../_types/customer-address-form-data';
 import { useCustomerAddressSchema } from '../../_validations/customer-address-schema';
 

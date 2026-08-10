@@ -8,6 +8,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ProductPublicQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
+import { useAddToCart } from '../../_hooks/use-add-to-cart';
 import { categoryPublicService } from '../../_services/category-public.service';
 import { establishmentPublicService } from '../../_services/establishment-public.service';
 import { productPublicService } from '../../_services/product-public.service';
@@ -158,6 +159,13 @@ export const useCatalog = ({ slug }: Props) => {
 
   useErrorHandling({ error });
 
+  const {
+    handleAddToCart,
+    conflictProduct,
+    setConflictProduct,
+    handleConfirmReplace,
+  } = useAddToCart();
+
   return {
     t,
     categoryId,
@@ -172,5 +180,9 @@ export const useCatalog = ({ slug }: Props) => {
     handleCategoryChange,
     handleSortChange,
     handlePageChange,
+    handleAddToCart,
+    conflictProduct,
+    setConflictProduct,
+    handleConfirmReplace,
   };
 };

@@ -1,6 +1,16 @@
 'use client';
 
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Pagination,
   PaginationContent,
   PaginationItem,
@@ -40,6 +50,10 @@ export default function CatalogContent({ slug }: Props) {
     handleCategoryChange,
     handleSortChange,
     handlePageChange,
+    handleAddToCart,
+    conflictProduct,
+    setConflictProduct,
+    handleConfirmReplace,
   } = useCatalog({ slug });
 
   return (
@@ -99,7 +113,12 @@ export default function CatalogContent({ slug }: Props) {
           <>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((product) => (
-                <ProductCard key={product.id} product={product} t={t} />
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  t={t}
+                  onAddToCart={handleAddToCart}
+                />
               ))}
             </div>
 
@@ -146,6 +165,26 @@ export default function CatalogContent({ slug }: Props) {
           </>
         )}
       </div>
+
+      <AlertDialog
+        open={conflictProduct !== null}
+        onOpenChange={(open) => !open && setConflictProduct(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('catalog.replaceCartTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('catalog.replaceCartDescription')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('catalog.replaceCartCancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmReplace}>
+              {t('catalog.replaceCartConfirm')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

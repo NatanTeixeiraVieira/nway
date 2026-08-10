@@ -117,13 +117,17 @@ const establishmentAuth = (request: NextRequest) => {
   return null;
 };
 
+const PROTECTED_CUSTOMER_SEGMENTS = ['settings', 'cart'];
+
 const customerAuth = (request: NextRequest) => {
   const { pathname } = request.nextUrl;
 
   const segments = pathname.split('/').filter(Boolean);
-  const settingsIndex = segments.indexOf('settings');
+  const protectedIndex = segments.findIndex((segment) =>
+    PROTECTED_CUSTOMER_SEGMENTS.includes(segment),
+  );
 
-  if (settingsIndex <= 0) {
+  if (protectedIndex <= 0) {
     return null;
   }
 
@@ -142,7 +146,7 @@ const customerAuth = (request: NextRequest) => {
   }
 
   const redirectSegments = [...segments];
-  redirectSegments[settingsIndex] = 'login';
+  redirectSegments[protectedIndex] = 'login';
 
   const redirectUrl = request.nextUrl.clone();
   redirectUrl.pathname = `/${redirectSegments.join('/')}`;

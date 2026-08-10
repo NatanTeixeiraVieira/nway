@@ -19,6 +19,22 @@
     "PAGE_CONTENT_EMPTY": {
       "title": "Página sem conteúdo",
       "description": "Edite a página no editor antes de ativá-la, ela ainda não tem nenhum conteúdo salvo."
+    },
+    "PRODUCT_NOT_FOUND": {
+      "title": "Produto não encontrado",
+      "description": "Este produto não está mais disponível."
+    },
+    "CART_ITEM_NOT_FOUND": {
+      "title": "Item não encontrado",
+      "description": "Este item não foi encontrado no seu carrinho."
+    },
+    "CART_EMPTY": {
+      "title": "Carrinho vazio",
+      "description": "Adicione produtos ao carrinho para continuar."
+    },
+    "CART_ESTABLISHMENT_MISMATCH": {
+      "title": "Carrinho com outro estabelecimento",
+      "description": "Seu carrinho contém itens de outro estabelecimento."
     }
   }
 }

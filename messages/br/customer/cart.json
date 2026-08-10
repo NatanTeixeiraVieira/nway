@@ -1,0 +1,30 @@
+{
+  "cart": {
+    "title": "Carrinho de Compras",
+    "empty": {
+      "title": "Seu carrinho está vazio",
+      "subtitle": "Adicione produtos ao carrinho para continuar comprando",
+      "continueShopping": "Continuar Comprando"
+    },
+    "items": {
+      "subtotalLabel": "Subtotal",
+      "remove": "Remover",
+      "decrease": "Diminuir quantidade",
+      "increase": "Aumentar quantidade",
+      "removeConfirmTitle": "Remover item",
+      "removeConfirmDescription": "Tem certeza que deseja remover este item do carrinho?",
+      "cancel": "Cancelar",
+      "removeSuccess": "Item removido do carrinho."
+    },
+    "summary": {
+      "title": "Resumo do Pedido",
+      "subtotal": "Subtotal",
+      "delivery": "Frete",
+      "deliveryCalculateAtCheckout": "Calcular no checkout",
+      "deliveryUnavailable": "Frete indisponível para este endereço",
+      "total": "Total",
+      "checkout": "Finalizar Pedido",
+      "continueShopping": "Continuar Comprando"
+    }
+  }
+}

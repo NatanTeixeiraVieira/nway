@@ -16,6 +16,7 @@ export default getRequestConfig(async () => {
       ...(await getFile('customer/establishments')),
       ...(await getFile('customer/storefront')),
       ...(await getFile('customer/settings')),
+      ...(await getFile('customer/cart')),
     },
     establishment: {
       ...(await getFile('establishment/register')),

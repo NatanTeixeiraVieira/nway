@@ -3,10 +3,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
-import { Heart, ShoppingCart, Store, User } from 'lucide-react';
+import { Heart, Store, User } from 'lucide-react';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { EstablishmentPublic, PublishedPage } from '../../_types/customer-storefront';
+import HeaderCartIcon from './header-cart-icon';
 import HeaderSearchInput from './header-search-input';
 
 type Props = {
@@ -105,9 +106,7 @@ export default async function CustomerHeader({
           >
             <Heart className="h-4 w-4" />
           </Button>
-          <Button variant="ghost" size="icon" aria-label={t('icons.cart')}>
-            <ShoppingCart className="h-4 w-4" />
-          </Button>
+          <HeaderCartIcon slug={slug} />
         </div>
       </div>
     </header>

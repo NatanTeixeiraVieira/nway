@@ -29,7 +29,13 @@
         "priceRange": "Faixa de Preço"
       },
       "addButton": "Adicionar",
-      "emptyState": "Nenhum produto encontrado."
+      "emptyState": "Nenhum produto encontrado.",
+      "addedToCart": "Produto adicionado ao carrinho.",
+      "cartReplaced": "Carrinho substituído.",
+      "replaceCartTitle": "Substituir carrinho?",
+      "replaceCartDescription": "Seu carrinho contém itens de outro estabelecimento. Deseja substituí-lo por este produto?",
+      "replaceCartCancel": "Cancelar",
+      "replaceCartConfirm": "Substituir"
     }
   }
 }

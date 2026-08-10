@@ -278,10 +278,12 @@ const handleAuthError = async (
   if (!refreshResponse.ok) {
     if (authContext === 'customer') {
       if (typeof window !== 'undefined') {
-        const loginPath = window.location.pathname.replace(
-          /\/settings.*/,
-          '/login',
-        );
+        const segments = window.location.pathname
+          .split('/')
+          .filter(Boolean);
+        const loginPath = `/${[segments[0], segments[1], 'login']
+          .filter(Boolean)
+          .join('/')}`;
         window.location.href = loginPath;
       }
     } else if (typeof window === 'undefined') {
