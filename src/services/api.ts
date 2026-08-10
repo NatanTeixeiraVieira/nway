@@ -11,9 +11,12 @@ export type FetcherResponse<R = unknown> = {
 
 type Body = Record<string, unknown> | object;
 
+type AuthContext = 'establishment' | 'customer';
+
 type Options = Omit<RequestInit, 'method'> & {
   disableRefresh?: boolean;
   baseUrl?: string;
+  authContext?: AuthContext;
 };
 
 type UpsertOptions = Omit<Options, 'body'>;
@@ -26,6 +29,11 @@ export type Api = {
     options?: UpsertOptions,
   ) => Promise<FetcherResponse<Res>>;
   put: <Res>(
+    url: string,
+    body?: Body,
+    options?: UpsertOptions,
+  ) => Promise<FetcherResponse<Res>>;
+  patch: <Res>(
     url: string,
     body?: Body,
     options?: UpsertOptions,
@@ -47,7 +55,11 @@ export const api: Api = {
     let res = await fetch(`${baseUrl}${url}`, init);
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () => fetch(`${baseUrl}${url}`, init));
+      res = await handleAuthError(
+        res,
+        () => fetch(`${baseUrl}${url}`, init),
+        options?.authContext,
+      );
     }
 
     return await responseHandling(res);
@@ -65,11 +77,14 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () =>
-        fetch(`${baseUrl}${url}`, {
-          ...init,
-          method: 'POST',
-        }),
+      res = await handleAuthError(
+        res,
+        () =>
+          fetch(`${baseUrl}${url}`, {
+            ...init,
+            method: 'POST',
+          }),
+        options?.authContext,
       );
     }
 
@@ -90,11 +105,42 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () =>
-        fetch(`${baseUrl}${url}`, {
-          ...init,
-          method: 'PUT',
-        }),
+      res = await handleAuthError(
+        res,
+        () =>
+          fetch(`${baseUrl}${url}`, {
+            ...init,
+            method: 'PUT',
+          }),
+        options?.authContext,
+      );
+    }
+
+    return await responseHandling(res);
+  },
+
+  patch: async <Res>(
+    url: string,
+    body?: Body,
+    options?: UpsertOptions,
+  ): Promise<FetcherResponse<Res>> => {
+    applyInitialConfigs({ url: options?.baseUrl });
+
+    const init = upsertInitHandling(body, options);
+    let res = await fetch(`${baseUrl}${url}`, {
+      ...init,
+      method: 'PATCH',
+    });
+
+    if (!options?.disableRefresh) {
+      res = await handleAuthError(
+        res,
+        () =>
+          fetch(`${baseUrl}${url}`, {
+            ...init,
+            method: 'PATCH',
+          }),
+        options?.authContext,
       );
     }
 
@@ -130,11 +176,14 @@ export const api: Api = {
     });
 
     if (!options?.disableRefresh) {
-      res = await handleAuthError(res, () =>
-        fetch(`${baseUrl}${url}`, {
-          ...init,
-          method: 'DELETE',
-        }),
+      res = await handleAuthError(
+        res,
+        () =>
+          fetch(`${baseUrl}${url}`, {
+            ...init,
+            method: 'DELETE',
+          }),
+        options?.authContext,
       );
     }
 
@@ -212,26 +261,34 @@ const responseHandling = async <Res = unknown>(
 const handleAuthError = async (
   res: Response,
   request: () => Promise<Response>,
+  authContext: AuthContext = 'establishment',
 ) => {
   if (res.status !== 401) return res;
 
-  const refreshResponse = await fetch(`${baseUrl}/v1/collaborator/refresh`, {
+  const refreshUrl =
+    authContext === 'customer'
+      ? `${baseUrl}/v1/customer/refresh`
+      : `${baseUrl}/v1/collaborator/refresh`;
+
+  const refreshResponse = await fetch(refreshUrl, {
     method: 'POST',
     credentials: 'include',
   });
 
   if (!refreshResponse.ok) {
-    if (typeof window === 'undefined') {
+    if (authContext === 'customer') {
+      if (typeof window !== 'undefined') {
+        const loginPath = window.location.pathname.replace(
+          /\/settings.*/,
+          '/login',
+        );
+        window.location.href = loginPath;
+      }
+    } else if (typeof window === 'undefined') {
       redirect(establishmentRedirectWhenNotAuthenticated);
+    } else {
+      window.location.href = establishmentRedirectWhenNotAuthenticated;
     }
-
-    window.location.href = establishmentRedirectWhenNotAuthenticated;
-    // const errorData = await refreshResponse.json();
-    // throw new AppError(
-    //   errorData.statusCode,
-    //   errorData.error,
-    //   errorData.message,
-    // );
   }
 
   const mainRequestResponse = await request();

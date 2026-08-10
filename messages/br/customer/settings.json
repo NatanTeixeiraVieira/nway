@@ -1,0 +1,75 @@
+{
+  "settings": {
+    "title": "Meus Pedidos",
+    "loading": "Carregando...",
+    "cancel": "Cancelar",
+    "tabs": {
+      "activeOrders": "Pedidos Ativos",
+      "history": "Histórico",
+      "settings": "Configurações"
+    },
+    "personalData": {
+      "title": "Dados Pessoais",
+      "subtitle": "Gerencie suas informações pessoais",
+      "name": "Nome Completo",
+      "email": "E-mail",
+      "cpf": "CPF",
+      "phoneNumber": "Telefone",
+      "save": "Salvar Alterações",
+      "saving": "Salvando...",
+      "errors": {
+        "nameRequired": "O nome é obrigatório.",
+        "emailRequired": "O e-mail é obrigatório.",
+        "emailInvalid": "E-mail inválido.",
+        "cpfInvalid": "CPF inválido."
+      }
+    },
+    "addresses": {
+      "title": "Endereços de Entrega",
+      "subtitle": "Gerencie seus endereços de entrega",
+      "newAddress": "Novo Endereço",
+      "editAddress": "Editar Endereço",
+      "modalSubtitle": "Preencha os dados do endereço de entrega",
+      "noAddresses": "Nenhum endereço cadastrado.",
+      "default": "Principal",
+      "makeDefault": "Tornar Principal",
+      "edit": "Editar endereço",
+      "remove": "Remover endereço",
+      "postalCodeLabel": "CEP",
+      "form": {
+        "name": "Nome do Endereço",
+        "namePlaceholder": "Ex: Casa, Trabalho",
+        "postalCode": "CEP",
+        "street": "Rua",
+        "streetNumber": "Número",
+        "complement": "Complemento",
+        "complementPlaceholder": "Opcional",
+        "neighborhood": "Bairro",
+        "city": "Cidade",
+        "state": "Estado",
+        "save": "Salvar Endereço",
+        "saving": "Salvando..."
+      },
+      "deleteDialog": {
+        "title": "Remover endereço?",
+        "confirm": "Deletar",
+        "deleting": "Removendo..."
+      },
+      "errors": {
+        "nameRequired": "O nome do endereço é obrigatório.",
+        "postalCodeRequired": "O CEP é obrigatório.",
+        "postalCodeInvalid": "CEP inválido.",
+        "streetRequired": "A rua é obrigatória.",
+        "cityRequired": "A cidade é obrigatória.",
+        "stateRequired": "O estado é obrigatório."
+      }
+    },
+    "toasts": {
+      "profileUpdateSuccess": "Dados pessoais atualizados com sucesso!",
+      "addressCreateSuccess": "Endereço cadastrado com sucesso!",
+      "addressUpdateSuccess": "Endereço atualizado com sucesso!",
+      "addressDeleteSuccess": "Endereço removido com sucesso!",
+      "addressSetDefaultSuccess": "Endereço principal atualizado!"
+    }
+  }
+}

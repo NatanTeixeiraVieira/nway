@@ -45,7 +45,7 @@ const publicRoutes: RouteConfig[] = [
 export function proxy(request: NextRequest) {
   const response = createMiddleware(routing)(request);
 
-  const authResponse = establishmentAuth(request);
+  const authResponse = establishmentAuth(request) ?? customerAuth(request);
 
   if (authResponse) {
     return authResponse;
@@ -115,6 +115,39 @@ const establishmentAuth = (request: NextRequest) => {
   }
 
   return null;
+};
+
+const customerAuth = (request: NextRequest) => {
+  const { pathname } = request.nextUrl;
+
+  const segments = pathname.split('/').filter(Boolean);
+  const settingsIndex = segments.indexOf('settings');
+
+  if (settingsIndex <= 0) {
+    return null;
+  }
+
+  const customerAccessToken = request.cookies.get(
+    CookiesConstants.CUSTOMER_ACCESS_TOKEN,
+  )?.value;
+  const customerSessionCookie = request.cookies.get(
+    CookiesConstants.CUSTOMER_SESSION,
+  )?.value;
+  const customerSession: boolean = JSON.parse(
+    customerSessionCookie ?? '{}',
+  ).active;
+
+  if (customerAccessToken && customerSession) {
+    return null;
+  }
+
+  const redirectSegments = [...segments];
+  redirectSegments[settingsIndex] = 'login';
+
+  const redirectUrl = request.nextUrl.clone();
+  redirectUrl.pathname = `/${redirectSegments.join('/')}`;
+
+  return NextResponse.redirect(redirectUrl);
 };
 
 export const config = {

@@ -90,13 +90,14 @@ export default async function CustomerHeader({
         <HeaderSearchInput slug={slug} />
 
         <div className="flex items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
+          <Link
+            href={`/${slug}/settings`}
+            animated={false}
             aria-label={t('icons.account')}
+            className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}
           >
             <User className="h-4 w-4" />
-          </Button>
+          </Link>
           <Button
             variant="ghost"
             size="icon"
