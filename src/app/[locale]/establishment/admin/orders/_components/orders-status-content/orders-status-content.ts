@@ -134,6 +134,8 @@ export const useOrdersStatus = () => {
     },
   });
 
+  const isEditingSystemStatus = !!editingStatus?.isSystem;
+
   const handleSubmit = form.handleSubmit((data) => {
     console.log('🚀 ~ useOrdersStatus ~ data:', data);
     if (editingStatus) {
@@ -150,6 +152,7 @@ export const useOrdersStatus = () => {
     isDialogOpen,
     setIsDialogOpen,
     editingStatus,
+    isEditingSystemStatus,
     isCreating,
     isUpdating,
     isDeleting,

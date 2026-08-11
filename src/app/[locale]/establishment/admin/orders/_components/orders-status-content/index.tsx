@@ -39,6 +39,7 @@ export default function OrdersStatusContent() {
     isDialogOpen,
     setIsDialogOpen,
     editingStatus,
+    isEditingSystemStatus,
     isCreating,
     isUpdating,
     isDeleting,
@@ -93,8 +94,18 @@ export default function OrdersStatusContent() {
                     <FormItem>
                       <FormLabel>Nome do status</FormLabel>
                       <FormControl>
-                        <Input placeholder="Ex: Em preparo" {...field} />
+                        <Input
+                          placeholder="Ex: Em preparo"
+                          disabled={isEditingSystemStatus}
+                          {...field}
+                        />
                       </FormControl>
+                      {isEditingSystemStatus && (
+                        <p className="text-sm text-muted-foreground">
+                          O nome de um status de sistema não pode ser
+                          alterado.
+                        </p>
+                      )}
                       <FormMessage />
                     </FormItem>
                   )}
@@ -216,6 +227,11 @@ export default function OrdersStatusContent() {
                             style={{ backgroundColor: status.color }}
                           />
                           <span className="font-medium">{status.name}</span>
+                          {status.isSystem && (
+                            <span className="text-xs text-muted-foreground">
+                              (Sistema)
+                            </span>
+                          )}
                         </div>
                       </TableCell>
                       <TableCell>{status.description}</TableCell>
@@ -241,7 +257,7 @@ export default function OrdersStatusContent() {
                             variant="ghost"
                             size="sm"
                             onClick={() => deleteStatus(status.id)}
-                            disabled={isDeleting}
+                            disabled={isDeleting || status.isSystem}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
