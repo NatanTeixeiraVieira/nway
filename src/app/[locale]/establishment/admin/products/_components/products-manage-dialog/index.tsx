@@ -66,6 +66,7 @@ export type ProductManageDialogProps = {
   categories: Category[];
   onSubmit: (data: ProductFormData, images: File[], isEdit: boolean) => void;
   isLoading?: boolean;
+  error?: Error | null;
 };
 
 export default function ProductManageDialog({
@@ -75,6 +76,7 @@ export default function ProductManageDialog({
   onOpenChange,
   onSubmit,
   isLoading = false,
+  error,
 }: ProductManageDialogProps) {
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const {
@@ -95,7 +97,7 @@ export default function ProductManageDialog({
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
-  } = useProductManageDialog({ editingProductId, onSubmit });
+  } = useProductManageDialog({ editingProductId, onSubmit, error });
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>

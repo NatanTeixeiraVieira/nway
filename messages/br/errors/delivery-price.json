@@ -1,0 +1,16 @@
+{
+  "errorMessages": {
+    "DELIVERY_PRICE_ALREADY_EXISTS": {
+      "title": "Frete já existe",
+      "description": "Já existe um frete cadastrado com esses dados."
+    },
+    "DELIVERY_PRICE_NOT_FOUND": {
+      "title": "Frete não encontrado",
+      "description": "Este frete não foi encontrado."
+    },
+    "DELIVERY_PRICE_RADIUS_KM_ALREADY_EXISTS": {
+      "title": "Raio já cadastrado",
+      "description": "Já existe um frete cadastrado para esse raio de distância."
+    }
+  }
+}

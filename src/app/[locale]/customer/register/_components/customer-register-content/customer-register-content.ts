@@ -1,4 +1,5 @@
 import { toast } from '@/components/ui/sonner';
+import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
@@ -40,8 +41,14 @@ export const useCustomerRegisterContent = ({ slug }: Props) => {
       toast.success(t('toasts.createSuccess'));
       router.push(`/${slug}/login`);
     },
-    onError: () => {
-      toast.error(t('toasts.createError'));
+  });
+
+  useErrorHandling({
+    error: createMutation.error,
+    form,
+    fieldMap: {
+      EMAIL_ALREADY_IN_USE: 'email',
+      CUSTOMER_ALREADY_EXISTS: 'email',
     },
   });
 

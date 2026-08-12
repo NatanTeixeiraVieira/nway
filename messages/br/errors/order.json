@@ -1,0 +1,28 @@
+{
+  "errorMessages": {
+    "ADDRESS_REQUIRED": {
+      "title": "Endereço obrigatório",
+      "description": "Informe um endereço de entrega para continuar."
+    },
+    "DELIVERY_NOT_AVAILABLE_FOR_ADDRESS": {
+      "title": "Entrega indisponível",
+      "description": "Não entregamos nesse endereço. Verifique o endereço informado ou tente outro."
+    },
+    "ESTABLISHMENT_PAYMENT_METHOD_NOT_FOUND": {
+      "title": "Forma de pagamento indisponível",
+      "description": "Esta forma de pagamento não está mais disponível. Escolha outra."
+    },
+    "SYSTEM_STATUS_NOT_FOUND": {
+      "title": "Erro ao criar pedido",
+      "description": "Não foi possível iniciar o status do pedido. Tente novamente."
+    },
+    "ORDER_NOT_FOUND": {
+      "title": "Pedido não encontrado",
+      "description": "Este pedido não foi encontrado."
+    },
+    "ORDER_STATUS_NOT_FOUND": {
+      "title": "Status não encontrado",
+      "description": "O status informado não foi encontrado."
+    }
+  }
+}

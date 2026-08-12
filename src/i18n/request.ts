@@ -9,7 +9,26 @@ const getFile = async (path: string) => {
 export default getRequestConfig(async () => {
   const messages = {
     common: {
-      ...(await getFile('common/error-messages')),
+      errorMessages: {
+        ...(await getFile('errors/common')).errorMessages,
+        ...(await getFile('errors/establishment')).errorMessages,
+        ...(await getFile('errors/role')).errorMessages,
+        ...(await getFile('errors/collaborator')).errorMessages,
+        ...(await getFile('errors/customer')).errorMessages,
+        ...(await getFile('errors/customer-addresses')).errorMessages,
+        ...(await getFile('errors/cart')).errorMessages,
+        ...(await getFile('errors/order')).errorMessages,
+        ...(await getFile('errors/status')).errorMessages,
+        ...(await getFile('errors/payment-method')).errorMessages,
+        ...(await getFile('errors/delivery-price')).errorMessages,
+        ...(await getFile('errors/product')).errorMessages,
+        ...(await getFile('errors/category')).errorMessages,
+        ...(await getFile('errors/page')).errorMessages,
+        ...(await getFile('errors/reference')).errorMessages,
+      },
+      validationMessages: {
+        ...(await getFile('errors/validation-constraints')).validationMessages,
+      },
       ...(await getFile('common/ui')),
       ...(await getFile('common/metadata')),
     },

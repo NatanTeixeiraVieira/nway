@@ -110,7 +110,16 @@ export const useOrdersStatus = () => {
     setIsDialogOpen(true);
   };
 
-  const { mutate: createStatus, isPending: isCreating } = useMutation({
+  const statusFieldMap = {
+    STATUS_ALREADY_EXISTS: 'name',
+    STATUS_NAME_ALREADY_EXISTS: 'name',
+  } as const;
+
+  const {
+    mutate: createStatus,
+    isPending: isCreating,
+    error: createError,
+  } = useMutation({
     mutationFn: (data: CreateStatusRequest) => statusesService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
@@ -118,8 +127,13 @@ export const useOrdersStatus = () => {
       resetDialog();
     },
   });
+  useErrorHandling({ error: createError, form, fieldMap: statusFieldMap });
 
-  const { mutate: updateStatus, isPending: isUpdating } = useMutation({
+  const {
+    mutate: updateStatus,
+    isPending: isUpdating,
+    error: updateError,
+  } = useMutation({
     mutationFn: (data: UpdateStatusRequest) => statusesService.update(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
@@ -127,8 +141,13 @@ export const useOrdersStatus = () => {
       resetDialog();
     },
   });
+  useErrorHandling({ error: updateError, form, fieldMap: statusFieldMap });
 
-  const { mutate: deleteStatus, isPending: isDeleting } = useMutation({
+  const {
+    mutate: deleteStatus,
+    isPending: isDeleting,
+    error: deleteError,
+  } = useMutation({
     mutationFn: (id: string) => statusesService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
@@ -136,6 +155,7 @@ export const useOrdersStatus = () => {
       resetDialog();
     },
   });
+  useErrorHandling({ error: deleteError });
 
   const isEditingSystemStatus = !!editingStatus?.isSystem;
 

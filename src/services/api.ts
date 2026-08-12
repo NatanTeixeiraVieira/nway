@@ -233,16 +233,26 @@ const upsertInitHandling = (body?: Body, upsertOptions?: UpsertOptions) => {
   return init;
 };
 
-const responseHandling = async <Res = unknown>(
-  res: Response,
-): Promise<FetcherResponse<Res>> => {
-  if (!res.ok) {
+const throwAppError = async (res: Response): Promise<never> => {
+  try {
     const errorData = await res.json();
     throw new AppError(
       errorData.statusCode,
       errorData.error,
       errorData.message,
+      errorData.fields,
     );
+  } catch (err) {
+    if (err instanceof AppError) throw err;
+    throw new AppError(res.status, 'Unknown Error', 'INTERNAL_SERVER_ERROR');
+  }
+};
+
+const responseHandling = async <Res = unknown>(
+  res: Response,
+): Promise<FetcherResponse<Res>> => {
+  if (!res.ok) {
+    await throwAppError(res);
   }
 
   const contentType = res.headers.get('content-type');
@@ -296,12 +306,7 @@ const handleAuthError = async (
   const mainRequestResponse = await request();
 
   if (!mainRequestResponse.ok) {
-    const errorData = await res.json();
-    throw new AppError(
-      errorData.statusCode,
-      errorData.error,
-      errorData.message,
-    );
+    await throwAppError(mainRequestResponse);
   }
 
   return mainRequestResponse;

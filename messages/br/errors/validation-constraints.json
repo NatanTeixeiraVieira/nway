@@ -1,0 +1,27 @@
+{
+  "validationMessages": {
+    "isNotEmpty": "Campo obrigatório.",
+    "isDefined": "Campo obrigatório.",
+    "isEmail": "Email inválido.",
+    "isString": "Valor inválido.",
+    "isNumber": "Deve ser um número.",
+    "isInt": "Deve ser um número inteiro.",
+    "isPositive": "Deve ser um valor positivo.",
+    "isBoolean": "Valor inválido.",
+    "isDate": "Data inválida.",
+    "isArray": "Valor inválido.",
+    "isEnum": "Valor inválido.",
+    "isUUID": "Identificador inválido.",
+    "isUrl": "URL inválida.",
+    "isPhoneNumber": "Telefone inválido.",
+    "matches": "Formato inválido.",
+    "isIn": "Valor não permitido.",
+    "minLength": "Tamanho mínimo não atingido.",
+    "maxLength": "Tamanho máximo excedido.",
+    "min": "Valor abaixo do mínimo permitido.",
+    "max": "Valor acima do máximo permitido.",
+    "arrayMinSize": "Quantidade mínima não atingida.",
+    "arrayMaxSize": "Quantidade máxima excedida.",
+    "isNotEmptyObject": "Campo obrigatório."
+  }
+}

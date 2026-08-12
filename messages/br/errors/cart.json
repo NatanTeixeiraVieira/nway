@@ -1,0 +1,16 @@
+{
+  "errorMessages": {
+    "CART_ITEM_NOT_FOUND": {
+      "title": "Item não encontrado",
+      "description": "Este item não foi encontrado no seu carrinho."
+    },
+    "CART_EMPTY": {
+      "title": "Carrinho vazio",
+      "description": "Adicione produtos ao carrinho para continuar."
+    },
+    "CART_ESTABLISHMENT_MISMATCH": {
+      "title": "Carrinho com outro estabelecimento",
+      "description": "Seu carrinho contém itens de outro estabelecimento."
+    }
+  }
+}

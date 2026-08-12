@@ -70,6 +70,11 @@ export const useCategories = () => {
     defaultValues: { name: '' },
   });
 
+  const categoryFieldMap = {
+    CATEGORY_ALREADY_EXISTS: 'name',
+    CATEGORY_NAME_ALREADY_EXISTS: 'name',
+  } as const;
+
   // ─── Query: categories ────────────────────────────────────────────────────
   const {
     data: categoriesData,
@@ -166,7 +171,11 @@ export const useCategories = () => {
       resetDialog();
     },
   });
-  useErrorHandling({ error: createError });
+  useErrorHandling({
+    error: createError,
+    form,
+    fieldMap: categoryFieldMap,
+  });
 
   const {
     mutate: mutateUpdate,
@@ -181,7 +190,11 @@ export const useCategories = () => {
       resetDialog();
     },
   });
-  useErrorHandling({ error: updateError });
+  useErrorHandling({
+    error: updateError,
+    form,
+    fieldMap: categoryFieldMap,
+  });
 
   const {
     mutate: mutateDelete,

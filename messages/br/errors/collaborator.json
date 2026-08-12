@@ -1,0 +1,28 @@
+{
+  "errorMessages": {
+    "COLLABORATOR_ALREADY_EXISTS": {
+      "title": "Colaborador já existe",
+      "description": "Já existe um colaborador com esses dados."
+    },
+    "COLLABORATOR_NOT_FOUND": {
+      "title": "Colaborador não encontrado",
+      "description": "Este colaborador não foi encontrado."
+    },
+    "INVALID_VERIFY_EMAIL_CODE": {
+      "title": "Código inválido",
+      "description": "O código de verificação informado é inválido ou expirou."
+    },
+    "INVALID_EMAIL_OR_PASSWORD": {
+      "title": "Email ou senha inválidos",
+      "description": "Por favor, verifique o email e a senha digitados e tente novamente."
+    },
+    "INVALID_REFRESH_TOKEN": {
+      "title": "Sessão inválida",
+      "description": "Sua sessão expirou. Faça login novamente."
+    },
+    "EMAIL_ALREADY_IN_USE": {
+      "title": "Email em uso",
+      "description": "O email fornecido já está sendo usado por outra conta."
+    }
+  }
+}

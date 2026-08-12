@@ -1,4 +1,5 @@
 import { urlToFile } from '@/utils/file';
+import { useErrorHandling } from '@/hooks/use-error-handling';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -10,14 +11,20 @@ import { PromotionType } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductSchema } from '../../_validations/product-schema';
 
+const productFieldMap = {
+  PRODUCT_ALREADY_EXISTS: 'name',
+  PRODUCT_NAME_ALREADY_EXISTS: 'name',
+} as const;
+
 type UseProductManageDialogProps = Pick<
   ProductManageDialogProps,
-  'editingProductId' | 'onSubmit'
+  'editingProductId' | 'onSubmit' | 'error'
 >;
 
 export const useProductManageDialog = ({
   editingProductId,
   onSubmit,
+  error,
 }: UseProductManageDialogProps) => {
   const [uploadedImages, setUploadedImages] = useState<string[]>([]);
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
@@ -45,6 +52,12 @@ export const useProductManageDialog = ({
       categories: [],
       promotion: undefined,
     },
+  });
+
+  useErrorHandling({
+    error: error ?? null,
+    form,
+    fieldMap: productFieldMap,
   });
 
   const promotionType = useWatch({

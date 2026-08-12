@@ -42,6 +42,7 @@ export default function ProductsContent() {
     isLoadingProducts,
     isCreating,
     isUpdating,
+    mutationError,
     setEditingProduct,
     setSearchTerm,
     setStatusFilter,
@@ -76,6 +77,7 @@ export default function ProductsContent() {
         categories={categories}
         onSubmit={handleSubmit}
         isLoading={isCreating || isUpdating}
+        error={mutationError}
       />
 
       <Card>

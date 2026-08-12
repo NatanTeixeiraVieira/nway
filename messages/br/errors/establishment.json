@@ -1,0 +1,60 @@
+{
+  "errorMessages": {
+    "CNPJ_ALREADY_EXISTS": {
+      "title": "CNPJ em uso",
+      "description": "O CNPJ fornecido já está sendo usado por outro estabelecimento."
+    },
+    "SLUG_ALREADY_EXISTS": {
+      "title": "URL em uso",
+      "description": "Essa URL já está sendo usada por outro estabelecimento."
+    },
+    "SUBSCTIPTION_NOT_FOUND": {
+      "title": "Assinatura não encontrada",
+      "description": "Não foi possível encontrar a assinatura deste estabelecimento."
+    },
+    "WEEKDAY_NOT_FOUND": {
+      "title": "Dia da semana não encontrado",
+      "description": "O dia da semana informado não foi encontrado."
+    },
+    "ESTABLISHMENT_NOT_FOUND": {
+      "title": "Estabelecimento não encontrado",
+      "description": "Este estabelecimento não foi encontrado."
+    },
+    "INVALID_ESTABLISHMENT_ID": {
+      "title": "Estabelecimento inválido",
+      "description": "O estabelecimento informado não é válido."
+    },
+    "ROLE_NOT_FOUND": {
+      "title": "Cargo não encontrado",
+      "description": "O cargo informado não foi encontrado."
+    },
+    "FONT_NOT_FOUND": {
+      "title": "Fonte não encontrada",
+      "description": "A fonte informada não foi encontrada."
+    },
+    "ESTABLISHMENT_ACTIVE_REQUIRES_NEXT_DUE_DATE": {
+      "title": "Data de vencimento obrigatória",
+      "description": "Não é possível ativar o estabelecimento sem uma data de vencimento."
+    },
+    "INVALID_COLOR": {
+      "title": "Cor inválida",
+      "description": "A cor informada não é válida."
+    },
+    "FONT_SIZE_TOO_SMALL": {
+      "title": "Tamanho de fonte inválido",
+      "description": "O tamanho da fonte informado é muito pequeno."
+    },
+    "FONT_SIZE_TOO_LARGE": {
+      "title": "Tamanho de fonte inválido",
+      "description": "O tamanho da fonte informado é muito grande."
+    },
+    "INVALID_FONT": {
+      "title": "Fonte inválida",
+      "description": "A fonte informada não é válida."
+    },
+    "OPENING_HOUR_NOT_FOUND": {
+      "title": "Horário de funcionamento não encontrado",
+      "description": "O horário de funcionamento informado não foi encontrado."
+    }
+  }
+}

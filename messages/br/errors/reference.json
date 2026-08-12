@@ -1,0 +1,12 @@
+{
+  "errorMessages": {
+    "POSTAL_CODE_NOT_FOUND": {
+      "title": "CEP não encontrado",
+      "description": "O CEP informado não foi encontrado."
+    },
+    "CNPJ_NOT_FOUND": {
+      "title": "Erro ao buscar CNPJ",
+      "description": "O CNPJ fornecido não foi encontrado."
+    }
+  }
+}

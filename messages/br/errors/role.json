@@ -1,0 +1,12 @@
+{
+  "errorMessages": {
+    "ROLE_ALREADY_EXISTS": {
+      "title": "Cargo já existe",
+      "description": "Já existe um cargo com esse nome."
+    },
+    "ESTABLISHMENT_ID_IS_REQUIRED": {
+      "title": "Estabelecimento obrigatório",
+      "description": "É necessário informar o estabelecimento."
+    }
+  }
+}

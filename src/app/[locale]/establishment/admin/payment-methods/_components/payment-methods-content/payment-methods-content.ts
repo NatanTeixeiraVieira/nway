@@ -48,6 +48,11 @@ export const usePaymentMethodsContent = () => {
     defaultValues: { name: '' },
   });
 
+  const paymentMethodFieldMap = {
+    PAYMENT_METHOD_ALREADY_EXISTS: 'name',
+    PAYMENT_METHOD_NAME_ALREADY_EXISTS: 'name',
+  } as const;
+
   const {
     data: paymentMethodsDefaultData,
     isLoading: isLoadingPaymentMethodsDefault,
@@ -155,7 +160,11 @@ export const usePaymentMethodsContent = () => {
       resetDialog();
     },
   });
-  useErrorHandling({ error: createError });
+  useErrorHandling({
+    error: createError,
+    form,
+    fieldMap: paymentMethodFieldMap,
+  });
 
   const {
     mutate: updatePaymentMethod,
@@ -170,7 +179,11 @@ export const usePaymentMethodsContent = () => {
       resetDialog();
     },
   });
-  useErrorHandling({ error: updateError });
+  useErrorHandling({
+    error: updateError,
+    form,
+    fieldMap: paymentMethodFieldMap,
+  });
 
   const {
     mutate: deletePaymentMethod,

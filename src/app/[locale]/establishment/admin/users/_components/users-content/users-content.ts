@@ -45,6 +45,22 @@ export const useUsersContent = () => {
     },
   });
 
+  const form = useForm<UsersFormData>({
+    resolver: zodResolver(usersSchema),
+    defaultValues: {
+      name: '',
+      email: '',
+      password: undefined,
+      roleId: '',
+      active: false,
+    },
+  });
+
+  const userFieldMap = {
+    COLLABORATOR_ALREADY_EXISTS: 'email',
+    EMAIL_ALREADY_IN_USE: 'email',
+  } as const;
+
   const {
     mutate: mutateCreate,
     isPending: isCreating,
@@ -62,7 +78,7 @@ export const useUsersContent = () => {
       handleResetDialog();
     },
   });
-  useErrorHandling({ error: createError });
+  useErrorHandling({ error: createError, form, fieldMap: userFieldMap });
 
   const {
     mutate: mutateUpdate,
@@ -81,7 +97,7 @@ export const useUsersContent = () => {
       handleResetDialog();
     },
   });
-  useErrorHandling({ error: updateError });
+  useErrorHandling({ error: updateError, form, fieldMap: userFieldMap });
 
   const {
     mutate: mutateDelete,
@@ -101,17 +117,6 @@ export const useUsersContent = () => {
     },
   });
   useErrorHandling({ error: deleteError });
-
-  const form = useForm<UsersFormData>({
-    resolver: zodResolver(usersSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      password: undefined,
-      roleId: '',
-      active: false,
-    },
-  });
 
   const { data: roles } = useQuery({
     queryKey: usersQueryKeys.findAllRolesPaginated({

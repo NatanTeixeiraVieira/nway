@@ -60,6 +60,17 @@ export const useRolesContent = () => {
 
   useErrorHandling({ error: functionalitiesError });
 
+  const form = useForm<RolesFormData>({
+    resolver: zodResolver(rolesSchema),
+    defaultValues: {
+      name: '',
+      description: '',
+      functionalities: [],
+    },
+  });
+
+  const roleFieldMap = { ROLE_ALREADY_EXISTS: 'name' } as const;
+
   const {
     mutate: mutateCreate,
     isPending: isCreating,
@@ -77,7 +88,7 @@ export const useRolesContent = () => {
       handleResetDialog();
     },
   });
-  useErrorHandling({ error: createError });
+  useErrorHandling({ error: createError, form, fieldMap: roleFieldMap });
 
   const {
     mutate: mutateUpdate,
@@ -96,7 +107,7 @@ export const useRolesContent = () => {
       handleResetDialog();
     },
   });
-  useErrorHandling({ error: updateError });
+  useErrorHandling({ error: updateError, form, fieldMap: roleFieldMap });
 
   const {
     mutate: mutateDelete,
@@ -116,15 +127,6 @@ export const useRolesContent = () => {
     },
   });
   useErrorHandling({ error: deleteError });
-
-  const form = useForm<RolesFormData>({
-    resolver: zodResolver(rolesSchema),
-    defaultValues: {
-      name: '',
-      description: '',
-      functionalities: [],
-    },
-  });
 
   const handleOpenRoleDialog = (role?: FindRole) => {
     if (role) {

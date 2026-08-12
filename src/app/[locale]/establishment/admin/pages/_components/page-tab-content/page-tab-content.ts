@@ -25,6 +25,11 @@ export const usePageTabContent = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
 
+  const form = useForm<PagesFormData>({
+    resolver: zodResolver(pageSchema),
+    defaultValues: { menuLabel: '', title: '' },
+  });
+
   const {
     mutate: mutateCreate,
     isPending: isCreating,
@@ -35,7 +40,14 @@ export const usePageTabContent = () => {
       router.push(`pages/editor/${response.data.id}`);
     },
   });
-  useErrorHandling({ error: createError });
+  useErrorHandling({
+    error: createError,
+    form,
+    fieldMap: {
+      PAGE_ALREADY_EXISTS: 'menuLabel',
+      PAGE_NAME_ALREADY_EXISTS: 'menuLabel',
+    },
+  });
 
   const {
     mutate: mutateDelete,
@@ -74,11 +86,6 @@ export const usePageTabContent = () => {
       const response = await pageService.findAllEstablishmentPages();
       return response.data;
     },
-  });
-
-  const form = useForm<PagesFormData>({
-    resolver: zodResolver(pageSchema),
-    defaultValues: { menuLabel: '', title: '' },
   });
 
   const handleSubmit = form.handleSubmit((data) => {

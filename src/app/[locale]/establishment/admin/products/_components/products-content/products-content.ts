@@ -85,7 +85,11 @@ export const useProductsContent = () => {
   );
 
   // Mutation for create product
-  const { mutate: mutateCreate, isPending: isCreating } = useMutation({
+  const {
+    mutate: mutateCreate,
+    isPending: isCreating,
+    error: createError,
+  } = useMutation({
     mutationFn: async (data: { formData: ProductFormData; images: File[] }) => {
       const promotionActive =
         data.formData.promotion?.active &&
@@ -125,13 +129,14 @@ export const useProductsContent = () => {
       toast.success(t('toasts.createSuccess'));
       setIsDialogOpen(false);
     },
-    onError: () => {
-      toast.error(t('toasts.createError'));
-    },
   });
 
   // Mutation for update product
-  const { mutate: mutateUpdate, isPending: isUpdating } = useMutation({
+  const {
+    mutate: mutateUpdate,
+    isPending: isUpdating,
+    error: updateError,
+  } = useMutation({
     mutationFn: async (data: {
       formData: ProductFormData;
       images: File[];
@@ -176,9 +181,6 @@ export const useProductsContent = () => {
       toast.success(t('toasts.updateSuccess'));
       setIsDialogOpen(false);
       setEditingProductId(null);
-    },
-    onError: () => {
-      toast.error(t('toasts.updateError'));
     },
   });
 
@@ -251,6 +253,7 @@ export const useProductsContent = () => {
     productsError,
     isCreating,
     isUpdating,
+    mutationError: createError ?? updateError,
     // isTogglingStatus,
 
     // Handlers

@@ -1,0 +1,72 @@
+{
+  "errorMessages": {
+    "GENERIC_ERROR": {
+      "title": "Algo deu errado",
+      "description": "Não foi possível concluir a ação. Tente novamente em instantes."
+    },
+    "INVALID_ID": {
+      "title": "Identificador inválido",
+      "description": "O identificador informado não é válido."
+    },
+    "INVALID_CPF": {
+      "title": "CPF inválido",
+      "description": "O CPF informado não é válido."
+    },
+    "INVALID_CNPJ": {
+      "title": "CNPJ inválido",
+      "description": "O CNPJ informado não é válido."
+    },
+    "INVALID_PHONE_NUMBER": {
+      "title": "Telefone inválido",
+      "description": "O número de telefone informado não é válido."
+    },
+    "INVALID_COORDINATES": {
+      "title": "Coordenadas inválidas",
+      "description": "As coordenadas informadas não são válidas."
+    },
+    "INVALID_SLUG": {
+      "title": "URL inválida",
+      "description": "A URL informada não é válida."
+    },
+    "INVALID_EMAIL": {
+      "title": "Email inválido",
+      "description": "O email informado não é válido."
+    },
+    "INVALID_POSTAL_CODE": {
+      "title": "CEP inválido",
+      "description": "O CEP informado não é válido."
+    },
+    "ESTABLISHMENT_ACTIVE_REQUIRES_PAYER": {
+      "title": "Pagador obrigatório",
+      "description": "Não é possível ativar o estabelecimento sem um responsável pelo pagamento."
+    },
+    "STATE_NOT_FOUND": {
+      "title": "Estado não encontrado",
+      "description": "O estado informado não foi encontrado."
+    },
+    "CITY_NOT_FOUND": {
+      "title": "Cidade não encontrada",
+      "description": "A cidade informada não foi encontrada."
+    },
+    "INVALID_ACCESS_TOKEN": {
+      "title": "Sessão inválida",
+      "description": "Sua sessão expirou. Faça login novamente."
+    },
+    "ACCESS_NOT_ALLOWED": {
+      "title": "Acesso não permitido",
+      "description": "Você não tem permissão para realizar esta ação."
+    },
+    "FORBIDDEN": {
+      "title": "Acesso não permitido",
+      "description": "Você não tem permissão para realizar esta ação."
+    },
+    "INTERNAL_SERVER_ERROR": {
+      "title": "Algo deu errado",
+      "description": "Não foi possível concluir a ação. Tente novamente em instantes."
+    },
+    "LOGGED_USER_NOT_FOUND": {
+      "title": "Sessão inválida",
+      "description": "Sua sessão expirou. Faça login novamente."
+    }
+  }
+}

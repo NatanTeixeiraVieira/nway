@@ -1,16 +1,27 @@
 import { AppError } from '@/errors/app-error';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
+import { useWizardFieldErrorStore } from '@/store/wizard-field-error-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { StepsList } from '../../../_constants/steps';
+import { StepsInfos, StepsList } from '../../../_constants/steps';
 import { registerEstablishmentStepsService } from '../../../_services/register-establishment-steps';
 import { TranslationRegisterEstablishmentLoginConstants } from '../../_constants/translation';
 import { registerEstablishmnentService } from '../../_services/register-establishment';
 import { LoginFormData } from '../../_types/login';
 import { useLoginSchema } from '../../_validations/login-schema';
+
+// CNPJ_ALREADY_EXISTS/SLUG_ALREADY_EXISTS are thrown by the register call made
+// on this (login) step, but the `cnpj`/`urlSlug` fields live on the earlier
+// establishment step, already submitted. See the wizard field-error escape
+// hatch documented in the root/frontend CLAUDE.md.
+const ESTABLISHMENT_STEP_FIELD_CODES: Record<string, string> = {
+  CNPJ_ALREADY_EXISTS: 'cnpj',
+  SLUG_ALREADY_EXISTS: 'urlSlug',
+};
 
 export const useLoginForm = () => {
   const t = useGetTranslations(
@@ -60,8 +71,6 @@ export const useLoginForm = () => {
     },
   });
 
-  useErrorHandling({ error });
-
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -69,6 +78,31 @@ export const useLoginForm = () => {
       password: '',
       confirmPassword: '',
     },
+  });
+
+  const setPendingFieldError = useWizardFieldErrorStore(
+    (state) => state.setPendingFieldError,
+  );
+
+  const establishmentStepCode =
+    error instanceof AppError
+      ? error.codes.find((code) => code in ESTABLISHMENT_STEP_FIELD_CODES)
+      : undefined;
+
+  useEffect(() => {
+    if (!establishmentStepCode) return;
+
+    setPendingFieldError({
+      field: ESTABLISHMENT_STEP_FIELD_CODES[establishmentStepCode],
+      code: establishmentStepCode,
+    });
+    router.push(StepsInfos.establishment.path);
+  }, [establishmentStepCode]);
+
+  useErrorHandling({
+    error: establishmentStepCode ? null : error,
+    form,
+    fieldMap: { EMAIL_ALREADY_IN_USE: 'email' },
   });
 
   const handleSubmit = form.handleSubmit((data: LoginFormData) => {

@@ -1,0 +1,16 @@
+{
+  "errorMessages": {
+    "CUSTOMER_ALREADY_EXISTS": {
+      "title": "Cliente já cadastrado",
+      "description": "Já existe um cliente cadastrado com esses dados."
+    },
+    "CUSTOMER_NOT_FOUND": {
+      "title": "Cliente não encontrado",
+      "description": "Este cliente não foi encontrado."
+    },
+    "CPF_ALREADY_DEFINED": {
+      "title": "CPF já cadastrado",
+      "description": "Este perfil já possui um CPF cadastrado."
+    }
+  }
+}
