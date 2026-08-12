@@ -1,0 +1,30 @@
+import { api, FetcherResponse } from '@/services/api';
+import {
+  FindOrdersPaginated,
+  FindOrdersParams,
+  OrderDetail,
+} from '../_types/order';
+
+export const ordersService = {
+  findAllPaginated: async (
+    params: FindOrdersParams,
+  ): Promise<FetcherResponse<FindOrdersPaginated>> => {
+    const searchParams = new URLSearchParams();
+    searchParams.set('page', String(params.page));
+    searchParams.set('limit', String(params.limit));
+    if (params.search) searchParams.set('search', params.search);
+    if (params.statusId) searchParams.set('statusId', params.statusId);
+
+    const response = await api.get<FindOrdersPaginated>(
+      `/v1/order?${searchParams.toString()}`,
+    );
+
+    return response;
+  },
+
+  findById: async (id: string): Promise<FetcherResponse<OrderDetail>> => {
+    const response = await api.get<OrderDetail>(`/v1/order/${id}`);
+
+    return response;
+  },
+};
