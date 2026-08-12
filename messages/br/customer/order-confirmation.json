@@ -1,0 +1,23 @@
+{
+  "orderConfirmation": {
+    "title": "Pedido Confirmado!",
+    "subtitle": "Seu pedido foi realizado com sucesso",
+    "orderNumberLabel": "Número do pedido:",
+    "nextSteps": {
+      "title": "Próximos passos:",
+      "orderSentToEstablishment": "Seu pedido foi enviado para o estabelecimento",
+      "trackStatus": "Acompanhe o status do seu pedido na sua conta",
+      "contactSupport": "Em caso de dúvidas, entre em contato conosco"
+    },
+    "continueShopping": "Continuar Comprando",
+    "viewMyOrders": "Ver Meus Pedidos",
+    "saveAddressModal": {
+      "title": "Salvar endereço para próximos pedidos?",
+      "description": "Deseja utilizar este endereço como seu endereço principal para os próximos pedidos?",
+      "cancel": "Agora não",
+      "confirm": "Salvar como principal",
+      "saving": "Salvando...",
+      "success": "Endereço salvo como principal."
+    }
+  }
+}

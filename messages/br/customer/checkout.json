@@ -1,0 +1,35 @@
+{
+  "checkout": {
+    "title": "Finalizar Pedido",
+    "address": {
+      "title": "Dados de Entrega",
+      "postalCodeLabel": "CEP",
+      "form": {
+        "name": "Nome do Endereço",
+        "namePlaceholder": "Ex: Casa, Trabalho",
+        "postalCode": "CEP",
+        "street": "Endereço",
+        "streetNumber": "Número",
+        "complement": "Complemento",
+        "complementPlaceholder": "Opcional",
+        "neighborhood": "Bairro",
+        "city": "Cidade",
+        "state": "Estado"
+      }
+    },
+    "paymentMethod": {
+      "title": "Método de Pagamento",
+      "empty": "Nenhuma forma de pagamento disponível para este estabelecimento."
+    },
+    "summary": {
+      "title": "Resumo do Pedido",
+      "subtotal": "Subtotal",
+      "delivery": "Frete",
+      "deliveryCalculatedOnConfirm": "Calculado ao confirmar",
+      "deliveryUnavailable": "Frete indisponível para este endereço",
+      "total": "Total",
+      "confirm": "Confirmar Pedido",
+      "confirming": "Confirmando..."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import Link from '@/components/link';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
@@ -62,9 +62,13 @@ export default function OrderSummary({
         <span className="text-lg font-bold">{formatCurrency(total)}</span>
       </div>
 
-      <Button className="w-full" disabled>
+      <Link
+        href={`/${slug}/checkout`}
+        animated={false}
+        className={cn(buttonVariants(), 'w-full')}
+      >
         {t('summary.checkout')}
-      </Button>
+      </Link>
 
       <Link
         href={`/${slug}`}

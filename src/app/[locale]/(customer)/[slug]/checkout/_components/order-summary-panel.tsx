@@ -1,0 +1,93 @@
+'use client';
+
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Separator } from '@/components/ui/separator';
+import { Translator } from '@/types/validations';
+import { Cart } from '../../_types/cart';
+import { CartDeliveryQuote } from '../../cart/_types/delivery-price';
+import { formatCurrency } from '../../_utils/format-currency';
+
+type Props = {
+  t: Translator;
+  cart: Cart | undefined;
+  hasDefaultAddress: boolean;
+  deliveryQuote: CartDeliveryQuote | undefined;
+  isLoadingDeliveryQuote: boolean;
+  onConfirm: () => void;
+  isConfirming: boolean;
+  canConfirm: boolean;
+};
+
+export default function OrderSummaryPanel({
+  t,
+  cart,
+  hasDefaultAddress,
+  deliveryQuote,
+  isLoadingDeliveryQuote,
+  onConfirm,
+  isConfirming,
+  canConfirm,
+}: Props) {
+  const subtotal = cart?.subtotal ?? 0;
+
+  const freteValue =
+    hasDefaultAddress && deliveryQuote?.available && deliveryQuote.price != null
+      ? deliveryQuote.price
+      : null;
+
+  const freteLabel = !hasDefaultAddress
+    ? t('summary.deliveryCalculatedOnConfirm')
+    : isLoadingDeliveryQuote
+      ? '...'
+      : freteValue != null
+        ? formatCurrency(freteValue)
+        : t('summary.deliveryUnavailable');
+
+  const total = subtotal + (freteValue ?? 0);
+
+  return (
+    <Card className="h-fit gap-4 p-6">
+      <h2 className="text-lg font-bold">{t('summary.title')}</h2>
+
+      <Separator />
+
+      <div className="space-y-2">
+        {cart?.items.map((item) => (
+          <div
+            key={item.productId}
+            className="flex items-center justify-between text-sm"
+          >
+            <span className="text-muted-foreground">
+              {item.quantity}x {item.name}
+            </span>
+            <span>{formatCurrency(item.subtotal)}</span>
+          </div>
+        ))}
+      </div>
+
+      <Separator />
+
+      <div className="flex items-center justify-between text-sm">
+        <span className="text-muted-foreground">{t('summary.subtotal')}</span>
+        <span>{formatCurrency(subtotal)}</span>
+      </div>
+
+      <div className="flex items-center justify-between text-sm">
+        <span className="text-muted-foreground">{t('summary.delivery')}</span>
+        <span>{freteLabel}</span>
+      </div>
+
+      <Separator />
+
+      <div className="flex items-center justify-between">
+        <span className="text-lg font-bold">{t('summary.total')}</span>
+        <span className="text-lg font-bold">{formatCurrency(total)}</span>
+      </div>
+
+      <Button className="w-full" onClick={onConfirm} disabled={!canConfirm}>
+        {isConfirming ? t('summary.confirming') : t('summary.confirm')}
+      </Button>
+    </Card>
+  );
+}
