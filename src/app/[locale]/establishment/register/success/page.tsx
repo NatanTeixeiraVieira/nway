@@ -6,5 +6,5 @@ import { TranslationRegisterSuccessConstants } from './_constants/translation';
 export default function SuccessPage() {
   const t = useGetTranslations(TranslationRegisterSuccessConstants.path);
 
-  return <>{t('success.title')}</>;
+  return <>{t('title')}</>;
 }

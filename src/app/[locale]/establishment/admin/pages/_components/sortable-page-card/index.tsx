@@ -12,9 +12,11 @@ import {
 } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Edit, ExternalLink, GripVertical, Trash2 } from 'lucide-react';
+import { TranslationAdminPagesConstants } from '../../_constants/translation';
 
 type SortablePageCardProps = {
   page: SimplePage;
@@ -27,6 +29,7 @@ export default function SortablePageCard({
   onDelete,
   onToggleActive,
 }: SortablePageCardProps) {
+  const t = useGetTranslations(TranslationAdminPagesConstants.path);
   const {
     attributes,
     listeners,
@@ -52,7 +55,7 @@ export default function SortablePageCard({
             <button
               type="button"
               className="touch-none cursor-grab active:cursor-grabbing p-1 -ml-1 rounded hover:bg-muted text-muted-foreground"
-              aria-label="Arrastar para reordenar"
+              aria-label={t('card.dragLabel')}
               {...attributes}
               {...listeners}
             >
@@ -65,7 +68,7 @@ export default function SortablePageCard({
                   variant={page.isActive ? 'default' : 'secondary'}
                   className="shrink-0"
                 >
-                  {page.isActive ? 'Ativa' : 'Inativa'}
+                  {page.isActive ? t('card.active') : t('card.inactive')}
                 </Badge>
               </div>
               <CardDescription className="flex items-center gap-1 text-xs">
@@ -91,7 +94,7 @@ export default function SortablePageCard({
               htmlFor={`active-${page.id}`}
               className="text-sm cursor-pointer"
             >
-              Visível no site
+              {t('card.visibleLabel')}
             </Label>
             <Switch
               id={`active-${page.id}`}
@@ -109,7 +112,7 @@ export default function SortablePageCard({
           >
             <Button variant="default" size="sm" className="w-full">
               <Edit className="w-3.5 h-3.5 mr-1" />
-              Editar
+              {t('card.editButton')}
             </Button>
           </Link>
           <Button
@@ -119,7 +122,7 @@ export default function SortablePageCard({
             className="text-destructive hover:text-destructive"
           >
             <Trash2 className="w-3.5 h-3.5 mr-1" />
-            Excluir
+            {t('card.deleteButton')}
           </Button>
         </CardFooter>
       </Card>

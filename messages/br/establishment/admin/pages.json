@@ -1,0 +1,45 @@
+{
+  "pages": {
+    "page": {
+      "title": "Páginas Personalizadas",
+      "descriptionPrefix": "Crie até",
+      "descriptionSuffix": "páginas customizadas"
+    },
+    "tabs": {
+      "pages": "Páginas",
+      "templates": "Templates"
+    },
+    "createButton": "Criar Página",
+    "title": "Título",
+    "titlePlaceholder": "Digite o título da página",
+    "menuLabel": "Nome no Menu",
+    "menuLabelPlaceholder": "Digite o nome que aparecerá no menu",
+    "cancel": "Cancelar",
+    "saving": "Salvando...",
+    "create": "Criar",
+    "deleting": "Excluindo...",
+    "dialog": {
+      "addTitle": "Adicionar página"
+    },
+    "deleteDialog": {
+      "title": "Excluir página",
+      "description": "Tem certeza que deseja excluir esta página? Essa ação não pode ser desfeita.",
+      "confirm": "Excluir"
+    },
+    "card": {
+      "dragLabel": "Arrastar para reordenar",
+      "active": "Ativa",
+      "inactive": "Inativa",
+      "visibleLabel": "Visível no site",
+      "editButton": "Editar",
+      "deleteButton": "Excluir"
+    },
+    "errors": {
+      "titleRequired": "O título é obrigatório.",
+      "menuLabelRequired": "O nome no menu é obrigatório."
+    },
+    "toasts": {
+      "deleteSuccess": "Página excluída com sucesso."
+    }
+  }
+}

@@ -21,7 +21,7 @@ type Props = {
 };
 
 export default function CustomerRegisterContent({ slug }: Props) {
-  const { form, isSubmitting, handleSubmit } = useCustomerRegisterContent({
+  const { form, isSubmitting, handleSubmit, t } = useCustomerRegisterContent({
     slug,
   });
 
@@ -31,7 +31,7 @@ export default function CustomerRegisterContent({ slug }: Props) {
         <Card className="card-elevated">
           <CardHeader className="text-center">
             <ShoppingBag className="h-8 w-8 text-white" />
-            <CardTitle className="text-2xl">Cadastro de Cliente</CardTitle>
+            <CardTitle className="text-2xl">{t('title')}</CardTitle>
           </CardHeader>
 
           <CardContent>
@@ -41,9 +41,9 @@ export default function CustomerRegisterContent({ slug }: Props) {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nome Completo</FormLabel>
+                    <FormLabel>{t('name')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="João Silva" {...field} />
+                      <Input placeholder={t('placeholders.name')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -55,11 +55,11 @@ export default function CustomerRegisterContent({ slug }: Props) {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Email</FormLabel>
+                    <FormLabel>{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="joao@email.com"
+                        placeholder={t('placeholders.email')}
                         {...field}
                       />
                     </FormControl>
@@ -73,11 +73,11 @@ export default function CustomerRegisterContent({ slug }: Props) {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Senha</FormLabel>
+                    <FormLabel>{t('password')}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
-                        placeholder="••••••••"
+                        placeholder={t('placeholders.password')}
                         {...field}
                       />
                     </FormControl>
@@ -91,11 +91,11 @@ export default function CustomerRegisterContent({ slug }: Props) {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Confirmar Senha</FormLabel>
+                    <FormLabel>{t('confirmPassword')}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
-                        placeholder="••••••••"
+                        placeholder={t('placeholders.confirmPassword')}
                         {...field}
                       />
                     </FormControl>
@@ -118,13 +118,13 @@ export default function CustomerRegisterContent({ slug }: Props) {
                         />
                       </FormControl>
                       <label htmlFor="terms" className="text-sm">
-                        Aceito os{' '}
+                        {t('termsAcceptPrefix')}{' '}
                         <Link href="#" className="text-primary link-animated">
-                          Termos de Uso
+                          {t('termsLink')}
                         </Link>{' '}
-                        e{' '}
+                        {t('termsAnd')}{' '}
                         <Link href="#" className="text-primary link-animated">
-                          Política de Privacidade
+                          {t('privacyLink')}
                         </Link>
                       </label>
                     </div>
@@ -138,30 +138,30 @@ export default function CustomerRegisterContent({ slug }: Props) {
                 className="w-full btn-hero"
                 disabled={isSubmitting}
               >
-                Criar Conta
+                {isSubmitting ? t('submitButtonLoading') : t('submitButton')}
               </Button>
             </Form>
 
             <div className="mt-6 text-center">
               <p className="text-muted-foreground">
-                Já tem uma conta?{' '}
+                {t('loginQuestion')}{' '}
                 <Link
                   href={`/${slug}/login`}
                   className="text-primary font-medium link-animated"
                 >
-                  Faça login
+                  {t('loginLink')}
                 </Link>
               </p>
             </div>
 
             <div className="mt-4 text-center">
               <p className="text-sm text-muted-foreground">
-                É estabelecimento?{' '}
+                {t('establishmentQuestion')}{' '}
                 <Link
                   href="/cadastro/estabelecimento"
                   className="text-primary link-animated"
                 >
-                  Cadastre-se aqui
+                  {t('establishmentLink')}
                 </Link>
               </p>
             </div>

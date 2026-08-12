@@ -24,8 +24,10 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { CreditCard, Loader2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { UseFormReturn } from 'react-hook-form';
+import { TranslationAdminPaymentMethodsConstants } from '../../_constants/translation';
 import { PaymentMethod, PaymentMethodFormData } from '../../_types/payment-methods';
 
 type CustomPaymentMethodsSectionProps = {
@@ -77,6 +79,8 @@ export default function CustomPaymentMethodsSection({
   onToggleActive,
   isMethodChangingActivation,
 }: CustomPaymentMethodsSectionProps) {
+  const t = useGetTranslations(TranslationAdminPaymentMethodsConstants.path);
+
   return (
     <>
       <Card>
@@ -86,21 +90,21 @@ export default function CustomPaymentMethodsSection({
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <CreditCard className="h-5 w-5" />
-                  Métodos de Pagamento Customizados
+                  {t('customSection.title')}
                 </CardTitle>
                 <CardDescription>
-                  Adicione métodos de pagamento específicos do seu estabelecimento
+                  {t('customSection.description')}
                 </CardDescription>
               </div>
               <Button onClick={handleOpenCreateDialog} size="sm">
                 <Plus className="h-4 w-4 mr-2" />
-                Adicionar
+                {t('customSection.addButton')}
               </Button>
             </div>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Buscar métodos customizados"
+                placeholder={t('customSection.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(event) => onSearchTermChange(event.target.value)}
                 className="pl-10"
@@ -112,9 +116,9 @@ export default function CustomPaymentMethodsSection({
           {paymentMethods.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
               <CreditCard className="h-12 w-12 mx-auto mb-3 opacity-50" />
-              <p>Nenhum método de pagamento customizado cadastrado</p>
+              <p>{t('customSection.emptyState.title')}</p>
               <p className="text-sm mt-1">
-                Clique em &quot;Adicionar&quot; para criar um novo método
+                {t('customSection.emptyState.subtitle')}
               </p>
             </div>
           ) : (
@@ -139,7 +143,9 @@ export default function CustomPaymentMethodsSection({
                     <div>
                       <h4 className="font-medium">{method.name}</h4>
                       <p className="text-sm text-muted-foreground">
-                        {method.active ? 'Ativo' : 'Inativo'}
+                        {method.active
+                          ? t('customSection.active')
+                          : t('customSection.inactive')}
                       </p>
                     </div>
                   </div>
@@ -168,9 +174,10 @@ export default function CustomPaymentMethodsSection({
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
               <span>
-                Exibindo {startIndex + 1} a{' '}
-                {Math.min(startIndex + itemsPerPage, paymentMethods.length)} de{' '}
-                {paymentMethods.length}
+                {t('customSection.pagination.showingPrefix')}{' '}
+                {startIndex + 1} {t('customSection.pagination.to')}{' '}
+                {Math.min(startIndex + itemsPerPage, paymentMethods.length)}{' '}
+                {t('customSection.pagination.of')} {paymentMethods.length}
               </span>
               <div className="flex gap-2">
                 <Button
@@ -179,7 +186,7 @@ export default function CustomPaymentMethodsSection({
                   onClick={() => onPageChange(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
                 >
-                  Anterior
+                  {t('customSection.pagination.previous')}
                 </Button>
                 <Button
                   variant="outline"
@@ -189,7 +196,7 @@ export default function CustomPaymentMethodsSection({
                   }
                   disabled={currentPage === totalPages}
                 >
-                  Próximo
+                  {t('customSection.pagination.next')}
                 </Button>
               </div>
             </div>
@@ -202,13 +209,13 @@ export default function CustomPaymentMethodsSection({
           <DialogHeader>
             <DialogTitle>
               {editingPaymentMethod
-                ? 'Editar Método de Pagamento'
-                : 'Adicionar Método de Pagamento'}
+                ? t('customSection.dialog.editTitle')
+                : t('customSection.dialog.addTitle')}
             </DialogTitle>
             <DialogDescription>
               {editingPaymentMethod
-                ? 'Atualize o nome do método de pagamento customizado'
-                : 'Crie um novo método de pagamento específico para seu estabelecimento'}
+                ? t('customSection.dialog.editDescription')
+                : t('customSection.dialog.addDescription')}
             </DialogDescription>
           </DialogHeader>
           <Form form={form} onSubmit={handleSubmit}>
@@ -218,10 +225,12 @@ export default function CustomPaymentMethodsSection({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Nome do Método de Pagamento</FormLabel>
+                    <FormLabel>
+                      {t('customSection.dialog.nameLabel')}
+                    </FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Ex: Vale Alimentação, Cheque, etc."
+                        placeholder={t('customSection.dialog.namePlaceholder')}
                         {...field}
                       />
                     </FormControl>
@@ -236,14 +245,14 @@ export default function CustomPaymentMethodsSection({
                   onClick={resetDialog}
                   disabled={isCreating || isUpdating}
                 >
-                  Cancelar
+                  {t('customSection.dialog.cancel')}
                 </Button>
                 <Button type="submit" disabled={isCreating || isUpdating}>
                   {isCreating || isUpdating
-                    ? 'Salvando...'
+                    ? t('customSection.dialog.saving')
                     : editingPaymentMethod
-                      ? 'Atualizar'
-                      : 'Adicionar'}
+                      ? t('customSection.dialog.update')
+                      : t('customSection.dialog.create')}
                 </Button>
               </DialogFooter>
             </div>

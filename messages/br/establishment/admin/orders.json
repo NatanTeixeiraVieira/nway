@@ -1,0 +1,112 @@
+{
+  "orders": {
+    "page": {
+      "title": "Gestão de Pedidos"
+    },
+    "tabs": {
+      "list": "Lista de Pedidos",
+      "status": "Status de Pedidos"
+    },
+    "list": {
+      "cardTitle": "Lista de Pedidos",
+      "searchPlaceholder": "Buscar por número, cliente ou telefone...",
+      "filterAllLabel": "Todos os status",
+      "itemSingular": "item",
+      "itemPlural": "itens",
+      "emptyState": "Nenhum pedido encontrado",
+      "table": {
+        "order": "Pedido",
+        "customer": "Cliente",
+        "dateTime": "Data/Hora",
+        "total": "Total",
+        "payment": "Pagamento",
+        "status": "Status",
+        "actions": "Ações"
+      },
+      "pagination": {
+        "showingPrefix": "Exibindo",
+        "to": "a",
+        "of": "de",
+        "previous": "Anterior",
+        "next": "Próximo"
+      },
+      "detailDialog": {
+        "titlePrefix": "Detalhes do Pedido",
+        "customerInfoTitle": "Informações do Cliente",
+        "nameLabel": "Nome:",
+        "emailLabel": "Email:",
+        "phoneLabel": "Telefone:",
+        "deliveryAddressTitle": "Endereço de Entrega",
+        "postalCodeLabel": "CEP:",
+        "itemsTitle": "Itens do Pedido",
+        "table": {
+          "product": "Produto",
+          "quantity": "Qtd",
+          "unitPrice": "Preço Unit.",
+          "total": "Total"
+        },
+        "orderInfoTitle": "Informações do Pedido",
+        "dateTimeLabel": "Data/Hora:",
+        "paymentMethodLabel": "Forma de Pagamento:",
+        "statusLabel": "Status:",
+        "observationsLabel": "Observações:",
+        "itemsValueLabel": "Itens:",
+        "deliveryValueLabel": "Entrega:",
+        "totalLabel": "Total:"
+      }
+    },
+    "status": {
+      "title": "Status dos Pedidos",
+      "newButton": "Novo Status",
+      "dialog": {
+        "editTitle": "Editar Status",
+        "newTitle": "Novo Status"
+      },
+      "nameLabel": "Nome do status",
+      "namePlaceholder": "Ex: Em preparo",
+      "systemNameHint": "O nome de um status de sistema não pode ser alterado.",
+      "descriptionLabel": "Descrição",
+      "descriptionPlaceholder": "Descrição do status",
+      "colorLabel": "Cor",
+      "colorPlaceholder": "#3b82f6",
+      "allowCancellationLabel": "Permitir cancelamento",
+      "allowCancellationHint": "Pedidos nesse status podem ser cancelados.",
+      "cancel": "Cancelar",
+      "saving": "Salvando...",
+      "update": "Atualizar",
+      "create": "Criar",
+      "searchPlaceholder": "Buscar status",
+      "table": {
+        "status": "Status",
+        "description": "Descrição",
+        "cancellation": "Cancelamento",
+        "actions": "Ações"
+      },
+      "emptyState": "Nenhum status encontrado.",
+      "systemBadge": "(Sistema)",
+      "yes": "Sim",
+      "no": "Não",
+      "pagination": {
+        "showingPrefix": "Exibindo",
+        "to": "a",
+        "of": "de",
+        "previous": "Anterior",
+        "next": "Próximo"
+      }
+    },
+    "errors": {
+      "nameInvalid": "Informe um nome válido.",
+      "descriptionInvalid": "Informe uma descrição válida.",
+      "colorInvalid": "Informe uma cor válida."
+    },
+    "toasts": {
+      "orderStatusUpdateSuccess": "Status do pedido atualizado",
+      "newOrderReceivedPrefix": "Novo pedido recebido:",
+      "orderStatusChangedPrefix": "Pedido",
+      "orderStatusChangedSuffix": "teve o status atualizado",
+      "statusCreateSuccess": "Status criado com sucesso",
+      "statusUpdateSuccess": "Status atualizado com sucesso",
+      "statusDeleteSuccess": "Status removido com sucesso"
+    }
+  }
+}

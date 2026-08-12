@@ -7,6 +7,7 @@ import { usePaymentMethodsContent } from './payment-methods-content';
 
 export default function PaymentMethodsContent() {
   const {
+    t,
     form,
     handleSubmit,
     isDialogOpen,
@@ -46,11 +47,8 @@ export default function PaymentMethodsContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Pagamentos</h1>
-        <p className="text-muted-foreground">
-          Cadastre e selecione os métodos de pagamento aceitos pelo seu
-          estabelecimento
-        </p>
+        <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
+        <p className="text-muted-foreground">{t('page.description')}</p>
       </div>
 
       <DefaultPaymentMethodsSection

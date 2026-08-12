@@ -1,10 +1,9 @@
-import { useGetTranslations } from '@/i18n/get-translations';
+import { getTranslations, useGetTranslations } from '@/i18n/get-translations';
 import { Translator } from '@/types/validations';
 import {
   defaultSchemaTranslator,
   requiredCommonFieldSchema,
 } from '@/validations/common-schemas';
-import { getTranslations } from 'next-intl/server';
 import z from 'zod';
 import { TranslationAdminPagesConstants } from '../_constants/translation';
 

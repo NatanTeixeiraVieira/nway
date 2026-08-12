@@ -2,9 +2,11 @@
 
 import { getEstablishmentSocket } from '@/services/socket';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { TranslationAdminOrdersConstants } from '../../_constants/translation';
 import { OrdersQueryKeys } from '../../_constants/query-keys';
 import { ordersService } from '../../_services/orders.service';
 import { statusesService } from '../../_services/order-status.service';
@@ -14,6 +16,7 @@ const SEARCH_DEBOUNCE_MS = 400;
 
 export const useOrdersList = () => {
   const queryClient = useQueryClient();
+  const t = useGetTranslations(TranslationAdminOrdersConstants.path);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -105,7 +108,7 @@ export const useOrdersList = () => {
     }) => ordersService.updateStatus(orderId, statusId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
-      toast.success('Status do pedido atualizado');
+      toast.success(t('toasts.orderStatusUpdateSuccess'));
     },
   });
 
@@ -118,12 +121,16 @@ export const useOrdersList = () => {
 
     const handleOrderCreated = (payload: { orderNumber: number }) => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
-      toast.success(`Novo pedido recebido: #${payload.orderNumber}`);
+      toast.success(
+        `${t('toasts.newOrderReceivedPrefix')} #${payload.orderNumber}`,
+      );
     };
 
     const handleOrderStatusChanged = (payload: { orderNumber: number }) => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
-      toast.info(`Pedido #${payload.orderNumber} teve o status atualizado`);
+      toast.info(
+        `${t('toasts.orderStatusChangedPrefix')} #${payload.orderNumber} ${t('toasts.orderStatusChangedSuffix')}`,
+      );
     };
 
     socket.connect();
@@ -135,7 +142,7 @@ export const useOrdersList = () => {
       socket.off('order.status-changed', handleOrderStatusChanged);
       socket.disconnect();
     };
-  }, [queryClient]);
+  }, [queryClient, t]);
 
   const orders = ordersData?.items ?? [];
   const statuses = statusesData?.items ?? [];
@@ -155,6 +162,7 @@ export const useOrdersList = () => {
   };
 
   return {
+    t,
     orders,
     statuses,
     isLoadingOrders,

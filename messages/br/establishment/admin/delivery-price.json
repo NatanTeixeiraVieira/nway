@@ -1,0 +1,61 @@
+{
+  "deliveryPrice": {
+    "page": {
+      "title": "Configuração de Frete",
+      "description": "Gerencie os preços de frete por raio de distância"
+    },
+    "newButton": "Nova Faixa",
+    "dialog": {
+      "editTitle": "Editar Faixa de Frete",
+      "newTitle": "Nova Faixa de Frete",
+      "description": "Defina o raio de distância em quilômetros e o valor do frete"
+    },
+    "radiusLabel": "Raio até (km)",
+    "radiusPlaceholder": "Ex: 5",
+    "priceLabel": "Valor do Frete (R$)",
+    "pricePlaceholder": "Ex: 8.00",
+    "cancel": "Cancelar",
+    "save": "Salvar Alterações",
+    "create": "Adicionar",
+    "card": {
+      "title": "Faixas de Frete por Distância",
+      "description": "Configure o valor do frete baseado na distância de entrega"
+    },
+    "table": {
+      "distance": "Distância",
+      "price": "Valor do Frete",
+      "actions": "Ações",
+      "distanceUpTo": "até"
+    },
+    "emptyState": {
+      "title": "Nenhuma faixa de frete cadastrada",
+      "subtitle": "Adicione uma nova faixa para começar"
+    },
+    "deleteDialog": {
+      "title": "Confirmar exclusão",
+      "description": "Tem certeza que deseja remover esta faixa de frete? Esta ação não pode ser desfeita.",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar"
+    },
+    "errors": {
+      "radiusRequired": "Raio é obrigatório.",
+      "radiusInvalid": "Raio deve ser um número maior que 0.",
+      "priceRequired": "Valor é obrigatório.",
+      "priceInvalid": "Valor deve ser um número válido."
+    },
+    "toasts": {
+      "createSuccessTitle": "Faixa adicionada",
+      "createSuccessDescription": "A nova faixa de frete foi cadastrada com sucesso.",
+      "createErrorTitle": "Erro ao salvar",
+      "createErrorDescription": "Não foi possível cadastrar a faixa de frete.",
+      "updateSuccessTitle": "Faixa atualizada",
+      "updateSuccessDescription": "A faixa de frete foi atualizada com sucesso.",
+      "updateErrorTitle": "Erro ao salvar",
+      "updateErrorDescription": "Não foi possível atualizar a faixa de frete.",
+      "deleteSuccessTitle": "Faixa removida",
+      "deleteSuccessDescription": "A faixa de frete foi removida com sucesso.",
+      "deleteErrorTitle": "Erro ao remover",
+      "deleteErrorDescription": "Não foi possível remover a faixa de frete."
+    }
+  }
+}

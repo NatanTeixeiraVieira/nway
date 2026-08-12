@@ -57,6 +57,7 @@ import { dateToTimeString, useOpeningHour } from './opening-hour-content';
 
 export default function OpeningHourContent() {
   const {
+    t,
     form,
     groupedOpeningHours,
     isSaving,
@@ -81,24 +82,24 @@ export default function OpeningHourContent() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
-            Horários de Funcionamento
+            {t('page.title')}
           </h1>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={() => setEditingOpeningHour(null)}>
               <Plus className="mr-2 h-4 w-4" />
-              Adicionar Horário
+              {t('addButton')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {editingOpeningHour ? 'Editar Horário' : 'Adicionar Horário'}
+                {editingOpeningHour
+                  ? t('dialog.editTitle')
+                  : t('dialog.addTitle')}
               </DialogTitle>
-              <DialogDescription>
-                Informe o dia da semana e o intervalo de horário.
-              </DialogDescription>
+              <DialogDescription>{t('dialog.description')}</DialogDescription>
             </DialogHeader>
             <Form form={form} onSubmit={handleSubmit} className="space-y-4">
               <FormField
@@ -106,11 +107,11 @@ export default function OpeningHourContent() {
                 name="weekdayId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Dia da Semana</FormLabel>
+                    <FormLabel>{t('weekdayLabel')}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="Selecione o dia da semana" />
+                          <SelectValue placeholder={t('weekdayPlaceholder')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -130,7 +131,7 @@ export default function OpeningHourContent() {
                 name="startTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Horário Inicial</FormLabel>
+                    <FormLabel>{t('startTime')}</FormLabel>
                     <FormControl>
                       <Input type="time" {...field} />
                     </FormControl>
@@ -143,7 +144,7 @@ export default function OpeningHourContent() {
                 name="endTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Horário Final</FormLabel>
+                    <FormLabel>{t('endTime')}</FormLabel>
                     <FormControl>
                       <Input type="time" {...field} />
                     </FormControl>
@@ -157,10 +158,10 @@ export default function OpeningHourContent() {
                   variant="outline"
                   onClick={handleCloseDialog}
                 >
-                  Cancelar
+                  {t('cancel')}
                 </Button>
                 <Button type="submit" disabled={isSaving}>
-                  {editingOpeningHour ? 'Salvar Alterações' : 'Cadastrar'}
+                  {editingOpeningHour ? t('save') : t('create')}
                 </Button>
               </DialogFooter>
             </Form>
@@ -170,9 +171,7 @@ export default function OpeningHourContent() {
 
       <div className="grid gap-6">
         {isLoading && (
-          <p className="text-muted-foreground text-sm">
-            Carregando horários...
-          </p>
+          <p className="text-muted-foreground text-sm">{t('loading')}</p>
         )}
 
         {!isLoading &&
@@ -185,8 +184,8 @@ export default function OpeningHourContent() {
                 </CardTitle>
                 <CardDescription>
                   {group.openingHours.length === 0
-                    ? 'Nenhum horário cadastrado.'
-                    : `${group.openingHours.length} horário(s) cadastrado(s).`}
+                    ? t('noneRegistered')
+                    : `${group.openingHours.length} ${t('countRegisteredSuffix')}`}
                 </CardDescription>
               </CardHeader>
               {group.openingHours.length > 0 && (
@@ -194,9 +193,11 @@ export default function OpeningHourContent() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Horário Inicial</TableHead>
-                        <TableHead>Horário Final</TableHead>
-                        <TableHead className="text-right">Ações</TableHead>
+                        <TableHead>{t('startTime')}</TableHead>
+                        <TableHead>{t('endTime')}</TableHead>
+                        <TableHead className="text-right">
+                          {t('table.actions')}
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -244,19 +245,18 @@ export default function OpeningHourContent() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirmar Exclusão</AlertDialogTitle>
+            <AlertDialogTitle>{t('deleteDialog.title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza de que deseja excluir este horário de funcionamento?
-              Esta ação não poderá ser desfeita.
+              {t('deleteDialog.description')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDelete}
               disabled={deleteMutation.isPending}
             >
-              Excluir
+              {t('deleteDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

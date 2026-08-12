@@ -1,0 +1,52 @@
+{
+  "paymentMethods": {
+    "page": {
+      "title": "Pagamentos",
+      "description": "Cadastre e selecione os métodos de pagamento aceitos pelo seu estabelecimento"
+    },
+    "defaultSection": {
+      "title": "Métodos de Pagamento Padrão",
+      "description": "Selecione quais métodos de pagamento padrão sua empresa aceita"
+    },
+    "customSection": {
+      "title": "Métodos de Pagamento Customizados",
+      "description": "Adicione métodos de pagamento específicos do seu estabelecimento",
+      "addButton": "Adicionar",
+      "searchPlaceholder": "Buscar métodos customizados",
+      "active": "Ativo",
+      "inactive": "Inativo",
+      "emptyState": {
+        "title": "Nenhum método de pagamento customizado cadastrado",
+        "subtitle": "Clique em \"Adicionar\" para criar um novo método"
+      },
+      "pagination": {
+        "showingPrefix": "Exibindo",
+        "to": "a",
+        "of": "de",
+        "previous": "Anterior",
+        "next": "Próximo"
+      },
+      "dialog": {
+        "editTitle": "Editar Método de Pagamento",
+        "addTitle": "Adicionar Método de Pagamento",
+        "editDescription": "Atualize o nome do método de pagamento customizado",
+        "addDescription": "Crie um novo método de pagamento específico para seu estabelecimento",
+        "nameLabel": "Nome do Método de Pagamento",
+        "namePlaceholder": "Ex: Vale Alimentação, Cheque, etc.",
+        "cancel": "Cancelar",
+        "saving": "Salvando...",
+        "update": "Atualizar",
+        "create": "Adicionar"
+      }
+    },
+    "errors": {
+      "nameInvalid": "Informe um nome válido."
+    },
+    "toasts": {
+      "createSuccess": "Método de pagamento adicionado com sucesso",
+      "updateSuccess": "Método de pagamento atualizado com sucesso",
+      "deleteSuccess": "Método de pagamento removido com sucesso",
+      "toggleSuccess": "Status do método de pagamento atualizado"
+    }
+  }
+}

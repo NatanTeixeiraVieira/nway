@@ -10,9 +10,12 @@ export default getRequestConfig(async () => {
   const messages = {
     common: {
       ...(await getFile('common/error-messages')),
+      ...(await getFile('common/ui')),
+      ...(await getFile('common/metadata')),
     },
     customer: {
       ...(await getFile('customer/login')),
+      ...(await getFile('customer/register')),
       ...(await getFile('customer/establishments')),
       ...(await getFile('customer/storefront')),
       ...(await getFile('customer/settings')),
@@ -21,7 +24,10 @@ export default getRequestConfig(async () => {
       ...(await getFile('customer/order-confirmation')),
     },
     establishment: {
-      ...(await getFile('establishment/register')),
+      register: {
+        ...(await getFile('establishment/register')).register,
+        success: (await getFile('establishment/register/success')).success,
+      },
       ...(await getFile('establishment/login')),
       admin: {
         ...(await getFile('establishment/admin/categories')),
@@ -30,7 +36,14 @@ export default getRequestConfig(async () => {
         ...(await getFile('establishment/admin/header')),
         ...(await getFile('establishment/admin/sidebar')),
         ...(await getFile('establishment/admin/roles')),
-      },
+        ...(await getFile('establishment/admin/pages')),
+        ...(await getFile('establishment/admin/opening-hour')),
+        ...(await getFile('establishment/admin/delivery-price')),
+        ...(await getFile('establishment/admin/personalization')),
+        ...(await getFile('establishment/admin/payment-methods')),
+        ...(await getFile('establishment/admin/orders')),
+        ...(await getFile('establishment/admin/settings')),
+},
     },
   };
 

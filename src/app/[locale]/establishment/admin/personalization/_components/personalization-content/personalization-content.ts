@@ -1,11 +1,13 @@
 import { toast } from '@/components/ui/sonner';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { urlToFile } from '@/utils/file';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { PersonalizationProps } from '.';
+import { TranslationAdminPersonalizationConstants } from '../../_constants/translation';
 import { PersonalizationQueryKeys } from '../../_constants/query-keys';
 import { personalizationService } from '../../_services/personalization.service';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
@@ -14,6 +16,7 @@ import { usePersonalizationSchema } from '../../_validation/personalization-sche
 type Props = Pick<PersonalizationProps, 'fonts'>;
 
 export const usePersonalizationContent = ({ fonts }: Props) => {
+  const t = useGetTranslations(TranslationAdminPersonalizationConstants.path);
   const { personalizationSchema } = usePersonalizationSchema();
 
   const {
@@ -23,9 +26,8 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
   } = useMutation({
     mutationFn: personalizationService.configurePersonalization,
     onSuccess: () => {
-      toast.success('Configurações salvas', {
-        description:
-          'As configurações de personalização foram atualizadas com sucesso.',
+      toast.success(t('toasts.saveSuccessTitle'), {
+        description: t('toasts.saveSuccessDescription'),
       });
     },
   });
@@ -123,6 +125,7 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
   );
 
   return {
+    t,
     fontFamily,
     baseFontSize,
     form,

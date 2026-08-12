@@ -261,9 +261,11 @@ export default function ProductManageDialog({
                         </PopoverTrigger>
                         <PopoverContent className="w-full p-0" align="start">
                           <Command>
-                            <CommandInput placeholder="Buscar categorias..." />
+                            <CommandInput
+                              placeholder={t('form.searchCategoriesPlaceholder')}
+                            />
                             <CommandEmpty>
-                              Nenhuma categoria encontrada.
+                              {t('form.noCategoriesFound')}
                             </CommandEmpty>
                             <CommandGroup className="max-h-64 overflow-y-auto">
                               {categories.map((category) => (
@@ -331,9 +333,11 @@ export default function ProductManageDialog({
             <TabsContent value="imagens" className="space-y-4">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-medium">Imagens do Produto</h3>
+                  <h3 className="text-lg font-medium">
+                    {t('form.imagesTitle')}
+                  </h3>
                   <span className="text-sm text-muted-foreground">
-                    {uploadedImages.length}/8 imagens
+                    {uploadedImages.length}/8 {t('form.imagesCountSuffix')}
                   </span>
                 </div>
 

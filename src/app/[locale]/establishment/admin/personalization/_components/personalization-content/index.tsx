@@ -33,46 +33,14 @@ import { FindAllFonts } from '../../_types/personalization';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
 import { usePersonalizationContent } from './personalization-content';
 
-const colorFields: Array<{
-  label: string;
-  name: keyof PersonalizationFormData;
-  description: string;
-}> = [
-  {
-    label: 'Cor Primária',
-    name: 'primaryColor',
-    description: 'Botões, links, barra de navegação',
-  },
-  {
-    label: 'Cor Secundária',
-    name: 'secondaryColor',
-    description: 'Botões secundários, badges, ícones',
-  },
-  {
-    label: 'Cor de Destaque',
-    name: 'accentColor',
-    description: 'CTAs, promoções, elementos chamativos',
-  },
-  {
-    label: 'Cor de Fundo',
-    name: 'backgroundColor',
-    description: 'Fundo global da aplicação',
-  },
-  {
-    label: 'Cor de Superfície',
-    name: 'surfaceColor',
-    description: 'Cards, tabelas, modais',
-  },
-  {
-    label: 'Cor do Texto Principal',
-    name: 'textPrimaryColor',
-    description: 'Títulos, parágrafos, labels',
-  },
-  {
-    label: 'Cor do Texto Secundário',
-    name: 'textSecondaryColor',
-    description: 'Descrições, legendas, placeholders',
-  },
+const colorFieldNames: Array<keyof PersonalizationFormData> = [
+  'primaryColor',
+  'secondaryColor',
+  'accentColor',
+  'backgroundColor',
+  'surfaceColor',
+  'textPrimaryColor',
+  'textSecondaryColor',
 ];
 
 const fontSizeOptions: PersonalizationFormData['baseFontSize'][] = [
@@ -88,6 +56,7 @@ export type PersonalizationProps = {
 
 export function Personalization({ fonts }: PersonalizationProps) {
   const {
+    t,
     baseFontSize,
     fontFamily,
     form,
@@ -96,15 +65,12 @@ export function Personalization({ fonts }: PersonalizationProps) {
     isCreating,
     handleSubmit,
   } = usePersonalizationContent({ fonts });
-  console.log('🚀 ~ Personalization ~ faviconPreview:', faviconPreview);
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Personalização</h1>
-        <p className="text-muted-foreground">
-          Configure a aparência e identidade visual da sua loja
-        </p>
+        <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
+        <p className="text-muted-foreground">{t('page.description')}</p>
       </div>
 
       <Form form={form} onSubmit={handleSubmit}>
@@ -112,37 +78,39 @@ export function Personalization({ fonts }: PersonalizationProps) {
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="colors">
               <Palette className="h-4 w-4 mr-2" />
-              Cores
+              {t('tabs.colors')}
             </TabsTrigger>
             <TabsTrigger value="typography">
               <Type className="h-4 w-4 mr-2" />
-              Tipografia
+              {t('tabs.typography')}
             </TabsTrigger>
             <TabsTrigger value="visualIdentity">
               <ImageIcon className="h-4 w-4 mr-2" />
-              Identidade Visual
+              {t('tabs.visualIdentity')}
             </TabsTrigger>
-            <TabsTrigger value="behavior">Comportamento</TabsTrigger>
+            <TabsTrigger value="behavior">{t('tabs.behavior')}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="colors" className="space-y-4 mt-6">
             <Card>
               <CardHeader>
-                <CardTitle>Paleta de Cores</CardTitle>
+                <CardTitle>{t('colorsCard.title')}</CardTitle>
                 <CardDescription>
-                  Personalize as cores principais da sua loja
+                  {t('colorsCard.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {colorFields.map(({ label, name, description }) => (
+                  {colorFieldNames.map((name) => (
                     <FormField
                       key={name}
                       control={form.control}
                       name={name}
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>{label}</FormLabel>
+                          <FormLabel>
+                            {t(`colorFields.${name}.label`)}
+                          </FormLabel>
                           <div className="flex gap-2 items-center">
                             <FormControl>
                               <div>
@@ -166,7 +134,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
                               />
                             </FormControl>
                           </div>
-                          <FormDescription>{description}</FormDescription>
+                          <FormDescription>
+                            {t(`colorFields.${name}.description`)}
+                          </FormDescription>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -180,9 +150,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
           <TabsContent value="typography" className="space-y-4 mt-6">
             <Card>
               <CardHeader>
-                <CardTitle>Configurações Tipográficas</CardTitle>
+                <CardTitle>{t('typographyCard.title')}</CardTitle>
                 <CardDescription>
-                  Defina a fonte e tamanho base do texto
+                  {t('typographyCard.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -191,14 +161,16 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="font"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Família Tipográfica</FormLabel>
+                      <FormLabel>{t('typographyCard.fontLabel')}</FormLabel>
                       <FormControl>
                         <Select
                           value={field.value}
                           onValueChange={field.onChange}
                         >
                           <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Selecione uma fonte" />
+                            <SelectValue
+                              placeholder={t('typographyCard.fontPlaceholder')}
+                            />
                           </SelectTrigger>
                           <SelectContent>
                             {fonts.items.map((font) => (
@@ -219,14 +191,20 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="baseFontSize"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Tamanho Base da Fonte</FormLabel>
+                      <FormLabel>
+                        {t('typographyCard.fontSizeLabel')}
+                      </FormLabel>
                       <FormControl>
                         <Select
                           value={field.value}
                           onValueChange={field.onChange}
                         >
                           <SelectTrigger className="w-full">
-                            <SelectValue placeholder="Selecione um tamanho" />
+                            <SelectValue
+                              placeholder={t(
+                                'typographyCard.fontSizePlaceholder',
+                              )}
+                            />
                           </SelectTrigger>
                           <SelectContent>
                             {fontSizeOptions.map((option) => (
@@ -244,7 +222,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
 
                 <div className="p-4 border rounded-lg bg-muted/30">
                   <p className="text-sm font-medium mb-2">
-                    Prévia da Tipografia
+                    {t('typographyCard.previewTitle')}
                   </p>
                   <div
                     style={{
@@ -255,15 +233,16 @@ export function Personalization({ fonts }: PersonalizationProps) {
                     }}
                   >
                     <h1 className="text-2xl font-bold mb-2">
-                      Título de Exemplo
+                      {t('typographyCard.previewExampleTitle')}
                     </h1>
                     <p className="mb-2">
-                      Este é um parágrafo de exemplo usando a fonte{' '}
+                      {t('typographyCard.previewParagraphPrefix')}{' '}
                       {fonts.items.find(({ id }) => id === fontFamily)?.name}{' '}
-                      com tamanho base de {baseFontSize}px.
+                      {t('typographyCard.previewParagraphMiddle')}{' '}
+                      {baseFontSize}px.
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      Texto secundário de exemplo.
+                      {t('typographyCard.previewSecondaryText')}
                     </p>
                   </div>
                 </div>
@@ -274,9 +253,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
           <TabsContent value="visualIdentity" className="space-y-4 mt-6">
             <Card>
               <CardHeader>
-                <CardTitle>Identidade Visual</CardTitle>
+                <CardTitle>{t('visualIdentityCard.title')}</CardTitle>
                 <CardDescription>
-                  Personalize logo, favicon e título da sua loja
+                  {t('visualIdentityCard.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -285,12 +264,14 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Título do Site</FormLabel>
+                      <FormLabel>
+                        {t('visualIdentityCard.nameLabel')}
+                      </FormLabel>
                       <FormControl>
                         <Input
                           type="text"
                           {...field}
-                          placeholder="Minha Loja"
+                          placeholder={t('visualIdentityCard.namePlaceholder')}
                         />
                       </FormControl>
                       <FormMessage />
@@ -302,9 +283,17 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Descrição do Site</FormLabel>
+                      <FormLabel>
+                        {t('visualIdentityCard.descriptionLabel')}
+                      </FormLabel>
                       <FormControl>
-                        <Input type="text" {...field} placeholder="Descrição" />
+                        <Input
+                          type="text"
+                          {...field}
+                          placeholder={t(
+                            'visualIdentityCard.descriptionPlaceholder',
+                          )}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -317,7 +306,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   render={({ field }) => {
                     return (
                       <FormItem>
-                        <FormLabel>Logo</FormLabel>
+                        <FormLabel>
+                          {t('visualIdentityCard.logoLabel')}
+                        </FormLabel>
                         <FormControl>
                           <Input
                             type="file"
@@ -332,7 +323,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                           {logoPreview && (
                             <Image
                               src={logoPreview}
-                              alt="Logo"
+                              alt={t('visualIdentityCard.logoAlt')}
                               width={80}
                               height={80}
                               className="object-cover"
@@ -352,7 +343,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="favicon"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Favicon</FormLabel>
+                      <FormLabel>
+                        {t('visualIdentityCard.faviconLabel')}
+                      </FormLabel>
                       <FormControl>
                         <Input
                           type="file"
@@ -367,7 +360,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                         {faviconPreview && (
                           <Image
                             src={faviconPreview}
-                            alt="Favicon"
+                            alt={t('visualIdentityCard.faviconAlt')}
                             width={80}
                             height={80}
                             className="object-cover"
@@ -387,9 +380,9 @@ export function Personalization({ fonts }: PersonalizationProps) {
           <TabsContent value="behavior" className="space-y-4 mt-6">
             <Card>
               <CardHeader>
-                <CardTitle>Comportamento das Páginas</CardTitle>
+                <CardTitle>{t('behaviorCard.title')}</CardTitle>
                 <CardDescription>
-                  Configure o comportamento e exibição de elementos
+                  {t('behaviorCard.description')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -400,11 +393,10 @@ export function Personalization({ fonts }: PersonalizationProps) {
                     <FormItem className="flex items-center justify-between">
                       <div className="space-y-0.5">
                         <FormLabel className="text-base">
-                          Mostrar produtos relacionados
+                          {t('behaviorCard.showRelatedProductsLabel')}
                         </FormLabel>
                         <FormDescription>
-                          Exibe produtos da mesma categoria na parte inferior da
-                          página de detalhes
+                          {t('behaviorCard.showRelatedProductsDescription')}
                         </FormDescription>
                       </div>
                       <FormControl>
@@ -423,7 +415,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
 
         <div className="flex mt-4 justify-end">
           <Button type="submit" size="lg" disabled={isCreating}>
-            Salvar Todas as Configurações
+            {t('submitButton')}
           </Button>
         </div>
       </Form>

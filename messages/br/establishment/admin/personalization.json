@@ -1,0 +1,89 @@
+{
+  "personalization": {
+    "page": {
+      "title": "Personalização",
+      "description": "Configure a aparência e identidade visual da sua loja"
+    },
+    "tabs": {
+      "colors": "Cores",
+      "typography": "Tipografia",
+      "visualIdentity": "Identidade Visual",
+      "behavior": "Comportamento"
+    },
+    "colorFields": {
+      "primaryColor": {
+        "label": "Cor Primária",
+        "description": "Botões, links, barra de navegação"
+      },
+      "secondaryColor": {
+        "label": "Cor Secundária",
+        "description": "Botões secundários, badges, ícones"
+      },
+      "accentColor": {
+        "label": "Cor de Destaque",
+        "description": "CTAs, promoções, elementos chamativos"
+      },
+      "backgroundColor": {
+        "label": "Cor de Fundo",
+        "description": "Fundo global da aplicação"
+      },
+      "surfaceColor": {
+        "label": "Cor de Superfície",
+        "description": "Cards, tabelas, modais"
+      },
+      "textPrimaryColor": {
+        "label": "Cor do Texto Principal",
+        "description": "Títulos, parágrafos, labels"
+      },
+      "textSecondaryColor": {
+        "label": "Cor do Texto Secundário",
+        "description": "Descrições, legendas, placeholders"
+      }
+    },
+    "colorsCard": {
+      "title": "Paleta de Cores",
+      "description": "Personalize as cores principais da sua loja"
+    },
+    "typographyCard": {
+      "title": "Configurações Tipográficas",
+      "description": "Defina a fonte e tamanho base do texto",
+      "fontLabel": "Família Tipográfica",
+      "fontPlaceholder": "Selecione uma fonte",
+      "fontSizeLabel": "Tamanho Base da Fonte",
+      "fontSizePlaceholder": "Selecione um tamanho",
+      "previewTitle": "Prévia da Tipografia",
+      "previewExampleTitle": "Título de Exemplo",
+      "previewParagraphPrefix": "Este é um parágrafo de exemplo usando a fonte",
+      "previewParagraphMiddle": "com tamanho base de",
+      "previewSecondaryText": "Texto secundário de exemplo."
+    },
+    "visualIdentityCard": {
+      "title": "Identidade Visual",
+      "description": "Personalize logo, favicon e título da sua loja",
+      "nameLabel": "Título do Site",
+      "namePlaceholder": "Minha Loja",
+      "descriptionLabel": "Descrição do Site",
+      "descriptionPlaceholder": "Descrição",
+      "logoLabel": "Logo",
+      "logoAlt": "Logo",
+      "faviconLabel": "Favicon",
+      "faviconAlt": "Favicon"
+    },
+    "behaviorCard": {
+      "title": "Comportamento das Páginas",
+      "description": "Configure o comportamento e exibição de elementos",
+      "showRelatedProductsLabel": "Mostrar produtos relacionados",
+      "showRelatedProductsDescription": "Exibe produtos da mesma categoria na parte inferior da página de detalhes"
+    },
+    "submitButton": "Salvar Todas as Configurações",
+    "errors": {
+      "colorInvalid": "Cor inválida.",
+      "nameRequired": "Título é obrigatório.",
+      "nameMaxLength": "Título deve ter no máximo 255 caracteres."
+    },
+    "toasts": {
+      "saveSuccessTitle": "Configurações salvas",
+      "saveSuccessDescription": "As configurações de personalização foram atualizadas com sucesso."
+    }
+  }
+}

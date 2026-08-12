@@ -36,6 +36,7 @@ const formatDateTime = (value: string) =>
 
 export default function OrdersListContent() {
   const {
+    t,
     orders,
     statuses,
     isLoadingOrders,
@@ -64,12 +65,12 @@ export default function OrdersListContent() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Lista de Pedidos</CardTitle>
+          <CardTitle>{t('list.cardTitle')}</CardTitle>
           <div className="flex gap-4 items-center mt-4">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Buscar por número, cliente ou telefone..."
+                placeholder={t('list.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -83,7 +84,7 @@ export default function OrdersListContent() {
                       <Filter className="h-4 w-4" />
                       <span>
                         {statusFilter === 'todos'
-                          ? 'Todos os status'
+                          ? t('list.filterAllLabel')
                           : currentStatus?.name}
                       </span>
                     </div>
@@ -91,7 +92,7 @@ export default function OrdersListContent() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="todos">
-                    <span>Todos os status</span>
+                    <span>{t('list.filterAllLabel')}</span>
                   </SelectItem>
                   {statuses.map((status) => (
                     <SelectItem key={status.id} value={status.id}>
@@ -118,13 +119,15 @@ export default function OrdersListContent() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Pedido</TableHead>
-                  <TableHead>Cliente</TableHead>
-                  <TableHead>Data/Hora</TableHead>
-                  <TableHead>Total</TableHead>
-                  <TableHead>Pagamento</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
+                  <TableHead>{t('list.table.order')}</TableHead>
+                  <TableHead>{t('list.table.customer')}</TableHead>
+                  <TableHead>{t('list.table.dateTime')}</TableHead>
+                  <TableHead>{t('list.table.total')}</TableHead>
+                  <TableHead>{t('list.table.payment')}</TableHead>
+                  <TableHead>{t('list.table.status')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('list.table.actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -137,7 +140,9 @@ export default function OrdersListContent() {
                         </div>
                         <div className="text-sm text-muted-foreground">
                           {order.itemsCount}{' '}
-                          {order.itemsCount === 1 ? 'item' : 'itens'}
+                          {order.itemsCount === 1
+                            ? t('list.itemSingular')
+                            : t('list.itemPlural')}
                         </div>
                       </div>
                     </TableCell>
@@ -217,7 +222,7 @@ export default function OrdersListContent() {
                       colSpan={7}
                       className="text-center py-8 text-muted-foreground"
                     >
-                      Nenhum pedido encontrado
+                      {t('list.emptyState')}
                     </TableCell>
                   </TableRow>
                 )}
@@ -228,9 +233,10 @@ export default function OrdersListContent() {
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
               <span>
-                Exibindo {startIndex + 1} a{' '}
-                {Math.min(startIndex + itemsPerPage, totalItems)} de{' '}
-                {totalItems}
+                {t('list.pagination.showingPrefix')} {startIndex + 1}{' '}
+                {t('list.pagination.to')}{' '}
+                {Math.min(startIndex + itemsPerPage, totalItems)}{' '}
+                {t('list.pagination.of')} {totalItems}
               </span>
               <div className="flex gap-2">
                 <Button
@@ -241,7 +247,7 @@ export default function OrdersListContent() {
                   }
                   disabled={currentPage === 1}
                 >
-                  Anterior
+                  {t('list.pagination.previous')}
                 </Button>
                 <Button
                   variant="outline"
@@ -251,7 +257,7 @@ export default function OrdersListContent() {
                   }
                   disabled={currentPage === totalPages}
                 >
-                  Próximo
+                  {t('list.pagination.next')}
                 </Button>
               </div>
             </div>
@@ -263,7 +269,8 @@ export default function OrdersListContent() {
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              Detalhes do Pedido {selectedOrder && `#${selectedOrder.orderNumber}`}
+              {t('list.detailDialog.titlePrefix')}{' '}
+              {selectedOrder && `#${selectedOrder.orderNumber}`}
             </DialogTitle>
           </DialogHeader>
 
@@ -276,18 +283,26 @@ export default function OrdersListContent() {
           {selectedOrder && !isLoadingOrderDetail && (
             <div className="space-y-6">
               <div>
-                <h3 className="font-semibold mb-2">Informações do Cliente</h3>
+                <h3 className="font-semibold mb-2">
+                  {t('list.detailDialog.customerInfoTitle')}
+                </h3>
                 <div className="space-y-1 text-sm">
                   <p>
-                    <span className="font-medium">Nome:</span>{' '}
+                    <span className="font-medium">
+                      {t('list.detailDialog.nameLabel')}
+                    </span>{' '}
                     {selectedOrder.customer.name}
                   </p>
                   <p>
-                    <span className="font-medium">Email:</span>{' '}
+                    <span className="font-medium">
+                      {t('list.detailDialog.emailLabel')}
+                    </span>{' '}
                     {selectedOrder.customer.email}
                   </p>
                   <p>
-                    <span className="font-medium">Telefone:</span>{' '}
+                    <span className="font-medium">
+                      {t('list.detailDialog.phoneLabel')}
+                    </span>{' '}
                     {selectedOrder.customer.phone ?? '-'}
                   </p>
                 </div>
@@ -295,7 +310,9 @@ export default function OrdersListContent() {
 
               {selectedOrder.deliveryAddress && (
                 <div>
-                  <h3 className="font-semibold mb-2">Endereço de Entrega</h3>
+                  <h3 className="font-semibold mb-2">
+                    {t('list.detailDialog.deliveryAddressTitle')}
+                  </h3>
                   <div className="text-sm p-3 bg-muted rounded-lg">
                     <p>
                       {selectedOrder.deliveryAddress.street}
@@ -316,20 +333,31 @@ export default function OrdersListContent() {
                         .filter(Boolean)
                         .join(' - ')}
                     </p>
-                    <p>CEP: {selectedOrder.deliveryAddress.postalCode}</p>
+                    <p>
+                      {t('list.detailDialog.postalCodeLabel')}{' '}
+                      {selectedOrder.deliveryAddress.postalCode}
+                    </p>
                   </div>
                 </div>
               )}
 
               <div>
-                <h3 className="font-semibold mb-2">Itens do Pedido</h3>
+                <h3 className="font-semibold mb-2">
+                  {t('list.detailDialog.itemsTitle')}
+                </h3>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Produto</TableHead>
-                      <TableHead>Qtd</TableHead>
-                      <TableHead>Preço Unit.</TableHead>
-                      <TableHead className="text-right">Total</TableHead>
+                      <TableHead>{t('list.detailDialog.table.product')}</TableHead>
+                      <TableHead>
+                        {t('list.detailDialog.table.quantity')}
+                      </TableHead>
+                      <TableHead>
+                        {t('list.detailDialog.table.unitPrice')}
+                      </TableHead>
+                      <TableHead className="text-right">
+                        {t('list.detailDialog.table.total')}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -350,20 +378,28 @@ export default function OrdersListContent() {
               </div>
 
               <div>
-                <h3 className="font-semibold mb-2">Informações do Pedido</h3>
+                <h3 className="font-semibold mb-2">
+                  {t('list.detailDialog.orderInfoTitle')}
+                </h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
-                    <span className="font-medium">Data/Hora:</span>
+                    <span className="font-medium">
+                      {t('list.detailDialog.dateTimeLabel')}
+                    </span>
                     <span>{formatDateTime(selectedOrder.createdAt)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="font-medium">Forma de Pagamento:</span>
+                    <span className="font-medium">
+                      {t('list.detailDialog.paymentMethodLabel')}
+                    </span>
                     <Badge variant="outline">
                       {selectedOrder.paymentMethodName}
                     </Badge>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="font-medium">Status:</span>
+                    <span className="font-medium">
+                      {t('list.detailDialog.statusLabel')}
+                    </span>
                     <Select
                       value={selectedOrder.status.id}
                       onValueChange={(value) =>
@@ -401,22 +437,26 @@ export default function OrdersListContent() {
                   </div>
                   {selectedOrder.observation && (
                     <div>
-                      <span className="font-medium">Observações:</span>
+                      <span className="font-medium">
+                        {t('list.detailDialog.observationsLabel')}
+                      </span>
                       <p className="mt-1 p-2 bg-muted rounded">
                         {selectedOrder.observation}
                       </p>
                     </div>
                   )}
                   <div className="flex justify-between text-muted-foreground">
-                    <span>Itens:</span>
+                    <span>{t('list.detailDialog.itemsValueLabel')}</span>
                     <span>{formatCurrency(selectedOrder.value)}</span>
                   </div>
                   <div className="flex justify-between text-muted-foreground">
-                    <span>Entrega:</span>
+                    <span>{t('list.detailDialog.deliveryValueLabel')}</span>
                     <span>{formatCurrency(selectedOrder.deliveryValue)}</span>
                   </div>
                   <div className="flex justify-between pt-2 border-t">
-                    <span className="font-bold">Total:</span>
+                    <span className="font-bold">
+                      {t('list.detailDialog.totalLabel')}
+                    </span>
                     <span className="font-bold text-lg">
                       {formatCurrency(selectedOrder.finalValue)}
                     </span>

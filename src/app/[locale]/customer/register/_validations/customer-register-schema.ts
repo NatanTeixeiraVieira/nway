@@ -12,7 +12,7 @@ const createCustomerRegisterSchema = (t?: Translator) => {
     .object({
       name: requiredCommonFieldSchema(translate('errors.nameRequired')).min(
         3,
-        translate('error.minLengthName'),
+        translate('errors.minLengthName'),
       ),
       email: z.email(translate('errors.emailInvalid')),
       password: z.string().min(8, translate('errors.passwordMinLength')),

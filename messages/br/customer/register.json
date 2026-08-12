@@ -1,0 +1,38 @@
+{
+  "register": {
+    "title": "Cadastro de Cliente",
+    "name": "Nome Completo",
+    "email": "Email",
+    "password": "Senha",
+    "confirmPassword": "Confirmar Senha",
+    "termsAcceptPrefix": "Aceito os",
+    "termsLink": "Termos de Uso",
+    "termsAnd": "e",
+    "privacyLink": "Política de Privacidade",
+    "submitButton": "Criar Conta",
+    "submitButtonLoading": "Criando conta...",
+    "loginQuestion": "Já tem uma conta?",
+    "loginLink": "Faça login",
+    "establishmentQuestion": "É estabelecimento?",
+    "establishmentLink": "Cadastre-se aqui",
+    "placeholders": {
+      "name": "João Silva",
+      "email": "joao@email.com",
+      "password": "••••••••",
+      "confirmPassword": "••••••••"
+    },
+    "errors": {
+      "nameRequired": "O nome é obrigatório.",
+      "minLengthName": "O nome deve conter pelo menos 3 caracteres.",
+      "emailInvalid": "Email inválido.",
+      "passwordMinLength": "A senha deve ter no mínimo 8 caracteres.",
+      "confirmPasswordRequired": "A confirmação de senha é obrigatória.",
+      "acceptTermsRequired": "Você precisa aceitar os termos de uso.",
+      "passwordsDoNotMatch": "As senhas não conferem."
+    },
+    "toasts": {
+      "createSuccess": "Conta criada com sucesso!",
+      "createError": "Não foi possível criar a conta."
+    }
+  }
+}

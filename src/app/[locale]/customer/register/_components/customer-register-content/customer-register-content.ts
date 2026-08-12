@@ -1,9 +1,11 @@
 import { toast } from '@/components/ui/sonner';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { TranslationCustomerRegisterConstants } from '../../_constants/translation';
 import { customerService } from '../../_services/customer-register.service';
 import {
   customerRegisterSchemaInfer,
@@ -18,6 +20,7 @@ type Props = {
 
 export const useCustomerRegisterContent = ({ slug }: Props) => {
   const router = useRouter();
+  const t = useGetTranslations(TranslationCustomerRegisterConstants.path);
   const { customerRegisterSchema } = useCustomerRegisterSchema();
 
   const form = useForm<CustomerRegisterFormValues>({
@@ -34,11 +37,11 @@ export const useCustomerRegisterContent = ({ slug }: Props) => {
   const createMutation = useMutation({
     mutationFn: customerService.create,
     onSuccess: () => {
-      toast.success('Account created successfully!');
+      toast.success(t('toasts.createSuccess'));
       router.push(`/${slug}/login`);
     },
     onError: () => {
-      toast.error('Failed to create account.');
+      toast.error(t('toasts.createError'));
     },
   });
 
@@ -54,5 +57,6 @@ export const useCustomerRegisterContent = ({ slug }: Props) => {
     form,
     isSubmitting: createMutation.isPending,
     handleSubmit,
+    t,
   };
 };

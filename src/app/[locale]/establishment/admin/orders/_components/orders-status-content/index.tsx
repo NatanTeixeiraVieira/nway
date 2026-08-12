@@ -34,6 +34,7 @@ import { useOrdersStatus } from './orders-status-content';
 
 export default function OrdersStatusContent() {
   const {
+    t,
     form,
     handleSubmit,
     isDialogOpen,
@@ -70,19 +71,21 @@ export default function OrdersStatusContent() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Status dos Pedidos</h1>
+          <h1 className="text-3xl font-bold">{t('status.title')}</h1>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={handleOpenCreateDialog}>
               <Plus className="mr-2 h-4 w-4" />
-              Novo Status
+              {t('status.newButton')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {editingStatus ? 'Editar Status' : 'Novo Status'}
+                {editingStatus
+                  ? t('status.dialog.editTitle')
+                  : t('status.dialog.newTitle')}
               </DialogTitle>
             </DialogHeader>
             <Form form={form} onSubmit={handleSubmit}>
@@ -92,18 +95,17 @@ export default function OrdersStatusContent() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Nome do status</FormLabel>
+                      <FormLabel>{t('status.nameLabel')}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Ex: Em preparo"
+                          placeholder={t('status.namePlaceholder')}
                           disabled={isEditingSystemStatus}
                           {...field}
                         />
                       </FormControl>
                       {isEditingSystemStatus && (
                         <p className="text-sm text-muted-foreground">
-                          O nome de um status de sistema não pode ser
-                          alterado.
+                          {t('status.systemNameHint')}
                         </p>
                       )}
                       <FormMessage />
@@ -115,9 +117,12 @@ export default function OrdersStatusContent() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Descrição</FormLabel>
+                      <FormLabel>{t('status.descriptionLabel')}</FormLabel>
                       <FormControl>
-                        <Input placeholder="Descrição do status" {...field} />
+                        <Input
+                          placeholder={t('status.descriptionPlaceholder')}
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -128,7 +133,7 @@ export default function OrdersStatusContent() {
                   name="color"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Cor</FormLabel>
+                      <FormLabel>{t('status.colorLabel')}</FormLabel>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"
@@ -137,7 +142,10 @@ export default function OrdersStatusContent() {
                           className="h-10 w-12 cursor-pointer rounded border"
                         />
                         <FormControl>
-                          <Input {...field} placeholder="#3b82f6" />
+                          <Input
+                            {...field}
+                            placeholder={t('status.colorPlaceholder')}
+                          />
                         </FormControl>
                       </div>
                       <FormMessage />
@@ -150,9 +158,11 @@ export default function OrdersStatusContent() {
                   render={({ field }) => (
                     <FormItem className="flex items-center justify-between rounded-lg border p-4">
                       <div className="space-y-0.5">
-                        <FormLabel>Permitir cancelamento</FormLabel>
+                        <FormLabel>
+                          {t('status.allowCancellationLabel')}
+                        </FormLabel>
                         <p className="text-sm text-muted-foreground">
-                          Pedidos nesse status podem ser cancelados.
+                          {t('status.allowCancellationHint')}
                         </p>
                       </div>
                       <FormControl>
@@ -166,14 +176,14 @@ export default function OrdersStatusContent() {
                 />
                 <DialogFooter>
                   <Button type="button" variant="outline" onClick={resetDialog}>
-                    Cancelar
+                    {t('status.cancel')}
                   </Button>
                   <Button type="submit" disabled={isCreating || isUpdating}>
                     {isCreating || isUpdating
-                      ? 'Salvando...'
+                      ? t('status.saving')
                       : editingStatus
-                        ? 'Atualizar'
-                        : 'Criar'}
+                        ? t('status.update')
+                        : t('status.create')}
                   </Button>
                 </DialogFooter>
               </div>
@@ -188,7 +198,7 @@ export default function OrdersStatusContent() {
             <div className="relative w-full ">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Buscar status"
+                placeholder={t('status.searchPlaceholder')}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 className="pl-10"
@@ -201,10 +211,12 @@ export default function OrdersStatusContent() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Descrição</TableHead>
-                  <TableHead>Cancelamento</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
+                  <TableHead>{t('status.table.status')}</TableHead>
+                  <TableHead>{t('status.table.description')}</TableHead>
+                  <TableHead>{t('status.table.cancellation')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('status.table.actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -214,7 +226,7 @@ export default function OrdersStatusContent() {
                       colSpan={4}
                       className="text-center py-8 text-muted-foreground"
                     >
-                      Nenhum status encontrado.
+                      {t('status.emptyState')}
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -229,7 +241,7 @@ export default function OrdersStatusContent() {
                           <span className="font-medium">{status.name}</span>
                           {status.isSystem && (
                             <span className="text-xs text-muted-foreground">
-                              (Sistema)
+                              {t('status.systemBadge')}
                             </span>
                           )}
                         </div>
@@ -241,7 +253,9 @@ export default function OrdersStatusContent() {
                             status.allowCancellation ? 'default' : 'secondary'
                           }
                         >
-                          {status.allowCancellation ? 'Sim' : 'Não'}
+                          {status.allowCancellation
+                            ? t('status.yes')
+                            : t('status.no')}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
@@ -273,9 +287,10 @@ export default function OrdersStatusContent() {
           {totalPages > 1 && (
             <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
               <span>
-                Exibindo {startIndex + 1} a{' '}
+                {t('status.pagination.showingPrefix')} {startIndex + 1}{' '}
+                {t('status.pagination.to')}{' '}
                 {Math.min(startIndex + itemsPerPage, filteredStatuses.length)}{' '}
-                de {filteredStatuses.length}
+                {t('status.pagination.of')} {filteredStatuses.length}
               </span>
               <div className="flex gap-2">
                 <Button
@@ -286,7 +301,7 @@ export default function OrdersStatusContent() {
                   }
                   disabled={currentPage === 1}
                 >
-                  Anterior
+                  {t('status.pagination.previous')}
                 </Button>
                 <Button
                   variant="outline"
@@ -296,7 +311,7 @@ export default function OrdersStatusContent() {
                   }
                   disabled={currentPage === totalPages}
                 >
-                  Próximo
+                  {t('status.pagination.next')}
                 </Button>
               </div>
             </div>

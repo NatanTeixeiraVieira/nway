@@ -30,6 +30,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, FileText, Loader2, Search, UserX } from 'lucide-react';
@@ -38,28 +39,21 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import * as z from 'zod';
+import { TranslationAdminSettingsConstants } from './_constants/translation';
 import { settingsService } from './_services/settings.service';
+import {
+  settingsSchemaInfer,
+  useSettingsSchema,
+} from './_validations/settings-schema';
 
-const settingsSchema = z.object({
-  name: z.string().min(1, 'Nome do site é obrigatório'),
-  description: z
-    .string()
-    .max(160, 'Descrição deve ter no máximo 160 caracteres'),
-  slug: z
-    .string()
-    .min(1, 'Slug é obrigatório')
-    .regex(
-      /^[a-z0-9-]+$/,
-      'Slug deve conter apenas letras minúsculas, números e hífens',
-    ),
-});
-
-type SettingsFormData = z.infer<typeof settingsSchema>;
+type SettingsFormData = z.infer<typeof settingsSchemaInfer>;
 
 const ESTABLISHMENT_SETTINGS_QUERY_KEY = ['establishment-settings'];
 
 const Settings = () => {
   const queryClient = useQueryClient();
+  const t = useGetTranslations(TranslationAdminSettingsConstants.path);
+  const { settingsSchema } = useSettingsSchema();
   const [deactivateDialogOpen, setDeactivateDialogOpen] = useState(false);
 
   const form = useForm<SettingsFormData>({
@@ -97,10 +91,10 @@ const Settings = () => {
       await queryClient.invalidateQueries({
         queryKey: ESTABLISHMENT_SETTINGS_QUERY_KEY,
       });
-      toast.success('Configurações salvas com sucesso!');
+      toast.success(t('toasts.saveSuccess'));
     },
     onError: () => {
-      toast.error('Erro ao salvar configurações');
+      toast.error(t('toasts.saveError'));
     },
   });
 
@@ -108,11 +102,11 @@ const Settings = () => {
     mutationFn: settingsService.deactivateAccount,
     onSuccess: async () => {
       setDeactivateDialogOpen(false);
-      toast.success('Conta desativada com sucesso');
+      toast.success(t('toasts.deactivateSuccess'));
       router.push('/establishment/login');
     },
     onError: () => {
-      toast.error('Erro ao salvar configurações');
+      toast.error(t('toasts.saveError'));
     },
   });
 
@@ -132,22 +126,19 @@ const Settings = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold mb-2">Configurações</h1>
-        <p className="text-muted-foreground">
-          Configure as informações de SEO, indexação e conta do seu
-          estabelecimento
-        </p>
+        <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
+        <p className="text-muted-foreground">{t('page.description')}</p>
       </div>
 
       <Tabs defaultValue="seo" className="space-y-4">
         <TabsList>
           <TabsTrigger value="seo" className="flex items-center gap-2">
             <Search className="h-4 w-4" />
-            SEO
+            {t('tabs.seo')}
           </TabsTrigger>
           <TabsTrigger value="account" className="flex items-center gap-2">
             <UserX className="h-4 w-4" />
-            Conta
+            {t('tabs.account')}
           </TabsTrigger>
         </TabsList>
 
@@ -161,12 +152,9 @@ const Settings = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <FileText className="h-5 w-5" />
-                  Informações Básicas do Site
+                  {t('seo.cardTitle')}
                 </CardTitle>
-                <CardDescription>
-                  Configure as informações principais que aparecerão nos
-                  resultados de busca
-                </CardDescription>
+                <CardDescription>{t('seo.cardDescription')}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 {isLoading ? (
@@ -180,15 +168,15 @@ const Settings = () => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Nome do Site</FormLabel>
+                          <FormLabel>{t('seo.nameLabel')}</FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="Ex: Minha Loja Online"
+                              placeholder={t('seo.namePlaceholder')}
                               {...field}
                             />
                           </FormControl>
                           <FormDescription>
-                            Nome que aparecerá no título das páginas
+                            {t('seo.nameHint')}
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -200,17 +188,16 @@ const Settings = () => {
                       name="description"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Descrição do Site</FormLabel>
+                          <FormLabel>{t('seo.descriptionLabel')}</FormLabel>
                           <FormControl>
                             <Textarea
-                              placeholder="Descreva sua loja em poucas palavras..."
+                              placeholder={t('seo.descriptionPlaceholder')}
                               className="min-h-[100px]"
                               {...field}
                             />
                           </FormControl>
                           <FormDescription>
-                            Descrição que aparecerá nos resultados de busca
-                            (máximo 160 caracteres)
+                            {t('seo.descriptionHint')}
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -222,13 +209,15 @@ const Settings = () => {
                       name="slug"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Slug da URL</FormLabel>
+                          <FormLabel>{t('seo.slugLabel')}</FormLabel>
                           <FormControl>
-                            <Input placeholder="minha-loja-online" {...field} />
+                            <Input
+                              placeholder={t('seo.slugPlaceholder')}
+                              {...field}
+                            />
                           </FormControl>
                           <FormDescription>
-                            Nome que aparecerá na URL (apenas letras minúsculas,
-                            números e hífens)
+                            {t('seo.slugHint')}
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -247,8 +236,8 @@ const Settings = () => {
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}
                 {updateMutation.isPending
-                  ? 'Salvando...'
-                  : 'Salvar Configurações'}
+                  ? t('seo.saving')
+                  : t('seo.saveButton')}
               </Button>
             </div>
           </TabsContent>
@@ -259,23 +248,22 @@ const Settings = () => {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
                 <AlertTriangle className="h-5 w-5" />
-                Desativar Conta
+                {t('account.deactivateTitle')}
               </CardTitle>
               <CardDescription>
-                Desative temporariamente sua conta. Você poderá reativá-la
-                fazendo login novamente.
+                {t('account.deactivateDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="bg-orange-50 dark:bg-orange-950/20 border border-orange-200 dark:border-orange-900 rounded-lg p-4">
                 <h4 className="font-medium mb-2">
-                  O que acontece quando você desativa sua conta:
+                  {t('account.warningTitle')}
                 </h4>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>• Sua loja ficará invisível para os clientes</li>
-                  <li>• Você não poderá receber novos pedidos</li>
-                  <li>• Seus dados serão mantidos e preservados</li>
-                  <li>• Você pode reativar a qualquer momento fazendo login</li>
+                  <li>• {t('account.warningItem1')}</li>
+                  <li>• {t('account.warningItem2')}</li>
+                  <li>• {t('account.warningItem3')}</li>
+                  <li>• {t('account.warningItem4')}</li>
                 </ul>
               </div>
               <Button
@@ -283,7 +271,7 @@ const Settings = () => {
                 className="border-orange-300 text-orange-600 hover:bg-orange-50 dark:border-orange-800 dark:text-orange-400 dark:hover:bg-orange-950/20"
                 onClick={() => setDeactivateDialogOpen(true)}
               >
-                Desativar Conta
+                {t('account.deactivateButton')}
               </Button>
             </CardContent>
           </Card>
@@ -299,27 +287,24 @@ const Settings = () => {
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
               <AlertTriangle className="h-5 w-5 text-orange-600" />
-              Desativar Conta
+              {t('deactivateDialog.title')}
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-3">
-              <p>
-                Tem certeza que deseja desativar sua conta? Sua loja ficará
-                invisível para os clientes e você não poderá receber novos
-                pedidos.
-              </p>
+              <p>{t('deactivateDialog.descriptionMain')}</p>
               <p className="font-medium">
-                Você poderá reativar sua conta a qualquer momento fazendo login
-                novamente.
+                {t('deactivateDialog.descriptionSecondary')}
               </p>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>
+              {t('deactivateDialog.cancel')}
+            </AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeactivateAccount}
               className="bg-orange-600 hover:bg-orange-700"
             >
-              Confirmar Desativação
+              {t('deactivateDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

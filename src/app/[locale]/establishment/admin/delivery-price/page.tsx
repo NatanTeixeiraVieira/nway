@@ -45,36 +45,29 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Loader2, MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import { TranslationAdminDeliveryPriceConstants } from './_constants/translation';
 import { deliveryPriceService } from './_services/delivery-price.service';
 import { DeliveryPrice } from './_types/delivery-price';
+import {
+  deliveryPriceSchemaInfer,
+  useDeliveryPriceSchema,
+} from './_validations/delivery-price-schema';
 
-const deliveryPriceSchema = z.object({
-  radiusKm: z
-    .string()
-    .min(1, 'Raio é obrigatório')
-    .refine((val) => !isNaN(Number(val)) && Number(val) > 0, {
-      message: 'Raio deve ser um número maior que 0',
-    }),
-  price: z
-    .string()
-    .min(1, 'Valor é obrigatório')
-    .refine((val) => !isNaN(Number(val)) && Number(val) >= 0, {
-      message: 'Valor deve ser um número válido',
-    }),
-});
-
-type DeliveryPriceFormData = z.infer<typeof deliveryPriceSchema>;
+type DeliveryPriceFormData = z.infer<typeof deliveryPriceSchemaInfer>;
 
 const DELIVERY_PRICE_QUERY_KEY = ['delivery-price'];
 
 const Frete = () => {
   const queryClient = useQueryClient();
+  const t = useGetTranslations(TranslationAdminDeliveryPriceConstants.path);
+  const { deliveryPriceSchema } = useDeliveryPriceSchema();
 
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<DeliveryPrice | null>(null);
@@ -107,15 +100,15 @@ const Frete = () => {
     mutationFn: deliveryPriceService.create,
     onSuccess: async () => {
       await invalidateDeliveryPrices();
-      toast.success('Faixa adicionada', {
-        description: 'A nova faixa de frete foi cadastrada com sucesso.',
+      toast.success(t('toasts.createSuccessTitle'), {
+        description: t('toasts.createSuccessDescription'),
       });
       setDialogOpen(false);
       form.reset();
     },
     onError: () => {
-      toast.error('Erro ao salvar', {
-        description: 'Não foi possível cadastrar a faixa de frete.',
+      toast.error(t('toasts.createErrorTitle'), {
+        description: t('toasts.createErrorDescription'),
       });
     },
   });
@@ -124,15 +117,15 @@ const Frete = () => {
     mutationFn: deliveryPriceService.update,
     onSuccess: async () => {
       await invalidateDeliveryPrices();
-      toast.success('Faixa atualizada', {
-        description: 'A faixa de frete foi atualizada com sucesso.',
+      toast.success(t('toasts.updateSuccessTitle'), {
+        description: t('toasts.updateSuccessDescription'),
       });
       setDialogOpen(false);
       form.reset();
     },
     onError: () => {
-      toast.error('Erro ao salvar', {
-        description: 'Não foi possível atualizar a faixa de frete.',
+      toast.error(t('toasts.updateErrorTitle'), {
+        description: t('toasts.updateErrorDescription'),
       });
     },
   });
@@ -141,14 +134,14 @@ const Frete = () => {
     mutationFn: deliveryPriceService.delete,
     onSuccess: async () => {
       await invalidateDeliveryPrices();
-      toast.success('Faixa removida', {
-        description: 'A faixa de frete foi removida com sucesso.',
+      toast.success(t('toasts.deleteSuccessTitle'), {
+        description: t('toasts.deleteSuccessDescription'),
       });
       setItemToDelete(null);
     },
     onError: () => {
-      toast.error('Erro ao remover', {
-        description: 'Não foi possível remover a faixa de frete.',
+      toast.error(t('toasts.deleteErrorTitle'), {
+        description: t('toasts.deleteErrorDescription'),
       });
     },
   });
@@ -186,26 +179,22 @@ const Frete = () => {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Configuração de Frete</h1>
-          <p className="text-muted-foreground">
-            Gerencie os preços de frete por raio de distância
-          </p>
+          <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
+          <p className="text-muted-foreground">{t('page.description')}</p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={openNewDialog}>
               <Plus className="mr-2 h-4 w-4" />
-              Nova Faixa
+              {t('newButton')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {editingItem ? 'Editar Faixa de Frete' : 'Nova Faixa de Frete'}
+                {editingItem ? t('dialog.editTitle') : t('dialog.newTitle')}
               </DialogTitle>
-              <DialogDescription>
-                Defina o raio de distância em quilômetros e o valor do frete
-              </DialogDescription>
+              <DialogDescription>{t('dialog.description')}</DialogDescription>
             </DialogHeader>
             <Form
               form={form}
@@ -217,12 +206,12 @@ const Frete = () => {
                 name="radiusKm"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Raio até (km)</FormLabel>
+                    <FormLabel>{t('radiusLabel')}</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
                         step="0.1"
-                        placeholder="Ex: 5"
+                        placeholder={t('radiusPlaceholder')}
                         {...field}
                       />
                     </FormControl>
@@ -235,12 +224,12 @@ const Frete = () => {
                 name="price"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Valor do Frete (R$)</FormLabel>
+                    <FormLabel>{t('priceLabel')}</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
                         step="0.01"
-                        placeholder="Ex: 8.00"
+                        placeholder={t('pricePlaceholder')}
                         {...field}
                       />
                     </FormControl>
@@ -255,13 +244,13 @@ const Frete = () => {
                   onClick={() => setDialogOpen(false)}
                   disabled={isSubmitting}
                 >
-                  Cancelar
+                  {t('cancel')}
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting && (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   )}
-                  {editingItem ? 'Salvar Alterações' : 'Adicionar'}
+                  {editingItem ? t('save') : t('create')}
                 </Button>
               </DialogFooter>
             </Form>
@@ -273,11 +262,9 @@ const Frete = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MapPin className="h-5 w-5" />
-            Faixas de Frete por Distância
+            {t('card.title')}
           </CardTitle>
-          <CardDescription>
-            Configure o valor do frete baseado na distância de entrega
-          </CardDescription>
+          <CardDescription>{t('card.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -287,16 +274,18 @@ const Frete = () => {
           ) : deliveryPrices.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
               <MapPin className="h-12 w-12 mx-auto mb-4 opacity-50" />
-              <p>Nenhuma faixa de frete cadastrada</p>
-              <p className="text-sm">Adicione uma nova faixa para começar</p>
+              <p>{t('emptyState.title')}</p>
+              <p className="text-sm">{t('emptyState.subtitle')}</p>
             </div>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Distância</TableHead>
-                  <TableHead>Valor do Frete</TableHead>
-                  <TableHead className="text-right">Ações</TableHead>
+                  <TableHead>{t('table.distance')}</TableHead>
+                  <TableHead>{t('table.price')}</TableHead>
+                  <TableHead className="text-right">
+                    {t('table.actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -308,7 +297,7 @@ const Frete = () => {
                       <TableCell>
                         <div className="font-medium">
                           {previousRadius > 0 ? `${previousRadius} km` : '0 km'}{' '}
-                          até {item.radiusKm} km
+                          {t('table.distanceUpTo')} {item.radiusKm} km
                         </div>
                       </TableCell>
                       <TableCell>
@@ -349,15 +338,14 @@ const Frete = () => {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Confirmar exclusão</AlertDialogTitle>
+            <AlertDialogTitle>{t('deleteDialog.title')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Tem certeza que deseja remover esta faixa de frete? Esta ação não
-              pode ser desfeita.
+              {t('deleteDialog.description')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={isDeleting}>
-              Cancelar
+              {t('deleteDialog.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction
               onClick={() =>
@@ -366,7 +354,7 @@ const Frete = () => {
               disabled={isDeleting}
             >
               {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Confirmar
+              {t('deleteDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

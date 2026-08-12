@@ -1,12 +1,23 @@
+import { useGetTranslations } from '@/i18n/get-translations';
+import { Translator } from '@/types/validations';
+import { defaultSchemaTranslator } from '@/validations/common-schemas';
 import { z } from 'zod';
+import { TranslationAdminOrdersConstants } from '../_constants/translation';
 
-export const statusSchema = z.object({
-  name: z.string().trim().min(2, 'Informe um nome válido'),
-  description: z.string().trim().min(2, 'Informe uma descrição válida'),
-  color: z.string().trim().min(3, 'Informe uma cor válida'),
-  allowCancellation: z.boolean(),
-});
+const getSchema = (t: Translator) =>
+  z.object({
+    name: z.string().trim().min(2, t('errors.nameInvalid')),
+    description: z.string().trim().min(2, t('errors.descriptionInvalid')),
+    color: z.string().trim().min(3, t('errors.colorInvalid')),
+    allowCancellation: z.boolean(),
+  });
 
-export const useStatusSchema = () => ({
-  statusSchema,
-});
+export const statusSchemaInfer = getSchema(defaultSchemaTranslator);
+
+export const useStatusSchema = () => {
+  const t = useGetTranslations(TranslationAdminOrdersConstants.path);
+
+  return {
+    statusSchema: getSchema(t),
+  };
+};

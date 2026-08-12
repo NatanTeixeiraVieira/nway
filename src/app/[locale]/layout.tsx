@@ -1,3 +1,4 @@
+import { getTranslations } from '@/i18n/get-translations';
 import { routing } from '@/i18n/routing';
 import Providers from '@/providers/providers';
 import { LayoutProps } from '@/types/utils';
@@ -11,14 +12,17 @@ const inter = Inter({
   subsets: ['latin'],
 });
 
-export const metadata: Metadata = {
-  title: {
-    template: '%s - NWay',
-    default: 'NWay',
-  },
-  description:
-    'NWay é uma plataforma flexível e personalizável que se adapta a diferentes tipos de negócios, oferecendo gestão moderna, fluxos otimizados e ferramentas que facilitam o dia a dia das empresas.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('common.metadata');
+
+  return {
+    title: {
+      template: t('titleTemplate'),
+      default: t('titleDefault'),
+    },
+    description: t('description'),
+  };
+}
 
 type Params = {
   locale: string;

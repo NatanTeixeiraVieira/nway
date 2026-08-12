@@ -7,7 +7,8 @@
       "restartButton": "Reiniciar",
       "title": "Cadastro de Estabelecimento",
       "errors": {
-        "forbiddenStepError": "Por favor, preencha os passos anteriores para acessar este passo"
+        "forbiddenStepError": "Por favor, preencha os passos anteriores para acessar este passo",
+        "genericError": "Desculpe, ocorreu um erro inesperado."
       },
       "steps": {
         "address": {
@@ -29,6 +30,10 @@
         "confirmation": {
           "title": "Confirmação",
           "subtitle": "Adicione o código de confirmação do email informado."
+        },
+        "success": {
+          "title": "Sucesso",
+          "subtitle": "Seu cadastro foi concluído com sucesso."
         }
       }
     },

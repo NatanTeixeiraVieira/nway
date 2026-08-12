@@ -1,11 +1,13 @@
 'use client';
 
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { TranslationAdminPaymentMethodsConstants } from '../../_constants/translation';
 import { PaymentMethodsQueryKeys } from '../../_constants/query-keys';
 import { paymentMethodsService } from '../../_services/payment-method.service';
 import {
@@ -30,6 +32,7 @@ type DefaultPaymentMethodState = Record<
 
 export const usePaymentMethodsContent = () => {
   const queryClient = useQueryClient();
+  const t = useGetTranslations(TranslationAdminPaymentMethodsConstants.path);
   const { paymentMethodSchema } = usePaymentMethodSchema();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -148,7 +151,7 @@ export const usePaymentMethodsContent = () => {
       paymentMethodsService.create(data),
     onSuccess: () => {
       invalidatePaymentMethods();
-      toast.success('Método de pagamento adicionado com sucesso');
+      toast.success(t('toasts.createSuccess'));
       resetDialog();
     },
   });
@@ -163,7 +166,7 @@ export const usePaymentMethodsContent = () => {
       paymentMethodsService.update({ id: data.id, name: data.name }),
     onSuccess: () => {
       invalidatePaymentMethods();
-      toast.success('Método de pagamento atualizado com sucesso');
+      toast.success(t('toasts.updateSuccess'));
       resetDialog();
     },
   });
@@ -177,7 +180,7 @@ export const usePaymentMethodsContent = () => {
     mutationFn: (id: string) => paymentMethodsService.delete(id),
     onSuccess: () => {
       invalidatePaymentMethods();
-      toast.success('Método de pagamento removido com sucesso');
+      toast.success(t('toasts.deleteSuccess'));
     },
   });
   useErrorHandling({ error: deleteError });
@@ -192,7 +195,7 @@ export const usePaymentMethodsContent = () => {
       paymentMethodsService.changeActivation(data),
     onSuccess: () => {
       invalidatePaymentMethods();
-      toast.success('Status do método de pagamento atualizado');
+      toast.success(t('toasts.toggleSuccess'));
     },
   });
   useErrorHandling({ error: changeActivationError });
@@ -259,6 +262,7 @@ export const usePaymentMethodsContent = () => {
   );
 
   return {
+    t,
     form,
     handleSubmit,
     isDialogOpen,

@@ -8,7 +8,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { CreditCard } from 'lucide-react';
+import { TranslationAdminPaymentMethodsConstants } from '../../_constants/translation';
 import { PaymentMethodDefault } from '../../_types/payment-methods';
 
 type DefaultPaymentMethodsSectionProps = {
@@ -26,16 +28,16 @@ export default function DefaultPaymentMethodsSection({
   activeMethods,
   onToggle,
 }: DefaultPaymentMethodsSectionProps) {
+  const t = useGetTranslations(TranslationAdminPaymentMethodsConstants.path);
+
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <CreditCard className="h-5 w-5" />
-          Métodos de Pagamento Padrão
+          {t('defaultSection.title')}
         </CardTitle>
-        <CardDescription>
-          Selecione quais métodos de pagamento padrão sua empresa aceita
-        </CardDescription>
+        <CardDescription>{t('defaultSection.description')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-4">

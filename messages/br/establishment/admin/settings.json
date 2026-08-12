@@ -1,0 +1,55 @@
+{
+  "settings": {
+    "page": {
+      "title": "Configurações",
+      "description": "Configure as informações de SEO, indexação e conta do seu estabelecimento"
+    },
+    "tabs": {
+      "seo": "SEO",
+      "account": "Conta"
+    },
+    "seo": {
+      "cardTitle": "Informações Básicas do Site",
+      "cardDescription": "Configure as informações principais que aparecerão nos resultados de busca",
+      "nameLabel": "Nome do Site",
+      "namePlaceholder": "Ex: Minha Loja Online",
+      "nameHint": "Nome que aparecerá no título das páginas",
+      "descriptionLabel": "Descrição do Site",
+      "descriptionPlaceholder": "Descreva sua loja em poucas palavras...",
+      "descriptionHint": "Descrição que aparecerá nos resultados de busca (máximo 160 caracteres)",
+      "slugLabel": "Slug da URL",
+      "slugPlaceholder": "minha-loja-online",
+      "slugHint": "Nome que aparecerá na URL (apenas letras minúsculas, números e hífens)",
+      "saving": "Salvando...",
+      "saveButton": "Salvar Configurações"
+    },
+    "account": {
+      "deactivateTitle": "Desativar Conta",
+      "deactivateDescription": "Desative temporariamente sua conta. Você poderá reativá-la fazendo login novamente.",
+      "warningTitle": "O que acontece quando você desativa sua conta:",
+      "warningItem1": "Sua loja ficará invisível para os clientes",
+      "warningItem2": "Você não poderá receber novos pedidos",
+      "warningItem3": "Seus dados serão mantidos e preservados",
+      "warningItem4": "Você pode reativar a qualquer momento fazendo login",
+      "deactivateButton": "Desativar Conta"
+    },
+    "deactivateDialog": {
+      "title": "Desativar Conta",
+      "descriptionMain": "Tem certeza que deseja desativar sua conta? Sua loja ficará invisível para os clientes e você não poderá receber novos pedidos.",
+      "descriptionSecondary": "Você poderá reativar sua conta a qualquer momento fazendo login novamente.",
+      "cancel": "Cancelar",
+      "confirm": "Confirmar Desativação"
+    },
+    "errors": {
+      "nameRequired": "Nome do site é obrigatório.",
+      "descriptionMaxLength": "Descrição deve ter no máximo 160 caracteres.",
+      "slugRequired": "Slug é obrigatório.",
+      "slugInvalid": "Slug deve conter apenas letras minúsculas, números e hífens."
+    },
+    "toasts": {
+      "saveSuccess": "Configurações salvas com sucesso!",
+      "saveError": "Erro ao salvar configurações",
+      "deactivateSuccess": "Conta desativada com sucesso"
+    }
+  }
+}

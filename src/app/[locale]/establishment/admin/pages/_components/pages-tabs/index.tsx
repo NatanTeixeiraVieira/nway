@@ -1,11 +1,14 @@
 'use client';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { FileText, Layout } from 'lucide-react';
 import { useState } from 'react';
+import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import PageTabContent from '../page-tab-content';
 
 export default function PagesTabs() {
+  const t = useGetTranslations(TranslationAdminPagesConstants.path);
   const [activeTab, setActiveTab] = useState('pages');
 
   return (
@@ -14,11 +17,11 @@ export default function PagesTabs() {
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="pages">
             <FileText className="w-4 h-4 mr-2" />
-            Páginas
+            {t('tabs.pages')}
           </TabsTrigger>
           <TabsTrigger value="templates">
             <Layout className="w-4 h-4 mr-2" />
-            Templates
+            {t('tabs.templates')}
           </TabsTrigger>
         </TabsList>
         <TabsContent value="pages">
@@ -26,7 +29,7 @@ export default function PagesTabs() {
         </TabsContent>
         <TabsContent value="templates">
           <div className="grid gap-4">
-            Templates
+            {t('tabs.templates')}
             {/* {pageTemplates.map((t) => (
               <Card key={t.id}>
                 <CardHeader>

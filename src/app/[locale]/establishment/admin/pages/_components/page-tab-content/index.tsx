@@ -49,12 +49,12 @@ export default function PageTabContent() {
         <DialogTrigger asChild>
           <Button disabled={isLoadingPages || pagesNumber >= MAX_PAGES}>
             <Plus className="w-4 h-4 mr-2" />
-            Criar Página
+            {t('createButton')}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Adicionar página</DialogTitle>
+            <DialogTitle>{t('dialog.addTitle')}</DialogTitle>
           </DialogHeader>
           <Form form={form} onSubmit={handleSubmit}>
             <div className="space-y-4">
@@ -79,7 +79,7 @@ export default function PageTabContent() {
                     <FormLabel>{t('menuLabel')}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder={t('menuLablePlaceholder')}
+                        placeholder={t('menuLabelPlaceholder')}
                         {...field}
                       />
                     </FormControl>

@@ -1,0 +1,16 @@
+{
+  "ui": {
+    "close": "Fechar",
+    "pagination": {
+      "label": "paginação",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "morePages": "Mais páginas"
+    },
+    "sidebar": {
+      "toggle": "Alternar barra lateral",
+      "title": "Barra lateral",
+      "description": "Exibe a barra lateral no modo mobile."
+    }
+  }
+}

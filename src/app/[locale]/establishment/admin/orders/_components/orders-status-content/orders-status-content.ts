@@ -1,11 +1,13 @@
 'use client';
 
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { TranslationAdminOrdersConstants } from '../../_constants/translation';
 import { OrderStatusesQueryKeys } from '../../_constants/query-keys';
 import { statusesService } from '../../_services/order-status.service';
 import {
@@ -19,6 +21,7 @@ const ITEMS_PER_PAGE = 5;
 
 export const useOrdersStatus = () => {
   const queryClient = useQueryClient();
+  const t = useGetTranslations(TranslationAdminOrdersConstants.path);
   const { statusSchema } = useStatusSchema();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -111,7 +114,7 @@ export const useOrdersStatus = () => {
     mutationFn: (data: CreateStatusRequest) => statusesService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
-      toast.success('Status criado com sucesso');
+      toast.success(t('toasts.statusCreateSuccess'));
       resetDialog();
     },
   });
@@ -120,7 +123,7 @@ export const useOrdersStatus = () => {
     mutationFn: (data: UpdateStatusRequest) => statusesService.update(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
-      toast.success('Status atualizado com sucesso');
+      toast.success(t('toasts.statusUpdateSuccess'));
       resetDialog();
     },
   });
@@ -129,7 +132,7 @@ export const useOrdersStatus = () => {
     mutationFn: (id: string) => statusesService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
-      toast.success('Status removido com sucesso');
+      toast.success(t('toasts.statusDeleteSuccess'));
       resetDialog();
     },
   });
@@ -137,7 +140,6 @@ export const useOrdersStatus = () => {
   const isEditingSystemStatus = !!editingStatus?.isSystem;
 
   const handleSubmit = form.handleSubmit((data) => {
-    console.log('🚀 ~ useOrdersStatus ~ data:', data);
     if (editingStatus) {
       updateStatus({ id: editingStatus.id, ...data });
       return;
@@ -147,6 +149,7 @@ export const useOrdersStatus = () => {
   });
 
   return {
+    t,
     form,
     handleSubmit,
     isDialogOpen,

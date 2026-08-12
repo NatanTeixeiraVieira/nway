@@ -1,0 +1,44 @@
+{
+  "openingHour": {
+    "page": {
+      "title": "Horários de Funcionamento"
+    },
+    "addButton": "Adicionar Horário",
+    "dialog": {
+      "editTitle": "Editar Horário",
+      "addTitle": "Adicionar Horário",
+      "description": "Informe o dia da semana e o intervalo de horário."
+    },
+    "weekdayLabel": "Dia da Semana",
+    "weekdayPlaceholder": "Selecione o dia da semana",
+    "startTime": "Horário Inicial",
+    "endTime": "Horário Final",
+    "cancel": "Cancelar",
+    "save": "Salvar Alterações",
+    "create": "Cadastrar",
+    "loading": "Carregando horários...",
+    "noneRegistered": "Nenhum horário cadastrado.",
+    "countRegisteredSuffix": "horário(s) cadastrado(s).",
+    "table": {
+      "actions": "Ações"
+    },
+    "deleteDialog": {
+      "title": "Confirmar Exclusão",
+      "description": "Tem certeza de que deseja excluir este horário de funcionamento? Esta ação não poderá ser desfeita.",
+      "confirm": "Excluir"
+    },
+    "errors": {
+      "weekdayRequired": "Selecione um dia da semana.",
+      "startTimeRequired": "Informe o horário inicial.",
+      "endTimeRequired": "Informe o horário final."
+    },
+    "toasts": {
+      "createSuccess": "Horário criado com sucesso!",
+      "createError": "Não foi possível criar o horário.",
+      "updateSuccess": "Horário atualizado com sucesso!",
+      "updateError": "Não foi possível atualizar o horário.",
+      "deleteSuccess": "Horário excluído com sucesso!",
+      "deleteError": "Não foi possível excluir o horário."
+    }
+  }
+}
