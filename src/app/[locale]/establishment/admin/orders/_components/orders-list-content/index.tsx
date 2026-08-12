@@ -54,6 +54,8 @@ export default function OrdersListContent() {
     itemsPerPage,
     startIndex,
     handleViewOrder,
+    handleChangeStatus,
+    isChangingStatus,
   } = useOrdersList();
 
   const currentStatus = statuses.find((status) => status.id === statusFilter);
@@ -165,13 +167,38 @@ export default function OrdersListContent() {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      <div className="flex items-center gap-2">
-                        <div
-                          className="w-2 h-2 rounded-full"
-                          style={{ backgroundColor: order.statusColor }}
-                        />
-                        <span>{order.statusName}</span>
-                      </div>
+                      <Select
+                        value={order.statusId}
+                        onValueChange={(value) =>
+                          handleChangeStatus(order.id, value)
+                        }
+                        disabled={isChangingStatus}
+                      >
+                        <SelectTrigger className="w-[180px]">
+                          <SelectValue>
+                            <div className="flex items-center gap-2">
+                              <div
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: order.statusColor }}
+                              />
+                              <span>{order.statusName}</span>
+                            </div>
+                          </SelectValue>
+                        </SelectTrigger>
+                        <SelectContent>
+                          {statuses.map((status) => (
+                            <SelectItem key={status.id} value={status.id}>
+                              <div className="flex items-center gap-2">
+                                <div
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: status.color }}
+                                />
+                                <span>{status.name}</span>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </TableCell>
                     <TableCell className="text-right">
                       <Button
@@ -335,15 +362,42 @@ export default function OrdersListContent() {
                       {selectedOrder.paymentMethodName}
                     </Badge>
                   </div>
-                  <div className="flex justify-between">
+                  <div className="flex justify-between items-center">
                     <span className="font-medium">Status:</span>
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: selectedOrder.status.color }}
-                      />
-                      <span>{selectedOrder.status.name}</span>
-                    </div>
+                    <Select
+                      value={selectedOrder.status.id}
+                      onValueChange={(value) =>
+                        handleChangeStatus(selectedOrder.id, value)
+                      }
+                      disabled={isChangingStatus}
+                    >
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue>
+                          <div className="flex items-center gap-2">
+                            <div
+                              className="w-2 h-2 rounded-full"
+                              style={{
+                                backgroundColor: selectedOrder.status.color,
+                              }}
+                            />
+                            <span>{selectedOrder.status.name}</span>
+                          </div>
+                        </SelectValue>
+                      </SelectTrigger>
+                      <SelectContent>
+                        {statuses.map((status) => (
+                          <SelectItem key={status.id} value={status.id}>
+                            <div className="flex items-center gap-2">
+                              <div
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: status.color }}
+                              />
+                              <span>{status.name}</span>
+                            </div>
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </div>
                   {selectedOrder.observation && (
                     <div>

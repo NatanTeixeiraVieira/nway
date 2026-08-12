@@ -2,7 +2,7 @@
 
 import { getEstablishmentSocket } from '@/services/socket';
 import { useErrorHandling } from '@/hooks/use-error-handling';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { OrdersQueryKeys } from '../../_constants/query-keys';
@@ -95,6 +95,24 @@ export const useOrdersList = () => {
 
   useErrorHandling({ error: orderDetailError });
 
+  const { mutate: changeStatus, isPending: isChangingStatus } = useMutation({
+    mutationFn: ({
+      orderId,
+      statusId,
+    }: {
+      orderId: string;
+      statusId: string;
+    }) => ordersService.updateStatus(orderId, statusId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      toast.success('Status do pedido atualizado');
+    },
+  });
+
+  const handleChangeStatus = (orderId: string, statusId: string) => {
+    changeStatus({ orderId, statusId });
+  };
+
   useEffect(() => {
     const socket = getEstablishmentSocket();
 
@@ -103,11 +121,18 @@ export const useOrdersList = () => {
       toast.success(`Novo pedido recebido: #${payload.orderNumber}`);
     };
 
+    const handleOrderStatusChanged = (payload: { orderNumber: number }) => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      toast.info(`Pedido #${payload.orderNumber} teve o status atualizado`);
+    };
+
     socket.connect();
     socket.on('order.created', handleOrderCreated);
+    socket.on('order.status-changed', handleOrderStatusChanged);
 
     return () => {
       socket.off('order.created', handleOrderCreated);
+      socket.off('order.status-changed', handleOrderStatusChanged);
       socket.disconnect();
     };
   }, [queryClient]);
@@ -151,5 +176,7 @@ export const useOrdersList = () => {
     itemsPerPage,
     startIndex,
     handleViewOrder,
+    handleChangeStatus,
+    isChangingStatus,
   };
 };

@@ -27,4 +27,15 @@ export const ordersService = {
 
     return response;
   },
+
+  updateStatus: async (
+    orderId: string,
+    statusId: string,
+  ): Promise<FetcherResponse<void>> => {
+    const response = await api.put<void>(`/v1/order/${orderId}/status`, {
+      statusId,
+    });
+
+    return response;
+  },
 };

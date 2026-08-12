@@ -11,10 +11,10 @@ const Pedidos = () => {
         <h1 className="text-3xl font-bold">Gestão de Pedidos</h1>
       </div>
 
-      <Tabs defaultValue="status" className="space-y-6">
+      <Tabs defaultValue="pedidos" className="space-y-6">
         <TabsList>
-          <TabsTrigger value="status">Status de Pedidos</TabsTrigger>
           <TabsTrigger value="pedidos">Lista de Pedidos</TabsTrigger>
+          <TabsTrigger value="status">Status de Pedidos</TabsTrigger>
         </TabsList>
 
         <TabsContent value="status">
