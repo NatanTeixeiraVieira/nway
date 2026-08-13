@@ -11,66 +11,12 @@ import { OrdersQueryKeys } from '../../_constants/query-keys';
 import { ordersService } from '../../_services/orders.service';
 import { statusesService } from '../../_services/order-status.service';
 
-const ITEMS_PER_PAGE = 10;
-const SEARCH_DEBOUNCE_MS = 400;
-
 export const useOrdersList = () => {
   const queryClient = useQueryClient();
   const t = useGetTranslations(TranslationAdminOrdersConstants.path);
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('todos');
-  const [currentPage, setCurrentPage] = useState(1);
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setDebouncedSearch(searchTerm);
-    }, SEARCH_DEBOUNCE_MS);
-
-    return () => clearTimeout(timeout);
-  }, [searchTerm]);
-
-  const [appliedFilters, setAppliedFilters] = useState({
-    debouncedSearch,
-    statusFilter,
-  });
-
-  if (
-    appliedFilters.debouncedSearch !== debouncedSearch ||
-    appliedFilters.statusFilter !== statusFilter
-  ) {
-    setAppliedFilters({ debouncedSearch, statusFilter });
-    setCurrentPage(1);
-  }
-
-  const statusId = statusFilter === 'todos' ? undefined : statusFilter;
-
-  const {
-    data: ordersData,
-    isLoading: isLoadingOrders,
-    error: ordersError,
-  } = useQuery({
-    queryKey: OrdersQueryKeys.findOrders({
-      page: currentPage,
-      limit: ITEMS_PER_PAGE,
-      search: debouncedSearch || undefined,
-      statusId,
-    }),
-    queryFn: async () => {
-      const response = await ordersService.findAllPaginated({
-        page: currentPage,
-        limit: ITEMS_PER_PAGE,
-        search: debouncedSearch || undefined,
-        statusId,
-      });
-      return response.data;
-    },
-  });
-
-  useErrorHandling({ error: ordersError });
 
   const { data: statusesData } = useQuery({
     queryKey: ['order-statuses', 'filter-options'],
@@ -116,6 +62,24 @@ export const useOrdersList = () => {
     changeStatus({ orderId, statusId });
   };
 
+  const {
+    mutate: finalizeOrder,
+    isPending: isFinalizing,
+    error: finalizeError,
+  } = useMutation({
+    mutationFn: (orderId: string) => ordersService.finalize(orderId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      toast.success(t('toasts.orderFinalizeSuccess'));
+    },
+  });
+
+  useErrorHandling({ error: finalizeError });
+
+  const handleFinalizeOrder = (orderId: string) => {
+    finalizeOrder(orderId);
+  };
+
   useEffect(() => {
     const socket = getEstablishmentSocket();
 
@@ -133,23 +97,27 @@ export const useOrdersList = () => {
       );
     };
 
+    const handleOrderFinished = (payload: { orderNumber: number }) => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      toast.success(
+        `${t('toasts.orderFinishedPrefix')} #${payload.orderNumber}`,
+      );
+    };
+
     socket.connect();
     socket.on('order.created', handleOrderCreated);
     socket.on('order.status-changed', handleOrderStatusChanged);
+    socket.on('order.finished', handleOrderFinished);
 
     return () => {
       socket.off('order.created', handleOrderCreated);
       socket.off('order.status-changed', handleOrderStatusChanged);
+      socket.off('order.finished', handleOrderFinished);
       socket.disconnect();
     };
   }, [queryClient, t]);
 
-  const orders = ordersData?.items ?? [];
   const statuses = statusesData?.items ?? [];
-  const itemsPerPage = ordersData?.meta.itemsPerPage ?? ITEMS_PER_PAGE;
-  const totalItems = ordersData?.meta.totalItems ?? 0;
-  const totalPages = ordersData?.meta.totalPages ?? 1;
-  const startIndex = (currentPage - 1) * itemsPerPage;
 
   const handleViewOrder = (orderId: string) => {
     setSelectedOrderId(orderId);
@@ -163,9 +131,7 @@ export const useOrdersList = () => {
 
   return {
     t,
-    orders,
     statuses,
-    isLoadingOrders,
     isLoadingOrderDetail,
     selectedOrder,
     isViewDialogOpen,
@@ -173,18 +139,10 @@ export const useOrdersList = () => {
       if (!open) closeViewDialog();
       else setIsViewDialogOpen(open);
     },
-    searchTerm,
-    setSearchTerm,
-    statusFilter,
-    setStatusFilter,
-    currentPage,
-    setCurrentPage,
-    totalPages,
-    totalItems,
-    itemsPerPage,
-    startIndex,
     handleViewOrder,
     handleChangeStatus,
     isChangingStatus,
+    handleFinalizeOrder,
+    isFinalizing,
   };
 };

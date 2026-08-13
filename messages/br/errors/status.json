@@ -19,6 +19,18 @@
     "SYSTEM_STATUS_NAME_CANNOT_BE_CHANGED": {
       "title": "Nome não pode ser alterado",
       "description": "O nome deste status do sistema não pode ser alterado."
+    },
+    "FINAL_STATUS_CANNOT_BE_DELETED": {
+      "title": "Status não pode ser excluído",
+      "description": "Este é o status de pedido entregue e não pode ser excluído."
+    },
+    "FINAL_STATUS_NAME_CANNOT_BE_CHANGED": {
+      "title": "Nome não pode ser alterado",
+      "description": "O nome do status de pedido entregue não pode ser alterado."
+    },
+    "FINAL_STATUS_CANCELLATION_CANNOT_BE_CHANGED": {
+      "title": "Cancelamento não pode ser permitido",
+      "description": "Pedidos no status de entregue nunca podem ser cancelados."
     }
   }
 }

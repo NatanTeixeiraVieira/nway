@@ -14,6 +14,9 @@ export const ordersService = {
     searchParams.set('limit', String(params.limit));
     if (params.search) searchParams.set('search', params.search);
     if (params.statusId) searchParams.set('statusId', params.statusId);
+    if (params.isFinal !== undefined) {
+      searchParams.set('isFinal', String(params.isFinal));
+    }
 
     const response = await api.get<FindOrdersPaginated>(
       `/v1/order?${searchParams.toString()}`,
@@ -35,6 +38,12 @@ export const ordersService = {
     const response = await api.put<void>(`/v1/order/${orderId}/status`, {
       statusId,
     });
+
+    return response;
+  },
+
+  finalize: async (orderId: string): Promise<FetcherResponse<void>> => {
+    const response = await api.put<void>(`/v1/order/${orderId}/finish`, {});
 
     return response;
   },

@@ -7,6 +7,7 @@ export type Status = {
   color: string;
   allowCancellation: boolean;
   isSystem: boolean;
+  isFinal: boolean;
 };
 
 export type FindStatusesPaginated = Pagination<Status>;
@@ -53,6 +54,7 @@ export type FindOrdersParams = {
   limit: number;
   search?: string;
   statusId?: string;
+  isFinal?: boolean;
 };
 
 export type OrderDetailItem = {
@@ -87,6 +89,7 @@ export type OrderDetail = {
     id: string;
     name: string;
     color: string;
+    isFinal: boolean;
   };
   paymentMethodName: string;
   value: number;

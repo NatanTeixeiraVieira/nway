@@ -40,7 +40,8 @@ export default function OrdersStatusContent() {
     isDialogOpen,
     setIsDialogOpen,
     editingStatus,
-    isEditingSystemStatus,
+    isNameLocked,
+    isCancellationLocked,
     isCreating,
     isUpdating,
     isDeleting,
@@ -99,11 +100,11 @@ export default function OrdersStatusContent() {
                       <FormControl>
                         <Input
                           placeholder={t('status.namePlaceholder')}
-                          disabled={isEditingSystemStatus}
+                          disabled={isNameLocked}
                           {...field}
                         />
                       </FormControl>
-                      {isEditingSystemStatus && (
+                      {isNameLocked && (
                         <p className="text-sm text-muted-foreground">
                           {t('status.systemNameHint')}
                         </p>
@@ -162,13 +163,16 @@ export default function OrdersStatusContent() {
                           {t('status.allowCancellationLabel')}
                         </FormLabel>
                         <p className="text-sm text-muted-foreground">
-                          {t('status.allowCancellationHint')}
+                          {isCancellationLocked
+                            ? t('status.finalCancellationHint')
+                            : t('status.allowCancellationHint')}
                         </p>
                       </div>
                       <FormControl>
                         <Switch
                           checked={field.value}
                           onCheckedChange={field.onChange}
+                          disabled={isCancellationLocked}
                         />
                       </FormControl>
                     </FormItem>
@@ -244,6 +248,11 @@ export default function OrdersStatusContent() {
                               {t('status.systemBadge')}
                             </span>
                           )}
+                          {status.isFinal && (
+                            <span className="text-xs text-muted-foreground">
+                              {t('status.finalBadge')}
+                            </span>
+                          )}
                         </div>
                       </TableCell>
                       <TableCell>{status.description}</TableCell>
@@ -271,7 +280,9 @@ export default function OrdersStatusContent() {
                             variant="ghost"
                             size="sm"
                             onClick={() => deleteStatus(status.id)}
-                            disabled={isDeleting || status.isSystem}
+                            disabled={
+                              isDeleting || status.isSystem || status.isFinal
+                            }
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>

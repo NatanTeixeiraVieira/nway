@@ -157,7 +157,8 @@ export const useOrdersStatus = () => {
   });
   useErrorHandling({ error: deleteError });
 
-  const isEditingSystemStatus = !!editingStatus?.isSystem;
+  const isNameLocked = !!editingStatus?.isSystem || !!editingStatus?.isFinal;
+  const isCancellationLocked = !!editingStatus?.isFinal;
 
   const handleSubmit = form.handleSubmit((data) => {
     if (editingStatus) {
@@ -175,7 +176,8 @@ export const useOrdersStatus = () => {
     isDialogOpen,
     setIsDialogOpen,
     editingStatus,
-    isEditingSystemStatus,
+    isNameLocked,
+    isCancellationLocked,
     isCreating,
     isUpdating,
     isDeleting,

@@ -23,6 +23,14 @@
     "ORDER_STATUS_NOT_FOUND": {
       "title": "Status não encontrado",
       "description": "O status informado não foi encontrado."
+    },
+    "FINAL_STATUS_NOT_FOUND": {
+      "title": "Erro ao finalizar pedido",
+      "description": "Não foi possível localizar o status de entrega do estabelecimento."
+    },
+    "ORDER_ALREADY_FINISHED": {
+      "title": "Pedido já finalizado",
+      "description": "Este pedido já foi marcado como entregue."
     }
   }
 }

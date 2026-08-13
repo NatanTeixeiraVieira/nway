@@ -9,6 +9,11 @@
     },
     "list": {
       "cardTitle": "Lista de Pedidos",
+      "deliveredCardTitle": "Pedidos Entregues",
+      "tabs": {
+        "pending": "Pedidos Pendentes",
+        "delivered": "Pedidos Entregues"
+      },
       "searchPlaceholder": "Buscar por número, cliente ou telefone...",
       "filterAllLabel": "Todos os status",
       "itemSingular": "item",
@@ -52,7 +57,15 @@
         "observationsLabel": "Observações:",
         "itemsValueLabel": "Itens:",
         "deliveryValueLabel": "Entrega:",
-        "totalLabel": "Total:"
+        "totalLabel": "Total:",
+        "finalizeButton": "Finalizar Pedido",
+        "finalizing": "Finalizando...",
+        "finalizeConfirm": {
+          "title": "Confirmar finalização do pedido",
+          "description": "Tem certeza de que deseja finalizar este pedido? Ele será marcado como entregue e não será mais possível alterar o status.",
+          "cancel": "Cancelar",
+          "confirm": "Finalizar"
+        }
       }
     },
     "status": {
@@ -65,6 +78,7 @@
       "nameLabel": "Nome do status",
       "namePlaceholder": "Ex: Em preparo",
       "systemNameHint": "O nome de um status de sistema não pode ser alterado.",
+      "finalCancellationHint": "Pedidos no status de entregue nunca podem ser cancelados.",
       "descriptionLabel": "Descrição",
       "descriptionPlaceholder": "Descrição do status",
       "colorLabel": "Cor",
@@ -84,6 +98,7 @@
       },
       "emptyState": "Nenhum status encontrado.",
       "systemBadge": "(Sistema)",
+      "finalBadge": "(Entrega)",
       "yes": "Sim",
       "no": "Não",
       "pagination": {
@@ -104,6 +119,8 @@
       "newOrderReceivedPrefix": "Novo pedido recebido:",
       "orderStatusChangedPrefix": "Pedido",
       "orderStatusChangedSuffix": "teve o status atualizado",
+      "orderFinalizeSuccess": "Pedido finalizado com sucesso",
+      "orderFinishedPrefix": "Pedido entregue:",
       "statusCreateSuccess": "Status criado com sucesso",
       "statusUpdateSuccess": "Status atualizado com sucesso",
       "statusDeleteSuccess": "Status removido com sucesso"
