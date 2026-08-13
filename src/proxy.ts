@@ -5,6 +5,7 @@ import { currentStepKey } from './app/[locale]/establishment/register/_utils/get
 import { CookiesConstants } from './constants/cookies';
 import {
   customerRedirectWhenAuthenticated,
+  customerRedirectWhenNotAuthenticated,
   establishmentRedirectWhenAuthenticated,
   establishmentRedirectWhenNotAuthenticated,
 } from './constants/redirects';
@@ -41,6 +42,20 @@ const publicRoutes: RouteConfig[] = [
     includes: true,
   },
 ];
+
+const buildLoginRedirectResponse = (request: NextRequest, loginPath: string) => {
+  const redirectUrl = request.nextUrl.clone();
+  const currentPath = `${request.nextUrl.pathname}${request.nextUrl.search}`;
+
+  redirectUrl.pathname = loginPath;
+  redirectUrl.search = '';
+
+  if (currentPath !== loginPath) {
+    redirectUrl.searchParams.set('redirectTo', currentPath);
+  }
+
+  return NextResponse.redirect(redirectUrl);
+};
 
 export function proxy(request: NextRequest) {
   const response = createMiddleware(routing)(request);
@@ -93,10 +108,10 @@ const establishmentAuth = (request: NextRequest) => {
   }
 
   if (!establishmentAccessToken && !establishmentSession && !publicRoute) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = establishmentRedirectWhenNotAuthenticated;
-
-    return NextResponse.redirect(redirectUrl);
+    return buildLoginRedirectResponse(
+      request,
+      establishmentRedirectWhenNotAuthenticated,
+    );
   }
 
   if (
@@ -145,13 +160,10 @@ const customerAuth = (request: NextRequest) => {
     return null;
   }
 
-  const redirectSegments = [...segments];
-  redirectSegments[protectedIndex] = 'login';
-
-  const redirectUrl = request.nextUrl.clone();
-  redirectUrl.pathname = `/${redirectSegments.join('/')}`;
-
-  return NextResponse.redirect(redirectUrl);
+  return buildLoginRedirectResponse(
+    request,
+    customerRedirectWhenNotAuthenticated,
+  );
 };
 
 export const config = {

@@ -16,14 +16,8 @@ import { Input } from '@/components/ui/input';
 import { ShoppingBag } from 'lucide-react';
 import { useCustomerRegisterContent } from './customer-register-content';
 
-type Props = {
-  slug: string;
-};
-
-export default function CustomerRegisterContent({ slug }: Props) {
-  const { form, isSubmitting, handleSubmit, t } = useCustomerRegisterContent({
-    slug,
-  });
+export default function CustomerRegisterContent() {
+  const { form, isSubmitting, handleSubmit, t } = useCustomerRegisterContent();
 
   return (
     <div className="min-h-screen bg-muted flex items-center justify-center p-4">
@@ -146,7 +140,7 @@ export default function CustomerRegisterContent({ slug }: Props) {
               <p className="text-muted-foreground">
                 {t('loginQuestion')}{' '}
                 <Link
-                  href={`/${slug}/login`}
+                  href="/customer/login"
                   className="text-primary font-medium link-animated"
                 >
                   {t('loginLink')}

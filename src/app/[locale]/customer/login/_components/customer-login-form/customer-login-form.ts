@@ -1,4 +1,6 @@
+import { customerRedirectWhenAuthenticated } from '@/constants/redirects';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useLoginRedirect } from '@/hooks/use-login-redirect';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
@@ -9,14 +11,11 @@ import { customerLoginService } from '../../_services/customer-login.service';
 import { CustomerLoginFormData } from '../../_types/customer-login-form-data';
 import { useCustomerLoginSchema } from '../../_validations/customer-login-schema';
 
-type Props = {
-  slug: string;
-};
-
-export const useCustomerLoginForm = ({ slug }: Props) => {
+export const useCustomerLoginForm = () => {
   const t = useGetTranslations(TranslationCustomerLoginConstants.path);
   const { customerLoginSchema } = useCustomerLoginSchema();
   const router = useRouter();
+  const redirectTo = useLoginRedirect(customerRedirectWhenAuthenticated);
 
   const form = useForm<CustomerLoginFormData>({
     resolver: zodResolver(customerLoginSchema),
@@ -36,7 +35,7 @@ export const useCustomerLoginForm = ({ slug }: Props) => {
     },
 
     onSuccess: () => {
-      router.push(`/${slug}`);
+      router.push(redirectTo);
     },
   });
 

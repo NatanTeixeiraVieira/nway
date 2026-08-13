@@ -1,4 +1,6 @@
+import { establishmentRedirectWhenAuthenticated } from '@/constants/redirects';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useLoginRedirect } from '@/hooks/use-login-redirect';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
@@ -13,6 +15,7 @@ export const useEstablishmentLoginForm = () => {
   const t = useGetTranslations(TranslationEstablishmentLoginConstants.path);
   const { loginSchema } = useLoginSchema();
   const router = useRouter();
+  const redirectTo = useLoginRedirect(establishmentRedirectWhenAuthenticated);
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -32,7 +35,7 @@ export const useEstablishmentLoginForm = () => {
     },
 
     onSuccess: () => {
-      router.push('/establishment/admin/categories');
+      router.push(redirectTo);
     },
   });
 

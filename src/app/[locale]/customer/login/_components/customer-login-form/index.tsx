@@ -15,14 +15,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { useCustomerLoginForm } from './customer-login-form';
 
-type Props = {
-  slug: string;
-};
-
-export default function CustomerLoginForm({ slug }: Props) {
-  const { form, isLoginPending, t, handleSubmit } = useCustomerLoginForm({
-    slug,
-  });
+export default function CustomerLoginForm() {
+  const { form, isLoginPending, t, handleSubmit } = useCustomerLoginForm();
 
   return (
     <div className="min-h-screen bg-muted flex items-center justify-center p-4">
@@ -88,7 +82,7 @@ export default function CustomerLoginForm({ slug }: Props) {
           <div className="mt-6 flex flex-col items-center gap-2 text-sm">
             <p className="text-muted-foreground">
               {t('registerLinkQuestion')}{' '}
-              <Link href={`/${slug}/register`} className="text-primary">
+              <Link href="/customer/register" className="text-primary">
                 {t('registerLink')}
               </Link>
             </p>

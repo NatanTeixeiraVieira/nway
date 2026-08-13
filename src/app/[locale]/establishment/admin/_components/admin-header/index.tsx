@@ -14,9 +14,11 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { ChevronDown, LogOut } from 'lucide-react';
 import { TranslationAdminHeaderConstants } from './_constants/translation';
+import { useAdminHeader } from './useAdminHeader';
 
 export function DashboardHeader() {
   const t = useGetTranslations(TranslationAdminHeaderConstants.path);
+  const { logout, isLoggingOut } = useAdminHeader();
 
   return (
     <header className="border-b bg-background">
@@ -61,7 +63,11 @@ export function DashboardHeader() {
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator className="md:hidden" />
-            <DropdownMenuItem className="text-destructive focus:text-destructive">
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              disabled={isLoggingOut}
+              onClick={() => logout()}
+            >
               <LogOut className="mr-2 h-4 w-4" />
               <span>{t('logoutLabel')}</span>
             </DropdownMenuItem>

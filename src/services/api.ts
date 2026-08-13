@@ -1,5 +1,9 @@
-import { establishmentRedirectWhenNotAuthenticated } from '@/constants/redirects';
+import {
+  customerRedirectWhenNotAuthenticated,
+  establishmentRedirectWhenNotAuthenticated,
+} from '@/constants/redirects';
 import { AppError } from '@/errors/app-error';
+import { buildLoginRedirectPath } from '@/utils/auth-redirect';
 import { redirect } from 'next/navigation';
 
 let baseUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}`;
@@ -286,20 +290,16 @@ const handleAuthError = async (
   });
 
   if (!refreshResponse.ok) {
-    if (authContext === 'customer') {
-      if (typeof window !== 'undefined') {
-        const segments = window.location.pathname
-          .split('/')
-          .filter(Boolean);
-        const loginPath = `/${[segments[0], segments[1], 'login']
-          .filter(Boolean)
-          .join('/')}`;
-        window.location.href = loginPath;
-      }
-    } else if (typeof window === 'undefined') {
-      redirect(establishmentRedirectWhenNotAuthenticated);
+    const loginPath =
+      authContext === 'customer'
+        ? customerRedirectWhenNotAuthenticated
+        : establishmentRedirectWhenNotAuthenticated;
+
+    if (typeof window === 'undefined') {
+      redirect(loginPath);
     } else {
-      window.location.href = establishmentRedirectWhenNotAuthenticated;
+      const currentPath = `${window.location.pathname}${window.location.search}`;
+      window.location.href = buildLoginRedirectPath(loginPath, currentPath);
     }
   }
 

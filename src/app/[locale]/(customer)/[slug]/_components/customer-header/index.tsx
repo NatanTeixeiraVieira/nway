@@ -3,10 +3,11 @@ import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
-import { Heart, Store, User } from 'lucide-react';
+import { Heart, Store } from 'lucide-react';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { EstablishmentPublic, PublishedPage } from '../../_types/customer-storefront';
+import HeaderAccountMenu from './header-account-menu';
 import HeaderCartIcon from './header-cart-icon';
 import HeaderSearchInput from './header-search-input';
 
@@ -91,14 +92,7 @@ export default async function CustomerHeader({
         <HeaderSearchInput slug={slug} />
 
         <div className="flex items-center gap-1">
-          <Link
-            href={`/${slug}/settings`}
-            animated={false}
-            aria-label={t('icons.account')}
-            className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}
-          >
-            <User className="h-4 w-4" />
-          </Link>
+          <HeaderAccountMenu slug={slug} />
           <Button
             variant="ghost"
             size="icon"

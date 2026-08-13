@@ -1,4 +1,5 @@
 import { toast } from '@/components/ui/sonner';
+import { customerRedirectWhenNotAuthenticated } from '@/constants/redirects';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,11 +16,7 @@ import {
 
 type CustomerRegisterFormValues = z.infer<typeof customerRegisterSchemaInfer>;
 
-type Props = {
-  slug: string;
-};
-
-export const useCustomerRegisterContent = ({ slug }: Props) => {
+export const useCustomerRegisterContent = () => {
   const router = useRouter();
   const t = useGetTranslations(TranslationCustomerRegisterConstants.path);
   const { customerRegisterSchema } = useCustomerRegisterSchema();
@@ -39,7 +36,7 @@ export const useCustomerRegisterContent = ({ slug }: Props) => {
     mutationFn: customerService.create,
     onSuccess: () => {
       toast.success(t('toasts.createSuccess'));
-      router.push(`/${slug}/login`);
+      router.push(customerRedirectWhenNotAuthenticated);
     },
   });
 

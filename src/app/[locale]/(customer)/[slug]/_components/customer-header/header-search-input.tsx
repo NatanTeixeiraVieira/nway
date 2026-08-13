@@ -5,7 +5,7 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 
 type Props = {
@@ -19,13 +19,11 @@ export default function HeaderSearchInput({ slug }: Props) {
 
   const [value, setValue] = useState(() => searchParams.get('search') ?? '');
   const debouncedValue = useDebouncedValue(value, 400);
-  const isFirstRender = useRef(true);
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    const currentSearch = searchParams.get('search') ?? '';
+
+    if (debouncedValue === currentSearch) return;
 
     const query = debouncedValue
       ? `?search=${encodeURIComponent(debouncedValue)}`
