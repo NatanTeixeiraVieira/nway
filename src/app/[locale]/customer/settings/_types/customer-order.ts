@@ -1,0 +1,43 @@
+import { Pagination } from '@/types/pagination';
+
+export type CustomerOrderItem = {
+  id: string;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  totalValue: number;
+};
+
+export type CustomerOrderDeliveryAddress = {
+  postalCode: string;
+  street: string;
+  streetNumber: string | null;
+  complement: string | null;
+  neighborhood: string | null;
+};
+
+export type CustomerOrderListItem = {
+  id: string;
+  orderNumber: number;
+  establishmentId: string;
+  establishmentName: string;
+  createdAt: string;
+  status: {
+    name: string;
+    color: string;
+  };
+  items: CustomerOrderItem[];
+  deliveryAddress: CustomerOrderDeliveryAddress;
+  paymentMethodName: string;
+  value: number;
+  deliveryValue: number;
+  finalValue: number;
+};
+
+export type FindCustomerOrdersPaginated = Pagination<CustomerOrderListItem>;
+
+export type FindCustomerOrdersParams = {
+  page: number;
+  limit: number;
+  isFinal: boolean;
+};

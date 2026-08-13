@@ -16,11 +16,7 @@ import { useRouter } from 'next/navigation';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { customerLogoutService } from './logout.service';
 
-type Props = {
-  slug: string;
-};
-
-export default function HeaderAccountMenu({ slug }: Props) {
+export default function HeaderAccountMenu() {
   const t = useGetTranslations(TranslationCustomerStorefrontConstants.path);
   const router = useRouter();
 
@@ -40,7 +36,7 @@ export default function HeaderAccountMenu({ slug }: Props) {
         <User className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => router.push(`/${slug}/settings`)}>
+        <DropdownMenuItem onClick={() => router.push('/customer/settings')}>
           <User className="mr-2 h-4 w-4" />
           <span>{t('accountMenu.myAccount')}</span>
         </DropdownMenuItem>

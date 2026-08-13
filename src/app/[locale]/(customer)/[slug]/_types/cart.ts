@@ -1,6 +1,7 @@
 export type CartEstablishment = {
   id: string;
   name: string;
+  slug: string;
 };
 
 export type CartItem = {

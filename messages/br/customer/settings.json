@@ -8,6 +8,15 @@
       "history": "Histórico",
       "settings": "Configurações"
     },
+    "orders": {
+      "orderPrefix": "Pedido",
+      "itemsLabel": "Itens do pedido:",
+      "paymentLabel": "Pagamento:",
+      "totalLabel": "Total:",
+      "cancelButton": "Cancelar Pedido",
+      "emptyStateActive": "Você não tem pedidos ativos no momento.",
+      "emptyStateHistory": "Você ainda não tem pedidos no histórico."
+    },
     "personalData": {
       "title": "Dados Pessoais",
       "subtitle": "Gerencie suas informações pessoais",

@@ -1,9 +1,12 @@
 'use client';
 
+import { CustomerAddressFormData } from '@/app/[locale]/customer/settings/_types/customer-address-form-data';
+import { useCustomerAddressSchema } from '@/app/[locale]/customer/settings/_validations/customer-address-schema';
 import { QueryKeys } from '@/constants/query-keys';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { cityService } from '@/services/city';
+import { postalCodeInfosService } from '@/services/postal-code-infos.service';
 import { statesService } from '@/services/states';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -14,10 +17,6 @@ import { CartQueryKeys } from '../../../_constants/query-keys';
 import { cartService } from '../../../_services/cart.service';
 import { customerAddressService } from '../../../_services/customer-address.service';
 import { cartDeliveryPriceService } from '../../../cart/_services/delivery-price.service';
-import { SettingsQueryKeys } from '../../../settings/_constants/query-keys';
-import { postalCodeInfosService } from '../../../settings/_services/postal-code-infos.service';
-import { CustomerAddressFormData } from '../../../settings/_types/customer-address-form-data';
-import { useCustomerAddressSchema } from '../../../settings/_validations/customer-address-schema';
 import { CheckoutQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerCheckoutConstants } from '../../_constants/translation';
 import { orderService } from '../../_services/order.service';
@@ -79,7 +78,7 @@ export const useCheckoutContent = ({ slug }: Props) => {
   const hasDefaultAddress = !!defaultAddress;
 
   const { data: statesData } = useQuery({
-    queryKey: SettingsQueryKeys.states,
+    queryKey: QueryKeys.states,
     queryFn: () => statesService.findAllStates(),
     enabled: !hasDefaultAddress,
   });
@@ -91,7 +90,7 @@ export const useCheckoutContent = ({ slug }: Props) => {
   });
 
   const { data: postalCodeInfosData } = useQuery({
-    queryKey: SettingsQueryKeys.postalCodeInfos(postalCode),
+    queryKey: QueryKeys.postalCodeInfos(postalCode),
     queryFn: () => postalCodeInfosService.findByPostalCode(postalCode),
     enabled: !hasDefaultAddress && postalCode.length === 8,
   });

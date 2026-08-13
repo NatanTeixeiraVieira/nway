@@ -25,8 +25,8 @@ import { FindAllStatesReponse } from '@/types/states';
 import { MapPin } from 'lucide-react';
 import { FocusEvent } from 'react';
 import { UseFormReturn } from 'react-hook-form';
+import { CustomerAddressFormData } from '@/app/[locale]/customer/settings/_types/customer-address-form-data';
 import { CustomerAddress } from '../../_types/customer-address';
-import { CustomerAddressFormData } from '../../settings/_types/customer-address-form-data';
 
 const formatPostalCode = (postalCode: string) =>
   postalCode.replace(/(\d{5})(\d{3})/, '$1-$2');

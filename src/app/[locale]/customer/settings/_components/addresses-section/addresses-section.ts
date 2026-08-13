@@ -1,7 +1,10 @@
+import { CustomerAddress } from '@/app/[locale]/(customer)/[slug]/_types/customer-address';
+import { customerAddressService } from '@/app/[locale]/(customer)/[slug]/_services/customer-address.service';
 import { QueryKeys } from '@/constants/query-keys';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { cityService } from '@/services/city';
+import { postalCodeInfosService } from '@/services/postal-code-infos.service';
 import { statesService } from '@/services/states';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,9 +13,6 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { SettingsQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerSettingsConstants } from '../../_constants/translation';
-import { customerAddressService } from '../../../_services/customer-address.service';
-import { postalCodeInfosService } from '../../_services/postal-code-infos.service';
-import { CustomerAddress } from '../../../_types/customer-address';
 import { CustomerAddressFormData } from '../../_types/customer-address-form-data';
 import { useCustomerAddressSchema } from '../../_validations/customer-address-schema';
 
@@ -63,7 +63,7 @@ export const useAddressesSection = () => {
   const addresses = addressesData?.items ?? [];
 
   const { data: statesData } = useQuery({
-    queryKey: SettingsQueryKeys.states,
+    queryKey: QueryKeys.states,
     queryFn: () => statesService.findAllStates(),
   });
 
@@ -74,7 +74,7 @@ export const useAddressesSection = () => {
   });
 
   const { data: postalCodeInfosData } = useQuery({
-    queryKey: SettingsQueryKeys.postalCodeInfos(postalCode),
+    queryKey: QueryKeys.postalCodeInfos(postalCode),
     queryFn: () => postalCodeInfosService.findByPostalCode(postalCode),
     enabled: postalCode.length === 8,
   });

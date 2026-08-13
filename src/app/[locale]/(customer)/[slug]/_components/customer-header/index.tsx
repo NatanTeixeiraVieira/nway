@@ -92,7 +92,7 @@ export default async function CustomerHeader({
         <HeaderSearchInput slug={slug} />
 
         <div className="flex items-center gap-1">
-          <HeaderAccountMenu slug={slug} />
+          <HeaderAccountMenu />
           <Button
             variant="ghost"
             size="icon"
@@ -100,7 +100,7 @@ export default async function CustomerHeader({
           >
             <Heart className="h-4 w-4" />
           </Button>
-          <HeaderCartIcon slug={slug} />
+          <HeaderCartIcon />
         </div>
       </div>
     </header>

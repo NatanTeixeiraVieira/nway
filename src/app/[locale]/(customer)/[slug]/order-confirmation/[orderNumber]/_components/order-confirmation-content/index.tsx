@@ -69,9 +69,13 @@ export default function OrderConfirmationContent({
             {t('continueShopping')}
           </Link>
 
-          <Button variant="outline" className="w-full">
+          <Link
+            href="/customer/settings"
+            animated={false}
+            className={cn(buttonVariants({ variant: 'outline' }), 'w-full')}
+          >
             {t('viewMyOrders')}
-          </Button>
+          </Link>
         </div>
       </Card>
 

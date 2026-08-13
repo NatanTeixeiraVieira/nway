@@ -1,5 +1,11 @@
 import { api } from '@/services/api';
-import { FindPostalCodeInfosResponse } from '../_types/postal-code';
+
+export type FindPostalCodeInfosResponse = {
+  state: string;
+  city: string;
+  neighborhood: string;
+  street: string;
+};
 
 export const postalCodeInfosService = {
   findByPostalCode: async (
