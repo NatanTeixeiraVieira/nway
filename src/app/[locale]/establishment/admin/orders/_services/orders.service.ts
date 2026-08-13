@@ -17,6 +17,9 @@ export const ordersService = {
     if (params.isFinal !== undefined) {
       searchParams.set('isFinal', String(params.isFinal));
     }
+    if (params.canceled !== undefined) {
+      searchParams.set('canceled', String(params.canceled));
+    }
 
     const response = await api.get<FindOrdersPaginated>(
       `/v1/order?${searchParams.toString()}`,

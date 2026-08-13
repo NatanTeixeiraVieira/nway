@@ -3,11 +3,22 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import AddressesSection from '../addresses-section';
 import PersonalDataSection from '../personal-data-section';
+import { CancelOrderDialog } from '../_shared/cancel-order-dialog';
 import { OrdersTabPanel } from '../_shared/orders-tab-panel';
 import { useSettingsContent } from './settings-content';
 
 export default function SettingsContent() {
-  const { t, activeOrders, historyOrders } = useSettingsContent();
+  const {
+    t,
+    activeOrders,
+    historyOrders,
+    cancelDialogOrder,
+    cancelForm,
+    handleOpenCancelDialog,
+    handleConfirmCancel,
+    resetCancelDialog,
+    isCanceling,
+  } = useSettingsContent();
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-8 space-y-6">
@@ -32,6 +43,7 @@ export default function SettingsContent() {
             setCurrentPage={activeOrders.setCurrentPage}
             isLoading={activeOrders.isLoading}
             isActive
+            onCancelOrder={handleOpenCancelDialog}
             t={t}
           />
         </TabsContent>
@@ -53,6 +65,15 @@ export default function SettingsContent() {
           <AddressesSection />
         </TabsContent>
       </Tabs>
+
+      <CancelOrderDialog
+        order={cancelDialogOrder}
+        form={cancelForm}
+        onOpenChange={(open) => !open && resetCancelDialog()}
+        onSubmit={handleConfirmCancel}
+        isSubmitting={isCanceling}
+        t={t}
+      />
     </div>
   );
 }

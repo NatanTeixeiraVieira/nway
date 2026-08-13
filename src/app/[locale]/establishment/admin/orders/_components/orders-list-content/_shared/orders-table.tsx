@@ -2,6 +2,7 @@
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { OrderStatusBadge } from '@/components/order-status-badge';
 import {
   Select,
   SelectContent,
@@ -106,12 +107,12 @@ export function OrdersTable({
             </TableCell>
             <TableCell>
               {isFinalTab ? (
-                <Badge
-                  style={{ backgroundColor: order.statusColor }}
-                  className="text-white"
-                >
-                  {order.statusName}
-                </Badge>
+                <OrderStatusBadge
+                  name={order.statusName}
+                  color={order.statusColor}
+                  canceledAt={order.canceledAt}
+                  cancelledLabel={t('list.canceledBadge')}
+                />
               ) : (
                 <Select
                   value={order.statusId}

@@ -2,11 +2,17 @@
 
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { useQuery } from '@tanstack/react-query';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { SettingsQueryKeys } from '../../_constants/query-keys';
+import { useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { TranslationCustomerSettingsConstants } from '../../_constants/translation';
+import { SettingsQueryKeys } from '../../_constants/query-keys';
 import { customerOrdersService } from '../../_services/customer-orders.service';
+import { CancelOrderFormData } from '../../_types/cancel-order-form-data';
+import { CustomerOrderListItem } from '../../_types/customer-order';
+import { useCancelOrderSchema } from '../../_validations/cancel-order-schema';
 
 const ITEMS_PER_PAGE = 5;
 
@@ -42,9 +48,61 @@ const useOrdersTab = (isFinal: boolean) => {
 
 export const useSettingsContent = () => {
   const t = useGetTranslations(TranslationCustomerSettingsConstants.path);
+  const queryClient = useQueryClient();
+  const { cancelOrderSchema } = useCancelOrderSchema();
 
   const activeOrders = useOrdersTab(false);
   const historyOrders = useOrdersTab(true);
 
-  return { t, activeOrders, historyOrders };
+  const [cancelDialogOrder, setCancelDialogOrder] =
+    useState<CustomerOrderListItem | null>(null);
+
+  const cancelForm = useForm<CancelOrderFormData>({
+    resolver: zodResolver(cancelOrderSchema),
+    defaultValues: { reason: '' },
+  });
+
+  const {
+    mutate: mutateCancel,
+    isPending: isCanceling,
+    error: cancelError,
+  } = useMutation({
+    mutationFn: ({ orderId, reason }: { orderId: string; reason: string }) =>
+      customerOrdersService.cancel(orderId, reason),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        predicate: (query) => query.queryKey[0] === 'customerOrders',
+      });
+      toast.success(t('toasts.orderCancelSuccess'));
+      resetCancelDialog();
+    },
+  });
+  useErrorHandling({ error: cancelError });
+
+  const handleOpenCancelDialog = (order: CustomerOrderListItem) => {
+    cancelForm.reset({ reason: '' });
+    setCancelDialogOrder(order);
+  };
+
+  const resetCancelDialog = () => {
+    setCancelDialogOrder(null);
+    cancelForm.reset({ reason: '' });
+  };
+
+  const handleConfirmCancel = cancelForm.handleSubmit((data) => {
+    if (!cancelDialogOrder) return;
+    mutateCancel({ orderId: cancelDialogOrder.id, reason: data.reason });
+  });
+
+  return {
+    t,
+    activeOrders,
+    historyOrders,
+    cancelDialogOrder,
+    cancelForm,
+    handleOpenCancelDialog,
+    handleConfirmCancel,
+    resetCancelDialog,
+    isCanceling,
+  };
 };

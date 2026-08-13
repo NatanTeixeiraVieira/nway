@@ -25,7 +25,9 @@ export type CustomerOrderListItem = {
   status: {
     name: string;
     color: string;
+    allowCancellation: boolean;
   };
+  canceledAt: string | null;
   items: CustomerOrderItem[];
   deliveryAddress: CustomerOrderDeliveryAddress;
   paymentMethodName: string;

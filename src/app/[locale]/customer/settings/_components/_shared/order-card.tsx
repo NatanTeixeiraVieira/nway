@@ -1,8 +1,8 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { OrderStatusBadge } from '@/components/order-status-badge';
 import { Translator } from '@/types/validations';
 import { Calendar, MapPin } from 'lucide-react';
 import { CustomerOrderListItem } from '../../_types/customer-order';
@@ -18,10 +18,11 @@ const formatDate = (value: string) =>
 type Props = {
   order: CustomerOrderListItem;
   isActive: boolean;
+  onCancelOrder?: (order: CustomerOrderListItem) => void;
   t: Translator;
 };
 
-export function OrderCard({ order, isActive, t }: Props) {
+export function OrderCard({ order, isActive, onCancelOrder, t }: Props) {
   return (
     <Card className="p-6 space-y-4">
       <div className="flex items-start justify-between">
@@ -33,12 +34,12 @@ export function OrderCard({ order, isActive, t }: Props) {
             {order.establishmentName}
           </p>
         </div>
-        <Badge
-          style={{ backgroundColor: order.status.color }}
-          className="text-white"
-        >
-          {order.status.name}
-        </Badge>
+        <OrderStatusBadge
+          name={order.status.name}
+          color={order.status.color}
+          canceledAt={order.canceledAt}
+          cancelledLabel={t('orders.canceledBadge')}
+        />
       </div>
 
       <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -78,8 +79,12 @@ export function OrderCard({ order, isActive, t }: Props) {
         <p className="font-bold">
           {t('orders.totalLabel')} {currencyFormatter.format(order.finalValue)}
         </p>
-        {isActive && (
-          <Button variant="destructive" size="sm">
+        {isActive && order.status.allowCancellation && (
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => onCancelOrder?.(order)}
+          >
             {t('orders.cancelButton')}
           </Button>
         )}

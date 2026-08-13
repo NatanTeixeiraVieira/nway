@@ -211,7 +211,7 @@ export function OrderDetailDialog({
                     <span className="font-medium">
                       {t('list.detailDialog.statusLabel')}
                     </span>
-                    {selectedOrder.status.isFinal ? (
+                    {selectedOrder.status.isFinal || selectedOrder.canceledAt ? (
                       <Badge
                         style={{ backgroundColor: selectedOrder.status.color }}
                         className="text-white"
@@ -265,6 +265,21 @@ export function OrderDetailDialog({
                       </p>
                     </div>
                   )}
+                  {selectedOrder.canceledAt && (
+                    <div className="rounded-md border border-destructive/40 bg-destructive/5 p-3 space-y-1">
+                      <p className="font-medium text-destructive">
+                        {t('list.detailDialog.canceledTitle')}
+                      </p>
+                      <p>
+                        {t('list.detailDialog.canceledAtLabel')}{' '}
+                        {formatDateTime(selectedOrder.canceledAt)}
+                      </p>
+                      <p>
+                        {t('list.detailDialog.cancelationReasonLabel')}{' '}
+                        {selectedOrder.cancelationReason}
+                      </p>
+                    </div>
+                  )}
                   <div className="flex justify-between text-muted-foreground">
                     <span>{t('list.detailDialog.itemsValueLabel')}</span>
                     <span>{formatCurrency(selectedOrder.value)}</span>
@@ -285,7 +300,7 @@ export function OrderDetailDialog({
               </div>
             </div>
 
-            {!selectedOrder.status.isFinal && (
+            {!selectedOrder.status.isFinal && !selectedOrder.canceledAt && (
               <DialogFooter>
                 <Button
                   onClick={() => setIsConfirmOpen(true)}

@@ -18,4 +18,11 @@ export const customerOrdersService = {
       { authContext: 'customer' },
     );
   },
+
+  cancel: (orderId: string, reason: string): Promise<FetcherResponse<void>> =>
+    api.put<void>(
+      `/v1/customer/orders/${orderId}/cancel`,
+      { reason },
+      { authContext: 'customer' },
+    ),
 };

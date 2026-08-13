@@ -31,6 +31,14 @@
     "ORDER_ALREADY_FINISHED": {
       "title": "Pedido já finalizado",
       "description": "Este pedido já foi marcado como entregue."
+    },
+    "ORDER_ALREADY_CANCELED": {
+      "title": "Pedido já cancelado",
+      "description": "Este pedido já foi cancelado anteriormente."
+    },
+    "ORDER_CANCELLATION_NOT_ALLOWED": {
+      "title": "Cancelamento não permitido",
+      "description": "O status atual deste pedido não permite cancelamento."
     }
   }
 }

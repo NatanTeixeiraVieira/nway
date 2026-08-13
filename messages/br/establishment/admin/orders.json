@@ -9,16 +9,22 @@
     },
     "list": {
       "cardTitle": "Lista de Pedidos",
-      "deliveredCardTitle": "Pedidos Entregues",
+      "finalizedCardTitle": "Pedidos Finalizados",
       "tabs": {
         "pending": "Pedidos Pendentes",
-        "delivered": "Pedidos Entregues"
+        "delivered": "Pedidos Finalizados"
       },
       "searchPlaceholder": "Buscar por número, cliente ou telefone...",
       "filterAllLabel": "Todos os status",
+      "finalizedFilter": {
+        "all": "Todos",
+        "delivered": "Entregues",
+        "canceled": "Cancelados"
+      },
       "itemSingular": "item",
       "itemPlural": "itens",
       "emptyState": "Nenhum pedido encontrado",
+      "canceledBadge": "Cancelado",
       "table": {
         "order": "Pedido",
         "customer": "Cliente",
@@ -65,7 +71,10 @@
           "description": "Tem certeza de que deseja finalizar este pedido? Ele será marcado como entregue e não será mais possível alterar o status.",
           "cancel": "Cancelar",
           "confirm": "Finalizar"
-        }
+        },
+        "canceledTitle": "Pedido cancelado",
+        "canceledAtLabel": "Cancelado em:",
+        "cancelationReasonLabel": "Motivo:"
       }
     },
     "status": {
@@ -121,6 +130,7 @@
       "orderStatusChangedSuffix": "teve o status atualizado",
       "orderFinalizeSuccess": "Pedido finalizado com sucesso",
       "orderFinishedPrefix": "Pedido entregue:",
+      "orderCanceledPrefix": "Pedido cancelado:",
       "statusCreateSuccess": "Status criado com sucesso",
       "statusUpdateSuccess": "Status atualizado com sucesso",
       "statusDeleteSuccess": "Status removido com sucesso"

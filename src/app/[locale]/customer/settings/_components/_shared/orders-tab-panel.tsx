@@ -22,6 +22,7 @@ type Props = {
   setCurrentPage: (updater: (page: number) => number) => void;
   isLoading: boolean;
   isActive: boolean;
+  onCancelOrder?: (order: CustomerOrderListItem) => void;
   t: Translator;
 };
 
@@ -32,6 +33,7 @@ export function OrdersTabPanel({
   setCurrentPage,
   isLoading,
   isActive,
+  onCancelOrder,
   t,
 }: Props) {
   if (isLoading) {
@@ -60,7 +62,13 @@ export function OrdersTabPanel({
   return (
     <div className="space-y-4">
       {orders.map((order) => (
-        <OrderCard key={order.id} order={order} isActive={isActive} t={t} />
+        <OrderCard
+          key={order.id}
+          order={order}
+          isActive={isActive}
+          onCancelOrder={onCancelOrder}
+          t={t}
+        />
       ))}
 
       {meta && meta.totalPages > 1 && (

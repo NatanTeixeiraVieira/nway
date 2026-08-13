@@ -44,6 +44,7 @@ export type OrderListItem = {
   statusName: string;
   statusColor: string;
   paymentMethodName: string;
+  canceledAt: string | null;
   createdAt: string;
 };
 
@@ -55,6 +56,7 @@ export type FindOrdersParams = {
   search?: string;
   statusId?: string;
   isFinal?: boolean;
+  canceled?: boolean;
 };
 
 export type OrderDetailItem = {

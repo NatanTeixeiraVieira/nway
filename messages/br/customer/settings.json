@@ -14,8 +14,21 @@
       "paymentLabel": "Pagamento:",
       "totalLabel": "Total:",
       "cancelButton": "Cancelar Pedido",
+      "canceledBadge": "Cancelado",
       "emptyStateActive": "Você não tem pedidos ativos no momento.",
-      "emptyStateHistory": "Você ainda não tem pedidos no histórico."
+      "emptyStateHistory": "Você ainda não tem pedidos no histórico.",
+      "cancelDialog": {
+        "title": "Cancelar pedido",
+        "warning": "Esta ação não pode ser desfeita. O pedido será cancelado permanentemente.",
+        "reasonLabel": "Motivo do cancelamento",
+        "reasonPlaceholder": "Conte pra gente o motivo do cancelamento",
+        "confirm": "Confirmar cancelamento",
+        "confirming": "Cancelando...",
+        "cancel": "Voltar",
+        "errors": {
+          "reasonRequired": "Informe o motivo do cancelamento."
+        }
+      }
     },
     "personalData": {
       "title": "Dados Pessoais",
@@ -78,7 +91,8 @@
       "addressCreateSuccess": "Endereço cadastrado com sucesso!",
       "addressUpdateSuccess": "Endereço atualizado com sucesso!",
       "addressDeleteSuccess": "Endereço removido com sucesso!",
-      "addressSetDefaultSuccess": "Endereço principal atualizado!"
+      "addressSetDefaultSuccess": "Endereço principal atualizado!",
+      "orderCancelSuccess": "Pedido cancelado com sucesso!"
     }
   }
 }

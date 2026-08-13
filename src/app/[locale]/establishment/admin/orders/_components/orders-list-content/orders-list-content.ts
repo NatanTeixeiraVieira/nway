@@ -104,15 +104,24 @@ export const useOrdersList = () => {
       );
     };
 
+    const handleOrderCanceled = (payload: { orderNumber: number }) => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+      toast.info(
+        `${t('toasts.orderCanceledPrefix')} #${payload.orderNumber}`,
+      );
+    };
+
     socket.connect();
     socket.on('order.created', handleOrderCreated);
     socket.on('order.status-changed', handleOrderStatusChanged);
     socket.on('order.finished', handleOrderFinished);
+    socket.on('order.canceled', handleOrderCanceled);
 
     return () => {
       socket.off('order.created', handleOrderCreated);
       socket.off('order.status-changed', handleOrderStatusChanged);
       socket.off('order.finished', handleOrderFinished);
+      socket.off('order.canceled', handleOrderCanceled);
       socket.disconnect();
     };
   }, [queryClient, t]);
