@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { getTranslations } from '@/i18n/get-translations';
 import { Heart, Store } from 'lucide-react';
 
-export default async function SettingsHeader() {
+export default async function CustomerTopHeader() {
   const t = await getTranslations(TranslationCustomerStorefrontConstants.path);
 
   return (

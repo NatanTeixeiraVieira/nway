@@ -16,7 +16,7 @@ import { useForm } from 'react-hook-form';
 import { CartQueryKeys } from '../../../_constants/query-keys';
 import { cartService } from '../../../_services/cart.service';
 import { customerAddressService } from '../../../_services/customer-address.service';
-import { cartDeliveryPriceService } from '../../../cart/_services/delivery-price.service';
+import { cartDeliveryPriceService } from '../../../_services/delivery-price.service';
 import { CheckoutQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerCheckoutConstants } from '../../_constants/translation';
 import { orderService } from '../../_services/order.service';

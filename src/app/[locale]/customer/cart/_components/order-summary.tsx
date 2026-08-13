@@ -4,11 +4,11 @@ import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { CartDeliveryQuote } from '../_types/delivery-price';
-import { formatCurrency } from '../../_utils/format-currency';
+import { CartDeliveryQuote } from '@/app/[locale]/(customer)/[slug]/_types/delivery-price';
+import { formatCurrency } from '@/app/[locale]/(customer)/[slug]/_utils/format-currency';
 
 type Props = {
-  slug: string;
+  establishmentSlug: string;
   t: Translator;
   subtotal: number;
   hasAddresses: boolean;
@@ -17,7 +17,7 @@ type Props = {
 };
 
 export default function OrderSummary({
-  slug,
+  establishmentSlug,
   t,
   subtotal,
   hasAddresses,
@@ -63,7 +63,7 @@ export default function OrderSummary({
       </div>
 
       <Link
-        href={`/${slug}/checkout`}
+        href={`/${establishmentSlug}/checkout`}
         animated={false}
         className={cn(buttonVariants(), 'w-full')}
       >
@@ -71,7 +71,7 @@ export default function OrderSummary({
       </Link>
 
       <Link
-        href={`/${slug}`}
+        href={`/${establishmentSlug}`}
         animated={false}
         className={cn(
           buttonVariants({ variant: 'outline' }),

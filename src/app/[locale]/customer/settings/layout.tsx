@@ -1,12 +1,12 @@
 import { LayoutProps } from '@/types/utils';
-import SettingsHeader from './_components/settings-header';
+import CustomerTopHeader from '../_components/customer-top-header';
 
 export default function CustomerSettingsLayout({
   children,
 }: LayoutProps) {
   return (
     <div className="min-h-screen">
-      <SettingsHeader />
+      <CustomerTopHeader />
       <main>{children}</main>
     </div>
   );

@@ -16,11 +16,7 @@ import EmptyCart from '../empty-cart';
 import OrderSummary from '../order-summary';
 import { useCartContent } from './cart-content';
 
-type Props = {
-  slug: string;
-};
-
-export default function CartContent({ slug }: Props) {
+export default function CartContent() {
   const {
     t,
     cart,
@@ -35,7 +31,7 @@ export default function CartContent({ slug }: Props) {
     itemToRemove,
     setItemToRemove,
     isRemoving,
-  } = useCartContent({ slug });
+  } = useCartContent();
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-6">
@@ -50,7 +46,7 @@ export default function CartContent({ slug }: Props) {
           <Skeleton className="h-72 w-full" />
         </div>
       ) : !cart || cart.items.length === 0 ? (
-        <EmptyCart slug={slug} t={t} />
+        <EmptyCart t={t} />
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
           <div className="space-y-4">
@@ -67,7 +63,7 @@ export default function CartContent({ slug }: Props) {
           </div>
 
           <OrderSummary
-            slug={slug}
+            establishmentSlug={cart.establishment!.slug}
             t={t}
             subtotal={cart.subtotal}
             hasAddresses={hasAddresses}

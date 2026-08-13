@@ -5,7 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Translator } from '@/types/validations';
 import { Cart } from '../../_types/cart';
-import { CartDeliveryQuote } from '../../cart/_types/delivery-price';
+import { CartDeliveryQuote } from '../../_types/delivery-price';
 import { formatCurrency } from '../../_utils/format-currency';
 
 type Props = {

@@ -6,11 +6,10 @@ import { ShoppingBag } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type Props = {
-  slug: string;
   t: Translator;
 };
 
-export default function EmptyCart({ slug, t }: Props) {
+export default function EmptyCart({ t }: Props) {
   return (
     <Card className="items-center px-6 py-16 text-center">
       <ShoppingBag className="mb-4 h-12 w-12 text-muted-foreground" />
@@ -19,7 +18,7 @@ export default function EmptyCart({ slug, t }: Props) {
         {t('empty.subtitle')}
       </p>
       <Link
-        href={`/${slug}`}
+        href="/customer/establishments"
         animated={false}
         className={cn(buttonVariants({ variant: 'default' }))}
       >

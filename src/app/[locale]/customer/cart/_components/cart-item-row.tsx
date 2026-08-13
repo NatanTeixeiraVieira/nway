@@ -3,8 +3,8 @@ import { Card } from '@/components/ui/card';
 import { Translator } from '@/types/validations';
 import { Minus, Package, Plus, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-import { CartItem } from '../../_types/cart';
-import { formatCurrency } from '../../_utils/format-currency';
+import { CartItem } from '@/app/[locale]/(customer)/[slug]/_types/cart';
+import { formatCurrency } from '@/app/[locale]/(customer)/[slug]/_utils/format-currency';
 
 type Props = {
   item: CartItem;

@@ -5,18 +5,14 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'sonner';
-import { CartQueryKeys } from '../../../_constants/query-keys';
-import { cartService } from '../../../_services/cart.service';
-import { customerAddressService } from '../../../_services/customer-address.service';
+import { CartQueryKeys } from '@/app/[locale]/(customer)/[slug]/_constants/query-keys';
+import { cartService } from '@/app/[locale]/(customer)/[slug]/_services/cart.service';
+import { customerAddressService } from '@/app/[locale]/(customer)/[slug]/_services/customer-address.service';
+import { cartDeliveryPriceService } from '@/app/[locale]/(customer)/[slug]/_services/delivery-price.service';
 import { CartPageQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerCartConstants } from '../../_constants/translation';
-import { cartDeliveryPriceService } from '../../_services/delivery-price.service';
 
-type Props = {
-  slug: string;
-};
-
-export const useCartContent = ({ slug }: Props) => {
+export const useCartContent = () => {
   const t = useGetTranslations(TranslationCustomerCartConstants.path);
   const queryClient = useQueryClient();
 
@@ -100,7 +96,6 @@ export const useCartContent = ({ slug }: Props) => {
 
   return {
     t,
-    slug,
     cart,
     isLoadingCart,
     hasAddresses,
