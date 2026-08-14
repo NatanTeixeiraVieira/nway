@@ -17,12 +17,17 @@ export const useAddToCart = () => {
 
   const [conflictProduct, setConflictProduct] =
     useState<ProductPublicItem | null>(null);
+  const [conflictQuantity, setConflictQuantity] = useState(1);
 
   const { mutate, error, isPending } = useMutation({
-    mutationFn: (vars: { productId: string; replace?: boolean }) =>
+    mutationFn: (vars: {
+      productId: string;
+      quantity: number;
+      replace?: boolean;
+    }) =>
       cartService.addItem({
         productId: vars.productId,
-        quantity: 1,
+        quantity: vars.quantity,
         replace: vars.replace,
       }),
     onSuccess: (_data, vars) => {
@@ -37,9 +42,9 @@ export const useAddToCart = () => {
   const isConflict = error instanceof AppError && error.statusCode === 409;
   useErrorHandling({ error: isConflict ? null : error });
 
-  const handleAddToCart = (product: ProductPublicItem) => {
+  const handleAddToCart = (product: ProductPublicItem, quantity = 1) => {
     mutate(
-      { productId: product.id },
+      { productId: product.id, quantity },
       {
         onError: (mutationError) => {
           if (
@@ -47,6 +52,7 @@ export const useAddToCart = () => {
             mutationError.statusCode === 409
           ) {
             setConflictProduct(product);
+            setConflictQuantity(quantity);
           }
         },
       },
@@ -55,7 +61,11 @@ export const useAddToCart = () => {
 
   const handleConfirmReplace = () => {
     if (!conflictProduct) return;
-    mutate({ productId: conflictProduct.id, replace: true });
+    mutate({
+      productId: conflictProduct.id,
+      quantity: conflictQuantity,
+      replace: true,
+    });
   };
 
   return {

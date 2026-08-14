@@ -44,6 +44,14 @@
       "replaceCartDescription": "Seu carrinho contém itens de outro estabelecimento. Deseja substituí-lo por este produto?",
       "replaceCartCancel": "Cancelar",
       "replaceCartConfirm": "Substituir"
+    },
+    "productDetail": {
+      "descriptionTitle": "Descrição",
+      "quantity": "Quantidade",
+      "addToCart": "Adicionar ao Carrinho",
+      "savings": "Economize '{amount}'",
+      "reviewsCount": "'{count}' avaliações",
+      "relatedProductsTitle": "Produtos Relacionados"
     }
   }
 }

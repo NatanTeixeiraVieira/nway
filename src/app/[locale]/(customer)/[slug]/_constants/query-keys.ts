@@ -9,6 +9,8 @@ export const ProductPublicQueryKeys = {
     ['product-categories', establishmentId] as const,
   establishmentId: (slug: string) =>
     ['catalog-establishment-id', slug] as const,
+  detail: (establishmentId: string, productId: string) =>
+    ['product-detail', establishmentId, productId] as const,
 };
 
 export const CartQueryKeys = {

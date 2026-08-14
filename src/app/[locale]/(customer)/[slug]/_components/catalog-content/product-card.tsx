@@ -11,13 +11,26 @@ type Props = {
   product: ProductPublicItem;
   t: Translator;
   onAddToCart: (product: ProductPublicItem) => void;
+  onClick?: () => void;
 };
 
-export default function ProductCard({ product, t, onAddToCart }: Props) {
+export default function ProductCard({
+  product,
+  t,
+  onAddToCart,
+  onClick,
+}: Props) {
   const category = product.categories[0];
 
+  const stopPropagationIfClickable = (event: React.MouseEvent) => {
+    if (onClick) event.stopPropagation();
+  };
+
   return (
-    <Card className="relative gap-3 overflow-hidden py-0 pb-4">
+    <Card
+      className={`relative gap-3 overflow-hidden py-0 pb-4 ${onClick ? 'cursor-pointer' : ''}`}
+      onClick={onClick}
+    >
       {product.discountPercent != null && (
         <Badge className="absolute top-2 left-2 z-10 bg-red-600 text-white hover:bg-red-600">
           {product.discountPercent}% OFF
@@ -29,6 +42,7 @@ export default function ProductCard({ product, t, onAddToCart }: Props) {
         size="icon"
         aria-label={t('icons.favorites')}
         className="absolute top-2 right-2 z-10 rounded-full bg-background/80 hover:bg-background"
+        onClick={stopPropagationIfClickable}
       >
         <Heart className="h-4 w-4" />
       </Button>
@@ -67,7 +81,13 @@ export default function ProductCard({ product, t, onAddToCart }: Props) {
           </span>
         )}
 
-        <Button className="w-full" onClick={() => onAddToCart(product)}>
+        <Button
+          className="w-full"
+          onClick={(event) => {
+            stopPropagationIfClickable(event);
+            onAddToCart(product);
+          }}
+        >
           <ShoppingCart className="h-4 w-4" />
           {t('catalog.addButton')}
         </Button>

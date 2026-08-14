@@ -27,6 +27,7 @@ import {
 } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Package } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useCatalog } from './catalog-content';
 import FiltersSidebar from './filters-sidebar';
 import ProductCard from './product-card';
@@ -36,6 +37,7 @@ type Props = {
 };
 
 export default function CatalogContent({ slug }: Props) {
+  const router = useRouter();
   const {
     t,
     categoryId,
@@ -80,10 +82,7 @@ export default function CatalogContent({ slug }: Props) {
             </p>
           </div>
 
-          <Select
-            value={sortBy || undefined}
-            onValueChange={handleSortChange}
-          >
+          <Select value={sortBy || undefined} onValueChange={handleSortChange}>
             <SelectTrigger className="w-48">
               <SelectValue placeholder={t('catalog.sort.placeholder')} />
             </SelectTrigger>
@@ -118,6 +117,7 @@ export default function CatalogContent({ slug }: Props) {
                   product={product}
                   t={t}
                   onAddToCart={handleAddToCart}
+                  onClick={() => router.push(`/${slug}/product/${product.id}`)}
                 />
               ))}
             </div>
@@ -178,7 +178,9 @@ export default function CatalogContent({ slug }: Props) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>{t('catalog.replaceCartCancel')}</AlertDialogCancel>
+            <AlertDialogCancel>
+              {t('catalog.replaceCartCancel')}
+            </AlertDialogCancel>
             <AlertDialogAction onClick={handleConfirmReplace}>
               {t('catalog.replaceCartConfirm')}
             </AlertDialogAction>
