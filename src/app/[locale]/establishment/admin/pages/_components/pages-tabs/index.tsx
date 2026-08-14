@@ -6,6 +6,7 @@ import { FileText, Layout } from 'lucide-react';
 import { useState } from 'react';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import PageTabContent from '../page-tab-content';
+import TemplatesTabContent from '../templates-tab-content';
 
 export default function PagesTabs() {
   const t = useGetTranslations(TranslationAdminPagesConstants.path);
@@ -28,25 +29,7 @@ export default function PagesTabs() {
           <PageTabContent />
         </TabsContent>
         <TabsContent value="templates">
-          <div className="grid gap-4">
-            {t('tabs.templates')}
-            {/* {pageTemplates.map((t) => (
-              <Card key={t.id}>
-                <CardHeader>
-                  <CardTitle>{t.name}</CardTitle>
-                  <CardDescription>{t.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button
-                    onClick={() => createFromTemplate(t.id)}
-                    disabled={pages.length >= MAX_PAGES}
-                  >
-                    Usar Template
-                  </Button>
-                </CardContent>
-              </Card>
-            ))} */}
-          </div>
+          <TemplatesTabContent />
         </TabsContent>
       </Tabs>
     </>

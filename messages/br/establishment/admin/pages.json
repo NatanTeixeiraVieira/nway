@@ -40,6 +40,12 @@
     },
     "toasts": {
       "deleteSuccess": "Página excluída com sucesso."
+    },
+    "templates": {
+      "useTemplateButton": "Usar Template",
+      "previewModal": {
+        "title": "Pré-visualização"
+      }
     }
   }
 }

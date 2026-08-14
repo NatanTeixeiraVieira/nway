@@ -3,51 +3,24 @@ import { SimplePage } from '@/app/[locale]/establishment/(admin-editor)/admin/pa
 import { toast } from '@/components/ui/sonner';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { blankPageContent } from '../../_constants/blank-page-content';
 import { PagesQueryKeys } from '../../_constants/query-keys';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
+import { useCreatePage } from '../../_hooks/use-create-page';
 import { PagesFormData } from '../../_types/pages-form-data';
-import { usePageSchema } from '../../_validation/page-schema';
 
 export const usePageTabContent = () => {
   const t = useGetTranslations(TranslationAdminPagesConstants.path);
-
-  const { pageSchema } = usePageSchema();
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [pageToDelete, setPageToDelete] = useState<SimplePage | null>(null);
 
-  const router = useRouter();
   const queryClient = useQueryClient();
 
-  const form = useForm<PagesFormData>({
-    resolver: zodResolver(pageSchema),
-    defaultValues: { menuLabel: '', title: '' },
-  });
-
-  const {
-    mutate: mutateCreate,
-    isPending: isCreating,
-    error: createError,
-  } = useMutation({
-    mutationFn: pageService.create,
-    onSuccess: (response) => {
-      router.push(`pages/editor/${response.data.id}`);
-    },
-  });
-  useErrorHandling({
-    error: createError,
-    form,
-    fieldMap: {
-      PAGE_ALREADY_EXISTS: 'menuLabel',
-      PAGE_NAME_ALREADY_EXISTS: 'menuLabel',
-    },
-  });
+  const { createPage, isSubmitting: isCreating, createError } = useCreatePage();
 
   const {
     mutate: mutateDelete,
@@ -88,16 +61,8 @@ export const usePageTabContent = () => {
     },
   });
 
-  const handleSubmit = form.handleSubmit((data) => {
-    mutateCreate({
-      menuLabel: data.menuLabel,
-      title: data.title,
-    });
-  });
-
-  const handleResetDialog = () => {
-    form.reset();
-    setIsDialogOpen(false);
+  const handleCreateSubmit = (data: PagesFormData) => {
+    createPage(data, blankPageContent);
   };
 
   const handleConfirmDelete = () => {
@@ -116,9 +81,9 @@ export const usePageTabContent = () => {
   };
 
   return {
-    form,
     isDialogOpen,
     isCreating,
+    createError,
     pagesNumber: pages?.meta.totalItems ?? 0,
     pages,
     isLoadingPages,
@@ -128,10 +93,9 @@ export const usePageTabContent = () => {
     handleDeleteClick,
     handleConfirmDelete,
     setIsDeleteDialogOpen,
-    handleResetDialog,
     t,
     setIsDialogOpen,
-    handleSubmit,
+    handleCreateSubmit,
     handleToggleActive,
   };
 };

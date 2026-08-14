@@ -109,7 +109,7 @@ export const ptBR = {
       title: 'Configurações da página',
       global: 'Configurações globais',
       fields: {
-        name: { label: 'Nome' },
+        name: { label: 'Título' },
         slug: {
           label: 'Slug',
           description:
@@ -121,9 +121,9 @@ export const ptBR = {
             'O favicon é o pequeno ícone que aparece na aba do navegador.',
         },
         title: {
-          label: 'Título',
+          label: 'Nome no Menu',
           description:
-            'O título é o nome da página que aparece na aba do navegador.',
+            'O nome do menu é o nome da página que aparece na aba do navegador.',
         },
         description: {
           label: 'Descrição',
