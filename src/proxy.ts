@@ -21,6 +21,7 @@ type RouteConfig = {
 const publicRoutes: RouteConfig[] = [
   {
     path: '/establishment/register',
+    redirectTo: establishmentRedirectWhenAuthenticated,
     includes: true,
   },
   {
@@ -30,6 +31,7 @@ const publicRoutes: RouteConfig[] = [
   },
   {
     path: '/customer/register',
+    redirectTo: customerRedirectWhenAuthenticated,
     includes: true,
   },
   {
@@ -137,15 +139,6 @@ const PROTECTED_CUSTOMER_SEGMENTS = ['settings', 'cart'];
 const customerAuth = (request: NextRequest) => {
   const { pathname } = request.nextUrl;
 
-  const segments = pathname.split('/').filter(Boolean);
-  const protectedIndex = segments.findIndex((segment) =>
-    PROTECTED_CUSTOMER_SEGMENTS.includes(segment),
-  );
-
-  if (protectedIndex <= 0) {
-    return null;
-  }
-
   const customerAccessToken = request.cookies.get(
     CookiesConstants.CUSTOMER_ACCESS_TOKEN,
   )?.value;
@@ -155,8 +148,37 @@ const customerAuth = (request: NextRequest) => {
   const customerSession: boolean = JSON.parse(
     customerSessionCookie ?? '{}',
   ).active;
+  const isAuthenticated = !!(customerAccessToken && customerSession);
 
-  if (customerAccessToken && customerSession) {
+  const publicRoute = publicRoutes.find((route) => {
+    if (!route.path.startsWith('/customer')) {
+      return false;
+    }
+
+    if (route.includes) {
+      return pathname.includes(route.path);
+    }
+
+    return pathname === route.path;
+  });
+
+  if (isAuthenticated && publicRoute?.redirectTo) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = publicRoute.redirectTo;
+
+    return NextResponse.redirect(redirectUrl);
+  }
+
+  const segments = pathname.split('/').filter(Boolean);
+  const protectedIndex = segments.findIndex((segment) =>
+    PROTECTED_CUSTOMER_SEGMENTS.includes(segment),
+  );
+
+  if (protectedIndex <= 0) {
+    return null;
+  }
+
+  if (isAuthenticated) {
     return null;
   }
 

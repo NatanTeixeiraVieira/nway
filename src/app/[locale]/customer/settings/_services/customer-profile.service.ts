@@ -18,4 +18,10 @@ export const customerProfileService = {
       authContext: 'customer',
     });
   },
+
+  deactivateAccount: async (): Promise<FetcherResponse<void>> => {
+    return api.put<void>('/v1/customer/deactivate', undefined, {
+      authContext: 'customer',
+    });
+  },
 };

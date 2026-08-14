@@ -1,9 +1,11 @@
 import Link from '@/components/link';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
+import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
 import { Heart, Store } from 'lucide-react';
+import { cookies } from 'next/headers';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { EstablishmentPublic, PublishedPage } from '../../_types/customer-storefront';
@@ -23,6 +25,18 @@ export default async function CustomerHeader({
   pages,
 }: Props) {
   const t = await getTranslations(TranslationCustomerStorefrontConstants.path);
+
+  const cookieStore = await cookies();
+  const customerAccessToken = cookieStore.get(
+    CookiesConstants.CUSTOMER_ACCESS_TOKEN,
+  )?.value;
+  const customerSessionCookie = cookieStore.get(
+    CookiesConstants.CUSTOMER_SESSION,
+  )?.value;
+  const customerSession: boolean = JSON.parse(
+    customerSessionCookie ?? '{}',
+  ).active;
+  const isAuthenticated = !!(customerAccessToken && customerSession);
 
   return (
     <header className="border-b bg-background">
@@ -92,15 +106,36 @@ export default async function CustomerHeader({
         <HeaderSearchInput slug={slug} />
 
         <div className="flex items-center gap-1">
-          <HeaderAccountMenu />
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={t('icons.favorites')}
-          >
-            <Heart className="h-4 w-4" />
-          </Button>
-          <HeaderCartIcon />
+          {isAuthenticated ? (
+            <>
+              <HeaderAccountMenu />
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={t('icons.favorites')}
+              >
+                <Heart className="h-4 w-4" />
+              </Button>
+              <HeaderCartIcon />
+            </>
+          ) : (
+            <>
+              <Link
+                href="/customer/login"
+                animated={false}
+                className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+              >
+                {t('auth.login')}
+              </Link>
+              <Link
+                href="/customer/register"
+                animated={false}
+                className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+              >
+                {t('auth.register')}
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

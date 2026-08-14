@@ -18,6 +18,10 @@
       "myAccount": "Minha conta",
       "logout": "Sair"
     },
+    "auth": {
+      "login": "Entrar",
+      "register": "Cadastrar"
+    },
     "catalog": {
       "title": "Produtos",
       "resultsCount": "'{count}' produto(s) encontrado(s)",

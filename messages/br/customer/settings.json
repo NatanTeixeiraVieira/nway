@@ -86,13 +86,30 @@
         "stateRequired": "O estado é obrigatório."
       }
     },
+    "account": {
+      "deactivateTitle": "Desativar conta",
+      "deactivateDescription": "Desative sua conta e impeça futuros acessos até que você decida voltar.",
+      "warningTitle": "O que acontece ao desativar sua conta:",
+      "warningItem1": "Você não conseguirá fazer login nem acompanhar pedidos até reativar a conta.",
+      "warningItem2": "Seus dados, endereços e histórico de pedidos são mantidos e não são apagados.",
+      "warningItem3": "Você pode reativar sua conta a qualquer momento fazendo login novamente.",
+      "deactivateButton": "Desativar minha conta"
+    },
+    "deactivateDialog": {
+      "title": "Desativar conta?",
+      "descriptionMain": "Sua conta será desativada e você será desconectado. Enquanto estiver desativada, você não conseguirá acessar a plataforma.",
+      "descriptionSecondary": "Você pode reativar sua conta a qualquer momento fazendo login novamente com seu e-mail e senha.",
+      "cancel": "Cancelar",
+      "confirm": "Desativar conta"
+    },
     "toasts": {
       "profileUpdateSuccess": "Dados pessoais atualizados com sucesso!",
       "addressCreateSuccess": "Endereço cadastrado com sucesso!",
       "addressUpdateSuccess": "Endereço atualizado com sucesso!",
       "addressDeleteSuccess": "Endereço removido com sucesso!",
       "addressSetDefaultSuccess": "Endereço principal atualizado!",
-      "orderCancelSuccess": "Pedido cancelado com sucesso!"
+      "orderCancelSuccess": "Pedido cancelado com sucesso!",
+      "deactivateSuccess": "Conta desativada com sucesso."
     }
   }
 }

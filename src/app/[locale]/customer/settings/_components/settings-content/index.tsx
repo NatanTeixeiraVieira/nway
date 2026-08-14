@@ -1,6 +1,7 @@
 'use client';
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import AccountSection from '../account-section';
 import AddressesSection from '../addresses-section';
 import PersonalDataSection from '../personal-data-section';
 import { CancelOrderDialog } from '../_shared/cancel-order-dialog';
@@ -63,6 +64,7 @@ export default function SettingsContent() {
         <TabsContent value="settings" className="space-y-6">
           <PersonalDataSection />
           <AddressesSection />
+          <AccountSection />
         </TabsContent>
       </Tabs>
 
