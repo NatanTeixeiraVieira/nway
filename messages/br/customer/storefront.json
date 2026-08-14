@@ -51,7 +51,29 @@
       "addToCart": "Adicionar ao Carrinho",
       "savings": "Economize '{amount}'",
       "reviewsCount": "'{count}' avaliações",
-      "relatedProductsTitle": "Produtos Relacionados"
+      "relatedProductsTitle": "Produtos Relacionados",
+      "reviews": {
+        "title": "Avaliações dos Clientes",
+        "listTitle": "Avaliações",
+        "leaveReviewTitle": "Deixe sua avaliação",
+        "yourRating": "Sua nota",
+        "yourReviewTitle": "Sua avaliação",
+        "submit": "Enviar Avaliação",
+        "edit": "Editar",
+        "remove": "Remover",
+        "cancel": "Cancelar",
+        "confirmRemove": "Remover",
+        "removeConfirmTitle": "Remover avaliação?",
+        "removeConfirmDescription": "Esta ação não pode ser desfeita. Sua avaliação será removida permanentemente.",
+        "emptyState": "Este produto ainda não possui avaliações.",
+        "sort": {
+          "placeholder": "Ordenar por",
+          "recent": "Mais recentes",
+          "oldest": "Mais antigas",
+          "ratingDesc": "Mais estrelas",
+          "ratingAsc": "Menos estrelas"
+        }
+      }
     }
   }
 }

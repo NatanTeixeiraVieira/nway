@@ -22,6 +22,7 @@ export default getRequestConfig(async () => {
         ...(await getFile('errors/payment-method')).errorMessages,
         ...(await getFile('errors/delivery-price')).errorMessages,
         ...(await getFile('errors/product')).errorMessages,
+        ...(await getFile('errors/product-review')).errorMessages,
         ...(await getFile('errors/category')).errorMessages,
         ...(await getFile('errors/page')).errorMessages,
         ...(await getFile('errors/reference')).errorMessages,

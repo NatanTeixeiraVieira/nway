@@ -16,4 +16,7 @@ export type ProductDetail = {
   images: ProductDetailImage[];
   categories: { id: string; name: string }[];
   relatedProducts: ProductPublicItem[];
+  canBeReviewed: boolean;
+  averageRating: number | null;
+  reviewCount: number;
 };

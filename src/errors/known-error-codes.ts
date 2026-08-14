@@ -10,6 +10,7 @@ import order from '../../messages/br/errors/order.json';
 import page from '../../messages/br/errors/page.json';
 import paymentMethod from '../../messages/br/errors/payment-method.json';
 import product from '../../messages/br/errors/product.json';
+import productReview from '../../messages/br/errors/product-review.json';
 import reference from '../../messages/br/errors/reference.json';
 import role from '../../messages/br/errors/role.json';
 import status from '../../messages/br/errors/status.json';
@@ -28,6 +29,7 @@ const errorMessageFiles = [
   page,
   paymentMethod,
   product,
+  productReview,
   reference,
   role,
   status,

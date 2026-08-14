@@ -4,6 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Translator } from '@/types/validations';
 import { Heart, Package, ShoppingCart } from 'lucide-react';
 import Image from 'next/image';
+import RatingBadge from '../rating-badge';
 import { ProductPublicItem } from '../../_types/product-public';
 import { formatCurrency } from '../../_utils/format-currency';
 
@@ -65,6 +66,13 @@ export default function ProductCard({
         {category && <Badge variant="secondary">{category.name}</Badge>}
 
         <p className="font-semibold">{product.name}</p>
+
+        <RatingBadge
+          averageRating={product.averageRating}
+          reviewCount={product.reviewCount}
+          t={t}
+          size="sm"
+        />
 
         {product.discountPercent != null ? (
           <div className="flex items-baseline gap-2">

@@ -1,0 +1,16 @@
+{
+  "errorMessages": {
+    "PRODUCT_REVIEW_NOT_FOUND": {
+      "title": "Avaliação não encontrada",
+      "description": "Esta avaliação não foi encontrada."
+    },
+    "PRODUCT_REVIEW_ALREADY_EXISTS": {
+      "title": "Você já avaliou este produto",
+      "description": "Você já enviou uma avaliação para este produto. Edite sua avaliação existente."
+    },
+    "PRODUCT_NOT_ELIGIBLE_FOR_REVIEW": {
+      "title": "Não é possível avaliar este produto",
+      "description": "Você só pode avaliar produtos de pedidos entregues."
+    }
+  }
+}

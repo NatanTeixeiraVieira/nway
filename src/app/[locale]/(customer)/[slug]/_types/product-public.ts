@@ -6,6 +6,9 @@ export type ProductPublicItem = {
   finalPrice: number;
   discountPercent: number | null;
   mainImageUrl: string | null;
+  canBeReviewed: boolean;
+  averageRating: number | null;
+  reviewCount: number;
   categories: { id: string; name: string }[];
 };
 

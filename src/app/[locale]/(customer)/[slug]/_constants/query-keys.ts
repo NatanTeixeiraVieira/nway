@@ -1,4 +1,5 @@
 import { SearchProductsParams } from '../_types/product-public';
+import { FindProductReviewsParams } from '../product/[productId]/_types/product-review';
 
 export const ProductPublicQueryKeys = {
   search: (establishmentId: string, params: SearchProductsParams) =>
@@ -15,4 +16,11 @@ export const ProductPublicQueryKeys = {
 
 export const CartQueryKeys = {
   cart: ['customer-cart'] as const,
+};
+
+export const ProductReviewQueryKeys = {
+  list: (productId: string, params: FindProductReviewsParams) =>
+    ['product-review-list', productId, params] as const,
+  myStatus: (productId: string) =>
+    ['product-review-me', productId] as const,
 };

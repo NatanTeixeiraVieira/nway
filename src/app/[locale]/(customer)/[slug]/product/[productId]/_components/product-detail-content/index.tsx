@@ -17,16 +17,22 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import ImageGallery from '../image-gallery';
 import QuantitySelector from '../quantity-selector';
 import RelatedProductsSection from '../related-products-section';
-import StarRating from '../star-rating';
+import ReviewsSection from '../reviews-section';
+import RatingBadge from '../../../../_components/rating-badge';
 import { formatCurrency } from '../../../../_utils/format-currency';
 import { useProductDetail } from './product-detail-content';
 
 type Props = {
   slug: string;
   productId: string;
+  isAuthenticated: boolean;
 };
 
-export default function ProductDetailContent({ slug, productId }: Props) {
+export default function ProductDetailContent({
+  slug,
+  productId,
+  isAuthenticated,
+}: Props) {
   const {
     t,
     product,
@@ -66,7 +72,11 @@ export default function ProductDetailContent({ slug, productId }: Props) {
 
           <h1 className="text-3xl font-bold">{product.name}</h1>
 
-          <StarRating t={t} />
+          <RatingBadge
+            averageRating={product.averageRating}
+            reviewCount={product.reviewCount}
+            t={t}
+          />
 
           <div className="space-y-1 border-b pb-4">
             {product.discountPercent != null ? (
@@ -134,6 +144,13 @@ export default function ProductDetailContent({ slug, productId }: Props) {
           </div>
         </div>
       </div>
+
+      <ReviewsSection
+        t={t}
+        productId={productId}
+        canBeReviewed={product.canBeReviewed}
+        isAuthenticated={isAuthenticated}
+      />
 
       <RelatedProductsSection
         t={t}
