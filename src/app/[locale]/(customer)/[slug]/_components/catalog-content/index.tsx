@@ -56,6 +56,7 @@ export default function CatalogContent({ slug }: Props) {
     conflictProduct,
     setConflictProduct,
     handleConfirmReplace,
+    handleToggleFavorite,
   } = useCatalog({ slug });
 
   return (
@@ -118,6 +119,11 @@ export default function CatalogContent({ slug }: Props) {
                   t={t}
                   onAddToCart={handleAddToCart}
                   onClick={() => router.push(`/${slug}/product/${product.id}`)}
+                  favoriteButton={{
+                    icon: 'heart',
+                    isFavorited: product.isFavorited,
+                    onToggle: handleToggleFavorite,
+                  }}
                 />
               ))}
             </div>

@@ -1,18 +1,26 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { Heart, Package, ShoppingCart } from 'lucide-react';
+import { Heart, Package, ShoppingCart, X } from 'lucide-react';
 import Image from 'next/image';
 import RatingBadge from '../rating-badge';
 import { ProductPublicItem } from '../../_types/product-public';
 import { formatCurrency } from '../../_utils/format-currency';
+
+type FavoriteButtonProps = {
+  icon: 'heart' | 'x';
+  isFavorited?: boolean;
+  onToggle: (product: ProductPublicItem) => void;
+};
 
 type Props = {
   product: ProductPublicItem;
   t: Translator;
   onAddToCart: (product: ProductPublicItem) => void;
   onClick?: () => void;
+  favoriteButton?: FavoriteButtonProps;
 };
 
 export default function ProductCard({
@@ -20,6 +28,7 @@ export default function ProductCard({
   t,
   onAddToCart,
   onClick,
+  favoriteButton,
 }: Props) {
   const category = product.categories[0];
 
@@ -38,15 +47,31 @@ export default function ProductCard({
         </Badge>
       )}
 
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label={t('icons.favorites')}
-        className="absolute top-2 right-2 z-10 rounded-full bg-background/80 hover:bg-background"
-        onClick={stopPropagationIfClickable}
-      >
-        <Heart className="h-4 w-4" />
-      </Button>
+      {favoriteButton && (
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={t(
+            favoriteButton.icon === 'x' ? 'icons.removeFavorite' : 'icons.favorites',
+          )}
+          className="absolute top-2 right-2 z-10 rounded-full bg-background/80 hover:bg-background"
+          onClick={(event) => {
+            stopPropagationIfClickable(event);
+            favoriteButton.onToggle(product);
+          }}
+        >
+          {favoriteButton.icon === 'x' ? (
+            <X className="h-4 w-4" />
+          ) : (
+            <Heart
+              className={cn(
+                'h-4 w-4',
+                favoriteButton.isFavorited && 'fill-current text-red-500',
+              )}
+            />
+          )}
+        </Button>
+      )}
 
       <div className="flex aspect-square items-center justify-center bg-muted">
         {product.mainImageUrl ? (

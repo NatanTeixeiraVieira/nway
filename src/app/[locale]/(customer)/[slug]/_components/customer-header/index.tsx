@@ -1,16 +1,17 @@
 import Link from '@/components/link';
 import { Badge } from '@/components/ui/badge';
-import { Button, buttonVariants } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
 import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
-import { Heart, Store } from 'lucide-react';
+import { Store } from 'lucide-react';
 import { cookies } from 'next/headers';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { EstablishmentPublic, PublishedPage } from '../../_types/customer-storefront';
 import HeaderAccountMenu from './header-account-menu';
 import HeaderCartIcon from './header-cart-icon';
+import HeaderFavoritesIcon from './header-favorites-icon';
 import HeaderSearchInput from './header-search-input';
 
 type Props = {
@@ -109,13 +110,7 @@ export default async function CustomerHeader({
           {isAuthenticated ? (
             <>
               <HeaderAccountMenu />
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label={t('icons.favorites')}
-              >
-                <Heart className="h-4 w-4" />
-              </Button>
+              <HeaderFavoritesIcon />
               <HeaderCartIcon />
             </>
           ) : (

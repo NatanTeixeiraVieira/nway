@@ -134,7 +134,7 @@ const establishmentAuth = (request: NextRequest) => {
   return null;
 };
 
-const PROTECTED_CUSTOMER_SEGMENTS = ['settings', 'cart'];
+const PROTECTED_CUSTOMER_SEGMENTS = ['settings', 'cart', 'favorites'];
 
 const customerAuth = (request: NextRequest) => {
   const { pathname } = request.nextUrl;

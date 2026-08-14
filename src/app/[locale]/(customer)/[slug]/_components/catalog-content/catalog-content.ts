@@ -9,10 +9,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ProductPublicQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { useAddToCart } from '../../_hooks/use-add-to-cart';
+import { useToggleFavorite } from '../../_hooks/use-toggle-favorite';
 import { categoryPublicService } from '../../_services/category-public.service';
 import { establishmentPublicService } from '../../_services/establishment-public.service';
 import { productPublicService } from '../../_services/product-public.service';
-import { SearchProductsParams } from '../../_types/product-public';
+import { ProductPublicItem, SearchProductsParams } from '../../_types/product-public';
 
 const ITEMS_PER_PAGE = 12;
 export const ALL_OPTION_VALUE = 'all';
@@ -166,6 +167,14 @@ export const useCatalog = ({ slug }: Props) => {
     handleConfirmReplace,
   } = useAddToCart();
 
+  const { toggleFavorite } = useToggleFavorite([
+    ProductPublicQueryKeys.search(establishmentId ?? '', searchQueryParams),
+  ]);
+
+  const handleToggleFavorite = (product: ProductPublicItem) => {
+    toggleFavorite(product.id);
+  };
+
   return {
     t,
     categoryId,
@@ -184,5 +193,6 @@ export const useCatalog = ({ slug }: Props) => {
     conflictProduct,
     setConflictProduct,
     handleConfirmReplace,
+    handleToggleFavorite,
   };
 };

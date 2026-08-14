@@ -10,6 +10,7 @@ export type ProductPublicItem = {
   averageRating: number | null;
   reviewCount: number;
   categories: { id: string; name: string }[];
+  isFavorited: boolean;
 };
 
 export type SearchProductsParams = {

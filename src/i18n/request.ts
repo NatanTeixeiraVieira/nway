@@ -40,6 +40,7 @@ export default getRequestConfig(async () => {
       ...(await getFile('customer/storefront')),
       ...(await getFile('customer/settings')),
       ...(await getFile('customer/cart')),
+      ...(await getFile('customer/favorites')),
       ...(await getFile('customer/checkout')),
       ...(await getFile('customer/order-confirmation')),
     },

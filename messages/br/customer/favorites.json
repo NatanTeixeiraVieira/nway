@@ -1,0 +1,11 @@
+{
+  "favorites": {
+    "title": "Meus Favoritos",
+    "itemsCount": "'{count}' produto(s) na sua lista de favoritos",
+    "empty": {
+      "title": "Nenhum favorito ainda",
+      "subtitle": "Adicione produtos aos seus favoritos para vê-los aqui",
+      "exploreButton": "Explorar Produtos"
+    }
+  }
+}

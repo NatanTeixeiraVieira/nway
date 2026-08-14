@@ -19,4 +19,5 @@ export type ProductDetail = {
   canBeReviewed: boolean;
   averageRating: number | null;
   reviewCount: number;
+  isFavorited: boolean;
 };

@@ -18,6 +18,7 @@ type Props = {
   relatedProducts: ProductPublicItem[];
   onAddToCart: (product: ProductPublicItem) => void;
   onProductClick: (productId: string) => void;
+  onToggleFavorite: (product: ProductPublicItem) => void;
 };
 
 export default function RelatedProductsSection({
@@ -25,6 +26,7 @@ export default function RelatedProductsSection({
   relatedProducts,
   onAddToCart,
   onProductClick,
+  onToggleFavorite,
 }: Props) {
   const [api, setApi] = useState<CarouselApi>();
   const [canScroll, setCanScroll] = useState(false);
@@ -68,6 +70,11 @@ export default function RelatedProductsSection({
                 t={t}
                 onAddToCart={onAddToCart}
                 onClick={() => onProductClick(product.id)}
+                favoriteButton={{
+                  icon: 'heart',
+                  isFavorited: product.isFavorited,
+                  onToggle: onToggleFavorite,
+                }}
               />
             </CarouselItem>
           ))}

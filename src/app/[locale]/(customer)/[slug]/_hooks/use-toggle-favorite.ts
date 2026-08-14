@@ -1,0 +1,24 @@
+'use client';
+
+import { useErrorHandling } from '@/hooks/use-error-handling';
+import { QueryKey, useMutation, useQueryClient } from '@tanstack/react-query';
+import { FavoriteQueryKeys } from '../_constants/query-keys';
+import { favoriteService } from '../_services/favorite.service';
+
+export const useToggleFavorite = (queryKeysToInvalidate: QueryKey[] = []) => {
+  const queryClient = useQueryClient();
+
+  const { mutate, error, isPending } = useMutation({
+    mutationFn: (productId: string) => favoriteService.toggle(productId),
+    onSuccess: () => {
+      queryKeysToInvalidate.forEach((queryKey) => {
+        queryClient.invalidateQueries({ queryKey });
+      });
+      queryClient.invalidateQueries({ queryKey: FavoriteQueryKeys.count });
+    },
+  });
+
+  useErrorHandling({ error });
+
+  return { toggleFavorite: mutate, isPending };
+};

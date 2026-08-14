@@ -9,8 +9,10 @@ import { useEffect, useState } from 'react';
 import { ProductPublicQueryKeys } from '../../../../_constants/query-keys';
 import { TranslationCustomerStorefrontConstants } from '../../../../_constants/translation';
 import { useAddToCart } from '../../../../_hooks/use-add-to-cart';
+import { useToggleFavorite } from '../../../../_hooks/use-toggle-favorite';
 import { establishmentPublicService } from '../../../../_services/establishment-public.service';
 import { productPublicService } from '../../../../_services/product-public.service';
+import { ProductPublicItem } from '../../../../_types/product-public';
 
 type Props = {
   slug: string;
@@ -71,6 +73,14 @@ export const useProductDetail = ({ slug, productId }: Props) => {
     router.push(`/${slug}/product/${relatedProductId}`);
   };
 
+  const { toggleFavorite } = useToggleFavorite([
+    ProductPublicQueryKeys.detail(establishmentId ?? '', productId),
+  ]);
+
+  const handleToggleFavorite = (toggledProduct: ProductPublicItem) => {
+    toggleFavorite(toggledProduct.id);
+  };
+
   return {
     t,
     product,
@@ -82,5 +92,6 @@ export const useProductDetail = ({ slug, productId }: Props) => {
     setConflictProduct,
     handleConfirmReplace,
     handleRelatedProductClick,
+    handleToggleFavorite,
   };
 };

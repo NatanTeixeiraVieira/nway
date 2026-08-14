@@ -18,6 +18,12 @@ export const CartQueryKeys = {
   cart: ['customer-cart'] as const,
 };
 
+export const FavoriteQueryKeys = {
+  count: ['customer-favorites-count'] as const,
+  list: (params: { page: number; limit: number }) =>
+    ['customer-favorites-list', params] as const,
+};
+
 export const ProductReviewQueryKeys = {
   list: (productId: string, params: FindProductReviewsParams) =>
     ['product-review-list', productId, params] as const,

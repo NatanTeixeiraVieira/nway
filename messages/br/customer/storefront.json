@@ -12,6 +12,7 @@
     "icons": {
       "account": "Minha conta",
       "favorites": "Favoritos",
+      "removeFavorite": "Remover dos favoritos",
       "cart": "Carrinho"
     },
     "accountMenu": {

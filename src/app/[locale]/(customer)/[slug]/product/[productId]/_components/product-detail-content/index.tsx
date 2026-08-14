@@ -13,6 +13,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { cn } from '@/lib/utils';
 import { Heart, ShoppingCart } from 'lucide-react';
 import ImageGallery from '../image-gallery';
 import QuantitySelector from '../quantity-selector';
@@ -44,6 +45,7 @@ export default function ProductDetailContent({
     setConflictProduct,
     handleConfirmReplace,
     handleRelatedProductClick,
+    handleToggleFavorite,
   } = useProductDetail({ slug, productId });
 
   if (isLoading || !product) {
@@ -138,8 +140,19 @@ export default function ProductDetailContent({
               variant="outline"
               size="icon"
               aria-label={t('icons.favorites')}
+              onClick={() =>
+                handleToggleFavorite({
+                  ...product,
+                  mainImageUrl: product.images[0]?.imageUrl ?? null,
+                })
+              }
             >
-              <Heart className="h-4 w-4" />
+              <Heart
+                className={cn(
+                  'h-4 w-4',
+                  product.isFavorited && 'fill-current text-red-500',
+                )}
+              />
             </Button>
           </div>
         </div>
@@ -157,6 +170,7 @@ export default function ProductDetailContent({
         relatedProducts={product.relatedProducts}
         onAddToCart={handleAddToCart}
         onProductClick={handleRelatedProductClick}
+        onToggleFavorite={handleToggleFavorite}
       />
 
       <AlertDialog
