@@ -1,0 +1,80 @@
+{
+  "establishments": {
+    "page": {
+      "title": "Gerenciar Estabelecimentos"
+    },
+    "list": {
+      "title": "Estabelecimentos Cadastrados",
+      "searchPlaceholder": "Buscar por nome, email ou CNPJ...",
+      "empty": "Nenhum estabelecimento encontrado."
+    },
+    "table": {
+      "name": "Nome",
+      "email": "Email",
+      "cnpj": "CNPJ",
+      "createdAt": "Data Cadastro",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "status": {
+      "active": "Ativo",
+      "suspended": "Suspenso"
+    },
+    "actions": {
+      "view": "Ver detalhes",
+      "suspend": "Suspender",
+      "removeSuspension": "Remover suspensão",
+      "ban": "Banir"
+    },
+    "detailDialog": {
+      "title": "Detalhes do estabelecimento",
+      "productsCount": "Produtos cadastrados",
+      "ordersCount": "Pedidos realizados"
+    },
+    "suspendDialog": {
+      "title": "Suspender estabelecimento",
+      "durationLabel": "Duração da suspensão (dias)",
+      "days": "dia(s)",
+      "reasonLabel": "Motivo da suspensão",
+      "reasonPlaceholder": "Explique o motivo da suspensão. O estabelecimento receberá essa mensagem por e-mail.",
+      "cancel": "Cancelar",
+      "submit": "Suspender",
+      "toasts": {
+        "success": "Estabelecimento suspenso com sucesso."
+      },
+      "errors": {
+        "durationRequired": "Informe a duração da suspensão.",
+        "durationMin": "A suspensão deve durar pelo menos 1 dia.",
+        "durationMax": "A suspensão pode durar no máximo 30 dias.",
+        "reasonRequired": "Informe o motivo da suspensão.",
+        "reasonMinLength": "Descreva o motivo com pelo menos 5 caracteres."
+      },
+      "confirm": {
+        "title": "Confirmar suspensão",
+        "description": "Tem certeza que deseja suspender \"{name}\"? O estabelecimento ficará inacessível até o fim do período abaixo, e receberá um e-mail com estas informações:",
+        "cancel": "Voltar",
+        "confirm": "Confirmar suspensão"
+      }
+    },
+    "removeSuspensionDialog": {
+      "title": "Remover suspensão",
+      "reasonLabel": "Motivo da remoção",
+      "reasonPlaceholder": "Explique por que a suspensão está sendo removida. O estabelecimento receberá essa mensagem por e-mail.",
+      "cancel": "Cancelar",
+      "submit": "Remover suspensão",
+      "toasts": {
+        "success": "Suspensão removida com sucesso."
+      },
+      "errors": {
+        "reasonRequired": "Informe o motivo da remoção.",
+        "reasonMinLength": "Descreva o motivo com pelo menos 5 caracteres."
+      },
+      "confirm": {
+        "title": "Confirmar remoção da suspensão",
+        "description": "Tem certeza que deseja remover a suspensão de \"{name}\"? O estabelecimento voltará a operar normalmente e receberá um e-mail com esta mensagem:",
+        "cancel": "Voltar",
+        "confirm": "Remover suspensão"
+      }
+    }
+  }
+}

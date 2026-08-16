@@ -23,6 +23,10 @@
     "EMAIL_ALREADY_IN_USE": {
       "title": "Email em uso",
       "description": "O email fornecido já está sendo usado por outra conta."
+    },
+    "COLLABORATOR_ESTABLISHMENT_SUSPENDED": {
+      "title": "Estabelecimento suspenso",
+      "description": "O acesso a este estabelecimento está temporariamente suspenso pela plataforma. Entre em contato com o suporte para mais informações."
     }
   }
 }

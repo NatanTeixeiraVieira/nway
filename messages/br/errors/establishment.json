@@ -55,6 +55,22 @@
     "OPENING_HOUR_NOT_FOUND": {
       "title": "Horário de funcionamento não encontrado",
       "description": "O horário de funcionamento informado não foi encontrado."
+    },
+    "ALREADY_SUSPENDED": {
+      "title": "Estabelecimento já suspenso",
+      "description": "Este estabelecimento já está suspenso no momento."
+    },
+    "NOT_SUSPENDED": {
+      "title": "Estabelecimento não está suspenso",
+      "description": "Este estabelecimento não possui uma suspensão ativa no momento."
+    },
+    "ESTABLISHMENT_INACTIVE": {
+      "title": "Estabelecimento inativo",
+      "description": "Não é possível suspender um estabelecimento que já está inativo."
+    },
+    "SUSPENSION_NOT_FOUND": {
+      "title": "Suspensão não encontrada",
+      "description": "Não foi possível localizar o registro de suspensão deste estabelecimento."
     }
   }
 }

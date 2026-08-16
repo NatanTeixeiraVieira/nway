@@ -39,6 +39,10 @@
     "ORDER_CANCELLATION_NOT_ALLOWED": {
       "title": "Cancelamento não permitido",
       "description": "O status atual deste pedido não permite cancelamento."
+    },
+    "ESTABLISHMENT_SUSPENDED": {
+      "title": "Estabelecimento indisponível",
+      "description": "Este estabelecimento está temporariamente suspenso e não pode receber pedidos no momento."
     }
   }
 }
