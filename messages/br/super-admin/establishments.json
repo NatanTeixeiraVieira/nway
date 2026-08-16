@@ -18,13 +18,16 @@
     },
     "status": {
       "active": "Ativo",
-      "suspended": "Suspenso"
+      "suspended": "Suspenso",
+      "deactivated": "Desativado",
+      "reactivationPending": "Reativação pendente"
     },
     "actions": {
       "view": "Ver detalhes",
       "suspend": "Suspender",
       "removeSuspension": "Remover suspensão",
-      "ban": "Banir"
+      "deactivate": "Desativar permanentemente",
+      "removeDeactivation": "Iniciar reativação"
     },
     "detailDialog": {
       "title": "Detalhes do estabelecimento",
@@ -74,6 +77,46 @@
         "description": "Tem certeza que deseja remover a suspensão de \"{name}\"? O estabelecimento voltará a operar normalmente e receberá um e-mail com esta mensagem:",
         "cancel": "Voltar",
         "confirm": "Remover suspensão"
+      }
+    },
+    "deactivateDialog": {
+      "title": "Desativar estabelecimento",
+      "reasonLabel": "Motivo da desativação",
+      "reasonPlaceholder": "Explique o motivo da desativação. O estabelecimento receberá essa mensagem por e-mail.",
+      "cancel": "Cancelar",
+      "submit": "Desativar",
+      "toasts": {
+        "success": "Estabelecimento desativado com sucesso."
+      },
+      "errors": {
+        "reasonRequired": "Informe o motivo da desativação.",
+        "reasonMinLength": "Descreva o motivo com pelo menos 5 caracteres."
+      },
+      "confirm": {
+        "title": "Confirmar desativação permanente",
+        "description": "Tem certeza que deseja desativar \"{name}\" permanentemente? O estabelecimento ficará inacessível até que um administrador inicie o processo de reativação, a assinatura será cancelada imediatamente, e o estabelecimento receberá um e-mail com esta mensagem:",
+        "cancel": "Voltar",
+        "confirm": "Desativar permanentemente"
+      }
+    },
+    "removeDeactivationDialog": {
+      "title": "Iniciar reativação",
+      "reasonLabel": "Motivo da reativação",
+      "reasonPlaceholder": "Explique por que a reativação está sendo iniciada. O estabelecimento receberá essa mensagem por e-mail.",
+      "cancel": "Cancelar",
+      "submit": "Iniciar reativação",
+      "toasts": {
+        "success": "Processo de reativação iniciado. O estabelecimento receberá um e-mail com o link de confirmação."
+      },
+      "errors": {
+        "reasonRequired": "Informe o motivo da reativação.",
+        "reasonMinLength": "Descreva o motivo com pelo menos 5 caracteres."
+      },
+      "confirm": {
+        "title": "Confirmar início da reativação",
+        "description": "Isto não reativa a conta imediatamente. O estabelecimento receberá um e-mail com um link de confirmação de uso único; o acesso só será restabelecido depois que essa confirmação for feita e a cobrança automática for aprovada. Deseja iniciar o processo para \"{name}\"?",
+        "cancel": "Voltar",
+        "confirm": "Iniciar reativação"
       }
     }
   }

@@ -9,6 +9,8 @@ export type EstablishmentListItem = {
   active: boolean;
   suspended: boolean;
   suspensionExpiresAt: string | null;
+  deactivated: boolean;
+  reactivationPending: boolean;
 };
 
 export type FindEstablishmentsPaginated = Pagination<EstablishmentListItem>;
@@ -25,6 +27,16 @@ export type SuspendEstablishmentRequest = {
 };
 
 export type RemoveEstablishmentSuspensionRequest = {
+  id: string;
+  reason: string;
+};
+
+export type DeactivateEstablishmentRequest = {
+  id: string;
+  reason: string;
+};
+
+export type RemoveEstablishmentDeactivationRequest = {
   id: string;
   reason: string;
 };

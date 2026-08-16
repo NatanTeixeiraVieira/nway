@@ -32,6 +32,14 @@ const publicRoutes: RouteConfig[] = [
     includes: true,
   },
   {
+    // RF031 reactivation-confirmation link: the establishment admin is
+    // locked out (deactivated/reactivation_pending), so this must be
+    // reachable without an established session. No redirectTo — an
+    // authenticated visitor just sees the page's own error state.
+    path: '/establishment/reactivate',
+    includes: true,
+  },
+  {
     path: '/customer/register',
     redirectTo: customerRedirectWhenAuthenticated,
     includes: true,

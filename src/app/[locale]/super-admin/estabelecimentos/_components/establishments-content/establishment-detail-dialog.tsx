@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
@@ -8,6 +7,7 @@ import {
 import { Translator } from '@/types/validations';
 import { Loader2 } from 'lucide-react';
 import { EstablishmentDetail, EstablishmentListItem } from '../../_types/establishment';
+import { EstablishmentStatusBadge } from './establishment-status-badge';
 
 const formatDate = (value: string) => new Date(value).toLocaleDateString('pt-BR');
 
@@ -62,18 +62,12 @@ export function EstablishmentDetailDialog({
                 {t('table.status')}
               </span>
               <span>
-                <Badge
-                  className={
-                    detail.suspended
-                      ? 'bg-yellow-100 text-yellow-800 hover:bg-yellow-100'
-                      : ''
-                  }
-                  variant={detail.suspended ? 'outline' : 'default'}
-                >
-                  {detail.suspended
-                    ? t('status.suspended')
-                    : t('status.active')}
-                </Badge>
+                <EstablishmentStatusBadge
+                  deactivated={detail.deactivated}
+                  reactivationPending={detail.reactivationPending}
+                  suspended={detail.suspended}
+                  t={t}
+                />
               </span>
             </div>
 

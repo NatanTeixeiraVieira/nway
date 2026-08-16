@@ -11,6 +11,8 @@ import { establishmentsQueryKeys } from '../../_constants/query-keys';
 import { TranslationSuperAdminEstablishmentsConstants } from '../../_constants/translation';
 import { establishmentsService } from '../../_services/establishments.service';
 import { EstablishmentListItem } from '../../_types/establishment';
+import { useDeactivateEstablishmentSchema } from '../../_validations/deactivate-establishment-schema';
+import { useRemoveDeactivationSchema } from '../../_validations/remove-deactivation-schema';
 import { useRemoveSuspensionSchema } from '../../_validations/remove-suspension-schema';
 import { useSuspendEstablishmentSchema } from '../../_validations/suspend-establishment-schema';
 
@@ -20,6 +22,8 @@ export const useEstablishmentsContent = () => {
   const t = useGetTranslations(TranslationSuperAdminEstablishmentsConstants.path);
   const { suspendEstablishmentSchema } = useSuspendEstablishmentSchema();
   const { removeSuspensionSchema } = useRemoveSuspensionSchema();
+  const { deactivateEstablishmentSchema } = useDeactivateEstablishmentSchema();
+  const { removeDeactivationSchema } = useRemoveDeactivationSchema();
 
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search);
@@ -33,6 +37,17 @@ export const useEstablishmentsContent = () => {
     useState<EstablishmentListItem | null>(null);
   const [isRemoveSuspensionConfirmOpen, setIsRemoveSuspensionConfirmOpen] =
     useState(false);
+  const [deactivateEstablishment, setDeactivateEstablishment] =
+    useState<EstablishmentListItem | null>(null);
+  const [isDeactivateConfirmOpen, setIsDeactivateConfirmOpen] = useState(false);
+  const [
+    removeDeactivationEstablishment,
+    setRemoveDeactivationEstablishment,
+  ] = useState<EstablishmentListItem | null>(null);
+  const [
+    isRemoveDeactivationConfirmOpen,
+    setIsRemoveDeactivationConfirmOpen,
+  ] = useState(false);
 
   const listParams = { ...LIST_PAGINATION, search: debouncedSearch || undefined };
 
@@ -75,6 +90,16 @@ export const useEstablishmentsContent = () => {
     defaultValues: { reason: '' },
   });
 
+  const deactivateForm = useForm({
+    resolver: zodResolver(deactivateEstablishmentSchema),
+    defaultValues: { reason: '' },
+  });
+
+  const removeDeactivationForm = useForm({
+    resolver: zodResolver(removeDeactivationSchema),
+    defaultValues: { reason: '' },
+  });
+
   const invalidateList = () => {
     queryClient.invalidateQueries({
       queryKey: establishmentsQueryKeys.findAllPaginated(listParams),
@@ -108,6 +133,34 @@ export const useEstablishmentsContent = () => {
     },
   });
   useErrorHandling({ error: removeSuspensionError });
+
+  const {
+    mutate: mutateDeactivate,
+    isPending: isDeactivating,
+    error: deactivateError,
+  } = useMutation({
+    mutationFn: establishmentsService.deactivate,
+    onSuccess: () => {
+      invalidateList();
+      toast.success(t('deactivateDialog.toasts.success'));
+      handleCloseDeactivateDialog();
+    },
+  });
+  useErrorHandling({ error: deactivateError });
+
+  const {
+    mutate: mutateRemoveDeactivation,
+    isPending: isRemovingDeactivation,
+    error: removeDeactivationError,
+  } = useMutation({
+    mutationFn: establishmentsService.removeDeactivation,
+    onSuccess: () => {
+      invalidateList();
+      toast.success(t('removeDeactivationDialog.toasts.success'));
+      handleCloseRemoveDeactivationDialog();
+    },
+  });
+  useErrorHandling({ error: removeDeactivationError });
 
   const handleOpenDetailDialog = (establishment: EstablishmentListItem) => {
     setDetailEstablishment(establishment);
@@ -165,6 +218,56 @@ export const useEstablishmentsContent = () => {
     mutateRemoveSuspension({ id: removeSuspensionEstablishment.id, reason });
   };
 
+  const handleOpenDeactivateDialog = (establishment: EstablishmentListItem) => {
+    deactivateForm.reset({ reason: '' });
+    setIsDeactivateConfirmOpen(false);
+    setDeactivateEstablishment(establishment);
+  };
+
+  const handleCloseDeactivateDialog = () => {
+    setDeactivateEstablishment(null);
+    setIsDeactivateConfirmOpen(false);
+    deactivateForm.reset();
+  };
+
+  const handleRequestDeactivateConfirm = deactivateForm.handleSubmit(() => {
+    setIsDeactivateConfirmOpen(true);
+  });
+
+  const handleConfirmDeactivate = () => {
+    if (!deactivateEstablishment) return;
+    const { reason } = deactivateForm.getValues();
+    mutateDeactivate({ id: deactivateEstablishment.id, reason });
+  };
+
+  const handleOpenRemoveDeactivationDialog = (
+    establishment: EstablishmentListItem,
+  ) => {
+    removeDeactivationForm.reset({ reason: '' });
+    setIsRemoveDeactivationConfirmOpen(false);
+    setRemoveDeactivationEstablishment(establishment);
+  };
+
+  const handleCloseRemoveDeactivationDialog = () => {
+    setRemoveDeactivationEstablishment(null);
+    setIsRemoveDeactivationConfirmOpen(false);
+    removeDeactivationForm.reset();
+  };
+
+  const handleRequestRemoveDeactivationConfirm =
+    removeDeactivationForm.handleSubmit(() => {
+      setIsRemoveDeactivationConfirmOpen(true);
+    });
+
+  const handleConfirmRemoveDeactivation = () => {
+    if (!removeDeactivationEstablishment) return;
+    const { reason } = removeDeactivationForm.getValues();
+    mutateRemoveDeactivation({
+      id: removeDeactivationEstablishment.id,
+      reason,
+    });
+  };
+
   return {
     t,
     search,
@@ -194,5 +297,23 @@ export const useEstablishmentsContent = () => {
     handleCloseRemoveSuspensionDialog,
     handleRequestRemoveSuspensionConfirm,
     handleConfirmRemoveSuspension,
+    deactivateForm,
+    deactivateEstablishment,
+    isDeactivateConfirmOpen,
+    setIsDeactivateConfirmOpen,
+    isDeactivating,
+    handleOpenDeactivateDialog,
+    handleCloseDeactivateDialog,
+    handleRequestDeactivateConfirm,
+    handleConfirmDeactivate,
+    removeDeactivationForm,
+    removeDeactivationEstablishment,
+    isRemoveDeactivationConfirmOpen,
+    setIsRemoveDeactivationConfirmOpen,
+    isRemovingDeactivation,
+    handleOpenRemoveDeactivationDialog,
+    handleCloseRemoveDeactivationDialog,
+    handleRequestRemoveDeactivationConfirm,
+    handleConfirmRemoveDeactivation,
   };
 };

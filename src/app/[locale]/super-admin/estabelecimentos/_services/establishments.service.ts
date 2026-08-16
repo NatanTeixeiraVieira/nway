@@ -1,8 +1,10 @@
 import { api, FetcherResponse } from '@/services/api';
 import { PaginationParams } from '@/types/pagination';
 import {
+  DeactivateEstablishmentRequest,
   EstablishmentDetail,
   FindEstablishmentsPaginated,
+  RemoveEstablishmentDeactivationRequest,
   RemoveEstablishmentSuspensionRequest,
   SuspendEstablishmentRequest,
 } from '../_types/establishment';
@@ -46,6 +48,28 @@ export const establishmentsService = {
   }: RemoveEstablishmentSuspensionRequest): Promise<FetcherResponse<void>> {
     return await api.post<void>(
       `/v1/super-admin/establishments/${id}/remove-suspension`,
+      body,
+      { authContext: 'super-admin' },
+    );
+  },
+
+  async deactivate({
+    id,
+    ...body
+  }: DeactivateEstablishmentRequest): Promise<FetcherResponse<void>> {
+    return await api.post<void>(
+      `/v1/super-admin/establishments/${id}/deactivate`,
+      body,
+      { authContext: 'super-admin' },
+    );
+  },
+
+  async removeDeactivation({
+    id,
+    ...body
+  }: RemoveEstablishmentDeactivationRequest): Promise<FetcherResponse<void>> {
+    return await api.post<void>(
+      `/v1/super-admin/establishments/${id}/remove-deactivation`,
       body,
       { authContext: 'super-admin' },
     );

@@ -1,6 +1,5 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,10 +11,12 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { cn } from '@/lib/utils';
-import { Ban, CircleCheck, Eye, Search } from 'lucide-react';
+import { Ban, CircleCheck, Eye, RotateCcw, Search } from 'lucide-react';
 import { useEstablishmentsContent } from './establishments-content';
+import { DeactivateEstablishmentDialog } from './deactivate-establishment-dialog';
 import { EstablishmentDetailDialog } from './establishment-detail-dialog';
+import { EstablishmentStatusBadge } from './establishment-status-badge';
+import { RemoveDeactivationDialog } from './remove-deactivation-dialog';
 import { RemoveSuspensionDialog } from './remove-suspension-dialog';
 import { SuspendEstablishmentDialog } from './suspend-establishment-dialog';
 
@@ -51,6 +52,24 @@ export default function EstablishmentsContent() {
     handleCloseRemoveSuspensionDialog,
     handleRequestRemoveSuspensionConfirm,
     handleConfirmRemoveSuspension,
+    deactivateForm,
+    deactivateEstablishment,
+    isDeactivateConfirmOpen,
+    setIsDeactivateConfirmOpen,
+    isDeactivating,
+    handleOpenDeactivateDialog,
+    handleCloseDeactivateDialog,
+    handleRequestDeactivateConfirm,
+    handleConfirmDeactivate,
+    removeDeactivationForm,
+    removeDeactivationEstablishment,
+    isRemoveDeactivationConfirmOpen,
+    setIsRemoveDeactivationConfirmOpen,
+    isRemovingDeactivation,
+    handleOpenRemoveDeactivationDialog,
+    handleCloseRemoveDeactivationDialog,
+    handleRequestRemoveDeactivationConfirm,
+    handleConfirmRemoveDeactivation,
   } = useEstablishmentsContent();
 
   return (
@@ -94,17 +113,12 @@ export default function EstablishmentsContent() {
                 <TableCell>{establishment.cnpj}</TableCell>
                 <TableCell>{formatDate(establishment.createdAt)}</TableCell>
                 <TableCell>
-                  <Badge
-                    variant={establishment.suspended ? 'outline' : 'default'}
-                    className={cn(
-                      establishment.suspended &&
-                        'bg-yellow-100 text-yellow-800 hover:bg-yellow-100 border-yellow-200',
-                    )}
-                  >
-                    {establishment.suspended
-                      ? t('status.suspended')
-                      : t('status.active')}
-                  </Badge>
+                  <EstablishmentStatusBadge
+                    deactivated={establishment.deactivated}
+                    reactivationPending={establishment.reactivationPending}
+                    suspended={establishment.suspended}
+                    t={t}
+                  />
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-1">
@@ -117,7 +131,7 @@ export default function EstablishmentsContent() {
                       <Eye className="h-4 w-4" />
                     </Button>
 
-                    {!establishment.suspended && (
+                    {!establishment.suspended && !establishment.deactivated && (
                       <Button
                         variant="ghost"
                         size="icon-sm"
@@ -129,7 +143,7 @@ export default function EstablishmentsContent() {
                       </Button>
                     )}
 
-                    {establishment.suspended && (
+                    {establishment.suspended && !establishment.deactivated && (
                       <Button
                         variant="ghost"
                         size="icon-sm"
@@ -143,14 +157,31 @@ export default function EstablishmentsContent() {
                       </Button>
                     )}
 
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      className="text-destructive hover:bg-destructive/10 hover:text-destructive"
-                      title={t('actions.ban')}
-                    >
-                      <Ban className="h-4 w-4" />
-                    </Button>
+                    {!establishment.deactivated && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+                        title={t('actions.deactivate')}
+                        onClick={() => handleOpenDeactivateDialog(establishment)}
+                      >
+                        <Ban className="h-4 w-4" />
+                      </Button>
+                    )}
+
+                    {establishment.deactivated && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        className="text-blue-600 hover:bg-blue-50 hover:text-blue-700"
+                        title={t('actions.removeDeactivation')}
+                        onClick={() =>
+                          handleOpenRemoveDeactivationDialog(establishment)
+                        }
+                      >
+                        <RotateCcw className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 </TableCell>
               </TableRow>
@@ -188,6 +219,30 @@ export default function EstablishmentsContent() {
         onClose={handleCloseRemoveSuspensionDialog}
         onRequestConfirm={handleRequestRemoveSuspensionConfirm}
         onConfirm={handleConfirmRemoveSuspension}
+        t={t}
+      />
+
+      <DeactivateEstablishmentDialog
+        establishment={deactivateEstablishment}
+        form={deactivateForm}
+        isConfirmOpen={isDeactivateConfirmOpen}
+        setIsConfirmOpen={setIsDeactivateConfirmOpen}
+        isDeactivating={isDeactivating}
+        onClose={handleCloseDeactivateDialog}
+        onRequestConfirm={handleRequestDeactivateConfirm}
+        onConfirm={handleConfirmDeactivate}
+        t={t}
+      />
+
+      <RemoveDeactivationDialog
+        establishment={removeDeactivationEstablishment}
+        form={removeDeactivationForm}
+        isConfirmOpen={isRemoveDeactivationConfirmOpen}
+        setIsConfirmOpen={setIsRemoveDeactivationConfirmOpen}
+        isRemoving={isRemovingDeactivation}
+        onClose={handleCloseRemoveDeactivationDialog}
+        onRequestConfirm={handleRequestRemoveDeactivationConfirm}
+        onConfirm={handleConfirmRemoveDeactivation}
         t={t}
       />
     </>

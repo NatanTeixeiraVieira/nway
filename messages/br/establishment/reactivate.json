@@ -1,0 +1,25 @@
+{
+  "reactivate": {
+    "loading": {
+      "title": "Confirmando reativação...",
+      "description": "Estamos processando a cobrança automática no método de pagamento salvo. Isso pode levar alguns segundos."
+    },
+    "success": {
+      "title": "Conta reativada com sucesso",
+      "description": "A cobrança foi processada normalmente e sua conta já está ativa. Você já pode fazer login novamente.",
+      "loginLink": "Ir para o login"
+    },
+    "error": {
+      "title": "Não foi possível confirmar a reativação",
+      "description": "Este link é inválido, já foi utilizado ou expirou. Entre em contato com a plataforma para que o processo de reativação seja reiniciado."
+    },
+    "paymentUpdated": {
+      "title": "Método de pagamento atualizado",
+      "description": "Recebemos a atualização do seu método de pagamento. Você receberá um e-mail assim que a reativação for concluída."
+    },
+    "paymentFailed": {
+      "title": "Atualização de pagamento cancelada",
+      "description": "A atualização do método de pagamento não foi concluída. Você pode tentar novamente pelo link enviado por e-mail."
+    }
+  }
+}

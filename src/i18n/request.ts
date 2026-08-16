@@ -50,6 +50,7 @@ export default getRequestConfig(async () => {
         success: (await getFile('establishment/register/success')).success,
       },
       ...(await getFile('establishment/login')),
+      ...(await getFile('establishment/reactivate')),
       admin: {
         ...(await getFile('establishment/admin/categories')),
         ...(await getFile('establishment/admin/products')),

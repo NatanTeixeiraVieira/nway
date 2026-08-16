@@ -71,6 +71,22 @@
     "SUSPENSION_NOT_FOUND": {
       "title": "Suspensão não encontrada",
       "description": "Não foi possível localizar o registro de suspensão deste estabelecimento."
+    },
+    "ALREADY_DEACTIVATED": {
+      "title": "Estabelecimento já desativado",
+      "description": "Este estabelecimento já está desativado no momento."
+    },
+    "NOT_DEACTIVATED": {
+      "title": "Estabelecimento não está desativado",
+      "description": "Este estabelecimento não está desativado no momento."
+    },
+    "REACTIVATION_TOKEN_INVALID_OR_EXPIRED": {
+      "title": "Link inválido ou expirado",
+      "description": "Este link de reativação é inválido, já foi utilizado ou expirou. Peça ao administrador da plataforma para reiniciar o processo de reativação."
+    },
+    "DEACTIVATION_NOT_FOUND": {
+      "title": "Desativação não encontrada",
+      "description": "Não foi possível localizar o registro de desativação deste estabelecimento."
     }
   }
 }

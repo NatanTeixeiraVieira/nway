@@ -27,6 +27,14 @@
     "COLLABORATOR_ESTABLISHMENT_SUSPENDED": {
       "title": "Estabelecimento suspenso",
       "description": "O acesso a este estabelecimento está temporariamente suspenso pela plataforma. Entre em contato com o suporte para mais informações."
+    },
+    "COLLABORATOR_ESTABLISHMENT_DEACTIVATED": {
+      "title": "Estabelecimento desativado",
+      "description": "Este estabelecimento foi desativado pela plataforma. Entre em contato com o suporte para iniciar o processo de reativação."
+    },
+    "COLLABORATOR_ESTABLISHMENT_REACTIVATION_PENDING": {
+      "title": "Reativação pendente de confirmação",
+      "description": "Sua conta está aguardando a confirmação do link de reativação enviado por e-mail. Verifique sua caixa de entrada."
     }
   }
 }
