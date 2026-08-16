@@ -66,6 +66,9 @@ export default getRequestConfig(async () => {
         ...(await getFile('establishment/admin/settings')),
 },
     },
+    superAdmin: {
+      ...(await getFile('super-admin/login')),
+    },
   };
 
   return {

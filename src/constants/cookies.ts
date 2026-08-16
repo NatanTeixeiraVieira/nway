@@ -8,4 +8,7 @@ export const CookiesConstants = {
 
   CUSTOMER_ACCESS_TOKEN: 'customer_access_token',
   CUSTOMER_SESSION: 'customer_session',
+
+  SUPER_ADMIN_ACCESS_TOKEN: 'super_admin_access_token',
+  SUPER_ADMIN_SESSION: 'super_admin_session',
 } as const;

@@ -8,6 +8,8 @@ import {
   customerRedirectWhenNotAuthenticated,
   establishmentRedirectWhenAuthenticated,
   establishmentRedirectWhenNotAuthenticated,
+  superAdminRedirectWhenAuthenticated,
+  superAdminRedirectWhenNotAuthenticated,
 } from './constants/redirects';
 import { routing } from './i18n/routing';
 import { pathnameKey } from './utils/navigation';
@@ -43,6 +45,11 @@ const publicRoutes: RouteConfig[] = [
     path: '/customer/establishments',
     includes: true,
   },
+  {
+    path: '/super-admin/login',
+    redirectTo: superAdminRedirectWhenAuthenticated,
+    includes: true,
+  },
 ];
 
 const buildLoginRedirectResponse = (request: NextRequest, loginPath: string) => {
@@ -62,7 +69,8 @@ const buildLoginRedirectResponse = (request: NextRequest, loginPath: string) => 
 export function proxy(request: NextRequest) {
   const response = createMiddleware(routing)(request);
 
-  const authResponse = establishmentAuth(request) ?? customerAuth(request);
+  const authResponse =
+    establishmentAuth(request) ?? customerAuth(request) ?? superAdminAuth(request);
 
   if (authResponse) {
     return authResponse;
@@ -129,6 +137,55 @@ const establishmentAuth = (request: NextRequest) => {
 
   if (establishmentAccessToken && !publicRoute) {
     return null;
+  }
+
+  return null;
+};
+
+const superAdminAuth = (request: NextRequest) => {
+  const path = request.nextUrl.pathname;
+
+  if (!path.includes('/super-admin')) {
+    return null;
+  }
+
+  const publicRoute = publicRoutes.find((route) => {
+    if (route.includes) {
+      return path.includes(route.path);
+    }
+
+    return path === route.path;
+  });
+  const superAdminAccessToken = request.cookies.get(
+    CookiesConstants.SUPER_ADMIN_ACCESS_TOKEN,
+  )?.value;
+  const superAdminSessionCookie = request.cookies.get(
+    CookiesConstants.SUPER_ADMIN_SESSION,
+  )?.value;
+  const superAdminSession: boolean = JSON.parse(
+    superAdminSessionCookie ?? '{}',
+  ).active;
+
+  if ((!superAdminAccessToken || !superAdminSession) && publicRoute) {
+    return null;
+  }
+
+  if (!superAdminAccessToken && !superAdminSession && !publicRoute) {
+    return buildLoginRedirectResponse(
+      request,
+      superAdminRedirectWhenNotAuthenticated,
+    );
+  }
+
+  if (
+    (superAdminAccessToken || superAdminSession) &&
+    publicRoute &&
+    publicRoute.redirectTo
+  ) {
+    const redirectUrl = request.nextUrl.clone();
+    redirectUrl.pathname = publicRoute.redirectTo;
+
+    return NextResponse.redirect(redirectUrl);
   }
 
   return null;

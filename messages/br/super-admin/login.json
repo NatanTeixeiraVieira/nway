@@ -1,0 +1,19 @@
+{
+  "login": {
+    "email": "Email",
+    "password": "Senha",
+    "title": "Login Super Admin",
+    "enterButton": "Entrar",
+    "enterButtonLoading": "Entrando...",
+    "subtitle": "Acesse o painel de administração da plataforma",
+    "placeholders": {
+      "email": "",
+      "password": ""
+    },
+    "errors": {
+      "emailInvalid": "Email inválido.",
+      "passwordRequired": "A senha é obrigatória.",
+      "passwordMinLength": "A senha deve ter no mínimo 8 caracteres."
+    }
+  }
+}

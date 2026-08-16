@@ -1,6 +1,7 @@
 import {
   customerRedirectWhenNotAuthenticated,
   establishmentRedirectWhenNotAuthenticated,
+  superAdminRedirectWhenNotAuthenticated,
 } from '@/constants/redirects';
 import { AppError } from '@/errors/app-error';
 import { buildLoginRedirectPath } from '@/utils/auth-redirect';
@@ -15,7 +16,7 @@ export type FetcherResponse<R = unknown> = {
 
 type Body = Record<string, unknown> | object;
 
-type AuthContext = 'establishment' | 'customer';
+type AuthContext = 'establishment' | 'customer' | 'super-admin';
 
 type Options = Omit<RequestInit, 'method'> & {
   disableRefresh?: boolean;
@@ -272,6 +273,24 @@ const responseHandling = async <Res = unknown>(
   };
 };
 
+const AUTH_CONTEXT_CONFIG: Record<
+  AuthContext,
+  { refreshUrl: string; loginPath: string }
+> = {
+  establishment: {
+    refreshUrl: '/v1/collaborator/refresh',
+    loginPath: establishmentRedirectWhenNotAuthenticated,
+  },
+  customer: {
+    refreshUrl: '/v1/customer/refresh',
+    loginPath: customerRedirectWhenNotAuthenticated,
+  },
+  'super-admin': {
+    refreshUrl: '/v1/super-admin/refresh',
+    loginPath: superAdminRedirectWhenNotAuthenticated,
+  },
+};
+
 const handleAuthError = async (
   res: Response,
   request: () => Promise<Response>,
@@ -279,22 +298,14 @@ const handleAuthError = async (
 ) => {
   if (res.status !== 401) return res;
 
-  const refreshUrl =
-    authContext === 'customer'
-      ? `${baseUrl}/v1/customer/refresh`
-      : `${baseUrl}/v1/collaborator/refresh`;
+  const { refreshUrl, loginPath } = AUTH_CONTEXT_CONFIG[authContext];
 
-  const refreshResponse = await fetch(refreshUrl, {
+  const refreshResponse = await fetch(`${baseUrl}${refreshUrl}`, {
     method: 'POST',
     credentials: 'include',
   });
 
   if (!refreshResponse.ok) {
-    const loginPath =
-      authContext === 'customer'
-        ? customerRedirectWhenNotAuthenticated
-        : establishmentRedirectWhenNotAuthenticated;
-
     if (typeof window === 'undefined') {
       redirect(loginPath);
     } else {
