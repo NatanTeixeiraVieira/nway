@@ -8,7 +8,10 @@ export type CartItem = {
   productId: string;
   name: string;
   mainImageUrl: string | null;
+  originalPrice: number;
   unitPrice: number;
+  discountPercent: number | null;
+  showOriginalPrice: boolean;
   quantity: number;
   subtotal: number;
   active: boolean;

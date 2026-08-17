@@ -1,5 +1,6 @@
 'use client';
 
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
@@ -58,8 +59,13 @@ export default function OrderSummaryPanel({
             key={item.productId}
             className="flex items-center justify-between text-sm"
           >
-            <span className="text-muted-foreground">
+            <span className="flex items-center gap-2 text-muted-foreground">
               {item.quantity}x {item.name}
+              {item.discountPercent != null && (
+                <Badge className="bg-red-600 text-white hover:bg-red-600">
+                  {item.discountPercent}% OFF
+                </Badge>
+              )}
             </span>
             <span>{formatCurrency(item.subtotal)}</span>
           </div>

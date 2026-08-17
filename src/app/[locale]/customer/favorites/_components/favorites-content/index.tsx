@@ -67,7 +67,11 @@ export default function FavoritesContent() {
             {items.map((item) => (
               <ProductCard
                 key={item.id}
-                product={{ ...item, isFavorited: true }}
+                product={{
+                  ...item,
+                  isFavorited: true,
+                  showOriginalPrice: false,
+                }}
                 t={tStorefront}
                 onAddToCart={handleAddToCart}
                 onClick={() =>

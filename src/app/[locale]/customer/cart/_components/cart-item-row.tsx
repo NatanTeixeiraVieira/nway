@@ -1,3 +1,4 @@
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Translator } from '@/types/validations';
@@ -41,7 +42,21 @@ export default function CartItemRow({
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="font-semibold">{item.name}</p>
-            <p className="text-lg font-bold">{formatCurrency(item.unitPrice)}</p>
+            <div className="flex items-baseline gap-2">
+              <p className="text-lg font-bold">
+                {formatCurrency(item.unitPrice)}
+              </p>
+              {item.discountPercent != null && item.showOriginalPrice && (
+                <p className="text-sm text-muted-foreground line-through">
+                  {formatCurrency(item.originalPrice)}
+                </p>
+              )}
+              {item.discountPercent != null && (
+                <Badge className="bg-red-600 text-white hover:bg-red-600">
+                  {item.discountPercent}% OFF
+                </Badge>
+              )}
+            </div>
           </div>
 
           <Button

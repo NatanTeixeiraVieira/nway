@@ -104,9 +104,11 @@ export default function ProductCard({
             <span className="text-lg font-bold">
               {formatCurrency(product.finalPrice)}
             </span>
-            <span className="text-sm text-muted-foreground line-through">
-              {formatCurrency(product.price)}
-            </span>
+            {product.showOriginalPrice && (
+              <span className="text-sm text-muted-foreground line-through">
+                {formatCurrency(product.price)}
+              </span>
+            )}
           </div>
         ) : (
           <span className="text-lg font-bold">

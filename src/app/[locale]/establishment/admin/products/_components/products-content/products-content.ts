@@ -49,10 +49,11 @@ export const useProductsContent = () => {
   });
 
   const { data: categoriesData } = useQuery({
-    queryKey: ['categories', currentPage],
+    queryKey: ['categories', 'all'],
     queryFn: async () => {
       const response = await categoryService.findAllPaginated({
-        page: currentPage,
+        page: 1,
+        limit: 100,
       });
       return response.data;
     },
@@ -232,9 +233,10 @@ export const useProductsContent = () => {
     type: PromotionType,
     discount: number,
   ) => {
-    return type === 'percent'
-      ? price - (price * discount) / 100
-      : price - discount;
+    const rawFinalPrice =
+      type === 'percent' ? price - (price * discount) / 100 : price - discount;
+
+    return Math.max(Math.round(rawFinalPrice * 100) / 100, 0);
   };
 
   return {

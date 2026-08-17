@@ -48,6 +48,7 @@
       "imagesTitle": "Imagens do Produto",
       "addImages": "Adicionar Imagens",
       "removeImage": "Remover Imagem",
+      "dragImage": "Arraste para reordenar",
       "searchCategoriesPlaceholder": "Buscar categorias...",
       "noCategoriesFound": "Nenhuma categoria encontrada.",
       "imagesCountSuffix": "imagens",
@@ -79,7 +80,9 @@
       "nameRequired": "O nome do produto é obrigatório.",
       "descriptionRequired": "A descrição é obrigatória.",
       "pricePositive": "O preço deve ser maior que zero.",
-      "selectAtLeastOneCategory": "Selecione pelo menos uma categoria."
+      "selectAtLeastOneCategory": "Selecione pelo menos uma categoria.",
+      "promotionPercentExceeds100": "O desconto em porcentagem não pode ser maior que 100%.",
+      "promotionValueExceedsPrice": "O valor do desconto não pode ser maior que o preço do produto."
     },
     "toasts": {
       "createSuccess": "Produto criado com sucesso!",

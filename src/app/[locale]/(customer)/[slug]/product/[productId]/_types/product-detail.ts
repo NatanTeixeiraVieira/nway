@@ -13,6 +13,7 @@ export type ProductDetail = {
   price: number;
   finalPrice: number;
   discountPercent: number | null;
+  showOriginalPrice: boolean;
   images: ProductDetailImage[];
   categories: { id: string; name: string }[];
   relatedProducts: ProductPublicItem[];

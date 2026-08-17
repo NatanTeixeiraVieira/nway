@@ -8,27 +8,50 @@ type Translator = ReturnType<typeof useGetTranslations>;
 const createProductSchema = (t?: Translator) => {
   const translate = t ? (key: string) => t(key) : (key: string) => key;
 
-  return z.object({
-    name: requiredCommonFieldSchema(translate('errors.nameRequired')),
-    description: z.string().optional(),
-    price: z.number().min(0, translate('errors.pricePositive')),
-    active: z.boolean(),
-    canBeReviewed: z.boolean(),
-    categories: z
-      .array(z.string())
-      .min(1, translate('errors.selectAtLeastOneCategory')),
-    promotion: z
-      .object({
-        type: z.enum(['percent', 'value']).optional(),
-        active: z.boolean().optional(),
-        value: z.number().min(0).optional(),
-        promotionalPrice: z.number().optional(),
-        showOriginal: z.boolean().optional(),
-        startAt: z.date().optional(),
-        endAt: z.date().optional(),
-      })
-      .optional(),
-  });
+  return z
+    .object({
+      name: requiredCommonFieldSchema(translate('errors.nameRequired')),
+      description: z.string().optional(),
+      price: z.number().min(0, translate('errors.pricePositive')),
+      active: z.boolean(),
+      canBeReviewed: z.boolean(),
+      categories: z
+        .array(z.string())
+        .min(1, translate('errors.selectAtLeastOneCategory')),
+      promotion: z
+        .object({
+          type: z.enum(['percent', 'value']).optional(),
+          active: z.boolean().optional(),
+          value: z.number().min(0).optional(),
+          promotionalPrice: z.number().optional(),
+          showOriginal: z.boolean().optional(),
+          startAt: z.date().optional(),
+          endAt: z.date().optional(),
+        })
+        .optional(),
+    })
+    .superRefine((data, ctx) => {
+      if (!data.promotion?.type || data.promotion?.value == null) return;
+
+      if (data.promotion.type === 'percent' && data.promotion.value > 100) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: translate('errors.promotionPercentExceeds100'),
+          path: ['promotion', 'value'],
+        });
+      }
+
+      if (
+        data.promotion.type === 'value' &&
+        data.promotion.value > data.price
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: translate('errors.promotionValueExceedsPrice'),
+          path: ['promotion', 'value'],
+        });
+      }
+    });
 };
 
 export const productSchemaInfer = createProductSchema();

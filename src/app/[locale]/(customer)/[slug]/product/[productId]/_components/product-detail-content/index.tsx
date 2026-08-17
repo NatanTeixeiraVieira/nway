@@ -87,9 +87,14 @@ export default function ProductDetailContent({
                   <span className="text-3xl font-bold">
                     {formatCurrency(product.finalPrice)}
                   </span>
-                  <span className="text-lg text-muted-foreground line-through">
-                    {formatCurrency(product.price)}
-                  </span>
+                  {product.showOriginalPrice && (
+                    <span className="text-lg text-muted-foreground line-through">
+                      {formatCurrency(product.price)}
+                    </span>
+                  )}
+                  <Badge className="bg-red-600 text-white hover:bg-red-600">
+                    {product.discountPercent}% OFF
+                  </Badge>
                 </div>
                 <p className="text-sm font-medium text-green-600">
                   {t('productDetail.savings').replace(

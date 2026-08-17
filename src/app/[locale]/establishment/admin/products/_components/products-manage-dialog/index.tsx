@@ -43,6 +43,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
+import { closestCenter, DndContext } from '@dnd-kit/core';
+import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { format } from 'date-fns';
 import {
   CalendarIcon,
@@ -53,11 +55,11 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import Image from 'next/image';
 import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductManageDialog } from './product-manage-dialog';
+import SortableProductImage from './sortable-product-image';
 
 export type ProductManageDialogProps = {
   isOpen: boolean;
@@ -93,11 +95,12 @@ export default function ProductManageDialog({
     handlePromotionToggle,
     handleImageUpload,
     removeImage,
-    moveImage,
+    imageDragSensors,
+    handleImageDragEnd,
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
-  } = useProductManageDialog({ editingProductId, onSubmit, error });
+  } = useProductManageDialog({ isOpen, editingProductId, onSubmit, error });
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -373,57 +376,31 @@ export default function ProductManageDialog({
                 )}
 
                 {uploadedImages.length > 0 && (
-                  <div className="grid grid-cols-4 gap-4">
-                    {uploadedImages.map((image, index) => (
-                      <div key={index} className="relative group">
-                        <div className="aspect-square rounded-lg overflow-hidden bg-muted">
-                          <Image
-                            width={100}
-                            height={100}
-                            src={image}
-                            alt={`Produto ${index + 1}`}
-                            className="w-full h-full object-cover"
+                  <DndContext
+                    sensors={imageDragSensors}
+                    collisionDetection={closestCenter}
+                    onDragEnd={handleImageDragEnd}
+                  >
+                    <SortableContext
+                      items={uploadedImages}
+                      strategy={rectSortingStrategy}
+                    >
+                      <div className="grid grid-cols-4 gap-4">
+                        {uploadedImages.map((image, index) => (
+                          <SortableProductImage
+                            key={image}
+                            id={image}
+                            index={index}
+                            isPrimary={index === 0}
+                            primaryLabel={t('form.primaryImage')}
+                            dragLabel={t('form.dragImage')}
+                            removeLabel={t('form.removeImage')}
+                            onRemove={() => removeImage(index)}
                           />
-                        </div>
-                        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center gap-2">
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="secondary"
-                            onClick={() => removeImage(index)}
-                          >
-                            <X className="w-4 h-4" />
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="secondary"
-                            disabled={index === 0}
-                            onClick={() => moveImage(index, index - 1)}
-                          >
-                            ↑
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="secondary"
-                            disabled={index === uploadedImages.length - 1}
-                            onClick={() => moveImage(index, index + 1)}
-                          >
-                            ↓
-                          </Button>
-                        </div>
-                        {index === 0 && (
-                          <Badge
-                            className="absolute top-2 left-2"
-                            variant="secondary"
-                          >
-                            {t('form.primaryImage')}
-                          </Badge>
-                        )}
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </SortableContext>
+                  </DndContext>
                 )}
               </div>
             </TabsContent>
@@ -496,6 +473,7 @@ export default function ProductManageDialog({
                             <Input
                               type="number"
                               min={0}
+                              max={promotionType === 'percent' ? 100 : price}
                               step={promotionType === 'percent' ? '1' : '0.01'}
                               {...field}
                               onChange={(e) =>

@@ -2,7 +2,14 @@ import { urlToFile } from '@/utils/file';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useState } from 'react';
+import {
+  DragEndEvent,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import { arrayMove } from '@dnd-kit/sortable';
+import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
@@ -18,10 +25,11 @@ const productFieldMap = {
 
 type UseProductManageDialogProps = Pick<
   ProductManageDialogProps,
-  'editingProductId' | 'onSubmit' | 'error'
+  'isOpen' | 'editingProductId' | 'onSubmit' | 'error'
 >;
 
 export const useProductManageDialog = ({
+  isOpen,
   editingProductId,
   onSubmit,
   error,
@@ -93,7 +101,17 @@ export const useProductManageDialog = ({
           canBeReviewed: editingProduct.canBeReviewed,
           description: editingProduct.description,
           price: editingProduct.price,
-          promotion: editingProduct.promotion ?? undefined,
+          promotion: editingProduct.promotion
+            ? {
+                ...editingProduct.promotion,
+                startAt: editingProduct.promotion.startAt
+                  ? new Date(editingProduct.promotion.startAt)
+                  : undefined,
+                endAt: editingProduct.promotion.endAt
+                  ? new Date(editingProduct.promotion.endAt)
+                  : undefined,
+              }
+            : undefined,
           categories: editingProduct.categories.map(({ id }) => id),
         });
 
@@ -133,6 +151,7 @@ export const useProductManageDialog = ({
       form.setValue('promotion', undefined);
     } else {
       form.setValue('promotion.type', 'percent');
+      form.setValue('promotion.active', true);
     }
   };
 
@@ -160,22 +179,27 @@ export const useProductManageDialog = ({
     });
   };
 
-  const moveImage = (from: number, to: number) => {
-    setUploadedImages((prev) => {
-      const newArr = [...prev];
-      const [moved] = newArr.splice(from, 1);
-      newArr.splice(to, 0, moved);
-      return newArr;
-    });
-    setUploadedFiles((prev) => {
-      if (from < prev.length && to <= prev.length) {
-        const newArr = [...prev];
-        const [moved] = newArr.splice(from, 1);
-        newArr.splice(to, 0, moved);
-        return newArr;
-      }
-      return prev;
-    });
+  const imageDragSensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+  );
+
+  const handleImageDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
+    const activeId = String(active.id);
+    const overId = String(over.id);
+
+    const oldIndex = uploadedImages.indexOf(activeId);
+    const newIndex = uploadedImages.indexOf(overId);
+    if (oldIndex === -1 || newIndex === -1) return;
+
+    setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
+    setUploadedFiles((prev) =>
+      oldIndex < prev.length && newIndex < prev.length
+        ? arrayMove(prev, oldIndex, newIndex)
+        : prev,
+    );
   };
 
   const resetDialog = () => {
@@ -204,14 +228,24 @@ export const useProductManageDialog = ({
     type: PromotionType,
     discount: number,
   ) => {
-    return type === 'percent'
-      ? price - (price * discount) / 100
-      : price - discount;
+    const rawFinalPrice =
+      type === 'percent' ? price - (price * discount) / 100 : price - discount;
+
+    return Math.max(Math.round(rawFinalPrice * 100) / 100, 0);
   };
+
+  const wasOpenRef = useRef(isOpen);
+
+  useEffect(() => {
+    if (wasOpenRef.current && !isOpen) {
+      resetDialog();
+    }
+    wasOpenRef.current = isOpen;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   const handleSubmit = form.handleSubmit((data) => {
     onSubmit(data, uploadedFiles, !!editingProductId);
-    resetDialog();
   });
 
   return {
@@ -228,7 +262,8 @@ export const useProductManageDialog = ({
     handlePromotionToggle,
     handleImageUpload,
     removeImage,
-    moveImage,
+    imageDragSensors,
+    handleImageDragEnd,
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,

@@ -5,6 +5,7 @@ export type ProductPublicItem = {
   price: number;
   finalPrice: number;
   discountPercent: number | null;
+  showOriginalPrice: boolean;
   mainImageUrl: string | null;
   canBeReviewed: boolean;
   averageRating: number | null;
