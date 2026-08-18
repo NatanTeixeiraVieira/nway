@@ -29,6 +29,27 @@ const createProductSchema = (t?: Translator) => {
           endAt: z.date().optional(),
         })
         .optional(),
+      customFields: z
+        .array(
+          z.object({
+            id: z.string().optional(),
+            label: z
+              .string()
+              .min(1, translate('errors.customFieldLabelRequired')),
+            fieldType: z.enum(['text', 'radio']),
+            required: z.boolean(),
+            displayOrder: z.number(),
+            options: z.array(
+              z.object({
+                id: z.string().optional(),
+                label: z
+                  .string()
+                  .min(1, translate('errors.customFieldOptionLabelRequired')),
+                displayOrder: z.number(),
+              }),
+            ),
+          }),
+        ),
     })
     .superRefine((data, ctx) => {
       if (!data.promotion?.type || data.promotion?.value == null) return;
@@ -51,6 +72,20 @@ const createProductSchema = (t?: Translator) => {
           path: ['promotion', 'value'],
         });
       }
+    })
+    .superRefine((data, ctx) => {
+      data.customFields.forEach((field, index) => {
+        if (
+          field.fieldType === 'radio' &&
+          (field.options.length < 2 || field.options.length > 5)
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: translate('errors.customFieldOptionsCountInvalid'),
+            path: ['customFields', index, 'options'],
+          });
+        }
+      });
     });
 };
 

@@ -197,8 +197,19 @@ export const useCheckoutContent = ({ slug }: Props) => {
     addressForm.handleSubmit(() => mutateCreateOrder())();
   };
 
+  const hasMissingCustomFieldAnswers =
+    (cart?.items.length ?? 0) > 0 &&
+    !cart!.items.every((item) =>
+      item.customFields.every(
+        (field) => !field.required || !!field.currentAnswer,
+      ),
+    );
+
   const canConfirm =
-    !!selectedPaymentMethodId && !isConfirming && (cart?.itemCount ?? 0) > 0;
+    !!selectedPaymentMethodId &&
+    !isConfirming &&
+    (cart?.itemCount ?? 0) > 0 &&
+    !hasMissingCustomFieldAnswers;
 
   return {
     t,
@@ -223,5 +234,6 @@ export const useCheckoutContent = ({ slug }: Props) => {
     handleConfirm,
     isConfirming,
     canConfirm,
+    hasMissingCustomFieldAnswers,
   };
 };

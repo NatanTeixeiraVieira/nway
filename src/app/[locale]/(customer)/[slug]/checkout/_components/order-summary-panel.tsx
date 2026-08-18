@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Translator } from '@/types/validations';
+import Link from 'next/link';
 import { Cart } from '../../_types/cart';
 import { CartDeliveryQuote } from '../../_types/delivery-price';
 import { formatCurrency } from '../../_utils/format-currency';
@@ -18,6 +19,7 @@ type Props = {
   onConfirm: () => void;
   isConfirming: boolean;
   canConfirm: boolean;
+  hasMissingCustomFieldAnswers: boolean;
 };
 
 export default function OrderSummaryPanel({
@@ -29,6 +31,7 @@ export default function OrderSummaryPanel({
   onConfirm,
   isConfirming,
   canConfirm,
+  hasMissingCustomFieldAnswers,
 }: Props) {
   const subtotal = cart?.subtotal ?? 0;
 
@@ -56,7 +59,7 @@ export default function OrderSummaryPanel({
       <div className="space-y-2">
         {cart?.items.map((item) => (
           <div
-            key={item.productId}
+            key={item.id}
             className="flex items-center justify-between text-sm"
           >
             <span className="flex items-center gap-2 text-muted-foreground">
@@ -94,6 +97,15 @@ export default function OrderSummaryPanel({
       <Button className="w-full" onClick={onConfirm} disabled={!canConfirm}>
         {isConfirming ? t('summary.confirming') : t('summary.confirm')}
       </Button>
+
+      {!canConfirm && hasMissingCustomFieldAnswers && (
+        <p className="text-center text-sm text-destructive">
+          {t('summary.missingCustomFieldAnswers')}{' '}
+          <Link href="/customer/cart" className="underline">
+            {t('summary.goToCart')}
+          </Link>
+        </p>
+      )}
     </Card>
   );
 }

@@ -1,6 +1,22 @@
 import { Pagination } from '@/types/pagination';
 
 export type PromotionType = 'percent' | 'value';
+export type CustomFieldType = 'text' | 'radio';
+
+export type CustomFieldOptionDto = {
+  id?: string;
+  label: string;
+  displayOrder: number;
+};
+
+export type CustomFieldDto = {
+  id?: string;
+  label: string;
+  fieldType: CustomFieldType;
+  required: boolean;
+  displayOrder: number;
+  options: CustomFieldOptionDto[];
+};
 
 type CreateProductRequestDto = {
   name: string;
@@ -17,6 +33,7 @@ type CreateProductRequestDto = {
     endAt: Date;
     active: boolean;
   } | null;
+  customFields: CustomFieldDto[];
 };
 
 export type CreateProductRequest = {
@@ -43,6 +60,7 @@ type UpdateProductRequestDto = {
     endAt: Date;
     active: boolean;
   } | null;
+  customFields: CustomFieldDto[];
 };
 
 export type UpdateProductRequest = {
@@ -97,5 +115,17 @@ export type FindProductById = {
   categories: {
     id: string;
     name: string;
+  }[];
+  customFields: {
+    id: string;
+    label: string;
+    fieldType: CustomFieldType;
+    required: boolean;
+    displayOrder: number;
+    options: {
+      id: string;
+      label: string;
+      displayOrder: number;
+    }[];
   }[];
 };

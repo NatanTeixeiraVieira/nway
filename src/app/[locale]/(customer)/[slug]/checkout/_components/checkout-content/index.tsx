@@ -30,6 +30,7 @@ export default function CheckoutContent({ slug }: Props) {
     handleConfirm,
     isConfirming,
     canConfirm,
+    hasMissingCustomFieldAnswers,
   } = useCheckoutContent({ slug });
 
   return (
@@ -75,6 +76,7 @@ export default function CheckoutContent({ slug }: Props) {
             onConfirm={handleConfirm}
             isConfirming={isConfirming}
             canConfirm={canConfirm}
+            hasMissingCustomFieldAnswers={hasMissingCustomFieldAnswers}
           />
         </div>
       )}

@@ -1,18 +1,35 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Translator } from '@/types/validations';
-import { Minus, Package, Plus, Trash2 } from 'lucide-react';
+import { AlertCircle, Minus, Package, Plus, Trash2 } from 'lucide-react';
 import Image from 'next/image';
-import { CartItem } from '@/app/[locale]/(customer)/[slug]/_types/cart';
+import { useState } from 'react';
+import {
+  CartItem,
+  SetCartItemAnswersRequest,
+} from '@/app/[locale]/(customer)/[slug]/_types/cart';
 import { formatCurrency } from '@/app/[locale]/(customer)/[slug]/_utils/format-currency';
 
 type Props = {
   item: CartItem;
   t: Translator;
-  onIncrease: (productId: string) => void;
-  onDecrease: (productId: string) => void;
-  onRequestRemove: (productId: string) => void;
+  onIncrease: (cartItemId: string) => void;
+  onDecrease: (cartItemId: string) => void;
+  onRequestRemove: (cartItemId: string) => void;
+  onSaveAnswers: (
+    cartItemId: string,
+    answers: SetCartItemAnswersRequest['answers'],
+  ) => void;
+  isSavingAnswers: boolean;
+};
+
+type DraftAnswer = {
+  answerText?: string;
+  answerOptionId?: string;
 };
 
 export default function CartItemRow({
@@ -21,7 +38,39 @@ export default function CartItemRow({
   onIncrease,
   onDecrease,
   onRequestRemove,
+  onSaveAnswers,
+  isSavingAnswers,
 }: Props) {
+  const [draftAnswers, setDraftAnswers] = useState<Record<string, DraftAnswer>>(
+    () =>
+      Object.fromEntries(
+        item.customFields.map((field) => [
+          field.id,
+          {
+            answerText: field.currentAnswer?.answerText ?? undefined,
+            answerOptionId: field.currentAnswer?.answerOptionId ?? undefined,
+          },
+        ]),
+      ),
+  );
+
+  const pendingRequiredFields = item.customFields.filter(
+    (field) => field.required && !field.currentAnswer,
+  );
+  const isPending = pendingRequiredFields.length > 0;
+
+  const handleSave = () => {
+    onSaveAnswers(
+      item.id,
+      item.customFields
+        .map((field) => ({
+          customFieldId: field.id,
+          ...draftAnswers[field.id],
+        }))
+        .filter((answer) => answer.answerText || answer.answerOptionId),
+    );
+  };
+
   return (
     <Card className="flex-row gap-4 p-4">
       <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
@@ -64,7 +113,7 @@ export default function CartItemRow({
             size="icon"
             aria-label={t('items.remove')}
             className="text-destructive hover:text-destructive"
-            onClick={() => onRequestRemove(item.productId)}
+            onClick={() => onRequestRemove(item.id)}
           >
             <Trash2 className="h-4 w-4" />
           </Button>
@@ -77,7 +126,7 @@ export default function CartItemRow({
               size="icon"
               className="h-8 w-8"
               disabled={item.quantity <= 1}
-              onClick={() => onDecrease(item.productId)}
+              onClick={() => onDecrease(item.id)}
               aria-label={t('items.decrease')}
             >
               <Minus className="h-3 w-3" />
@@ -87,7 +136,7 @@ export default function CartItemRow({
               variant="outline"
               size="icon"
               className="h-8 w-8"
-              onClick={() => onIncrease(item.productId)}
+              onClick={() => onIncrease(item.id)}
               aria-label={t('items.increase')}
             >
               <Plus className="h-3 w-3" />
@@ -98,6 +147,78 @@ export default function CartItemRow({
             {t('items.subtotalLabel')}: {formatCurrency(item.subtotal)}
           </p>
         </div>
+
+        {item.customFields.length > 0 && (
+          <div className="mt-3 space-y-3 rounded-md border p-3">
+            {isPending && (
+              <div className="flex items-center gap-2 text-sm text-destructive">
+                <AlertCircle className="h-4 w-4" />
+                {t('items.customFieldsPending')}
+              </div>
+            )}
+
+            {item.customFields.map((field) => (
+              <div key={field.id} className="space-y-1.5">
+                <Label className="text-sm">
+                  {field.label}
+                  {field.required && (
+                    <span className="text-destructive"> *</span>
+                  )}
+                </Label>
+
+                {field.fieldType === 'text' ? (
+                  <Input
+                    value={draftAnswers[field.id]?.answerText ?? ''}
+                    onChange={(e) =>
+                      setDraftAnswers((prev) => ({
+                        ...prev,
+                        [field.id]: { answerText: e.target.value },
+                      }))
+                    }
+                    placeholder={t('items.customFieldTextPlaceholder')}
+                  />
+                ) : (
+                  <RadioGroup
+                    value={draftAnswers[field.id]?.answerOptionId}
+                    onValueChange={(value) =>
+                      setDraftAnswers((prev) => ({
+                        ...prev,
+                        [field.id]: { answerOptionId: value },
+                      }))
+                    }
+                  >
+                    {field.options.map((option) => (
+                      <div
+                        key={option.id}
+                        className="flex items-center gap-2"
+                      >
+                        <RadioGroupItem
+                          value={option.id}
+                          id={`${field.id}-${option.id}`}
+                        />
+                        <Label
+                          htmlFor={`${field.id}-${option.id}`}
+                          className="text-sm font-normal"
+                        >
+                          {option.label}
+                        </Label>
+                      </div>
+                    ))}
+                  </RadioGroup>
+                )}
+              </div>
+            ))}
+
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleSave}
+              disabled={isSavingAnswers}
+            >
+              {t('items.customFieldsSave')}
+            </Button>
+          </div>
+        )}
       </div>
     </Card>
   );

@@ -11,6 +11,10 @@
     "CART_ESTABLISHMENT_MISMATCH": {
       "title": "Carrinho com outro estabelecimento",
       "description": "Seu carrinho contém itens de outro estabelecimento."
+    },
+    "CUSTOM_FIELD_ANSWER_INVALID": {
+      "title": "Resposta inválida",
+      "description": "A resposta enviada para este campo personalizado não é válida."
     }
   }
 }

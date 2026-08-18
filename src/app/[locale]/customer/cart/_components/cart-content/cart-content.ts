@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { CartQueryKeys } from '@/app/[locale]/(customer)/[slug]/_constants/query-keys';
 import { cartService } from '@/app/[locale]/(customer)/[slug]/_services/cart.service';
+import { SetCartItemAnswersRequest } from '@/app/[locale]/(customer)/[slug]/_types/cart';
 import { customerAddressService } from '@/app/[locale]/(customer)/[slug]/_services/customer-address.service';
 import { cartDeliveryPriceService } from '@/app/[locale]/(customer)/[slug]/_services/delivery-price.service';
 import { CartPageQueryKeys } from '../../_constants/query-keys';
@@ -53,12 +54,12 @@ export const useCartContent = () => {
   const { mutate: mutateUpdateQuantity, error: updateQuantityError } =
     useMutation({
       mutationFn: ({
-        productId,
+        cartItemId,
         action,
       }: {
-        productId: string;
+        cartItemId: string;
         action: 'increment' | 'decrement';
-      }) => cartService.updateQuantity(productId, { action }),
+      }) => cartService.updateQuantity(cartItemId, { action }),
       onSuccess: invalidateCart,
     });
   useErrorHandling({ error: updateQuantityError });
@@ -68,7 +69,7 @@ export const useCartContent = () => {
     isPending: isRemoving,
     error: removeItemError,
   } = useMutation({
-    mutationFn: (productId: string) => cartService.removeItem(productId),
+    mutationFn: (cartItemId: string) => cartService.removeItem(cartItemId),
     onSuccess: () => {
       invalidateCart();
       toast.success(t('items.removeSuccess'));
@@ -77,21 +78,44 @@ export const useCartContent = () => {
   });
   useErrorHandling({ error: removeItemError });
 
-  const handleIncrease = (productId: string) => {
-    mutateUpdateQuantity({ productId, action: 'increment' });
+  const {
+    mutate: mutateSetAnswers,
+    isPending: isSavingAnswers,
+    error: setAnswersError,
+  } = useMutation({
+    mutationFn: ({
+      cartItemId,
+      answers,
+    }: {
+      cartItemId: string;
+      answers: SetCartItemAnswersRequest['answers'];
+    }) => cartService.setItemAnswers(cartItemId, { answers }),
+    onSuccess: invalidateCart,
+  });
+  useErrorHandling({ error: setAnswersError });
+
+  const handleIncrease = (cartItemId: string) => {
+    mutateUpdateQuantity({ cartItemId, action: 'increment' });
   };
 
-  const handleDecrease = (productId: string) => {
-    mutateUpdateQuantity({ productId, action: 'decrement' });
+  const handleDecrease = (cartItemId: string) => {
+    mutateUpdateQuantity({ cartItemId, action: 'decrement' });
   };
 
-  const handleRequestRemove = (productId: string) => {
-    setItemToRemove(productId);
+  const handleRequestRemove = (cartItemId: string) => {
+    setItemToRemove(cartItemId);
   };
 
   const handleConfirmRemove = () => {
     if (!itemToRemove) return;
     mutateRemoveItem(itemToRemove);
+  };
+
+  const handleSaveAnswers = (
+    cartItemId: string,
+    answers: SetCartItemAnswersRequest['answers'],
+  ) => {
+    mutateSetAnswers({ cartItemId, answers });
   };
 
   return {
@@ -105,6 +129,8 @@ export const useCartContent = () => {
     handleDecrease,
     handleRequestRemove,
     handleConfirmRemove,
+    handleSaveAnswers,
+    isSavingAnswers,
     itemToRemove,
     setItemToRemove,
     isRemoving,

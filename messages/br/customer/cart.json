@@ -14,7 +14,10 @@
       "removeConfirmTitle": "Remover item",
       "removeConfirmDescription": "Tem certeza que deseja remover este item do carrinho?",
       "cancel": "Cancelar",
-      "removeSuccess": "Item removido do carrinho."
+      "removeSuccess": "Item removido do carrinho.",
+      "customFieldsPending": "Preencha os campos obrigatórios deste item.",
+      "customFieldTextPlaceholder": "Digite sua resposta",
+      "customFieldsSave": "Salvar"
     },
     "summary": {
       "title": "Resumo do Pedido",

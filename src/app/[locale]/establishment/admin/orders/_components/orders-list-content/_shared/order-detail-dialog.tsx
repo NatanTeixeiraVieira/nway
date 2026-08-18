@@ -174,7 +174,18 @@ export function OrderDetailDialog({
                   <TableBody>
                     {selectedOrder.items.map((item) => (
                       <TableRow key={item.id}>
-                        <TableCell>{item.productName}</TableCell>
+                        <TableCell>
+                          {item.productName}
+                          {item.customFieldAnswers.length > 0 && (
+                            <ul className="mt-1 text-xs text-muted-foreground">
+                              {item.customFieldAnswers.map((answer) => (
+                                <li key={answer.label}>
+                                  {answer.label}: {answer.value}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </TableCell>
                         <TableCell>{item.quantity}</TableCell>
                         <TableCell>
                           {formatCurrency(item.unitPrice)}

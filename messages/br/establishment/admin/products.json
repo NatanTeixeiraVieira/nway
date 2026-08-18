@@ -63,7 +63,18 @@
       "startAt": "Data de Início",
       "endAt": "Data de Término",
       "status": "Ativo",
-      "canBeReviewed": "Permitir avaliação"
+      "canBeReviewed": "Permitir avaliação",
+      "customFields": "Campos Personalizados",
+      "addCustomField": "Adicionar Campo Personalizado",
+      "customFieldLabel": "Nome do Campo",
+      "customFieldLabelPlaceholder": "Ex: Tamanho, Ponto da carne...",
+      "customFieldType": "Tipo",
+      "customFieldTypeText": "Texto",
+      "customFieldTypeRadio": "Seleção única",
+      "customFieldRequired": "Obrigatório",
+      "customFieldOptions": "Opções",
+      "customFieldOptionPlaceholder": "Digite a opção",
+      "customFieldAddOption": "Adicionar Opção"
     },
     "promotion": {
       "title": "Gerenciar Promoção",
@@ -82,7 +93,10 @@
       "pricePositive": "O preço deve ser maior que zero.",
       "selectAtLeastOneCategory": "Selecione pelo menos uma categoria.",
       "promotionPercentExceeds100": "O desconto em porcentagem não pode ser maior que 100%.",
-      "promotionValueExceedsPrice": "O valor do desconto não pode ser maior que o preço do produto."
+      "promotionValueExceedsPrice": "O valor do desconto não pode ser maior que o preço do produto.",
+      "customFieldLabelRequired": "O nome do campo é obrigatório.",
+      "customFieldOptionLabelRequired": "O nome da opção é obrigatório.",
+      "customFieldOptionsCountInvalid": "Campos de seleção devem ter entre 2 e 5 opções."
     },
     "toasts": {
       "createSuccess": "Produto criado com sucesso!",

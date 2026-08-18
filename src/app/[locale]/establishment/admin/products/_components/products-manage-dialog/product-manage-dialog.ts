@@ -10,7 +10,7 @@ import {
 } from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import { useEffect, useRef, useState } from 'react';
-import { useForm, useWatch } from 'react-hook-form';
+import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
 import { productService } from '../../_services/product.service';
@@ -59,7 +59,13 @@ export const useProductManageDialog = ({
       active: true,
       categories: [],
       promotion: undefined,
+      customFields: [],
     },
+  });
+
+  const customFieldsArray = useFieldArray({
+    control: form.control,
+    name: 'customFields',
   });
 
   useErrorHandling({
@@ -113,6 +119,18 @@ export const useProductManageDialog = ({
               }
             : undefined,
           categories: editingProduct.categories.map(({ id }) => id),
+          customFields: editingProduct.customFields.map((field) => ({
+            id: field.id,
+            label: field.label,
+            fieldType: field.fieldType,
+            required: field.required,
+            displayOrder: field.displayOrder,
+            options: field.options.map((option) => ({
+              id: option.id,
+              label: option.label,
+              displayOrder: option.displayOrder,
+            })),
+          })),
         });
 
         setUploadedImages(
@@ -137,6 +155,7 @@ export const useProductManageDialog = ({
         categories: [],
         promotion: undefined,
         canBeReviewed: true,
+        customFields: [],
       });
       setUploadedImages([]);
       setUploadedFiles([]);
@@ -212,6 +231,7 @@ export const useProductManageDialog = ({
       categories: [],
       promotion: undefined,
       canBeReviewed: true,
+      customFields: [],
     });
     uploadedImages.forEach((url) => {
       if (url?.startsWith('blob:')) {
@@ -250,6 +270,7 @@ export const useProductManageDialog = ({
 
   return {
     form,
+    customFieldsArray,
     uploadedImages,
     openCategories,
     isPromotionActive,

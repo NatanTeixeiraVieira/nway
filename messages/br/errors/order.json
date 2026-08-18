@@ -43,6 +43,10 @@
     "ESTABLISHMENT_SUSPENDED": {
       "title": "Estabelecimento indisponível",
       "description": "Este estabelecimento está temporariamente suspenso e não pode receber pedidos no momento."
+    },
+    "CUSTOM_FIELD_ANSWERS_REQUIRED": {
+      "title": "Campos obrigatórios pendentes",
+      "description": "Preencha os campos obrigatórios dos itens do carrinho para continuar."
     }
   }
 }

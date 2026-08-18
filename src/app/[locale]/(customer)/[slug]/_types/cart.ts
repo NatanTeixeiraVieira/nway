@@ -4,7 +4,27 @@ export type CartEstablishment = {
   slug: string;
 };
 
+export type CartItemCustomFieldOption = {
+  id: string;
+  label: string;
+  displayOrder: number;
+};
+
+export type CartItemCustomField = {
+  id: string;
+  label: string;
+  fieldType: 'text' | 'radio';
+  required: boolean;
+  displayOrder: number;
+  options: CartItemCustomFieldOption[];
+  currentAnswer: {
+    answerText: string | null;
+    answerOptionId: string | null;
+  } | null;
+};
+
 export type CartItem = {
+  id: string;
   productId: string;
   name: string;
   mainImageUrl: string | null;
@@ -15,6 +35,7 @@ export type CartItem = {
   quantity: number;
   subtotal: number;
   active: boolean;
+  customFields: CartItemCustomField[];
 };
 
 export type Cart = {
@@ -32,4 +53,12 @@ export type AddCartItemRequest = {
 
 export type UpdateCartItemQuantityRequest = {
   action: 'increment' | 'decrement';
+};
+
+export type SetCartItemAnswersRequest = {
+  answers: {
+    customFieldId: string;
+    answerText?: string;
+    answerOptionId?: string;
+  }[];
 };

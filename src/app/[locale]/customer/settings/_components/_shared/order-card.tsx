@@ -51,11 +51,22 @@ export function OrderCard({ order, isActive, onCancelOrder, t }: Props) {
         <p className="text-sm font-medium mb-2">{t('orders.itemsLabel')}</p>
         <div className="space-y-1">
           {order.items.map((item) => (
-            <div key={item.id} className="flex justify-between text-sm">
-              <span>
-                {item.quantity}x {item.productName}
-              </span>
-              <span>{currencyFormatter.format(item.totalValue)}</span>
+            <div key={item.id} className="text-sm">
+              <div className="flex justify-between">
+                <span>
+                  {item.quantity}x {item.productName}
+                </span>
+                <span>{currencyFormatter.format(item.totalValue)}</span>
+              </div>
+              {item.customFieldAnswers.length > 0 && (
+                <ul className="text-xs text-muted-foreground">
+                  {item.customFieldAnswers.map((answer) => (
+                    <li key={answer.label}>
+                      {answer.label}: {answer.value}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

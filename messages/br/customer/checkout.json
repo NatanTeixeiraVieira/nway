@@ -29,7 +29,9 @@
       "deliveryUnavailable": "Frete indisponível para este endereço",
       "total": "Total",
       "confirm": "Confirmar Pedido",
-      "confirming": "Confirmando..."
+      "confirming": "Confirmando...",
+      "missingCustomFieldAnswers": "Preencha os campos obrigatórios dos itens do carrinho para continuar.",
+      "goToCart": "Ir para o carrinho"
     }
   }
 }

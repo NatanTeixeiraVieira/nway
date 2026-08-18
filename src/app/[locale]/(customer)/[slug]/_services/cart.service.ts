@@ -2,6 +2,7 @@ import { api, FetcherResponse } from '@/services/api';
 import {
   AddCartItemRequest,
   Cart,
+  SetCartItemAnswersRequest,
   UpdateCartItemQuantityRequest,
 } from '../_types/cart';
 
@@ -24,19 +25,30 @@ export const cartService = {
   },
 
   updateQuantity: async (
-    productId: string,
+    cartItemId: string,
     data: UpdateCartItemQuantityRequest,
   ): Promise<FetcherResponse<void>> => {
     return api.patch<void>(
-      `/v1/customer/cart/items/${productId}/quantity`,
+      `/v1/customer/cart/items/${cartItemId}/quantity`,
       data,
       { authContext: 'customer' },
     );
   },
 
-  removeItem: async (productId: string): Promise<FetcherResponse<void>> => {
-    return api.delete<void>(`/v1/customer/cart/items/${productId}`, {
+  removeItem: async (cartItemId: string): Promise<FetcherResponse<void>> => {
+    return api.delete<void>(`/v1/customer/cart/items/${cartItemId}`, {
       authContext: 'customer',
     });
+  },
+
+  setItemAnswers: async (
+    cartItemId: string,
+    data: SetCartItemAnswersRequest,
+  ): Promise<FetcherResponse<void>> => {
+    return api.put<void>(
+      `/v1/customer/cart/items/${cartItemId}/custom-field-answers`,
+      data,
+      { authContext: 'customer' },
+    );
   },
 };

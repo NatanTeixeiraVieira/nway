@@ -119,6 +119,18 @@ export const useProductsContent = () => {
           canBeReviewed: data.formData.canBeReviewed ?? true,
           categories: data.formData.categories,
           promotion: promotionData,
+          customFields: data.formData.customFields.map((field) => ({
+            id: field.id,
+            label: field.label,
+            fieldType: field.fieldType,
+            required: field.required,
+            displayOrder: field.displayOrder,
+            options: field.options.map((option) => ({
+              id: option.id,
+              label: option.label,
+              displayOrder: option.displayOrder,
+            })),
+          })),
         },
         images: data.images,
       };
@@ -171,6 +183,18 @@ export const useProductsContent = () => {
           canBeReviewed: data.formData.canBeReviewed ?? true,
           categories: data.formData.categories,
           promotion: promotionData,
+          customFields: data.formData.customFields.map((field) => ({
+            id: field.id,
+            label: field.label,
+            fieldType: field.fieldType,
+            required: field.required,
+            displayOrder: field.displayOrder,
+            options: field.options.map((option) => ({
+              id: option.id,
+              label: option.label,
+              displayOrder: option.displayOrder,
+            })),
+          })),
         },
         images: data.images,
       };

@@ -58,6 +58,7 @@ import {
 import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { ProductFormData } from '../../_types/product-form-data';
+import CustomFieldRow from './custom-field-row';
 import { useProductManageDialog } from './product-manage-dialog';
 import SortableProductImage from './sortable-product-image';
 
@@ -83,6 +84,7 @@ export default function ProductManageDialog({
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const {
     form,
+    customFieldsArray,
     uploadedImages,
     openCategories,
     isPromotionActive,
@@ -117,10 +119,13 @@ export default function ProductManageDialog({
           className="space-y-6 overflow-y-auto"
         >
           <Tabs defaultValue="produto" className="w-full h-145">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="produto">{t('form.productName')}</TabsTrigger>
               <TabsTrigger value="imagens">{t('form.images')}</TabsTrigger>
               <TabsTrigger value="promocao">{t('form.promotion')}</TabsTrigger>
+              <TabsTrigger value="campos-personalizados">
+                {t('form.customFields')}
+              </TabsTrigger>
             </TabsList>
 
             <TabsContent value="produto" className="space-y-4">
@@ -637,6 +642,34 @@ export default function ProductManageDialog({
                   )}
                 </>
               )}
+            </TabsContent>
+
+            <TabsContent value="campos-personalizados" className="space-y-4">
+              {customFieldsArray.fields.map((field, index) => (
+                <CustomFieldRow
+                  key={field.id}
+                  control={form.control}
+                  index={index}
+                  onRemove={() => customFieldsArray.remove(index)}
+                  t={t}
+                />
+              ))}
+
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() =>
+                  customFieldsArray.append({
+                    label: '',
+                    fieldType: 'text',
+                    required: false,
+                    displayOrder: customFieldsArray.fields.length,
+                    options: [],
+                  })
+                }
+              >
+                {t('form.addCustomField')}
+              </Button>
             </TabsContent>
           </Tabs>
 

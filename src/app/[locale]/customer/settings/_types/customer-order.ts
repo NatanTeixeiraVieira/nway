@@ -1,11 +1,17 @@
 import { Pagination } from '@/types/pagination';
 
+export type CustomerOrderItemCustomFieldAnswer = {
+  label: string;
+  value: string;
+};
+
 export type CustomerOrderItem = {
   id: string;
   productName: string;
   quantity: number;
   unitPrice: number;
   totalValue: number;
+  customFieldAnswers: CustomerOrderItemCustomFieldAnswer[];
 };
 
 export type CustomerOrderDeliveryAddress = {

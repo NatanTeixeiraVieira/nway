@@ -28,6 +28,8 @@ export default function CartContent() {
     handleDecrease,
     handleRequestRemove,
     handleConfirmRemove,
+    handleSaveAnswers,
+    isSavingAnswers,
     itemToRemove,
     setItemToRemove,
     isRemoving,
@@ -52,12 +54,14 @@ export default function CartContent() {
           <div className="space-y-4">
             {cart.items.map((item) => (
               <CartItemRow
-                key={item.productId}
+                key={item.id}
                 item={item}
                 t={t}
                 onIncrease={handleIncrease}
                 onDecrease={handleDecrease}
                 onRequestRemove={handleRequestRemove}
+                onSaveAnswers={handleSaveAnswers}
+                isSavingAnswers={isSavingAnswers}
               />
             ))}
           </div>
