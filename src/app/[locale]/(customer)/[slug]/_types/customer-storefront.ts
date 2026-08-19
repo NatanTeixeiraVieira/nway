@@ -1,7 +1,23 @@
+export type EstablishmentTheme = {
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  backgroundColor: string;
+  surfaceColor: string;
+  textPrimaryColor: string;
+  textSecondaryColor: string;
+  fontName: string;
+  baseFontSize: number;
+};
+
 export type EstablishmentPublic = {
   id: string;
   name: string;
+  description: string | null;
   logoImagePath: string | null;
+  faviconImagePath: string | null;
+  showRelatedProducts: boolean | null;
+  theme: EstablishmentTheme | null;
   isOpenNow: boolean;
   nextBoundaryType: 'opens' | 'closes' | null;
   nextBoundaryTime: string | null;

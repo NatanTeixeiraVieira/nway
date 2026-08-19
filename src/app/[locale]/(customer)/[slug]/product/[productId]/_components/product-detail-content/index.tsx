@@ -27,12 +27,14 @@ type Props = {
   slug: string;
   productId: string;
   isAuthenticated: boolean;
+  showRelatedProducts: boolean;
 };
 
 export default function ProductDetailContent({
   slug,
   productId,
   isAuthenticated,
+  showRelatedProducts,
 }: Props) {
   const {
     t,
@@ -185,13 +187,15 @@ export default function ProductDetailContent({
         isAuthenticated={isAuthenticated}
       />
 
-      <RelatedProductsSection
-        t={t}
-        relatedProducts={product.relatedProducts}
-        onAddToCart={handleAddToCart}
-        onProductClick={handleRelatedProductClick}
-        onToggleFavorite={handleToggleFavorite}
-      />
+      {showRelatedProducts && (
+        <RelatedProductsSection
+          t={t}
+          relatedProducts={product.relatedProducts}
+          onAddToCart={handleAddToCart}
+          onProductClick={handleRelatedProductClick}
+          onToggleFavorite={handleToggleFavorite}
+        />
+      )}
 
       <AlertDialog
         open={conflictProduct !== null}
