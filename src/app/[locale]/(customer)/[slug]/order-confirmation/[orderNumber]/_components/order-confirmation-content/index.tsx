@@ -33,27 +33,31 @@ export default function OrderConfirmationContent({
   } = useOrderConfirmationContent({ slug, orderNumber });
 
   return (
-    <div className="mx-auto max-w-xl p-6">
-      <Card className="items-center gap-6 p-8 text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-green-500">
-          <CheckCircle2 className="h-8 w-8 text-green-500" />
+    <div className="mx-auto max-w-xl px-8 py-11">
+      <Card className="items-center gap-5 p-8 text-center">
+        <div className="bg-success-muted flex size-14 items-center justify-center rounded-xl">
+          <CheckCircle2 className="text-success-foreground size-7" />
         </div>
 
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold">{t('title')}</h1>
-          <p className="text-muted-foreground">{t('subtitle')}</p>
-        </div>
-
-        <div className="w-full rounded-lg bg-muted p-4 text-center">
-          <p className="text-sm text-muted-foreground">
-            {t('orderNumberLabel')}
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.035em]">
+            {t('title')}
+          </h1>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            {t('subtitle')}
           </p>
-          <p className="text-xl font-bold">#{orderNumber}</p>
         </div>
 
-        <div className="w-full space-y-2 rounded-lg bg-blue-50 p-4 text-left dark:bg-blue-950">
-          <p className="font-semibold">{t('nextSteps.title')}</p>
-          <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">
+        <div className="bg-secondary flex w-full flex-col gap-1 rounded-lg px-4 py-4 text-center">
+          <span className="eyebrow-label">{t('orderNumberLabel')}</span>
+          <span className="text-primary-strong text-[28px] leading-none font-semibold tracking-[-0.035em]">
+            #{orderNumber}
+          </span>
+        </div>
+
+        <div className="border-accent-border bg-accent-subtle flex w-full flex-col gap-2 rounded-lg border p-4.5 text-left">
+          <p className="text-sm font-semibold">{t('nextSteps.title')}</p>
+          <ul className="text-muted-foreground list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed">
             <li>{t('nextSteps.orderSentToEstablishment')}</li>
             <li>{t('nextSteps.trackStatus')}</li>
             <li>{t('nextSteps.contactSupport')}</li>
@@ -64,7 +68,7 @@ export default function OrderConfirmationContent({
           <Link
             href={`/${slug}`}
             animated={false}
-            className={cn(buttonVariants(), 'w-full')}
+            className={cn(buttonVariants(), 'h-11 w-full rounded-lg opacity-100')}
           >
             {t('continueShopping')}
           </Link>
@@ -72,7 +76,10 @@ export default function OrderConfirmationContent({
           <Link
             href="/customer/settings"
             animated={false}
-            className={cn(buttonVariants({ variant: 'outline' }), 'w-full')}
+            className={cn(
+              buttonVariants({ variant: 'outline' }),
+              'h-11 w-full rounded-lg opacity-100',
+            )}
           >
             {t('viewMyOrders')}
           </Link>

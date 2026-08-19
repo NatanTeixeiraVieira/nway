@@ -35,8 +35,8 @@ export default function Stepper({
                 className="w-fit flex flex-col items-center cursor-pointer"
               >
                 <div
-                  className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium
-                  ${currentStep >= index + 1 ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}
+                  className={`flex h-8 w-8 items-center justify-center rounded-md text-xs font-semibold
+                  ${currentStep >= index + 1 ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}
                 >
                   {index + 1}
                 </div>
@@ -53,7 +53,7 @@ export default function Stepper({
         {steps.slice(0, -1).map((step, index) => (
           <div
             key={step}
-            className={`h-0.5 flex-1 ${currentStep > index + 1 ? 'bg-primary' : 'bg-gray-200'}`}
+            className={`h-0.5 flex-1 ${currentStep > index + 1 ? 'bg-primary' : 'bg-border'}`}
           />
         ))}
       </div>

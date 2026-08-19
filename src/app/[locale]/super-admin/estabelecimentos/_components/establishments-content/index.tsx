@@ -1,8 +1,13 @@
 'use client';
 
+import {
+  DataPanel,
+  DataPanelBody,
+  DataPanelFilters,
+} from '@/components/data-panel';
+import { PageHeading } from '@/components/page-heading';
+import { SearchField } from '@/components/search-field';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import {
   Table,
   TableBody,
@@ -11,7 +16,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Ban, CircleCheck, Eye, RotateCcw, Search } from 'lucide-react';
+import { Ban, CircleCheck, Eye, RotateCcw } from 'lucide-react';
 import { useEstablishmentsContent } from './establishments-content';
 import { DeactivateEstablishmentDialog } from './deactivate-establishment-dialog';
 import { EstablishmentDetailDialog } from './establishment-detail-dialog';
@@ -74,41 +79,54 @@ export default function EstablishmentsContent() {
 
   return (
     <>
-      <Card className="p-6">
-        <h2 className="text-lg font-semibold mb-4">{t('list.title')}</h2>
+      <div className="flex flex-col gap-8">
+      <PageHeading
+        size="lg"
+        eyebrow={
+          establishments ? `${establishments.items.length} · ${t('list.title')}` : undefined
+        }
+        title={t('list.title')}
+      />
 
-        <div className="relative mb-4 max-w-sm">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            className="pl-9"
+      <DataPanel>
+        <DataPanelFilters>
+          <SearchField
             placeholder={t('list.searchPlaceholder')}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
           />
-        </div>
+        </DataPanelFilters>
 
-        <Table>
+        <DataPanelBody>
+        <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
           <TableHeader>
             <TableRow>
-              <TableHead>{t('table.name')}</TableHead>
+              <TableHead className="pl-0">{t('table.name')}</TableHead>
               <TableHead>{t('table.email')}</TableHead>
               <TableHead>{t('table.cnpj')}</TableHead>
               <TableHead>{t('table.createdAt')}</TableHead>
               <TableHead>{t('table.status')}</TableHead>
-              <TableHead>{t('table.actions')}</TableHead>
+              <TableHead className="pr-0 text-right">
+                {t('table.actions')}
+              </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {!isLoadingEstablishments && establishments?.items.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6} className="text-center text-muted-foreground">
+                <TableCell
+                  colSpan={6}
+                  className="text-muted-foreground py-14 text-center"
+                >
                   {t('list.empty')}
                 </TableCell>
               </TableRow>
             )}
             {establishments?.items.map((establishment) => (
               <TableRow key={establishment.id}>
-                <TableCell className="font-medium">{establishment.name}</TableCell>
+                <TableCell className="pl-0 text-[14.5px] font-medium">
+                  {establishment.name}
+                </TableCell>
                 <TableCell>{establishment.email ?? '-'}</TableCell>
                 <TableCell>{establishment.cnpj}</TableCell>
                 <TableCell>{formatDate(establishment.createdAt)}</TableCell>
@@ -120,8 +138,8 @@ export default function EstablishmentsContent() {
                     t={t}
                   />
                 </TableCell>
-                <TableCell>
-                  <div className="flex items-center gap-1">
+                <TableCell className="pr-0">
+                  <div className="flex items-center justify-end gap-1.5">
                     <Button
                       variant="ghost"
                       size="icon-sm"
@@ -188,7 +206,9 @@ export default function EstablishmentsContent() {
             ))}
           </TableBody>
         </Table>
-      </Card>
+        </DataPanelBody>
+      </DataPanel>
+      </div>
 
       <EstablishmentDetailDialog
         establishment={detailEstablishment}

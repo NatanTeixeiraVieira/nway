@@ -11,16 +11,18 @@ type Props = {
 
 export default function EmptyFavorites({ t }: Props) {
   return (
-    <Card className="items-center px-6 py-16 text-center">
-      <Heart className="mb-4 h-12 w-12 text-muted-foreground" />
-      <h2 className="text-xl font-semibold">{t('empty.title')}</h2>
-      <p className="mb-6 text-sm text-muted-foreground">
+    <Card className="items-center gap-2 px-6 py-20 text-center">
+      <Heart className="text-muted-foreground mb-2 size-12 opacity-40" />
+      <h2 className="text-xl font-semibold tracking-[-0.02em]">
+        {t('empty.title')}
+      </h2>
+      <p className="text-muted-foreground mb-4 text-sm">
         {t('empty.subtitle')}
       </p>
       <Link
         href="/customer/establishments"
         animated={false}
-        className={cn(buttonVariants({ variant: 'default' }))}
+        className={cn(buttonVariants(), 'h-11 rounded-lg px-6 opacity-100')}
       >
         {t('empty.exploreButton')}
       </Link>

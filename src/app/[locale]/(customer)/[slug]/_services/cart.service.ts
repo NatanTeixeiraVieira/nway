@@ -9,10 +9,13 @@ import {
 export const cartService = {
   getCart: async (options?: {
     disableRefresh?: boolean;
+    /** Forwarded by Server Components, which have no ambient cookie jar. */
+    headers?: Record<string, string>;
   }): Promise<FetcherResponse<Cart>> => {
     return api.get<Cart>('/v1/customer/cart', {
       authContext: 'customer',
       disableRefresh: options?.disableRefresh,
+      headers: options?.headers,
     });
   },
 

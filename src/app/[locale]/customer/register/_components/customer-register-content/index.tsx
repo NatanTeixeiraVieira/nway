@@ -1,8 +1,8 @@
 'use client';
 
+import { AuthShell } from '@/components/auth-shell';
 import Link from '@/components/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Form,
@@ -13,22 +13,34 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
-import { ShoppingBag } from 'lucide-react';
 import { useCustomerRegisterContent } from './customer-register-content';
 
 export default function CustomerRegisterContent() {
   const { form, isSubmitting, handleSubmit, t } = useCustomerRegisterContent();
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Card className="card-elevated">
-          <CardHeader className="text-center">
-            <ShoppingBag className="h-8 w-8 text-white" />
-            <CardTitle className="text-2xl">{t('title')}</CardTitle>
-          </CardHeader>
-
-          <CardContent>
+    <AuthShell
+      title={t('title')}
+      footer={
+        <div className="flex flex-col gap-1.5">
+          <p>
+            {t('loginQuestion')}{' '}
+            <Link href="/customer/login" className="text-primary text-sm">
+              {t('loginLink')}
+            </Link>
+          </p>
+          <p>
+            {t('establishmentQuestion')}{' '}
+            <Link
+              href="/establishment/register/address"
+              className="text-primary text-sm"
+            >
+              {t('establishmentLink')}
+            </Link>
+          </p>
+        </div>
+      }
+    >
             <Form form={form} onSubmit={handleSubmit} className="space-y-4">
               <FormField
                 control={form.control}
@@ -135,33 +147,6 @@ export default function CustomerRegisterContent() {
                 {isSubmitting ? t('submitButtonLoading') : t('submitButton')}
               </Button>
             </Form>
-
-            <div className="mt-6 text-center">
-              <p className="text-muted-foreground">
-                {t('loginQuestion')}{' '}
-                <Link
-                  href="/customer/login"
-                  className="text-primary font-medium link-animated"
-                >
-                  {t('loginLink')}
-                </Link>
-              </p>
-            </div>
-
-            <div className="mt-4 text-center">
-              <p className="text-sm text-muted-foreground">
-                {t('establishmentQuestion')}{' '}
-                <Link
-                  href="/cadastro/estabelecimento"
-                  className="text-primary link-animated"
-                >
-                  {t('establishmentLink')}
-                </Link>
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

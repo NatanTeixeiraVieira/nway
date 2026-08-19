@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -27,7 +28,7 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Image as ImageIcon, Palette, Type, Upload } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import Image from 'next/image';
 import { FindAllFonts } from '../../_types/personalization';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
@@ -67,31 +68,25 @@ export function Personalization({ fonts }: PersonalizationProps) {
   } = usePersonalizationContent({ fonts });
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
-        <p className="text-muted-foreground">{t('page.description')}</p>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeading
+        size="lg"
+        title={t('page.title')}
+        description={t('page.description')}
+      />
 
       <Form form={form} onSubmit={handleSubmit}>
-        <Tabs defaultValue="colors" className="w-full">
-          <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="colors">
-              <Palette className="h-4 w-4 mr-2" />
-              {t('tabs.colors')}
-            </TabsTrigger>
-            <TabsTrigger value="typography">
-              <Type className="h-4 w-4 mr-2" />
-              {t('tabs.typography')}
-            </TabsTrigger>
+        <Tabs defaultValue="colors" className="w-full gap-7">
+          <TabsList variant="line">
+            <TabsTrigger value="colors">{t('tabs.colors')}</TabsTrigger>
+            <TabsTrigger value="typography">{t('tabs.typography')}</TabsTrigger>
             <TabsTrigger value="visualIdentity">
-              <ImageIcon className="h-4 w-4 mr-2" />
               {t('tabs.visualIdentity')}
             </TabsTrigger>
             <TabsTrigger value="behavior">{t('tabs.behavior')}</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="colors" className="space-y-4 mt-6">
+          <TabsContent value="colors" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle>{t('colorsCard.title')}</CardTitle>
@@ -147,7 +142,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
             </Card>
           </TabsContent>
 
-          <TabsContent value="typography" className="space-y-4 mt-6">
+          <TabsContent value="typography" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle>{t('typographyCard.title')}</CardTitle>
@@ -250,7 +245,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
             </Card>
           </TabsContent>
 
-          <TabsContent value="visualIdentity" className="space-y-4 mt-6">
+          <TabsContent value="visualIdentity" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle>{t('visualIdentityCard.title')}</CardTitle>
@@ -377,7 +372,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
             </Card>
           </TabsContent>
 
-          <TabsContent value="behavior" className="space-y-4 mt-6">
+          <TabsContent value="behavior" className="space-y-4">
             <Card>
               <CardHeader>
                 <CardTitle>{t('behaviorCard.title')}</CardTitle>

@@ -1,7 +1,6 @@
 'use client';
 
-import { Store } from 'lucide-react';
-
+import { AuthShell } from '@/components/auth-shell';
 import Link from '@/components/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,24 +18,29 @@ export default function EstablishmentLoginForm() {
   const { form, isLoginPending, t, handleSubmit } = useEstablishmentLoginForm();
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-lg">
-        <div className="bg-card flex flex-col rounded-lg shadow-sm p-8 ">
-          <div className="mb-6 flex justify-center">
-            <div className="bg-primary rounded-lg p-3 mb-4">
-              <Store className="size-7 text-primary-foreground" />
-            </div>
-          </div>
-
-          <div className="mb-8 text-center">
-            <h1 className="text-xl font-semibold text-card-foreground mb-2">
-              {t('title')}{' '}
-            </h1>
-            <p className="text-sm text-muted-foreground text-center">
-              {t(`subtitle`)}
-            </p>
-          </div>
-
+    <AuthShell
+      title={t('title')}
+      subtitle={t('subtitle')}
+      footer={
+        <div className="flex flex-col gap-1.5">
+          <p>
+            {t('registerLinkQuestion')}{' '}
+            <Link
+              href="/establishment/register/address"
+              className="text-primary text-sm"
+            >
+              {t('registerLink')}
+            </Link>
+          </p>
+          <p>
+            {t('customerLoginLinkQuestion')}{' '}
+            <Link href="/customer/login" className="text-primary text-sm">
+              {t('customerLoginLink')}
+            </Link>
+          </p>
+        </div>
+      }
+    >
           <Form form={form} onSubmit={handleSubmit} className="space-y-5">
             <FormField
               control={form.control}
@@ -74,30 +78,14 @@ export default function EstablishmentLoginForm() {
               )}
             />
 
-            <Button disabled={isLoginPending} type="submit" className="w-full">
+            <Button
+              disabled={isLoginPending}
+              type="submit"
+              className="h-11 w-full rounded-lg"
+            >
               {isLoginPending ? t('enterButtonLoading') : t('enterButton')}
             </Button>
           </Form>
-
-          <div className="mt-6 flex flex-col items-center gap-2 text-sm">
-            <p className="text-muted-foreground">
-              {t('registerLinkQuestion')}{' '}
-              <Link
-                href="/establishment/register/address"
-                className="text-primary"
-              >
-                {t('registerLink')}
-              </Link>
-            </p>
-            <p className="text-muted-foreground">
-              {t('customerLoginLinkQuestion')}{' '}
-              <Link href="/customer/login" className="text-primary">
-                {t('customerLoginLink')}
-              </Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

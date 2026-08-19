@@ -20,6 +20,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from '@/components/ui/pagination';
+import { PageHeading } from '@/components/page-heading';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useGetTranslations } from '@/i18n/get-translations';
 import EmptyFavorites from '../empty-favorites';
@@ -45,25 +46,26 @@ export default function FavoritesContent() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 p-6">
-      <div>
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
-        <p className="text-sm text-muted-foreground">
-          {t('itemsCount').replace('{count}', String(meta?.totalItems ?? 0))}
-        </p>
-      </div>
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-8 py-11">
+      <PageHeading
+        eyebrow={t('itemsCount').replace(
+          '{count}',
+          String(meta?.totalItems ?? 0),
+        )}
+        title={t('title')}
+      />
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 3 }, (_, index) => (
-            <Skeleton key={index} className="h-80 w-full" />
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 4 }, (_, index) => (
+            <Skeleton key={index} className="h-80 w-full rounded-xl" />
           ))}
         </div>
       ) : items.length === 0 ? (
         <EmptyFavorites t={t} />
       ) : (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {items.map((item) => (
               <ProductCard
                 key={item.id}

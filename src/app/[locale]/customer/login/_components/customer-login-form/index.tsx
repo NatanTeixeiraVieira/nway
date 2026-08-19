@@ -1,7 +1,6 @@
 'use client';
 
-import { ShoppingBag } from 'lucide-react';
-
+import { AuthShell } from '@/components/auth-shell';
 import Link from '@/components/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,24 +18,18 @@ export default function CustomerLoginForm() {
   const { form, isLoginPending, t, handleSubmit } = useCustomerLoginForm();
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-lg">
-        <div className="bg-card flex flex-col rounded-lg shadow-sm p-8 ">
-          <div className="mb-6 flex justify-center">
-            <div className="bg-primary rounded-lg p-3 mb-4">
-              <ShoppingBag className="size-7 text-primary-foreground" />
-            </div>
-          </div>
-
-          <div className="mb-8 text-center">
-            <h1 className="text-xl font-semibold text-card-foreground mb-2">
-              {t('title')}{' '}
-            </h1>
-            <p className="text-sm text-muted-foreground text-center">
-              {t(`subtitle`)}
-            </p>
-          </div>
-
+    <AuthShell
+      title={t('title')}
+      subtitle={t('subtitle')}
+      footer={
+        <>
+          {t('registerLinkQuestion')}{' '}
+          <Link href="/customer/register" className="text-primary text-sm">
+            {t('registerLink')}
+          </Link>
+        </>
+      }
+    >
           <Form form={form} onSubmit={handleSubmit} className="space-y-5">
             <FormField
               control={form.control}
@@ -74,21 +67,14 @@ export default function CustomerLoginForm() {
               )}
             />
 
-            <Button disabled={isLoginPending} type="submit" className="w-full">
+            <Button
+              disabled={isLoginPending}
+              type="submit"
+              className="h-11 w-full rounded-lg"
+            >
               {isLoginPending ? t('enterButtonLoading') : t('enterButton')}
             </Button>
           </Form>
-
-          <div className="mt-6 flex flex-col items-center gap-2 text-sm">
-            <p className="text-muted-foreground">
-              {t('registerLinkQuestion')}{' '}
-              <Link href="/customer/register" className="text-primary">
-                {t('registerLink')}
-              </Link>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

@@ -2,7 +2,6 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { FileText, Layout } from 'lucide-react';
 import { useState } from 'react';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import PageTabContent from '../page-tab-content';
@@ -14,16 +13,10 @@ export default function PagesTabs() {
 
   return (
     <>
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="pages">
-            <FileText className="w-4 h-4 mr-2" />
-            {t('tabs.pages')}
-          </TabsTrigger>
-          <TabsTrigger value="templates">
-            <Layout className="w-4 h-4 mr-2" />
-            {t('tabs.templates')}
-          </TabsTrigger>
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="gap-7">
+        <TabsList variant="line">
+          <TabsTrigger value="pages">{t('tabs.pages')}</TabsTrigger>
+          <TabsTrigger value="templates">{t('tabs.templates')}</TabsTrigger>
         </TabsList>
         <TabsContent value="pages">
           <PageTabContent />

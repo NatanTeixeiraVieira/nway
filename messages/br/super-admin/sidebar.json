@@ -2,11 +2,9 @@
   "sidebar": {
     "title": "Super Admin",
     "subtitle": "Painel de controle",
-    "sections": {
-      "main": "Principal"
-    },
     "menu": {
       "establishments": "Estabelecimentos"
-    }
+    },
+    "logoutLabel": "Sair"
   }
 }

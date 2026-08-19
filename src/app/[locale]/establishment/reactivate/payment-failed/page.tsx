@@ -6,14 +6,16 @@ export default async function ReactivatePaymentFailedPage() {
   const t = await getTranslations(TranslationEstablishmentReactivateConstants.path);
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-lg">
-        <div className="bg-card flex flex-col items-center rounded-lg shadow-sm p-8 text-center">
-          <XCircle className="size-10 text-destructive mb-4" />
-          <h1 className="text-xl font-semibold text-card-foreground mb-2">
+    <div className="bg-surface flex min-h-screen items-center justify-center p-6">
+      <div className="w-full max-w-[460px]">
+        <div className="bg-card flex flex-col items-center gap-3 rounded-xl border p-8 text-center">
+          <div className="bg-destructive-muted mb-1 flex size-12 items-center justify-center rounded-xl">
+            <XCircle className="text-destructive-strong size-6" />
+          </div>
+          <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
             {t('paymentFailed.title')}
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm leading-relaxed">
             {t('paymentFailed.description')}
           </p>
         </div>

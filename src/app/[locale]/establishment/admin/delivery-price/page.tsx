@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -176,19 +177,21 @@ const Frete = () => {
   const isDeleting = deleteMutation.isPending;
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
-          <p className="text-muted-foreground">{t('page.description')}</p>
-        </div>
-        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={openNewDialog}>
-              <Plus className="mr-2 h-4 w-4" />
-              {t('newButton')}
-            </Button>
-          </DialogTrigger>
+    <div className="flex flex-col gap-8">
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <PageHeading
+          size="lg"
+          title={t('page.title')}
+          description={t('page.description')}
+          action={
+            <DialogTrigger asChild>
+              <Button onClick={openNewDialog}>
+                <Plus className="size-4" />
+                {t('newButton')}
+              </Button>
+            </DialogTrigger>
+          }
+        />
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
@@ -255,8 +258,7 @@ const Frete = () => {
               </DialogFooter>
             </Form>
           </DialogContent>
-        </Dialog>
-      </div>
+      </Dialog>
 
       <Card>
         <CardHeader>

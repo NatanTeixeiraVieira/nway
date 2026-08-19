@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -78,20 +79,20 @@ export default function OpeningHourContent() {
   } = useOpeningHour();
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">
-            {t('page.title')}
-          </h1>
-        </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={() => setEditingOpeningHour(null)}>
-              <Plus className="mr-2 h-4 w-4" />
-              {t('addButton')}
-            </Button>
-          </DialogTrigger>
+    <div className="flex flex-col gap-8">
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <PageHeading
+          size="lg"
+          title={t('page.title')}
+          action={
+            <DialogTrigger asChild>
+              <Button onClick={() => setEditingOpeningHour(null)}>
+                <Plus className="size-4" />
+                {t('addButton')}
+              </Button>
+            </DialogTrigger>
+          }
+        />
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
@@ -166,8 +167,7 @@ export default function OpeningHourContent() {
               </DialogFooter>
             </Form>
           </DialogContent>
-        </Dialog>
-      </div>
+      </Dialog>
 
       <div className="grid gap-6">
         {isLoading && (

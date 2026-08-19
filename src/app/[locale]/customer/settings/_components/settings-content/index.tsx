@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import AccountSection from '../account-section';
 import AddressesSection from '../addresses-section';
@@ -22,16 +23,22 @@ export default function SettingsContent() {
   } = useSettingsContent();
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-8 space-y-6">
-      <h1 className="text-3xl font-bold">{t('title')}</h1>
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-8 py-11">
+      <PageHeading title={t('title')} />
 
-      <Tabs defaultValue="active-orders">
-        <TabsList className="w-full">
+      <Tabs defaultValue="active-orders" className="gap-7">
+        <TabsList variant="line">
           <TabsTrigger value="active-orders">
-            {t('tabs.activeOrders')} ({activeOrders.meta?.totalItems ?? 0})
+            {t('tabs.activeOrders')}{' '}
+            <span className="text-muted-foreground-soft font-normal">
+              {activeOrders.meta?.totalItems ?? 0}
+            </span>
           </TabsTrigger>
           <TabsTrigger value="history">
-            {t('tabs.history')} ({historyOrders.meta?.totalItems ?? 0})
+            {t('tabs.history')}{' '}
+            <span className="text-muted-foreground-soft font-normal">
+              {historyOrders.meta?.totalItems ?? 0}
+            </span>
           </TabsTrigger>
           <TabsTrigger value="settings">{t('tabs.settings')}</TabsTrigger>
         </TabsList>

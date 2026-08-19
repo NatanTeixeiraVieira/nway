@@ -1,5 +1,4 @@
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
 
 type Props = {
@@ -17,10 +16,8 @@ export function EstablishmentStatusBadge({
 }: Props) {
   if (reactivationPending) {
     return (
-      <Badge
-        variant="outline"
-        className="bg-purple-100 text-purple-800 hover:bg-purple-100 border-purple-200"
-      >
+      <Badge variant="neutral" className="gap-2">
+        <span className="size-1.5 rounded-full bg-violet-500" />
         {t('status.reactivationPending')}
       </Badge>
     );
@@ -28,24 +25,29 @@ export function EstablishmentStatusBadge({
 
   if (deactivated) {
     return (
-      <Badge
-        variant="outline"
-        className="bg-red-100 text-red-800 hover:bg-red-100 border-red-200"
-      >
+      <Badge variant="promo" className="gap-2">
+        <span className="bg-destructive size-1.5 rounded-full" />
         {t('status.deactivated')}
       </Badge>
     );
   }
 
+  if (suspended) {
+    return (
+      <Badge
+        variant="neutral"
+        className="bg-warning-muted text-warning-foreground gap-2 font-semibold"
+      >
+        <span className="bg-warning size-1.5 rounded-full" />
+        {t('status.suspended')}
+      </Badge>
+    );
+  }
+
   return (
-    <Badge
-      variant={suspended ? 'outline' : 'default'}
-      className={cn(
-        suspended &&
-          'bg-yellow-100 text-yellow-800 hover:bg-yellow-100 border-yellow-200',
-      )}
-    >
-      {suspended ? t('status.suspended') : t('status.active')}
+    <Badge variant="success" className="gap-2">
+      <span className="bg-success size-1.5 rounded-full" />
+      {t('status.active')}
     </Badge>
   );
 }

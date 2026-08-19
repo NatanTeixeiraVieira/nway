@@ -13,16 +13,18 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
     useReactivateConfirmation(establishmentId);
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-lg">
-        <div className="bg-card flex flex-col items-center rounded-lg shadow-sm p-8 text-center">
+    <div className="bg-surface flex min-h-screen items-center justify-center p-6">
+      <div className="w-full max-w-[460px]">
+        <div className="bg-card flex flex-col items-center gap-3 rounded-xl border p-8 text-center">
           {(!hasToken || isError) && (
             <>
-              <XCircle className="size-10 text-destructive mb-4" />
-              <h1 className="text-xl font-semibold text-card-foreground mb-2">
+              <div className="bg-destructive-muted mb-1 flex size-12 items-center justify-center rounded-xl">
+                <XCircle className="text-destructive-strong size-6" />
+              </div>
+              <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('error.title')}
               </h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {t('error.description')}
               </p>
             </>
@@ -30,11 +32,13 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
 
           {hasToken && (isPending || (isSuccess && status === 'payment_required')) && (
             <>
-              <Loader2 className="size-10 text-primary animate-spin mb-4" />
-              <h1 className="text-xl font-semibold text-card-foreground mb-2">
+              <div className="bg-accent mb-1 flex size-12 items-center justify-center rounded-xl">
+                <Loader2 className="text-primary size-6 animate-spin" />
+              </div>
+              <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('loading.title')}
               </h1>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {t('loading.description')}
               </p>
             </>
@@ -42,14 +46,19 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
 
           {isSuccess && status === 'active' && (
             <>
-              <CheckCircle2 className="size-10 text-green-600 mb-4" />
-              <h1 className="text-xl font-semibold text-card-foreground mb-2">
+              <div className="bg-success-muted mb-1 flex size-12 items-center justify-center rounded-xl">
+                <CheckCircle2 className="text-success-foreground size-6" />
+              </div>
+              <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('success.title')}
               </h1>
-              <p className="text-sm text-muted-foreground mb-6">
+              <p className="text-muted-foreground text-sm leading-relaxed">
                 {t('success.description')}
               </p>
-              <Link href="/establishment/login" className="text-primary text-sm">
+              <Link
+                href="/establishment/login"
+                className="text-primary mt-2 text-sm"
+              >
                 {t('success.loginLink')}
               </Link>
             </>

@@ -1,3 +1,4 @@
+import { PageHeading } from '@/components/page-heading';
 import { Badge } from '@/components/ui/badge';
 import { getTranslations } from '@/i18n/get-translations';
 import { TranslationAdminPagesConstants } from './_constants/translation';
@@ -10,19 +11,17 @@ export default async function PagesPage() {
   const t = await getTranslations(TranslationAdminPagesConstants.path);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">{t('page.title')}</h1>
-          <p className="text-muted-foreground mt-2">
-            {t('page.descriptionPrefix')} {MAX_PAGES}{' '}
-            {t('page.descriptionSuffix')}
-          </p>
-        </div>
-        <Badge variant="secondary" className="text-lg px-4 py-2">
-          {pages.length}/{MAX_PAGES}
-        </Badge>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeading
+        size="lg"
+        title={t('page.title')}
+        description={`${t('page.descriptionPrefix')} ${MAX_PAGES} ${t('page.descriptionSuffix')}`}
+        action={
+          <Badge variant="neutral" className="h-9 px-3.5 text-sm">
+            {pages.length}/{MAX_PAGES}
+          </Badge>
+        }
+      />
       <PagesTabs />
     </div>
   );

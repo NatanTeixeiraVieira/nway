@@ -234,12 +234,18 @@ const customerAuth = (request: NextRequest) => {
     return NextResponse.redirect(redirectUrl);
   }
 
+  // These segments are only protected inside the customer area
+  // (/{locale}/customer/<segment>). Matching them anywhere in the path would
+  // also capture unrelated routes that happen to reuse the name, such as the
+  // establishment admin's own /establishment/admin/settings.
   const segments = pathname.split('/').filter(Boolean);
-  const protectedIndex = segments.findIndex((segment) =>
-    PROTECTED_CUSTOMER_SEGMENTS.includes(segment),
-  );
+  const customerIndex = segments.indexOf('customer');
+  const isProtectedCustomerRoute =
+    customerIndex !== -1 &&
+    customerIndex <= 1 &&
+    PROTECTED_CUSTOMER_SEGMENTS.includes(segments[customerIndex + 1]);
 
-  if (protectedIndex <= 0) {
+  if (!isProtectedCustomerRoute) {
     return null;
   }
 

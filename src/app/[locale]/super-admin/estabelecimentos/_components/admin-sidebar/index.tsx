@@ -1,82 +1,108 @@
 'use client';
 
+import { BrandMark } from '@/components/brand-mark';
 import Link from '@/components/link';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
+  SidebarFooter,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
-import { Shield, Store } from 'lucide-react';
+import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { TranslationSuperAdminSidebarConstants } from './_constants/translation';
+import { useSuperAdminUser } from './use-super-admin-user';
 
 export function SuperAdminSidebar() {
   const t = useGetTranslations(TranslationSuperAdminSidebarConstants.path);
-  const { open } = useSidebar();
   const pathname = usePathname();
-  const collapsed = !open;
+  const { logout, isLoggingOut } = useSuperAdminUser();
 
-  const mainItems = [
+  const menuItems = [
     {
       title: t('menu.establishments'),
       url: '/super-admin/estabelecimentos',
-      icon: Store,
     },
   ];
 
-  const isActive = (path: string) => pathname === path;
-
-  const getNavClass = (path: string) =>
-    isActive(path)
-      ? 'bg-primary/10 text-primary border-r-2 border-primary'
-      : 'hover:bg-muted/50';
-
   return (
-    <Sidebar className={collapsed ? 'w-14' : 'w-64'}>
-      <SidebarContent>
-        <div className="px-6 py-3">
-          <div className="flex items-center space-x-2">
-            <div className="bg-primary rounded-lg p-2">
-              <Shield className="h-6 w-6 text-white" />
-            </div>
-            {!collapsed && (
-              <div>
-                <h1 className="text-xl font-bold text-primary">
-                  {t('title')}
-                </h1>
-                <p className="text-xs text-muted-foreground">
-                  {t('subtitle')}
-                </p>
-              </div>
-            )}
+    <Sidebar collapsible="offcanvas" className="border-0">
+      <SidebarHeader className="gap-0 p-0">
+        <div className="flex items-center gap-3 px-6 pt-7 pb-8">
+          <BrandMark inverted className="size-[30px] rounded-md" />
+          <div className="flex flex-col gap-0.5">
+            <span className="text-lg leading-none font-bold tracking-[-0.03em]">
+              {t('title')}
+            </span>
+            <span className="text-brand-muted text-xs">{t('subtitle')}</span>
           </div>
         </div>
+      </SidebarHeader>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('sections.main')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mainItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.url} className={getNavClass(item.url)}>
-                      <item.icon className="mr-3 h-5 w-5" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+      <SidebarContent className="px-3">
+        <SidebarMenu className="gap-0.5">
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.url}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.url}
+                className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground h-10 rounded-md px-3.5 text-sm data-[active=true]:font-semibold"
+              >
+                <Link
+                  href={item.url}
+                  animated={false}
+                  className="text-inherit opacity-100"
+                >
+                  <span>{item.title}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
       </SidebarContent>
+
+      <SidebarFooter className="border-sidebar-border mt-auto border-t p-0">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground h-auto w-full justify-start gap-2.5 rounded-none px-5 py-4"
+            >
+              <div className="bg-brand-accent flex size-8 shrink-0 items-center justify-center rounded-md text-[12.5px] font-semibold text-white">
+                SA
+              </div>
+              <span className="text-[13.5px] font-medium">{t('title')}</span>
+              <ChevronsUpDown className="text-brand-muted ml-auto size-3.5" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent
+            className="w-56"
+            align="end"
+            side="top"
+            forceMount
+          >
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              disabled={isLoggingOut}
+              onClick={() => logout()}
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>{t('logoutLabel')}</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

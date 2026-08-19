@@ -11,7 +11,7 @@ type Props = {
 
 export default function EmptyCart({ t }: Props) {
   return (
-    <Card className="items-center px-6 py-16 text-center">
+    <Card className="items-center gap-2 px-6 py-20 text-center">
       <ShoppingBag className="mb-4 h-12 w-12 text-muted-foreground" />
       <h2 className="text-xl font-semibold">{t('empty.title')}</h2>
       <p className="mb-6 text-sm text-muted-foreground">

@@ -19,13 +19,13 @@ export default async function RegisterEstablishmentLayout({
   }
 
   return (
-    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl">
-        <div className="flex items-center justify-between mb-8">
+    <div className="bg-surface flex min-h-screen items-center justify-center p-6">
+      <div className="flex w-full max-w-2xl flex-col gap-5">
+        <div className="flex items-center justify-between">
           <RestartFormButton />
         </div>
 
-        <div className="bg-card flex flex-col rounded-lg shadow-sm p-8 h-168">
+        <div className="bg-card flex h-168 flex-col rounded-xl border p-8">
           <StepperInfos />
           <SetStepStore stepStore={data} />
 

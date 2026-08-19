@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import { Loader2 } from 'lucide-react';
 import CustomPaymentMethodsSection from '../custom-payment-methods-section';
 import DefaultPaymentMethodsSection from '../default-payment-methods-section';
@@ -45,11 +46,12 @@ export default function PaymentMethodsContent() {
   }
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold mb-2">{t('page.title')}</h1>
-        <p className="text-muted-foreground">{t('page.description')}</p>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeading
+        size="lg"
+        title={t('page.title')}
+        description={t('page.description')}
+      />
 
       <DefaultPaymentMethodsSection
         methods={defaultPaymentMethodsConfig}

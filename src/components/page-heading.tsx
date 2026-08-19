@@ -5,6 +5,8 @@ type Props = {
   /** Uppercase micro-label rendered after the short blue rule. */
   eyebrow?: ReactNode;
   title: ReactNode;
+  /** Sentence under the title, for screens that explain themselves. */
+  description?: ReactNode;
   /** Trailing slot, typically the primary action of the screen. */
   action?: ReactNode;
   size?: 'default' | 'lg';
@@ -14,6 +16,7 @@ type Props = {
 export function PageHeading({
   eyebrow,
   title,
+  description,
   action,
   size = 'default',
   className,
@@ -40,6 +43,11 @@ export function PageHeading({
         >
           {title}
         </h1>
+        {description && (
+          <p className="text-muted-foreground max-w-[70ch] text-sm leading-relaxed">
+            {description}
+          </p>
+        )}
       </div>
       {action && <div className="flex items-center gap-2.5">{action}</div>}
     </div>

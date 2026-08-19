@@ -1,6 +1,6 @@
 'use client';
 
-import { Store } from 'lucide-react';
+import { BrandMark } from '@/components/brand-mark';
 
 import { StepsStringsList } from '../../_constants/steps';
 import Stepper from '../stepper';
@@ -12,14 +12,16 @@ export default function StepperInfos() {
 
   return (
     <>
-      <div className="flex flex-col items-center mb-6">
-        <div className="bg-primary rounded-lg p-3 mb-4">
-          <Store className="size-7 text-primary-foreground" />
+      <div className="mb-7 flex flex-col gap-3">
+        <BrandMark className="mb-1 size-11" />
+        <div className="flex items-center gap-2.5">
+          <span className="eyebrow-rule" />
+          <span className="eyebrow-label">{t('title')}</span>
         </div>
-        <h1 className="text-xl font-semibold text-card-foreground mb-2">
-          {t('title')} - {t(`steps.${lastSegment}.title`)}{' '}
+        <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.035em]">
+          {t(`steps.${lastSegment}.title`)}
         </h1>
-        <p className="text-sm text-muted-foreground text-center">
+        <p className="text-muted-foreground text-sm leading-relaxed">
           {t(`steps.${lastSegment}.subtitle`)}
         </p>
       </div>
