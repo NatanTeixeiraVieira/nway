@@ -1,10 +1,16 @@
 'use client';
 
+import {
+  DataPanel,
+  DataPanelBody,
+  DataPanelFilters,
+  DataPanelFooter,
+} from '@/components/data-panel';
+import { PageHeading } from '@/components/page-heading';
+import { SearchField } from '@/components/search-field';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import {
   Select,
   SelectContent,
@@ -21,7 +27,14 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { Edit, Image as ImageIcon, Plus, Search } from 'lucide-react';
+import { formatCurrency } from '@/utils/format-currency';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Image as ImageIcon,
+  Pencil,
+  Plus,
+} from 'lucide-react';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import ProductManageDialog from '../products-manage-dialog';
 import { StatusFilter, useProductsContent } from './products-content';
@@ -55,20 +68,24 @@ export default function ProductsContent() {
   } = useProductsContent();
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">{t('title')}</h1>
-        <Button
-          onClick={() => {
-            setEditingProduct(null);
-            setIsDialogOpen(true);
-          }}
-          disabled={isCreating || isUpdating}
-        >
-          <Plus className="w-4 h-4 mr-2" />
-          {t('newProduct')}
-        </Button>
-      </div>
+    <div className="flex flex-col gap-8">
+      <PageHeading
+        size="lg"
+        eyebrow={`${totalProducts} ${t('products')}`}
+        title={t('title')}
+        action={
+          <Button
+            onClick={() => {
+              setEditingProduct(null);
+              setIsDialogOpen(true);
+            }}
+            disabled={isCreating || isUpdating}
+          >
+            <Plus className="size-4" />
+            {t('newProduct')}
+          </Button>
+        }
+      />
 
       <ProductManageDialog
         isOpen={isDialogOpen}
@@ -80,24 +97,19 @@ export default function ProductsContent() {
         error={mutationError}
       />
 
-      <Card>
-        <CardContent>
-          <div className="flex gap-4 mb-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input
-                placeholder={t('searchPlaceholder')}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-              />
-            </div>
+      <DataPanel>
+        <DataPanelFilters>
+            <SearchField
+              placeholder={t('searchPlaceholder')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
 
             <Select
               value={statusFilter}
               onValueChange={(value) => setStatusFilter(value as StatusFilter)}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full sm:w-52">
                 <SelectValue placeholder={t('filters.status')} />
               </SelectTrigger>
               <SelectContent>
@@ -110,7 +122,7 @@ export default function ProductsContent() {
             </Select>
 
             <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-              <SelectTrigger>
+              <SelectTrigger className="w-full sm:w-56">
                 <SelectValue placeholder={t('filters.category')} />
               </SelectTrigger>
               <SelectContent>
@@ -124,87 +136,90 @@ export default function ProductsContent() {
                 ))}
               </SelectContent>
             </Select>
-          </div>
+        </DataPanelFilters>
+
+        <DataPanelBody>
           {isLoadingProducts ? (
-            <div className="flex items-center justify-center py-8 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center justify-center py-14">
               {t('loading')}
             </div>
           ) : products.length === 0 ? (
-            <div className="flex items-center justify-center py-8 text-muted-foreground">
+            <div className="text-muted-foreground flex items-center justify-center py-14">
               {t('noProductsRegistered')}
             </div>
           ) : (
             <>
-              <Table>
+              <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
                 <TableHeader>
                   <TableRow>
-                    <TableHead>{t('table.product')}</TableHead>
+                    <TableHead className="pl-0">{t('table.product')}</TableHead>
                     <TableHead>{t('table.price')}</TableHead>
                     <TableHead>{t('table.categories')}</TableHead>
                     <TableHead>{t('table.status')}</TableHead>
                     <TableHead>{t('table.promotion')}</TableHead>
-                    <TableHead className="text-right">{t('actions')}</TableHead>
+                    <TableHead className="pr-0 text-right">
+                      {t('actions')}
+                    </TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {products.map((product) => (
                     <TableRow key={product.id}>
-                      <TableCell>
-                        <div className="flex items-center gap-3">
-                          <Avatar className="h-12 w-12">
+                      <TableCell className="pl-0">
+                        <div className="flex items-center gap-3.5">
+                          <Avatar className="size-12 rounded-md">
                             <AvatarImage src={product.mainImageUrl} />
-                            <AvatarFallback>
-                              <ImageIcon className="h-6 w-6" />
+                            <AvatarFallback className="rounded-md">
+                              <ImageIcon className="text-muted-foreground size-5" />
                             </AvatarFallback>
                           </Avatar>
-                          <div>
-                            <div className="font-medium">{product.name}</div>
-                            <div className="text-sm text-muted-foreground">
+                          <div className="flex max-w-[340px] min-w-0 flex-col gap-0.5">
+                            <span className="text-[14.5px] font-medium">
+                              {product.name}
+                            </span>
+                            <span className="text-muted-foreground-soft truncate text-[12.5px]">
                               {product.description &&
                               product.description?.length > 50
                                 ? `${product.description.substring(0, 50)}...`
                                 : product.description}
-                            </div>
-                            <div className="text-xs text-muted-foreground">
+                            </span>
+                            <span className="text-muted-foreground-soft text-xs">
                               {product.imagesQuantity} imagem
                               {product.imagesQuantity !== 1 ? 's' : ''}
-                            </div>
+                            </span>
                           </div>
                         </div>
                       </TableCell>
                       <TableCell>
-                        <div className="space-y-1">
+                        <div className="flex flex-col">
                           {product.promotion?.active ? (
                             <>
                               {product.promotion.showOriginal && (
-                                <div className="text-sm text-muted-foreground line-through">
-                                  R$ {product.price.toFixed(2)}
-                                </div>
+                                <span className="text-muted-foreground-soft text-[12.5px] line-through">
+                                  {formatCurrency(product.price)}
+                                </span>
                               )}
-                              <div className="font-bold text-primary">
-                                R${' '}
-                                {calculatePromotionalPrice(
-                                  product.price,
-                                  product.promotion.type,
-                                  product.promotion.value,
-                                ).toFixed(2)}
-                              </div>
+                              <span className="text-primary-strong text-base font-semibold tracking-[-0.025em]">
+                                {formatCurrency(
+                                  calculatePromotionalPrice(
+                                    product.price,
+                                    product.promotion.type,
+                                    product.promotion.value,
+                                  ),
+                                )}
+                              </span>
                             </>
                           ) : (
-                            <div className="font-medium">
-                              R$ {product.price.toFixed(2)}
-                            </div>
+                            <span className="text-base font-semibold tracking-[-0.025em]">
+                              {formatCurrency(product.price)}
+                            </span>
                           )}
                         </div>
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-wrap gap-1">
                           {product.categories.map((category) => (
-                            <Badge
-                              key={category.id}
-                              variant="secondary"
-                              className="text-xs"
-                            >
+                            <Badge key={category.id} variant="neutral">
                               {category.name}
                             </Badge>
                           ))}
@@ -212,8 +227,16 @@ export default function ProductsContent() {
                       </TableCell>
                       <TableCell>
                         <Badge
-                          variant={product.active ? 'default' : 'secondary'}
+                          variant={product.active ? 'success' : 'neutral'}
+                          className="gap-2"
                         >
+                          <span
+                            className={
+                              product.active
+                                ? 'bg-success size-1.5 rounded-full'
+                                : 'bg-muted-foreground-soft size-1.5 rounded-full'
+                            }
+                          />
                           {product.active
                             ? t('table.active')
                             : t('table.inactive')}
@@ -221,26 +244,27 @@ export default function ProductsContent() {
                       </TableCell>
                       <TableCell>
                         {product.promotion?.active ? (
-                          <Badge variant="destructive" className="text-xs">
+                          <Badge variant="promo">
                             {product.promotion.type === 'percent'
                               ? `${product.promotion.value}${t('promotion.discountPercentage')}`
                               : `R$ ${product.promotion.value} ${t('promotion.discountValue')}`}
                           </Badge>
                         ) : (
-                          <span className="text-sm text-muted-foreground">
+                          <span className="text-muted-foreground-soft text-sm">
                             {t('promotion.noPromotion')}
                           </span>
                         )}
                       </TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <Button
-                            size="sm"
-                            variant="ghost"
+                            size="icon-xs"
+                            variant="outline"
+                            aria-label={t('actions')}
                             onClick={() => handleEdit(product.id)}
                             disabled={isUpdating}
                           >
-                            <Edit className="w-4 h-4" />
+                            <Pencil className="size-3.5 opacity-60" />
                           </Button>
                           {/* <AlertDialog>
                             <AlertDialogTrigger asChild>
@@ -289,38 +313,39 @@ export default function ProductsContent() {
             </>
           )}
 
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between mt-4">
-              <div className="text-sm text-muted-foreground">
-                {t('showing')} {(currentPage - 1) * 10 + 1} {t('to')}{' '}
-                {Math.min(currentPage * 10, totalProducts)} {t('of')}{' '}
-                {totalProducts} {t('products')}
-              </div>
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setCurrentPage(currentPage - 1)}
-                  disabled={currentPage === 1}
-                >
-                  {t('pagination.previous')}
-                </Button>
-                <span className="text-sm">
-                  {t('showing')} {currentPage} {t('of')} {totalPages}
-                </span>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setCurrentPage(currentPage + 1)}
-                  disabled={currentPage === totalPages}
-                >
-                  {t('pagination.next')}
-                </Button>
-              </div>
+        </DataPanelBody>
+
+        {totalPages > 1 && (
+          <DataPanelFooter>
+            <span className="text-muted-foreground-soft text-[13px]">
+              {t('showing')} {(currentPage - 1) * 10 + 1} {t('to')}{' '}
+              {Math.min(currentPage * 10, totalProducts)} {t('of')}{' '}
+              {totalProducts} {t('products')}
+            </span>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setCurrentPage(currentPage - 1)}
+                disabled={currentPage === 1}
+              >
+                <ChevronLeft className="size-3.5" />
+                {t('pagination.previous')}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setCurrentPage(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="border-accent-border text-accent-foreground font-semibold"
+              >
+                {t('pagination.next')}
+                <ChevronRight className="size-3.5" />
+              </Button>
             </div>
-          )}
-        </CardContent>
-      </Card>
+          </DataPanelFooter>
+        )}
+      </DataPanel>
     </div>
   );
 }

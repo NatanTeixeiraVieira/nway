@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SectionCard } from '@/components/section-card';
 import {
   Form,
   FormControl,
@@ -51,26 +51,27 @@ export default function AddressSection({
   citiesData,
 }: Props) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-xl">
-          <MapPin className="h-5 w-5" />
+    <SectionCard
+      title={
+        <span className="flex items-center gap-2">
+          <MapPin className="text-muted-foreground size-[17px]" />
           {t('address.title')}
-        </CardTitle>
-      </CardHeader>
-
-      <CardContent>
+        </span>
+      }
+    >
         {hasDefaultAddress && defaultAddress ? (
-          <div className="space-y-1 rounded-lg border border-primary p-4">
-            <span className="font-semibold">{defaultAddress.name}</span>
-            <p className="text-sm text-muted-foreground">
+          <div className="border-primary bg-accent-subtle flex flex-col gap-1 rounded-lg border px-4.5 py-4">
+            <span className="text-[14.5px] font-semibold">
+              {defaultAddress.name}
+            </span>
+            <p className="text-muted-foreground text-[13.5px] leading-relaxed">
               {defaultAddress.street}
               {defaultAddress.streetNumber
                 ? `, ${defaultAddress.streetNumber}`
                 : ''}
               {defaultAddress.complement ? ` - ${defaultAddress.complement}` : ''}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-[13.5px] leading-relaxed">
               {[
                 defaultAddress.neighborhood,
                 `${defaultAddress.city.name}/${defaultAddress.city.stateUf}`,
@@ -78,7 +79,7 @@ export default function AddressSection({
                 .filter(Boolean)
                 .join(' - ')}
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground-soft text-[13px]">
               {t('address.postalCodeLabel')}:{' '}
               {formatPostalCode(defaultAddress.postalCode)}
             </p>
@@ -237,7 +238,6 @@ export default function AddressSection({
             </div>
           </Form>
         )}
-      </CardContent>
-    </Card>
+    </SectionCard>
   );
 }

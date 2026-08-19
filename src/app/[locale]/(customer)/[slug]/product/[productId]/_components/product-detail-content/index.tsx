@@ -20,7 +20,7 @@ import QuantitySelector from '../quantity-selector';
 import RelatedProductsSection from '../related-products-section';
 import ReviewsSection from '../reviews-section';
 import RatingBadge from '../../../../_components/rating-badge';
-import { formatCurrency } from '../../../../_utils/format-currency';
+import { formatCurrency } from '@/utils/format-currency';
 import { useProductDetail } from './product-detail-content';
 
 type Props = {
@@ -50,12 +50,12 @@ export default function ProductDetailContent({
 
   if (isLoading || !product) {
     return (
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 p-6 md:grid-cols-2">
-        <Skeleton className="aspect-square w-full" />
-        <div className="space-y-4">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-12 px-8 py-8 lg:grid-cols-[1fr_470px]">
+        <Skeleton className="aspect-square w-full rounded-xl" />
+        <div className="space-y-5">
           <Skeleton className="h-6 w-24" />
-          <Skeleton className="h-10 w-3/4" />
-          <Skeleton className="h-8 w-40" />
+          <Skeleton className="h-11 w-3/4" />
+          <Skeleton className="h-10 w-40" />
           <Skeleton className="h-24 w-full" />
         </div>
       </div>
@@ -66,37 +66,46 @@ export default function ProductDetailContent({
 
   return (
     <div>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 p-6 md:grid-cols-2">
+      <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-12 px-8 py-8 lg:grid-cols-[1fr_470px]">
         <ImageGallery images={product.images} productName={product.name} />
 
-        <div className="space-y-4">
-          {category && <Badge variant="secondary">{category.name}</Badge>}
+        <div className="flex flex-col gap-5.5">
+          <div className="flex flex-col gap-3">
+            {category && (
+              <div className="flex items-center gap-2.5">
+                <span className="eyebrow-rule" />
+                <span className="eyebrow-label">{category.name}</span>
+              </div>
+            )}
 
-          <h1 className="text-3xl font-bold">{product.name}</h1>
+            <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.04em]">
+              {product.name}
+            </h1>
 
-          <RatingBadge
-            averageRating={product.averageRating}
-            reviewCount={product.reviewCount}
-            t={t}
-          />
+            <RatingBadge
+              averageRating={product.averageRating}
+              reviewCount={product.reviewCount}
+              t={t}
+            />
+          </div>
 
-          <div className="space-y-1 border-b pb-4">
+          <div className="flex flex-col gap-1.5 border-b pb-5.5">
             {product.discountPercent != null ? (
               <>
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl font-bold">
+                <div className="flex flex-wrap items-end gap-3.5">
+                  <span className="text-primary-strong text-[40px] leading-none font-semibold tracking-[-0.04em]">
                     {formatCurrency(product.finalPrice)}
                   </span>
                   {product.showOriginalPrice && (
-                    <span className="text-lg text-muted-foreground line-through">
+                    <span className="text-muted-foreground-soft pb-1 text-[15px] line-through">
                       {formatCurrency(product.price)}
                     </span>
                   )}
-                  <Badge className="bg-red-600 text-white hover:bg-red-600">
+                  <Badge variant="promo" className="mb-1">
                     {product.discountPercent}% OFF
                   </Badge>
                 </div>
-                <p className="text-sm font-medium text-green-600">
+                <p className="text-success-foreground text-[13.5px] font-medium">
                   {t('productDetail.savings').replace(
                     '{amount}',
                     formatCurrency(product.price - product.finalPrice),
@@ -104,29 +113,32 @@ export default function ProductDetailContent({
                 </p>
               </>
             ) : (
-              <span className="text-3xl font-bold">
+              <span className="text-primary-strong text-[40px] leading-none font-semibold tracking-[-0.04em]">
                 {formatCurrency(product.price)}
               </span>
             )}
           </div>
 
           {product.description && (
-            <div className="space-y-2">
-              <h2 className="font-semibold">
+            <div className="flex flex-col gap-2.5">
+              <h2 className="eyebrow-label">
                 {t('productDetail.descriptionTitle')}
               </h2>
-              <p className="text-muted-foreground">{product.description}</p>
+              <p className="text-muted-foreground text-[14.5px] leading-relaxed">
+                {product.description}
+              </p>
             </div>
           )}
 
-          <div className="space-y-2">
-            <h2 className="font-semibold">{t('productDetail.quantity')}</h2>
-            <QuantitySelector quantity={quantity} onChange={setQuantity} />
-          </div>
+          <div className="flex flex-wrap items-end gap-3.5">
+            <div className="flex flex-col gap-2">
+              <h2 className="eyebrow-label">{t('productDetail.quantity')}</h2>
+              <QuantitySelector quantity={quantity} onChange={setQuantity} />
+            </div>
 
-          <div className="flex gap-2">
             <Button
-              className="flex-1"
+              size="lg"
+              className="h-12 min-w-[200px] flex-1 rounded-lg"
               onClick={() =>
                 handleAddToCart(
                   {
@@ -137,13 +149,14 @@ export default function ProductDetailContent({
                 )
               }
             >
-              <ShoppingCart className="h-4 w-4" />
+              <ShoppingCart className="size-4" />
               {t('productDetail.addToCart')}
             </Button>
 
             <Button
               variant="outline"
               size="icon"
+              className="size-12 rounded-lg"
               aria-label={t('icons.favorites')}
               onClick={() =>
                 handleToggleFavorite({
@@ -154,8 +167,10 @@ export default function ProductDetailContent({
             >
               <Heart
                 className={cn(
-                  'h-4 w-4',
-                  product.isFavorited && 'fill-current text-red-500',
+                  'size-[17px]',
+                  product.isFavorited
+                    ? 'fill-current text-red-500'
+                    : 'text-muted-foreground',
                 )}
               />
             </Button>

@@ -1,6 +1,7 @@
 export type EstablishmentSearchItem = {
   id: string;
   name: string;
+  slug: string;
   description: string | null;
   logoImagePath: string | null;
   isOpenNow: boolean;

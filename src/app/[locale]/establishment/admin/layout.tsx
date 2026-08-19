@@ -1,17 +1,18 @@
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { LayoutProps } from '@/types/utils';
-import { DashboardHeader } from './_components/admin-header';
 import { DashboardSidebar } from './_components/admin-sidebar';
 
-export default async function AdminCategoriesLayout({ children }: LayoutProps) {
+export default async function AdminLayout({ children }: LayoutProps) {
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex w-full">
+      <div className="flex min-h-screen w-full">
         <DashboardSidebar />
-        <div className="flex-1 flex flex-col">
-          <DashboardHeader />
-          <main className="flex-1 p-6 bg-muted/30">{children}</main>
-        </div>
+        <main className="bg-surface flex min-w-0 flex-1 flex-col gap-5 px-6 py-6 lg:px-12 lg:py-8">
+          {/* The trigger lives here, not inside the sidebar: once the sidebar
+              slides fully off-screen there is nothing left to click on. */}
+          <SidebarTrigger className="text-muted-foreground hover:text-foreground -ml-1.5 size-9" />
+          {children}
+        </main>
       </div>
     </SidebarProvider>
   );

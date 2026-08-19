@@ -3,7 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import { establishmentLogoutService } from './logout.service';
 
-export const useAdminHeader = () => {
+export const useAdminUser = () => {
   const router = useRouter();
 
   const { mutate: logout, isPending: isLoggingOut } = useMutation({

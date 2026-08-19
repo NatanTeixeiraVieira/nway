@@ -25,11 +25,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { PageHeading } from '@/components/page-heading';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Package } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCatalog } from './catalog-content';
-import FiltersSidebar from './filters-sidebar';
+import CatalogFilters from './catalog-filters';
 import ProductCard from './product-card';
 
 type Props = {
@@ -60,58 +61,56 @@ export default function CatalogContent({ slug }: Props) {
   } = useCatalog({ slug });
 
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 p-6 md:grid-cols-[280px_1fr]">
-      <FiltersSidebar
-        t={t}
-        categories={categories}
-        categoryId={categoryId}
-        onCategoryChange={handleCategoryChange}
-        priceRange={priceRange ?? null}
-        priceDraft={priceDraft}
-        onPriceDraftChange={setPriceDraft}
-      />
+    <div className="mx-auto max-w-[1240px] px-8 py-11">
+      <div className="flex min-w-0 flex-col gap-6">
+        <PageHeading
+          eyebrow={t('catalog.resultsCount').replace(
+            '{count}',
+            String(meta?.totalItems ?? 0),
+          )}
+          title={t('catalog.title')}
+          className="items-end"
+          action={
+            <Select value={sortBy || undefined} onValueChange={handleSortChange}>
+              <SelectTrigger className="w-48">
+                <SelectValue placeholder={t('catalog.sort.placeholder')} />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="price_asc">
+                  {t('catalog.sort.priceAsc')}
+                </SelectItem>
+                <SelectItem value="price_desc">
+                  {t('catalog.sort.priceDesc')}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          }
+        />
 
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold">{t('catalog.title')}</h1>
-            <p className="text-sm text-muted-foreground">
-              {t('catalog.resultsCount').replace(
-                '{count}',
-                String(meta?.totalItems ?? 0),
-              )}
-            </p>
-          </div>
-
-          <Select value={sortBy || undefined} onValueChange={handleSortChange}>
-            <SelectTrigger className="w-48">
-              <SelectValue placeholder={t('catalog.sort.placeholder')} />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="price_asc">
-                {t('catalog.sort.priceAsc')}
-              </SelectItem>
-              <SelectItem value="price_desc">
-                {t('catalog.sort.priceDesc')}
-              </SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
+        <CatalogFilters
+          t={t}
+          categories={categories}
+          categoryId={categoryId}
+          onCategoryChange={handleCategoryChange}
+          priceRange={priceRange ?? null}
+          priceDraft={priceDraft}
+          onPriceDraftChange={setPriceDraft}
+        />
 
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }, (_, index) => (
-              <Skeleton key={index} className="h-80 w-full" />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {Array.from({ length: 8 }, (_, index) => (
+              <Skeleton key={index} className="h-80 w-full rounded-xl" />
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
-            <Package className="mb-4 h-12 w-12 opacity-50" />
+          <div className="bg-card text-muted-foreground flex flex-col items-center justify-center rounded-xl border py-20 text-center">
+            <Package className="mb-4 size-12 opacity-40" />
             <p className="text-lg font-medium">{t('catalog.emptyState')}</p>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {products.map((product) => (
                 <ProductCard
                   key={product.id}

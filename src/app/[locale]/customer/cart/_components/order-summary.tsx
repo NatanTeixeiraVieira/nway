@@ -1,11 +1,11 @@
+import { CartDeliveryQuote } from '@/app/[locale]/(customer)/[slug]/_types/delivery-price';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { CartDeliveryQuote } from '@/app/[locale]/(customer)/[slug]/_types/delivery-price';
-import { formatCurrency } from '@/app/[locale]/(customer)/[slug]/_utils/format-currency';
+import { formatCurrency } from '@/utils/format-currency';
+import { ArrowRight } from 'lucide-react';
 
 type Props = {
   establishmentSlug: string;
@@ -40,46 +40,48 @@ export default function OrderSummary({
   const total = subtotal + (freteValue ?? 0);
 
   return (
-    <Card className="h-fit gap-4 p-6">
-      <h2 className="text-lg font-bold">{t('summary.title')}</h2>
+    <Card className="h-fit gap-3.5 p-5.5">
+        <h2 className="eyebrow-label">{t('summary.title')}</h2>
 
-      <Separator />
+        <div className="text-muted-foreground flex items-center justify-between text-sm">
+          <span>{t('summary.subtotal')}</span>
+          <span className="text-foreground">{formatCurrency(subtotal)}</span>
+        </div>
 
-      <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">{t('summary.subtotal')}</span>
-        <span>{formatCurrency(subtotal)}</span>
-      </div>
+        <div className="text-muted-foreground flex items-center justify-between text-sm">
+          <span>{t('summary.delivery')}</span>
+          <span className="text-foreground">{freteLabel}</span>
+        </div>
 
-      <div className="flex items-center justify-between text-sm">
-        <span className="text-muted-foreground">{t('summary.delivery')}</span>
-        <span>{freteLabel}</span>
-      </div>
+        <div className="flex items-end justify-between border-t pt-3.5">
+          <span className="text-sm font-semibold">{t('summary.total')}</span>
+          <span className="text-primary-strong text-[28px] leading-none font-semibold tracking-[-0.035em]">
+            {formatCurrency(total)}
+          </span>
+        </div>
 
-      <Separator />
+        <Link
+          href={`/${establishmentSlug}/checkout`}
+          animated={false}
+          className={cn(
+            buttonVariants(),
+            'h-12 w-full rounded-lg text-[15px] opacity-100',
+          )}
+        >
+          {t('summary.checkout')}
+          <ArrowRight className="size-4" />
+        </Link>
 
-      <div className="flex items-center justify-between">
-        <span className="text-lg font-bold">{t('summary.total')}</span>
-        <span className="text-lg font-bold">{formatCurrency(total)}</span>
-      </div>
-
-      <Link
-        href={`/${establishmentSlug}/checkout`}
-        animated={false}
-        className={cn(buttonVariants(), 'w-full')}
-      >
-        {t('summary.checkout')}
-      </Link>
-
-      <Link
-        href={`/${establishmentSlug}`}
-        animated={false}
-        className={cn(
-          buttonVariants({ variant: 'outline' }),
-          'w-full',
-        )}
-      >
-        {t('summary.continueShopping')}
-      </Link>
+        <Link
+          href={`/${establishmentSlug}`}
+          animated={false}
+          className={cn(
+            buttonVariants({ variant: 'outline' }),
+            'h-11 w-full rounded-lg opacity-100',
+          )}
+        >
+          {t('summary.continueShopping')}
+        </Link>
     </Card>
   );
 }

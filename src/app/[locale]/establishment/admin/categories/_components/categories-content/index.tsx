@@ -1,5 +1,13 @@
 'use client';
 
+import {
+  DataPanel,
+  DataPanelBody,
+  DataPanelFilters,
+  DataPanelFooter,
+} from '@/components/data-panel';
+import { PageHeading } from '@/components/page-heading';
+import { SearchField } from '@/components/search-field';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,16 +48,18 @@ import {
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import {
   ArrowUpDown,
-  Edit,
+  CircleAlert,
   GripVertical,
+  List,
   Loader2,
   Package,
+  Pencil,
   Plus,
   Save,
-  Search,
   Trash2,
 } from 'lucide-react';
 import Image from 'next/image';
+import { formatCurrency } from '@/utils/format-currency';
 import { useCategories } from './categories-content';
 
 export default function CategoriesContent() {
@@ -119,19 +129,22 @@ export default function CategoriesContent() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-8">
       {/* ── Header + Create dialog ────────────────────────────────────────── */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">{t('title')}</h1>
-        </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button onClick={resetDialog}>
-              <Plus className="h-4 w-4 mr-2" />
-              {t('newCategory')}
-            </Button>
-          </DialogTrigger>
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <PageHeading
+          size="lg"
+          eyebrow={`${filteredAndSortedCategories.length} ${t('categories')}`}
+          title={t('title')}
+          action={
+            <DialogTrigger asChild>
+              <Button onClick={resetDialog}>
+                <Plus className="size-4" />
+                {t('newCategory')}
+              </Button>
+            </DialogTrigger>
+          }
+        />
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
@@ -176,8 +189,7 @@ export default function CategoriesContent() {
               </div>
             </Form>
           </DialogContent>
-        </Dialog>
-      </div>
+      </Dialog>
 
       {/* ── Delete confirmation dialog ────────────────────────────────────── */}
       <Dialog
@@ -227,81 +239,71 @@ export default function CategoriesContent() {
 
       {/* ── Unsaved category-order banner ─────────────────────────────────── */}
       {hasUnsavedChanges && (
-        <Card className="border-warning">
-          <CardContent className="pt-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Badge variant="outline" className="bg-warning/10">
-                  {t('unsavedChanges')}
-                </Badge>
-                <span className="text-sm text-muted-foreground">
-                  {t('orderChangedMessage')}
-                </span>
-              </div>
-              <div className="flex space-x-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleCancelOrder}
-                  disabled={isUpdatingOrder}
-                >
-                  {t('cancel')}
-                </Button>
-                <Button
-                  size="sm"
-                  onClick={handleSaveOrder}
-                  disabled={isUpdatingOrder}
-                >
-                  <Save className="h-4 w-4 mr-2" />
-                  {isUpdatingOrder ? t('saving') : t('saveOrder')}
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="border-accent-border bg-accent-subtle flex flex-wrap items-center gap-3.5 rounded-lg border px-4.5 py-3.5">
+          <CircleAlert className="text-primary size-[17px] shrink-0" />
+          <div className="flex flex-col gap-0.5">
+            <span className="text-sm font-semibold">{t('unsavedChanges')}</span>
+            <span className="text-muted-foreground text-[13px]">
+              {t('orderChangedMessage')}
+            </span>
+          </div>
+          <div className="ml-auto flex gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleCancelOrder}
+              disabled={isUpdatingOrder}
+            >
+              {t('cancel')}
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleSaveOrder}
+              disabled={isUpdatingOrder}
+            >
+              <Save className="size-4" />
+              {isUpdatingOrder ? t('saving') : t('saveOrder')}
+            </Button>
+          </div>
+        </div>
       )}
 
       {/* ── Categories table ──────────────────────────────────────────────── */}
-      <Card>
-        <CardHeader>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-              <Input
-                placeholder={t('searchPlaceholder')}
-                value={searchTerm}
-                onChange={(e) => {
-                  setSearchTerm(e.target.value);
-                  setCurrentPage(1);
-                }}
-                className="pl-10"
-              />
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <div className="rounded-md border">
-            <Table>
+      <DataPanel>
+        <DataPanelFilters>
+          <SearchField
+            placeholder={t('searchPlaceholder')}
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+          />
+        </DataPanelFilters>
+        <DataPanelBody>
+            <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
               <TableHeader>
                 <TableRow>
-                  <TableHead className="w-[50px]">{t('order')}</TableHead>
+                  <TableHead className="w-[110px] pl-0">{t('order')}</TableHead>
                   <TableHead>
                     <Button
                       variant="ghost"
                       onClick={() => handleSort('name')}
-                      className="h-auto p-0 font-medium"
+                      className="h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent"
                     >
                       {t('name')}
-                      <ArrowUpDown className="ml-2 h-4 w-4" />
+                      <ArrowUpDown className="ml-1.5 size-3.5" />
                     </Button>
                   </TableHead>
-                  <TableHead className="text-right">{t('actions')}</TableHead>
+                  <TableHead className="pr-0 text-right">
+                    {t('actions')}
+                  </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedCategories.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center py-8">
+                    <TableCell colSpan={3} className="py-14 text-center">
                       <div className="text-muted-foreground">
                         {searchTerm
                           ? t('noCategoriesFound')
@@ -321,39 +323,47 @@ export default function CategoriesContent() {
                         draggedItem === category.id ? 'opacity-50' : ''
                       } ${!searchTerm && !sortConfig ? 'cursor-move' : ''}`}
                     >
-                      <TableCell>
-                        {!searchTerm && !sortConfig && (
-                          <GripVertical className="h-4 w-4 text-muted-foreground" />
-                        )}
+                      <TableCell className="pl-0">
+                        <div className="flex items-center gap-3">
+                          {!searchTerm && !sortConfig && (
+                            <GripVertical className="text-muted-foreground-soft size-4" />
+                          )}
+                          <span className="bg-secondary text-muted-foreground flex size-[26px] items-center justify-center rounded-sm text-[12.5px] font-semibold">
+                            {category.position}
+                          </span>
+                        </div>
                       </TableCell>
-                      <TableCell className="font-medium">
+                      <TableCell className="text-[14.5px] font-medium">
                         {category.name}
                       </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex items-center justify-end space-x-2">
+                      <TableCell className="pr-0 text-right">
+                        <div className="flex items-center justify-end gap-2">
                           <Button
-                            variant="ghost"
-                            size="sm"
+                            variant="outline"
+                            size="xs"
                             onClick={() => handleOpenProductsDialog(category)}
-                            title={t('products.manageButton')}
                           >
-                            <Package className="h-4 w-4" />
+                            <List className="size-3.5 opacity-60" />
+                            {t('products.manageButton')}
                           </Button>
                           <Button
-                            variant="ghost"
-                            size="sm"
+                            variant="outline"
+                            size="icon-xs"
+                            aria-label={t('editCategory')}
                             onClick={() => handleEdit(category)}
                             disabled={isDeleting}
                           >
-                            <Edit className="h-4 w-4" />
+                            <Pencil className="size-3.5 opacity-60" />
                           </Button>
                           <Button
-                            variant="ghost"
-                            size="sm"
+                            variant="outline"
+                            size="icon-xs"
+                            aria-label={t('deleteDialog.confirm')}
+                            className="border-destructive-border text-destructive hover:bg-destructive-subtle"
                             onClick={() => handleRequestDelete(category)}
                             disabled={isDeleting}
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Trash2 className="size-3.5" />
                           </Button>
                         </div>
                       </TableCell>
@@ -362,19 +372,19 @@ export default function CategoriesContent() {
                 )}
               </TableBody>
             </Table>
-          </div>
+        </DataPanelBody>
 
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-4">
-              <div className="text-sm text-muted-foreground">
+            <DataPanelFooter>
+              <span className="text-muted-foreground-soft text-[13px]">
                 {t('showing')} {startIndex + 1} {t('to')}{' '}
                 {Math.min(
                   startIndex + itemsPerPage,
                   filteredAndSortedCategories.length,
                 )}{' '}
                 {t('of')} {filteredAndSortedCategories.length} {t('categories')}
-              </div>
-              <Pagination>
+              </span>
+              <Pagination className="mx-0 w-auto justify-end">
                 <PaginationContent>
                   <PaginationPrevious
                     onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
@@ -406,10 +416,9 @@ export default function CategoriesContent() {
                   />
                 </PaginationContent>
               </Pagination>
-            </div>
+            </DataPanelFooter>
           )}
-        </CardContent>
-      </Card>
+      </DataPanel>
 
       {/* ── Products reorder dialog ───────────────────────────────────────── */}
       <Dialog
@@ -427,12 +436,11 @@ export default function CategoriesContent() {
           <div className="space-y-6">
             {/* Unsaved product-order banner */}
             {hasUnsavedProductChanges && (
-              <Card className="border-warning">
-                <CardContent className="pt-4">
-                  <div className="flex items-center justify-between">
-                    <Badge variant="outline" className="bg-warning/10">
+              <div className="border-accent-border bg-accent-subtle rounded-lg border px-4.5 py-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span className="text-sm font-semibold">
                       {t('products.unsavedChanges')}
-                    </Badge>
+                    </span>
                     <div className="flex gap-2">
                       <Button
                         variant="outline"
@@ -456,8 +464,7 @@ export default function CategoriesContent() {
                       </Button>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+              </div>
             )}
 
             <Tabs defaultValue="produtos-categoria" className="w-full">
@@ -492,14 +499,14 @@ export default function CategoriesContent() {
                             }
                             onDragOver={handleProductDragOver}
                             onDrop={(e) => handleProductDrop(e, produto.id)}
-                            className={`flex items-center gap-4 p-4 border rounded-lg cursor-move hover:bg-muted/50 transition-opacity ${
+                            className={`flex cursor-move items-center gap-4 rounded-lg border p-4 transition-opacity hover:bg-secondary/60 ${
                               draggedProductItem === produto.id
                                 ? 'opacity-50'
                                 : ''
                             }`}
                           >
-                            <GripVertical className="h-4 w-4 text-muted-foreground shrink-0" />
-                            <div className="h-12 w-12 rounded border overflow-hidden shrink-0">
+                            <GripVertical className="text-muted-foreground-soft size-4 shrink-0" />
+                            <div className="size-12 shrink-0 overflow-hidden rounded-md border">
                               <Image
                                 width={48}
                                 height={48}
@@ -509,15 +516,15 @@ export default function CategoriesContent() {
                               />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-medium truncate">
+                              <h4 className="truncate text-[14.5px] font-medium">
                                 {produto.name}
                               </h4>
-                              <p className="text-sm text-muted-foreground">
-                                R$ {produto.price.toFixed(2).replace('.', ',')}
+                              <p className="text-muted-foreground-soft text-[12.5px]">
+                                {formatCurrency(produto.price)}
                               </p>
                             </div>
                             <Badge
-                              variant={produto.active ? 'default' : 'secondary'}
+                              variant={produto.active ? 'success' : 'neutral'}
                               className="shrink-0"
                             >
                               {produto.active

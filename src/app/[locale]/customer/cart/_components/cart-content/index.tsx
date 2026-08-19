@@ -10,6 +10,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { PageHeading } from '@/components/page-heading';
 import { Skeleton } from '@/components/ui/skeleton';
 import CartItemRow from '../cart-item-row';
 import EmptyCart from '../empty-cart';
@@ -36,22 +37,29 @@ export default function CartContent() {
   } = useCartContent();
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 p-6">
-      <h1 className="text-3xl font-bold">{t('title')}</h1>
+    <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-8 py-10">
+      <PageHeading
+        eyebrow={
+          cart?.establishment
+            ? `${cart.itemCount} · ${cart.establishment.name}`
+            : undefined
+        }
+        title={t('title')}
+      />
 
       {isLoadingCart ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1fr_380px]">
           <div className="space-y-4">
-            <Skeleton className="h-32 w-full" />
-            <Skeleton className="h-32 w-full" />
+            <Skeleton className="h-32 w-full rounded-xl" />
+            <Skeleton className="h-32 w-full rounded-xl" />
           </div>
-          <Skeleton className="h-72 w-full" />
+          <Skeleton className="h-72 w-full rounded-xl" />
         </div>
       ) : !cart || cart.items.length === 0 ? (
         <EmptyCart t={t} />
       ) : (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_360px]">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1fr_380px]">
+          <div className="bg-card divide-y overflow-hidden rounded-xl border">
             {cart.items.map((item) => (
               <CartItemRow
                 key={item.id}

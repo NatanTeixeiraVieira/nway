@@ -23,8 +23,8 @@ export default function OrdersListContent() {
 
   return (
     <div className="space-y-6">
-      <Tabs defaultValue="pendentes">
-        <TabsList>
+      <Tabs defaultValue="pendentes" className="gap-0">
+        <TabsList variant="line">
           <TabsTrigger value="pendentes">{t('list.tabs.pending')}</TabsTrigger>
           <TabsTrigger value="entregues">
             {t('list.tabs.delivered')}

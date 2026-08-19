@@ -3,200 +3,229 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * NWay v4 design tokens.
+ * Values come from the Claude Design handoff (NWay Layout v4).
+ * Light-first: the app never mounts a theme provider, so `.dark` below is kept
+ * coherent but is not the calibrated surface.
+ */
 :root {
-  /* Fundo principal do site */
-  --background: oklch(0.99 0 0);
+  /* App surface, behind cards and tables */
+  --background: oklch(0.975 0.004 255);
 
-  /* Cor principal dos textos */
-  --foreground: oklch(0.2 0.01 264);
+  /* Primary text color */
+  --foreground: oklch(0.21 0.02 260);
 
-  /* Fundo de cartões (cards, painéis, seções) */
+  /* Card, panel and table surface */
   --card: oklch(1 0 0);
 
-  /* Texto dentro dos cards */
-  --card-foreground: oklch(0.2 0.01 264);
+  /* Text inside cards */
+  --card-foreground: oklch(0.21 0.02 260);
 
-  /* Fundo de popovers, dropdowns e tooltips */
+  /* Popovers, dropdowns and tooltips */
   --popover: oklch(1 0 0);
 
-  /* Texto dentro de popovers */
-  --popover-foreground: oklch(0.2 0.01 264);
+  /* Text inside popovers */
+  --popover-foreground: oklch(0.21 0.02 260);
 
-  /* Cor primária (botões principais, destaques) */
+  /* Action blue: buttons, eyebrow rule, selected option border */
   --primary: oklch(0.6 0.18 254);
 
-  /* Texto sobre a cor primária (geralmente branco) */
-  --primary-foreground: oklch(10 0 0);
+  /* Text on top of primary */
+  --primary-foreground: oklch(1 0 0);
 
-  /* Cor para elementos secundários (botões secundários, tags leves) */
-  --secondary: oklch(0.96 0.01 264);
+  /* Deep blue for prices, totals and order numbers */
+  --primary-strong: oklch(0.45 0.17 256);
 
-  /* Texto sobre elementos secundários */
-  --secondary-foreground: oklch(0.2 0.01 264);
+  /* Neutral chips and secondary buttons */
+  --secondary: oklch(0.97 0.008 260);
 
-  /* Cor suave para áreas apagadas, placeholders, backgrounds neutros */
-  --muted: oklch(0.96 0.01 264);
+  /* Text on top of secondary */
+  --secondary-foreground: oklch(0.21 0.02 260);
 
-  /* Texto fraco/menos importante (labels, subtítulos) */
-  --muted-foreground: oklch(0.52 0.02 264);
+  /* Muted surfaces, placeholders, image fallbacks */
+  --muted: oklch(0.97 0.008 260);
 
-  /* Cor auxiliar para hovers e pequenos destaques */
-  --accent: oklch(0.96 0.02 254);
+  /* Body copy and labels */
+  --muted-foreground: oklch(0.44 0.015 260);
 
-  /* Texto sobre superfícies accent */
-  --accent-foreground: oklch(0.2 0.01 264);
+  /* Weakest text: captions, counters, micro-labels */
+  --muted-foreground-soft: oklch(0.62 0.012 260);
 
-  /* Cor para ações destrutivas (delete, erros) */
+  /* Soft blue tint for selected rows and info banners */
+  --accent: oklch(0.96 0.03 254);
+
+  /* Text on top of accent */
+  --accent-foreground: oklch(0.42 0.16 254);
+
+  /* Faintest blue tint, used as the selected option card background */
+  --accent-subtle: oklch(0.985 0.012 254);
+
+  /* Border of blue-tinted surfaces */
+  --accent-border: oklch(0.88 0.03 254);
+
+  /* Destructive actions */
   --destructive: oklch(0.577 0.245 27.325);
 
-  /* Texto sobre ações destrutivas */
+  /* Text on top of destructive */
   --destructive-foreground: oklch(1 0 0);
 
-  /* Cor padrão das bordas */
-  --border: oklch(0.9 0.01 264);
+  /* Readable red for text on light backgrounds */
+  --destructive-strong: oklch(0.55 0.22 27);
 
-  /* Cor padrão de inputs (bordas, fundo sutil) */
-  --input: oklch(0.9 0.01 264);
+  /* Red chip background */
+  --destructive-muted: oklch(0.96 0.05 27);
 
-  /* Cor do foco (focus ring) */
+  /* Faintest red tint, used for late/blocked table rows */
+  --destructive-subtle: oklch(0.985 0.014 27);
+
+  /* Border of red-tinted surfaces */
+  --destructive-border: oklch(0.9 0.04 27);
+
+  /* Success: open store, active product */
+  --success: oklch(0.64 0.2 148);
+
+  /* Readable green for text on light backgrounds */
+  --success-foreground: oklch(0.42 0.13 150);
+
+  /* Green chip background */
+  --success-muted: oklch(0.96 0.04 150);
+
+  /* Warning: in-preparation status, unsaved changes */
+  --warning: oklch(0.72 0.16 65);
+
+  /* Readable amber for text on light backgrounds */
+  --warning-foreground: oklch(0.48 0.13 65);
+
+  /* Amber chip background */
+  --warning-muted: oklch(0.97 0.04 80);
+
+  /* Default border */
+  --border: oklch(0.93 0.006 260);
+
+  /* Stronger rule, used under table headers */
+  --border-strong: oklch(0.88 0.008 260);
+
+  /* Input borders */
+  --input: oklch(0.92 0.008 260);
+
+  /* Focus ring */
   --ring: oklch(0.6 0.18 254);
 
-  /* Cor 1 de gráficos */
+  /* Alias of --background, for surfaces that must stay app-colored inside a card */
+  --surface: oklch(0.975 0.004 255);
+
+  /* Even table rows */
+  --zebra: oklch(0.985 0.003 255);
+
+  /* Brand navy: admin sidebar, logo mark, CTA band */
+  --brand: oklch(0.42 0.15 258);
+
+  /* Text on top of brand */
+  --brand-foreground: oklch(0.93 0.03 258);
+
+  /* Weaker text on top of brand: counters, e-mail */
+  --brand-muted: oklch(0.8 0.06 258);
+
+  /* Raised block inside a brand surface */
+  --brand-card: oklch(0.47 0.14 258);
+
+  /* Avatar/badge surface inside a brand surface */
+  --brand-accent: oklch(0.55 0.12 258);
+
+  /* Rule inside a brand surface */
+  --brand-border: oklch(0.5 0.12 258);
+
+  /* Text of the active white pill sitting on brand */
+  --brand-active: oklch(0.36 0.14 258);
+
+  /* Chart colors */
   --chart-1: oklch(0.6 0.18 254);
-
-  /* Cor 2 de gráficos */
   --chart-2: oklch(0.65 0.15 280);
-
-  /* Cor 3 de gráficos */
   --chart-3: oklch(0.55 0.12 230);
-
-  /* Cor 4 de gráficos */
   --chart-4: oklch(0.7 0.16 270);
-
-  /* Cor 5 de gráficos */
   --chart-5: oklch(0.5 0.14 240);
 
-  /* Raio de borda global */
-  --radius: 0.625rem;
+  /* Card radius; controls derive from it in @theme below */
+  --radius: 0.75rem;
 
-  /* Fundo da sidebar */
-  --sidebar: oklch(0.985 0 0);
-
-  /* Texto da sidebar */
-  --sidebar-foreground: oklch(0.2 0.01 264);
-
-  /* Cor principal da sidebar (item ativo) */
-  --sidebar-primary: oklch(0.6 0.18 254);
-
-  /* Texto sobre o primary da sidebar */
-  --sidebar-primary-foreground: oklch(1 0 0);
-
-  /* Cor de hover/realce da sidebar */
-  --sidebar-accent: oklch(0.96 0.01 264);
-
-  /* Texto sobre o accent da sidebar */
-  --sidebar-accent-foreground: oklch(0.2 0.01 264);
-
-  /* Bordas internas da sidebar */
-  --sidebar-border: oklch(0.9 0.01 264);
-
-  /* Focus ring da sidebar */
-  --sidebar-ring: oklch(0.6 0.18 254);
+  /* The sidebar reads the brand family */
+  --sidebar: var(--brand);
+  --sidebar-foreground: var(--brand-foreground);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: var(--brand-active);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: var(--brand-active);
+  --sidebar-border: var(--brand-border);
+  --sidebar-ring: oklch(0.75 0.08 258);
 }
 
 .dark {
-  /* Fundo principal no modo escuro */
-  --background: oklch(0.15 0.01 264);
-
-  /* Texto principal no modo escuro */
-  --foreground: oklch(0.98 0 0);
-
-  /* Fundo de cartões no modo escuro */
-  --card: oklch(0.2 0.01 264);
-
-  /* Texto dos cartões no modo escuro */
-  --card-foreground: oklch(0.98 0 0);
-
-  /* Fundo de popovers no modo escuro */
-  --popover: oklch(0.2 0.01 264);
-
-  /* Texto de popovers no modo escuro */
-  --popover-foreground: oklch(0.98 0 0);
-
-  /* Cor primária no modo escuro */
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.97 0.004 260);
+  --card: oklch(0.22 0.014 260);
+  --card-foreground: oklch(0.97 0.004 260);
+  --popover: oklch(0.22 0.014 260);
+  --popover-foreground: oklch(0.97 0.004 260);
   --primary: oklch(0.65 0.18 254);
-
-  /* Texto sobre o primary no modo escuro */
-  --primary-foreground: oklch(0.15 0.01 264);
-
-  /* Cor secundária no modo escuro */
-  --secondary: oklch(0.25 0.02 264);
-
-  /* Texto sobre o secondary no modo escuro */
-  --secondary-foreground: oklch(0.98 0 0);
-
-  /* Cor muted no modo escuro */
-  --muted: oklch(0.25 0.02 264);
-
-  /* Texto muted no modo escuro */
-  --muted-foreground: oklch(0.65 0.02 264);
-
-  /* Cor accent no modo escuro */
-  --accent: oklch(0.25 0.02 254);
-
-  /* Texto sobre accent no modo escuro */
-  --accent-foreground: oklch(0.98 0 0);
-
-  /* Cor destrutiva no modo escuro */
-  --destructive: oklch(0.396 0.141 25.723);
-
-  /* Texto destrutivo no modo escuro */
+  --primary-foreground: oklch(0.17 0.012 260);
+  --primary-strong: oklch(0.72 0.15 256);
+  --secondary: oklch(0.27 0.016 260);
+  --secondary-foreground: oklch(0.97 0.004 260);
+  --muted: oklch(0.27 0.016 260);
+  --muted-foreground: oklch(0.72 0.014 260);
+  --muted-foreground-soft: oklch(0.6 0.012 260);
+  --accent: oklch(0.3 0.05 254);
+  --accent-foreground: oklch(0.82 0.09 254);
+  --accent-subtle: oklch(0.24 0.03 254);
+  --accent-border: oklch(0.38 0.07 254);
+  --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
-
-  /* Bordas no modo escuro */
-  --border: oklch(0.3 0.02 264);
-
-  /* Inputs no modo escuro */
-  --input: oklch(0.3 0.02 264);
-
-  /* Anel de foco no modo escuro */
+  --destructive-strong: oklch(0.72 0.17 27);
+  --destructive-muted: oklch(0.3 0.08 27);
+  --destructive-subtle: oklch(0.24 0.04 27);
+  --destructive-border: oklch(0.4 0.1 27);
+  --success: oklch(0.64 0.2 148);
+  --success-foreground: oklch(0.76 0.15 150);
+  --success-muted: oklch(0.28 0.06 150);
+  --warning: oklch(0.72 0.16 65);
+  --warning-foreground: oklch(0.8 0.13 70);
+  --warning-muted: oklch(0.3 0.06 70);
+  --border: oklch(0.31 0.016 260);
+  --border-strong: oklch(0.38 0.018 260);
+  --input: oklch(0.31 0.016 260);
   --ring: oklch(0.65 0.18 254);
+  --surface: oklch(0.17 0.012 260);
+  --zebra: oklch(0.2 0.013 260);
 
-  /* Gráficos no modo escuro */
+  --brand: oklch(0.3 0.11 258);
+  --brand-foreground: oklch(0.93 0.03 258);
+  --brand-muted: oklch(0.75 0.06 258);
+  --brand-card: oklch(0.35 0.11 258);
+  --brand-accent: oklch(0.42 0.1 258);
+  --brand-border: oklch(0.4 0.09 258);
+  --brand-active: oklch(0.3 0.12 258);
+
   --chart-1: oklch(0.65 0.18 254);
   --chart-2: oklch(0.7 0.15 280);
   --chart-3: oklch(0.6 0.12 230);
   --chart-4: oklch(0.75 0.16 270);
   --chart-5: oklch(0.55 0.14 240);
 
-  /* Fundo da sidebar no modo escuro */
-  --sidebar: oklch(0.2 0.01 264);
-
-  /* Texto da sidebar no modo escuro */
-  --sidebar-foreground: oklch(0.98 0 0);
-
-  /* Cor primária da sidebar no modo escuro */
-  --sidebar-primary: oklch(0.65 0.18 254);
-
-  /* Texto sobre primary da sidebar no modo escuro */
-  --sidebar-primary-foreground: oklch(1 0 0);
-
-  /* Hover/accent da sidebar no modo escuro */
-  --sidebar-accent: oklch(0.25 0.02 264);
-
-  /* Texto sobre accent no modo escuro */
-  --sidebar-accent-foreground: oklch(0.98 0 0);
-
-  /* Bordas internas no modo escuro */
-  --sidebar-border: oklch(0.3 0.02 264);
-
-  /* Focus ring da sidebar no modo escuro */
-  --sidebar-ring: oklch(0.65 0.18 254);
+  --sidebar: var(--brand);
+  --sidebar-foreground: var(--brand-foreground);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: var(--brand-active);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: var(--brand-active);
+  --sidebar-border: var(--brand-border);
+  --sidebar-ring: oklch(0.6 0.1 258);
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -205,26 +234,55 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-strong: var(--primary-strong);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-muted-foreground-soft: var(--muted-foreground-soft);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-muted: var(--destructive-muted);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-border: var(--destructive-border);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-muted: var(--success-muted);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-muted: var(--warning-muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-zebra: var(--zebra);
+
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-card: var(--brand-card);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-border: var(--brand-border);
+  --color-brand-active: var(--brand-active);
+
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  /* 6px chips and icon buttons, 8px controls, 9px large CTAs, 12px cards */
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 3px);
+  --radius-xl: var(--radius);
+
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -241,6 +299,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -249,4 +308,13 @@
          after:h-0.5 after:-bottom-0.5 after:left-0 after:bg-primary
          after:origin-bottom-right after:transition-transform after:duration-300
          hover:after:scale-x-100 hover:after:origin-bottom-left;
+}
+
+/* v4 signature: a short blue rule preceding an uppercase micro-label. */
+.eyebrow-rule {
+  @apply h-[3px] w-[22px] shrink-0 rounded-[2px] bg-primary;
+}
+
+.eyebrow-label {
+  @apply text-[10.5px] font-semibold tracking-[0.14em] uppercase text-muted-foreground-soft;
 }

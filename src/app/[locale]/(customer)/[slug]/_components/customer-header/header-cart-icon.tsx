@@ -1,7 +1,6 @@
 'use client';
 
 import Link from '@/components/link';
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
@@ -29,16 +28,12 @@ export default function HeaderCartIcon() {
       animated={false}
       aria-label={t('icons.cart')}
       className={cn(
-        buttonVariants({ variant: 'ghost', size: 'icon' }),
-        'relative',
+        buttonVariants({ variant: 'default' }),
+        'h-[42px] gap-2.5 rounded-lg px-4 text-sm font-semibold opacity-100',
       )}
     >
-      <ShoppingCart className="h-4 w-4" />
-      {itemCount > 0 && (
-        <Badge className="absolute -top-1 -right-1 h-4 min-w-4 justify-center rounded-full px-1 text-[10px]">
-          {itemCount}
-        </Badge>
-      )}
+      <ShoppingCart className="size-4" />
+      {itemCount > 0 && <span>{itemCount}</span>}
     </Link>
   );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SectionCard } from '@/components/section-card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -32,25 +32,21 @@ export default function PaymentMethodSelector({
   onSelect,
 }: Props) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-xl">{t('paymentMethod.title')}</CardTitle>
-      </CardHeader>
-
-      <CardContent>
+    <SectionCard title={t('paymentMethod.title')}>
         {isLoading ? (
           <div className="space-y-3">
             <Skeleton className="h-14 w-full" />
             <Skeleton className="h-14 w-full" />
           </div>
         ) : paymentMethods.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             {t('paymentMethod.empty')}
           </p>
         ) : (
           <RadioGroup
             value={selectedPaymentMethodId ?? undefined}
             onValueChange={onSelect}
+            className="gap-2.5"
           >
             {paymentMethods.map((method) => {
               const Icon =
@@ -61,22 +57,30 @@ export default function PaymentMethodSelector({
                   key={method.id}
                   htmlFor={`payment-method-${method.id}`}
                   className={cn(
-                    'flex cursor-pointer items-center gap-3 rounded-lg border p-4',
-                    selectedPaymentMethodId === method.id && 'border-primary',
+                    'flex cursor-pointer items-center gap-3 rounded-lg border px-4.5 py-4 transition-colors',
+                    selectedPaymentMethodId === method.id
+                      ? 'border-primary bg-accent-subtle'
+                      : 'hover:bg-secondary/50',
                   )}
                 >
                   <RadioGroupItem
                     value={method.id}
                     id={`payment-method-${method.id}`}
                   />
-                  <Icon className="h-4 w-4 text-muted-foreground" />
-                  <span>{method.name}</span>
+                  <Icon className="text-muted-foreground size-[17px]" />
+                  <span
+                    className={cn(
+                      'text-[14.5px]',
+                      selectedPaymentMethodId === method.id && 'font-semibold',
+                    )}
+                  >
+                    {method.name}
+                  </span>
                 </label>
               );
             })}
           </RadioGroup>
         )}
-      </CardContent>
-    </Card>
+    </SectionCard>
   );
 }

@@ -29,11 +29,11 @@ export default function HeaderFavoritesIcon() {
       animated={false}
       aria-label={t('icons.favorites')}
       className={cn(
-        buttonVariants({ variant: 'ghost', size: 'icon' }),
-        'relative',
+        buttonVariants({ variant: 'ghost', size: 'icon-sm' }),
+        'relative opacity-100',
       )}
     >
-      <Heart className="h-4 w-4" />
+      <Heart className="text-muted-foreground size-[17px]" />
       {count > 0 && (
         <Badge className="absolute -top-1 -right-1 h-4 min-w-4 justify-center rounded-full px-1 text-[10px]">
           {count}

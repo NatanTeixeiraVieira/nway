@@ -24,10 +24,34 @@ export default function ImageGallery({ images, productName }: Props) {
   const mainImage = images[selectedIndex];
 
   return (
-    <div className="space-y-3">
+    <div className="flex gap-3.5">
+      {images.length > 1 && (
+        <div className="flex shrink-0 flex-row gap-2.5 overflow-x-auto sm:flex-col sm:overflow-visible">
+          {images.map((image, index) => (
+            <button
+              key={image.id}
+              type="button"
+              onClick={() => openModalAt(index)}
+              className={cn(
+                'size-[76px] shrink-0 overflow-hidden rounded-md border-2 transition-colors',
+                index === selectedIndex ? 'border-primary' : 'border-border',
+              )}
+            >
+              <Image
+                src={image.imageUrl}
+                alt={productName}
+                width={76}
+                height={76}
+                className="h-full w-full object-cover"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+
       <button
         type="button"
-        className="flex aspect-square w-full items-center justify-center bg-muted"
+        className="bg-muted flex aspect-square w-full flex-1 items-center justify-center overflow-hidden rounded-xl border"
         onClick={() => mainImage && openModalAt(selectedIndex)}
       >
         {mainImage ? (
@@ -39,35 +63,9 @@ export default function ImageGallery({ images, productName }: Props) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="h-16 w-16 text-muted-foreground" />
+          <Package className="text-muted-foreground size-16 opacity-60" />
         )}
       </button>
-
-      {images.length > 1 && (
-        <div className="flex gap-2 overflow-x-auto">
-          {images.map((image, index) => (
-            <button
-              key={image.id}
-              type="button"
-              onClick={() => openModalAt(index)}
-              className={cn(
-                'h-16 w-16 shrink-0 overflow-hidden rounded-md border-2',
-                index === selectedIndex
-                  ? 'border-primary'
-                  : 'border-transparent',
-              )}
-            >
-              <Image
-                src={image.imageUrl}
-                alt={productName}
-                width={64}
-                height={64}
-                className="h-full w-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
 
       {images.length > 0 && (
         <ImageGalleryModal

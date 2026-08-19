@@ -11,27 +11,31 @@ type Props = {
 
 export default function QuantitySelector({ quantity, onChange }: Props) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="bg-card flex h-12 items-center overflow-hidden rounded-lg border">
       <Button
         type="button"
-        variant="outline"
-        size="icon"
+        variant="ghost"
+        className="h-full w-11 rounded-none border-r"
+        aria-label="-"
         disabled={quantity <= MIN_QUANTITY}
         onClick={() => onChange(Math.max(MIN_QUANTITY, quantity - 1))}
       >
-        <Minus className="h-4 w-4" />
+        <Minus className="size-[15px]" />
       </Button>
 
-      <span className="w-8 text-center font-medium">{quantity}</span>
+      <span className="w-12 text-center text-[15.5px] font-semibold">
+        {quantity}
+      </span>
 
       <Button
         type="button"
-        variant="outline"
-        size="icon"
+        variant="ghost"
+        className="h-full w-11 rounded-none border-l"
+        aria-label="+"
         disabled={quantity >= MAX_QUANTITY}
         onClick={() => onChange(Math.min(MAX_QUANTITY, quantity + 1))}
       >
-        <Plus className="h-4 w-4" />
+        <Plus className="size-[15px]" />
       </Button>
     </div>
   );

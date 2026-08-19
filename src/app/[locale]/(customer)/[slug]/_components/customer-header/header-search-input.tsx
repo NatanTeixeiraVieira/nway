@@ -1,9 +1,8 @@
 'use client';
 
-import { Input } from '@/components/ui/input';
+import { SearchField } from '@/components/search-field';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { Search } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
@@ -34,14 +33,12 @@ export default function HeaderSearchInput({ slug }: Props) {
   }, [debouncedValue]);
 
   return (
-    <div className="relative max-w-md flex-1">
-      <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-      <Input
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        placeholder={t('search.placeholder')}
-        className="pl-10"
-      />
-    </div>
+    <SearchField
+      containerClassName="hidden max-w-[380px] flex-1 sm:block sm:w-auto"
+      className="bg-background h-[42px]"
+      value={value}
+      onChange={(event) => setValue(event.target.value)}
+      placeholder={t('search.placeholder')}
+    />
   );
 }

@@ -1,18 +1,18 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { AlertCircle, Minus, Package, Plus, Trash2 } from 'lucide-react';
+import { CircleAlert, Minus, Package, Plus, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import {
   CartItem,
   SetCartItemAnswersRequest,
 } from '@/app/[locale]/(customer)/[slug]/_types/cart';
-import { formatCurrency } from '@/app/[locale]/(customer)/[slug]/_utils/format-currency';
+import { formatCurrency } from '@/utils/format-currency';
 
 type Props = {
   item: CartItem;
@@ -72,8 +72,8 @@ export default function CartItemRow({
   };
 
   return (
-    <Card className="flex-row gap-4 p-4">
-      <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-md bg-muted">
+    <div className="flex gap-4.5 p-5">
+      <div className="bg-muted flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-lg">
         {item.mainImageUrl ? (
           <Image
             src={item.mainImageUrl}
@@ -83,83 +83,92 @@ export default function CartItemRow({
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="h-8 w-8 text-muted-foreground" />
+          <Package className="text-muted-foreground size-8 opacity-60" />
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <p className="font-semibold">{item.name}</p>
-            <div className="flex items-baseline gap-2">
-              <p className="text-lg font-bold">
-                {formatCurrency(item.unitPrice)}
-              </p>
-              {item.discountPercent != null && item.showOriginalPrice && (
-                <p className="text-sm text-muted-foreground line-through">
-                  {formatCurrency(item.originalPrice)}
-                </p>
-              )}
-              {item.discountPercent != null && (
-                <Badge className="bg-red-600 text-white hover:bg-red-600">
-                  {item.discountPercent}% OFF
-                </Badge>
-              )}
-            </div>
-          </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex items-start justify-between gap-4">
+          <p className="text-[15.5px] font-medium tracking-[-0.012em]">
+            {item.name}
+          </p>
 
           <Button
             variant="ghost"
-            size="icon"
+            size="icon-sm"
             aria-label={t('items.remove')}
-            className="text-destructive hover:text-destructive"
+            className="text-muted-foreground-soft hover:text-destructive shrink-0"
             onClick={() => onRequestRemove(item.id)}
           >
-            <Trash2 className="h-4 w-4" />
+            <Trash2 className="size-4" />
           </Button>
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-[15px] font-semibold">
+            {formatCurrency(item.unitPrice)}
+          </span>
+          {item.discountPercent != null && item.showOriginalPrice && (
+            <span className="text-muted-foreground-soft text-[12.5px] line-through">
+              {formatCurrency(item.originalPrice)}
+            </span>
+          )}
+          {item.discountPercent != null && (
+            <Badge variant="promo" className="h-[22px] px-2 text-[11.5px]">
+              {item.discountPercent}% OFF
+            </Badge>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="bg-card flex h-9 items-center overflow-hidden rounded-md border">
             <Button
-              variant="outline"
-              size="icon"
-              className="h-8 w-8"
+              variant="ghost"
+              className="h-full w-[34px] rounded-none border-r"
               disabled={item.quantity <= 1}
               onClick={() => onDecrease(item.id)}
               aria-label={t('items.decrease')}
             >
-              <Minus className="h-3 w-3" />
+              <Minus className="size-3.5" />
             </Button>
-            <span className="w-6 text-center">{item.quantity}</span>
+            <span className="w-[38px] text-center text-sm font-semibold">
+              {item.quantity}
+            </span>
             <Button
-              variant="outline"
-              size="icon"
-              className="h-8 w-8"
+              variant="ghost"
+              className="h-full w-[34px] rounded-none border-l"
               onClick={() => onIncrease(item.id)}
               aria-label={t('items.increase')}
             >
-              <Plus className="h-3 w-3" />
+              <Plus className="size-3.5" />
             </Button>
           </div>
 
-          <p className="text-sm text-muted-foreground">
-            {t('items.subtotalLabel')}: {formatCurrency(item.subtotal)}
+          <p className="text-muted-foreground text-sm">
+            {t('items.subtotalLabel')}{' '}
+            <span className="text-foreground font-semibold">
+              {formatCurrency(item.subtotal)}
+            </span>
           </p>
         </div>
 
         {item.customFields.length > 0 && (
-          <div className="mt-3 space-y-3 rounded-md border p-3">
+          <div
+            className={cn(
+              'mt-2 space-y-3.5 rounded-lg border p-4',
+              isPending && 'border-destructive-border bg-destructive-subtle',
+            )}
+          >
             {isPending && (
-              <div className="flex items-center gap-2 text-sm text-destructive">
-                <AlertCircle className="h-4 w-4" />
+              <div className="text-destructive-strong flex items-center gap-2 text-[13.5px] font-semibold">
+                <CircleAlert className="size-[15px]" />
                 {t('items.customFieldsPending')}
               </div>
             )}
 
             {item.customFields.map((field) => (
               <div key={field.id} className="space-y-1.5">
-                <Label className="text-sm">
+                <Label className="text-[13px] font-medium">
                   {field.label}
                   {field.required && (
                     <span className="text-destructive"> *</span>
@@ -220,6 +229,6 @@ export default function CartItemRow({
           </div>
         )}
       </div>
-    </Card>
+    </div>
   );
 }

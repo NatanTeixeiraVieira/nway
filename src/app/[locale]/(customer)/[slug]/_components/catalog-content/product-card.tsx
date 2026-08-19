@@ -1,13 +1,13 @@
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { Heart, Package, ShoppingCart, X } from 'lucide-react';
+import { formatCurrency } from '@/utils/format-currency';
+import { Heart, Package, Plus, X } from 'lucide-react';
 import Image from 'next/image';
-import RatingBadge from '../rating-badge';
 import { ProductPublicItem } from '../../_types/product-public';
-import { formatCurrency } from '../../_utils/format-currency';
+import RatingBadge from '../rating-badge';
 
 type FavoriteButtonProps = {
   icon: 'heart' | 'x';
@@ -38,11 +38,14 @@ export default function ProductCard({
 
   return (
     <Card
-      className={`relative gap-3 overflow-hidden py-0 pb-4 ${onClick ? 'cursor-pointer' : ''}`}
+      className={cn(
+        'relative h-full gap-0 overflow-hidden py-0',
+        onClick && 'cursor-pointer',
+      )}
       onClick={onClick}
     >
       {product.discountPercent != null && (
-        <Badge className="absolute top-2 left-2 z-10 bg-red-600 text-white hover:bg-red-600">
+        <Badge variant="promo" className="absolute top-3 left-3 z-10 h-6">
           {product.discountPercent}% OFF
         </Badge>
       )}
@@ -50,47 +53,57 @@ export default function ProductCard({
       {favoriteButton && (
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-sm"
           aria-label={t(
-            favoriteButton.icon === 'x' ? 'icons.removeFavorite' : 'icons.favorites',
+            favoriteButton.icon === 'x'
+              ? 'icons.removeFavorite'
+              : 'icons.favorites',
           )}
-          className="absolute top-2 right-2 z-10 rounded-full bg-background/80 hover:bg-background"
+          className="bg-card/90 hover:bg-card absolute top-2.5 right-2.5 z-10 size-[30px] rounded-md"
           onClick={(event) => {
             stopPropagationIfClickable(event);
             favoriteButton.onToggle(product);
           }}
         >
           {favoriteButton.icon === 'x' ? (
-            <X className="h-4 w-4" />
+            <X className="size-4" />
           ) : (
             <Heart
               className={cn(
-                'h-4 w-4',
-                favoriteButton.isFavorited && 'fill-current text-red-500',
+                'size-[15px]',
+                favoriteButton.isFavorited
+                  ? 'fill-current text-red-500'
+                  : 'text-muted-foreground',
               )}
             />
           )}
         </Button>
       )}
 
-      <div className="flex aspect-square items-center justify-center bg-muted">
+      <div className="bg-muted flex aspect-[4/3] items-center justify-center">
         {product.mainImageUrl ? (
           <Image
             src={product.mainImageUrl}
             alt={product.name}
-            width={300}
+            width={400}
             height={300}
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="h-10 w-10 text-muted-foreground" />
+          <Package className="text-muted-foreground size-10 opacity-60" />
         )}
       </div>
 
-      <CardContent className="space-y-2">
-        {category && <Badge variant="secondary">{category.name}</Badge>}
+      <div className="flex flex-1 flex-col gap-2.5 p-4.5 pb-5">
+        {category && (
+          <span className="text-muted-foreground-soft text-xs">
+            {category.name}
+          </span>
+        )}
 
-        <p className="font-semibold">{product.name}</p>
+        <p className="text-[15.5px] leading-snug font-medium tracking-[-0.012em]">
+          {product.name}
+        </p>
 
         <RatingBadge
           averageRating={product.averageRating}
@@ -99,34 +112,32 @@ export default function ProductCard({
           size="sm"
         />
 
-        {product.discountPercent != null ? (
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-bold">
-              {formatCurrency(product.finalPrice)}
-            </span>
-            {product.showOriginalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
-                {formatCurrency(product.price)}
-              </span>
+        <div className="mt-auto flex items-baseline gap-2 pt-0.5">
+          <span className="text-[22px] font-semibold tracking-[-0.03em]">
+            {formatCurrency(
+              product.discountPercent != null
+                ? product.finalPrice
+                : product.price,
             )}
-          </div>
-        ) : (
-          <span className="text-lg font-bold">
-            {formatCurrency(product.price)}
           </span>
-        )}
+          {product.discountPercent != null && product.showOriginalPrice && (
+            <span className="text-muted-foreground-soft text-[12.5px] line-through">
+              {formatCurrency(product.price)}
+            </span>
+          )}
+        </div>
 
         <Button
-          className="w-full"
+          className="mt-0.5 h-[42px] w-full rounded-lg"
           onClick={(event) => {
             stopPropagationIfClickable(event);
             onAddToCart(product);
           }}
         >
-          <ShoppingCart className="h-4 w-4" />
+          <Plus className="size-4" />
           {t('catalog.addButton')}
         </Button>
-      </CardContent>
+      </div>
     </Card>
   );
 }

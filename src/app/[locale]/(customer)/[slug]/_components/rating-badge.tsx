@@ -16,29 +16,18 @@ export default function RatingBadge({
 }: Props) {
   if (averageRating == null) return null;
 
-  const starSize = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
-  const textSize = size === 'sm' ? 'text-xs' : 'text-sm';
+  const starSize = size === 'sm' ? 'size-[13px]' : 'size-[15px]';
+  const textSize = size === 'sm' ? 'text-[12.5px]' : 'text-[13.5px]';
 
   return (
     <div
-      className={`flex items-center gap-1 ${textSize} text-muted-foreground`}
+      className={`text-muted-foreground-soft flex items-center gap-1.5 ${textSize}`}
     >
-      <div className="flex">
-        {Array.from({ length: 5 }, (_, index) => (
-          <Star
-            key={index}
-            className={
-              index < Math.round(averageRating)
-                ? `${starSize} fill-yellow-400 text-yellow-400`
-                : `${starSize} text-muted-foreground`
-            }
-          />
-        ))}
-      </div>
+      <Star className={`${starSize} fill-amber-400 text-amber-400`} />
+      <span className="text-muted-foreground font-medium">{averageRating}</span>
       <span>
-        {averageRating} (
+        ·{' '}
         {t('productDetail.reviewsCount').replace('{count}', String(reviewCount))}
-        )
       </span>
     </div>
   );

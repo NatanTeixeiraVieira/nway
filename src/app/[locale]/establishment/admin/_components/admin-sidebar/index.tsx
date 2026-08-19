@@ -1,189 +1,107 @@
 'use client';
 
+import { BrandMark } from '@/components/brand-mark';
 import Link from '@/components/link';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import {
   Sidebar,
   SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
+  SidebarFooter,
+  SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
-import {
-  Clock,
-  CreditCard,
-  FileText,
-  FolderOpen,
-  Package,
-  Palette,
-  Settings,
-  ShoppingCart,
-  Store,
-  Truck,
-  Users,
-} from 'lucide-react';
+import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { TranslationAdminSidebarConstants } from './_constants/translation';
+import { useAdminUser } from './use-admin-user';
 
 export function DashboardSidebar() {
   const t = useGetTranslations(TranslationAdminSidebarConstants.path);
-  const { open } = useSidebar();
   const pathname = usePathname();
-  const collapsed = !open;
+  const { logout, isLoggingOut } = useAdminUser();
 
-  const mainItems = [
-    {
-      title: t('menu.products'),
-      url: '/establishment/admin/products',
-      icon: Package,
-    },
-    {
-      title: t('menu.categories'),
-      url: '/establishment/admin/categories',
-      icon: FolderOpen,
-    },
-    {
-      title: t('menu.orders'),
-      url: '/establishment/admin/orders',
-      icon: ShoppingCart,
-    },
-    {
-      title: t('menu.paymentMethods'),
-      url: '/establishment/admin/payment-methods',
-      icon: CreditCard,
-    },
-    // {
-    //   title: t('menu.reviews'),
-    //   url: '/establishment/admin/avaliacoes',
-    //   icon: Star,
-    // },
+  const menuItems = [
+    { title: t('menu.products'), url: '/establishment/admin/products' },
+    { title: t('menu.categories'), url: '/establishment/admin/categories' },
+    { title: t('menu.orders'), url: '/establishment/admin/orders' },
+    { title: t('menu.paymentMethods'), url: '/establishment/admin/payment-methods' },
+    { title: t('menu.pages'), url: '/establishment/admin/pages' },
+    { title: t('menu.personalization'), url: '/establishment/admin/personalization' },
+    { title: t('menu.openingHourss'), url: '/establishment/admin/opening-hour' },
+    { title: t('menu.deliveryPrice'), url: '/establishment/admin/delivery-price' },
+    { title: t('menu.settings'), url: '/establishment/admin/settings' },
+    { title: t('menu.users'), url: '/establishment/admin/users' },
   ];
-
-  const marketingItems = [
-    // {
-    //   title: t('menu.banners'),
-    //   url: '/establishment/admin/banners',
-    //   icon: Image,
-    // },
-    // {
-    //   title: t('menu.promotions'),
-    //   url: '/establishment/admin/promotions',
-    //   icon: Percent,
-    // },
-    {
-      title: t('menu.pages'),
-      url: '/establishment/admin/pages',
-      icon: FileText,
-    },
-  ];
-
-  const configItems = [
-    {
-      title: t('menu.personalization'),
-      url: '/establishment/admin/personalization',
-      icon: Palette,
-    },
-    {
-      title: t('menu.openingHourss'),
-      url: '/establishment/admin/opening-hour',
-      icon: Clock,
-    },
-    {
-      title: t('menu.deliveryPrice'),
-      url: '/establishment/admin/delivery-price',
-      icon: Truck,
-    },
-    {
-      title: t('menu.settings'),
-      url: '/establishment/admin/settings',
-      icon: Settings,
-    },
-    {
-      title: t('menu.users'),
-      url: '/establishment/admin/users',
-      icon: Users,
-    },
-  ];
-
-  const isActive = (path: string) => pathname === path;
-
-  const getNavClass = (path: string) =>
-    isActive(path)
-      ? 'bg-primary/10 text-primary border-r-2 border-primary'
-      : 'hover:bg-muted/50';
 
   return (
-    <Sidebar className={collapsed ? 'w-14' : 'w-64'}>
-      <SidebarContent>
-        <div className="px-6 py-3">
-          <div className="flex items-center space-x-2">
-            <div className="bg-primary rounded-lg p-2">
-              <Store className="h-6 w-6 text-white" />
-            </div>
-            {!collapsed && (
-              <h1 className="text-xl font-bold text-primary">NWay</h1>
-            )}
-          </div>
+    <Sidebar collapsible="offcanvas" className="border-0">
+      <SidebarHeader className="gap-0 p-0">
+        <div className="flex items-center gap-3 px-6 pt-7 pb-8">
+          <BrandMark inverted className="size-[30px] rounded-md" />
+          <span className="text-lg leading-none font-bold tracking-[-0.03em]">
+            NWay
+          </span>
         </div>
+      </SidebarHeader>
 
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('sections.main')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {mainItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.url} className={getNavClass(item.url)}>
-                      <item.icon className="mr-3 h-5 w-5" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('sections.marketing')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {marketingItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.url} className={getNavClass(item.url)}>
-                      <item.icon className="mr-3 h-5 w-5" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-
-        <SidebarGroup>
-          <SidebarGroupLabel>{t('sections.settings')}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {configItems.map((item) => (
-                <SidebarMenuItem key={item.url}>
-                  <SidebarMenuButton asChild>
-                    <Link href={item.url} className={getNavClass(item.url)}>
-                      <item.icon className="mr-3 h-5 w-5" />
-                      {!collapsed && <span>{item.title}</span>}
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+      <SidebarContent className="px-3">
+        <SidebarMenu className="gap-0.5">
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.url}>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname === item.url}
+                className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground h-10 rounded-md px-3.5 text-sm data-[active=true]:font-semibold"
+              >
+                <Link href={item.url} animated={false} className="text-inherit opacity-100">
+                  <span>{item.title}</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
       </SidebarContent>
+
+      <SidebarFooter className="border-sidebar-border mt-auto border-t p-0">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground h-auto w-full justify-start gap-2.5 rounded-none px-5 py-4"
+            >
+              <div className="bg-brand-accent flex size-8 shrink-0 items-center justify-center rounded-md text-[12.5px] font-semibold text-white">
+                JS
+              </div>
+              <div className="flex min-w-0 flex-col items-start leading-tight">
+                <span className="text-[13.5px] font-medium">João Silva</span>
+                <span className="text-brand-muted max-w-[140px] truncate text-xs">
+                  joao@minhaloja.com
+                </span>
+              </div>
+              <ChevronsUpDown className="text-brand-muted ml-auto size-3.5" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end" side="top" forceMount>
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              disabled={isLoggingOut}
+              onClick={() => logout()}
+            >
+              <LogOut className="mr-2 h-4 w-4" />
+              <span>{t('logoutLabel')}</span>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }

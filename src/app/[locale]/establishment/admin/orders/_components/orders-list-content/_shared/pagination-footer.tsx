@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Translator } from '@/types/validations';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 type Props = {
   currentPage: number;
@@ -27,20 +28,21 @@ export function PaginationFooter({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-between pt-4 text-sm text-muted-foreground">
-      <span>
+    <>
+      <span className="text-muted-foreground-soft text-[13px]">
         {t('list.pagination.showingPrefix')} {startIndex + 1}{' '}
         {t('list.pagination.to')}{' '}
         {Math.min(startIndex + itemsPerPage, totalItems)}{' '}
         {t('list.pagination.of')} {totalItems}
       </span>
-      <div className="flex gap-2">
+      <div className="flex items-center gap-2">
         <Button
           variant="outline"
           size="sm"
           onClick={onPrev}
           disabled={currentPage === 1}
         >
+          <ChevronLeft className="size-3.5" />
           {t('list.pagination.previous')}
         </Button>
         <Button
@@ -48,10 +50,12 @@ export function PaginationFooter({
           size="sm"
           onClick={onNext}
           disabled={currentPage === totalPages}
+          className="border-accent-border text-accent-foreground font-semibold"
         >
           {t('list.pagination.next')}
+          <ChevronRight className="size-3.5" />
         </Button>
       </div>
-    </div>
+    </>
   );
 }

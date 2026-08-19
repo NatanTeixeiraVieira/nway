@@ -31,9 +31,9 @@ export default function HeaderAccountMenu() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('icons.account')}
-        className={cn(buttonVariants({ variant: 'ghost', size: 'icon' }))}
+        className={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }))}
       >
-        <User className="h-4 w-4" />
+        <User className="text-muted-foreground size-[17px]" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => router.push('/customer/settings')}>

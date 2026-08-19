@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeading } from '@/components/page-heading';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { TranslationAdminOrdersConstants } from './_constants/translation';
@@ -10,13 +11,11 @@ const Pedidos = () => {
   const t = useGetTranslations(TranslationAdminOrdersConstants.path);
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold">{t('page.title')}</h1>
-      </div>
+    <div className="flex flex-col gap-9">
+      <PageHeading size="lg" title={t('page.title')} />
 
-      <Tabs defaultValue="pedidos" className="space-y-6">
-        <TabsList>
+      <Tabs defaultValue="pedidos" className="gap-7">
+        <TabsList variant="line">
           <TabsTrigger value="pedidos">{t('tabs.list')}</TabsTrigger>
           <TabsTrigger value="status">{t('tabs.status')}</TabsTrigger>
         </TabsList>

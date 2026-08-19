@@ -1,8 +1,8 @@
 'use client';
 
+import { OrderStatusBadge } from '@/components/order-status-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { OrderStatusBadge } from '@/components/order-status-badge';
 import {
   Select,
   SelectContent,
@@ -19,11 +19,9 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Translator } from '@/types/validations';
-import { Eye, Loader2 } from 'lucide-react';
+import { formatCurrency } from '@/utils/format-currency';
+import { ChevronRight, Loader2 } from 'lucide-react';
 import { OrderListItem, Status } from '../../../_types/order';
-
-const formatCurrency = (value: number) =>
-  `R$ ${value.toFixed(2).replace('.', ',')}`;
 
 const formatDateTime = (value: string) =>
   new Date(value).toLocaleString('pt-BR');
@@ -51,59 +49,50 @@ export function OrdersTable({
 }: Props) {
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-8">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      <div className="flex items-center justify-center py-14">
+        <Loader2 className="text-muted-foreground size-6 animate-spin" />
       </div>
     );
   }
 
   return (
-    <Table>
+    <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
       <TableHeader>
         <TableRow>
-          <TableHead>{t('list.table.order')}</TableHead>
+          <TableHead className="pl-0">{t('list.table.order')}</TableHead>
           <TableHead>{t('list.table.customer')}</TableHead>
           <TableHead>{t('list.table.dateTime')}</TableHead>
-          <TableHead>{t('list.table.total')}</TableHead>
           <TableHead>{t('list.table.payment')}</TableHead>
           <TableHead>{t('list.table.status')}</TableHead>
-          <TableHead className="text-right">
-            {t('list.table.actions')}
-          </TableHead>
+          <TableHead className="text-right">{t('list.table.total')}</TableHead>
+          <TableHead className="w-11 pr-0" />
         </TableRow>
       </TableHeader>
       <TableBody>
         {orders.map((order) => (
           <TableRow key={order.id}>
-            <TableCell>
-              <div>
-                <div className="font-medium">#{order.orderNumber}</div>
-                <div className="text-sm text-muted-foreground">
-                  {order.itemsCount}{' '}
-                  {order.itemsCount === 1
-                    ? t('list.itemSingular')
-                    : t('list.itemPlural')}
-                </div>
+            <TableCell className="pl-0">
+              <div className="text-primary-strong text-[14.5px] font-semibold">
+                #{order.orderNumber}
+              </div>
+              <div className="text-muted-foreground-soft text-[12.5px]">
+                {order.itemsCount}{' '}
+                {order.itemsCount === 1
+                  ? t('list.itemSingular')
+                  : t('list.itemPlural')}
               </div>
             </TableCell>
             <TableCell>
-              <div>
-                <div className="font-medium">{order.customerName}</div>
-                <div className="text-sm text-muted-foreground">
-                  {order.customerPhone ?? '-'}
-                </div>
+              <div className="text-sm font-medium">{order.customerName}</div>
+              <div className="text-muted-foreground-soft text-[12.5px]">
+                {order.customerPhone ?? '-'}
               </div>
             </TableCell>
-            <TableCell>
-              <div className="text-sm">{formatDateTime(order.createdAt)}</div>
+            <TableCell className="text-muted-foreground text-sm">
+              {formatDateTime(order.createdAt)}
             </TableCell>
             <TableCell>
-              <div className="font-medium">
-                {formatCurrency(order.finalValue)}
-              </div>
-            </TableCell>
-            <TableCell>
-              <Badge variant="outline">{order.paymentMethodName}</Badge>
+              <Badge variant="neutral">{order.paymentMethodName}</Badge>
             </TableCell>
             <TableCell>
               {isFinalTab ? (
@@ -119,11 +108,14 @@ export function OrdersTable({
                   onValueChange={(value) => onChangeStatus?.(order.id, value)}
                   disabled={isChangingStatus}
                 >
-                  <SelectTrigger className="w-[180px]">
+                  <SelectTrigger
+                    size="sm"
+                    className="bg-secondary w-[190px] border-transparent text-[13px] font-medium"
+                  >
                     <SelectValue>
                       <div className="flex items-center gap-2">
                         <div
-                          className="w-2 h-2 rounded-full"
+                          className="size-[7px] rounded-full"
                           style={{ backgroundColor: order.statusColor }}
                         />
                         <span>{order.statusName}</span>
@@ -135,7 +127,7 @@ export function OrdersTable({
                       <SelectItem key={status.id} value={status.id}>
                         <div className="flex items-center gap-2">
                           <div
-                            className="w-2 h-2 rounded-full"
+                            className="size-[7px] rounded-full"
                             style={{ backgroundColor: status.color }}
                           />
                           <span>{status.name}</span>
@@ -146,13 +138,17 @@ export function OrdersTable({
                 </Select>
               )}
             </TableCell>
-            <TableCell className="text-right">
+            <TableCell className="text-right text-[16.5px] font-semibold tracking-[-0.025em]">
+              {formatCurrency(order.finalValue)}
+            </TableCell>
+            <TableCell className="pr-0 text-right">
               <Button
-                size="sm"
+                size="icon-xs"
                 variant="outline"
+                aria-label={t('list.table.actions')}
                 onClick={() => onViewOrder(order.id)}
               >
-                <Eye className="w-4 h-4" />
+                <ChevronRight className="size-[15px] opacity-60" />
               </Button>
             </TableCell>
           </TableRow>
@@ -161,7 +157,7 @@ export function OrdersTable({
           <TableRow>
             <TableCell
               colSpan={7}
-              className="text-center py-8 text-muted-foreground"
+              className="text-muted-foreground py-14 text-center"
             >
               {t('list.emptyState')}
             </TableCell>

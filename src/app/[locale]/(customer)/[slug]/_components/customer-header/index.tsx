@@ -1,5 +1,4 @@
 import Link from '@/components/link';
-import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
@@ -40,33 +39,42 @@ export default async function CustomerHeader({
   const isAuthenticated = !!(customerAccessToken && customerSession);
 
   return (
-    <header className="border-b bg-background">
-      <div className="mx-auto flex h-16 items-center gap-4 max-w-7xl px-6">
+    <header className="bg-card border-b">
+      <div className="mx-auto flex h-[78px] max-w-[1240px] items-center gap-6 px-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border bg-muted">
+          <div className="bg-muted flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-lg border">
             {establishment.logoImagePath ? (
               <Image
                 src={establishment.logoImagePath}
                 alt={establishment.name}
-                width={36}
-                height={36}
+                width={42}
+                height={42}
                 className="h-full w-full object-cover"
               />
             ) : (
-              <Store className="h-4 w-4 text-muted-foreground" />
+              <Store className="text-muted-foreground size-4" />
             )}
           </div>
-          <div className="flex flex-col">
-            <span className="font-semibold leading-tight">
+          <div className="flex flex-col gap-1">
+            <span className="text-[16.5px] leading-none font-semibold tracking-[-0.02em]">
               {establishment.name}
             </span>
-            <Badge
-              variant={establishment.isOpenNow ? 'default' : 'secondary'}
+            <span
               className={cn(
-                'w-fit px-1.5 py-0 text-[10px] leading-tight',
-                establishment.isOpenNow && 'bg-green-600 text-white',
+                'inline-flex items-center gap-1.5 text-[12.5px]',
+                establishment.isOpenNow
+                  ? 'text-success-foreground'
+                  : 'text-muted-foreground-soft',
               )}
             >
+              <span
+                className={cn(
+                  'size-1.5 rounded-full',
+                  establishment.isOpenNow
+                    ? 'bg-success'
+                    : 'bg-muted-foreground-soft',
+                )}
+              />
               {establishment.isOpenNow
                 ? establishment.nextBoundaryTime
                   ? t('openingHours.openWithBoundary').replace(
@@ -80,33 +88,35 @@ export default async function CustomerHeader({
                       establishment.nextBoundaryTime,
                     )
                   : t('openingHours.closed')}
-            </Badge>
+            </span>
           </div>
         </div>
 
-        <nav className="flex items-center gap-1">
+        <HeaderSearchInput slug={slug} />
+
+        <nav className="hidden items-center gap-5 text-sm lg:flex">
           <Link
             href={`/${slug}`}
             animated={false}
-            className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+            className="text-foreground font-medium opacity-100"
           >
-            Produtos
+            {t('catalog.title')}
           </Link>
           {pages.map((page) => (
             <Link
               key={page.slug}
               href={`/${slug}/${page.slug}`}
               animated={false}
-              className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+              className="text-muted-foreground hover:text-foreground text-sm opacity-100"
             >
               {page.menuLabel}
             </Link>
           ))}
         </nav>
 
-        <HeaderSearchInput slug={slug} />
+        <div className="flex-1" />
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           {isAuthenticated ? (
             <>
               <HeaderAccountMenu />
