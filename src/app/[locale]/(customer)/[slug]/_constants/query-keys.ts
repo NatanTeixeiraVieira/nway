@@ -20,8 +20,9 @@ export const CartQueryKeys = {
 
 export const FavoriteQueryKeys = {
   count: ['customer-favorites-count'] as const,
+  listPrefix: ['customer-favorites-list'] as const,
   list: (params: { page: number; limit: number }) =>
-    ['customer-favorites-list', params] as const,
+    [...FavoriteQueryKeys.listPrefix, params] as const,
 };
 
 export const ProductReviewQueryKeys = {

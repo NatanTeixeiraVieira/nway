@@ -2,10 +2,11 @@
 
 import { FavoriteQueryKeys } from '@/app/[locale]/(customer)/[slug]/_constants/query-keys';
 import { useAddToCart } from '@/app/[locale]/(customer)/[slug]/_hooks/use-add-to-cart';
+import { useToggleFavorite } from '@/app/[locale]/(customer)/[slug]/_hooks/use-toggle-favorite';
 import { favoriteService } from '@/app/[locale]/(customer)/[slug]/_services/favorite.service';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { TranslationCustomerFavoritesConstants } from '../../_constants/translation';
 
@@ -16,7 +17,6 @@ export const useFavoritesContent = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const queryClient = useQueryClient();
 
   const page = Number(searchParams.get('page') ?? '1') || 1;
   const params = { page, limit: ITEMS_PER_PAGE };
@@ -31,14 +31,7 @@ export const useFavoritesContent = () => {
   });
   useErrorHandling({ error });
 
-  const { mutate: mutateRemove, error: removeError } = useMutation({
-    mutationFn: (productId: string) => favoriteService.toggle(productId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: FavoriteQueryKeys.list(params) });
-      queryClient.invalidateQueries({ queryKey: FavoriteQueryKeys.count });
-    },
-  });
-  useErrorHandling({ error: removeError });
+  const { toggleFavorite: mutateRemove } = useToggleFavorite();
 
   const handlePageChange = (nextPage: number) => {
     const nextParams = new URLSearchParams(searchParams.toString());

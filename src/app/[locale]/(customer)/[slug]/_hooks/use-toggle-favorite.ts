@@ -15,6 +15,7 @@ export const useToggleFavorite = (queryKeysToInvalidate: QueryKey[] = []) => {
         queryClient.invalidateQueries({ queryKey });
       });
       queryClient.invalidateQueries({ queryKey: FavoriteQueryKeys.count });
+      queryClient.invalidateQueries({ queryKey: FavoriteQueryKeys.listPrefix });
     },
   });
 
