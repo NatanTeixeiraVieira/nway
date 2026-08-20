@@ -1,3 +1,4 @@
+import CookieConsent from '@/components/cookie-consent';
 import { getTranslations } from '@/i18n/get-translations';
 import { routing } from '@/i18n/routing';
 import Providers from '@/providers/providers';
@@ -43,7 +44,10 @@ export default async function RootLayout({
     <html lang={locale}>
       <body className={`${inter.variable} ${inter.className} antialiased`}>
         <NextIntlClientProvider>
-          <Providers>{children}</Providers>
+          <Providers>
+            {children}
+            <CookieConsent />
+          </Providers>
         </NextIntlClientProvider>
       </body>
     </html>

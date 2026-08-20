@@ -1,0 +1,10 @@
+{
+  "cookieConsent": {
+    "regionLabel": "Aviso sobre o uso de cookies",
+    "eyebrow": "Privacidade",
+    "title": "Este site usa cookies",
+    "description": "Usamos apenas cookies essenciais: eles mantêm você conectado à sua conta, guardam o andamento de cadastros e lembram preferências de exibição. Não usamos cookies de publicidade, de análise de comportamento nem de rastreamento de terceiros.",
+    "policyLink": "Política de privacidade e cookies",
+    "acknowledge": "Entendi"
+  }
+}

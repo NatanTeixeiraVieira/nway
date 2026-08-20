@@ -32,6 +32,8 @@ export default getRequestConfig(async () => {
       },
       ...(await getFile('common/ui')),
       ...(await getFile('common/metadata')),
+      ...(await getFile('common/cookies')),
+      ...(await getFile('common/privacy')),
     },
     customer: {
       ...(await getFile('customer/login')),
