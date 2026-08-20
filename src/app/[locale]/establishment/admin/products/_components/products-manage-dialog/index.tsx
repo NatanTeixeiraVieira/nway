@@ -131,6 +131,7 @@ export default function ProductManageDialog({
                       <FormControl>
                         <Input
                           {...field}
+                          maxLength={250}
                           placeholder={t('form.productNamePlaceholder')}
                         />
                       </FormControl>
@@ -149,6 +150,8 @@ export default function ProductManageDialog({
                         <Input
                           type="number"
                           step="0.01"
+                          min={0.01}
+                          max={999999.99}
                           placeholder={t('form.pricePlaceholder')}
                           {...field}
                           onChange={(e) =>
@@ -172,6 +175,7 @@ export default function ProductManageDialog({
                       <Textarea
                         {...field}
                         rows={3}
+                        maxLength={5000}
                         placeholder={t('form.descriptionPlaceholder')}
                       />
                     </FormControl>

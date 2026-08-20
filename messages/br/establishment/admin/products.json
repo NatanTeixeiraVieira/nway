@@ -96,7 +96,11 @@
       "promotionValueExceedsPrice": "O valor do desconto não pode ser maior que o preço do produto.",
       "customFieldLabelRequired": "O nome do campo é obrigatório.",
       "customFieldOptionLabelRequired": "O nome da opção é obrigatório.",
-      "customFieldOptionsCountInvalid": "Campos de seleção devem ter entre 2 e 5 opções."
+      "customFieldOptionsCountInvalid": "Campos de seleção devem ter entre 2 e 5 opções.",
+      "nameTooLong": "O nome deve ter no máximo 250 caracteres.",
+      "descriptionTooLong": "A descrição deve ter no máximo 5000 caracteres.",
+      "priceTooHigh": "O preço deve ser no máximo 999.999,99.",
+      "priceDecimals": "O preço deve ter no máximo duas casas decimais."
     },
     "toasts": {
       "createSuccess": "Produto criado com sucesso!",

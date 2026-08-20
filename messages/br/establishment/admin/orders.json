@@ -119,9 +119,9 @@
       }
     },
     "errors": {
-      "nameInvalid": "Informe um nome válido.",
-      "descriptionInvalid": "Informe uma descrição válida.",
-      "colorInvalid": "Informe uma cor válida."
+      "nameInvalid": "O nome deve ter entre 3 e 100 caracteres.",
+      "descriptionInvalid": "A descrição deve ter entre 3 e 1000 caracteres.",
+      "colorInvalid": "Informe uma cor em hexadecimal, como #22C55E."
     },
     "toasts": {
       "orderStatusUpdateSuccess": "Status do pedido atualizado",

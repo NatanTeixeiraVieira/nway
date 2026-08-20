@@ -1,6 +1,9 @@
 import { useGetTranslations } from '@/i18n/get-translations';
 import { requiredCommonFieldSchema } from '@/validations/common-schemas';
 import { z } from 'zod';
+
+// Mirrors MAX_PRODUCT_PRICE in the API's shared domain limits.
+const MAX_PRODUCT_PRICE = 999_999.99;
 import { TranslationAdminProductsConstants } from '../_constants/translation';
 
 type Translator = ReturnType<typeof useGetTranslations>;
@@ -10,9 +13,23 @@ const createProductSchema = (t?: Translator) => {
 
   return z
     .object({
-      name: requiredCommonFieldSchema(translate('errors.nameRequired')),
-      description: z.string().optional(),
-      price: z.number().min(0, translate('errors.pricePositive')),
+      name: requiredCommonFieldSchema(translate('errors.nameRequired')).max(
+        250,
+        translate('errors.nameTooLong'),
+      ),
+      description: z
+        .string()
+        .max(5000, translate('errors.descriptionTooLong'))
+        .optional(),
+      // The API rejects 0 (@IsPositive) and caps at MAX_PRODUCT_PRICE with
+      // two decimal places, matching the numeric(10,2) column.
+      price: z
+        .number()
+        .positive(translate('errors.pricePositive'))
+        .max(MAX_PRODUCT_PRICE, translate('errors.priceTooHigh'))
+        .refine((value) => Number.isInteger(Math.round(value * 100)), {
+          message: translate('errors.priceDecimals'),
+        }),
       active: z.boolean(),
       canBeReviewed: z.boolean(),
       categories: z
@@ -22,7 +39,7 @@ const createProductSchema = (t?: Translator) => {
         .object({
           type: z.enum(['percent', 'value']).optional(),
           active: z.boolean().optional(),
-          value: z.number().min(0).optional(),
+          value: z.number().positive().max(MAX_PRODUCT_PRICE).optional(),
           promotionalPrice: z.number().optional(),
           showOriginal: z.boolean().optional(),
           startAt: z.date().optional(),

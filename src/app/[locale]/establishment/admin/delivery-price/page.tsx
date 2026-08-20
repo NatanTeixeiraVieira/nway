@@ -214,6 +214,8 @@ const Frete = () => {
                       <Input
                         type="number"
                         step="0.1"
+                        min={0.1}
+                        max={1000}
                         placeholder={t('radiusPlaceholder')}
                         {...field}
                       />
@@ -232,6 +234,8 @@ const Frete = () => {
                       <Input
                         type="number"
                         step="0.01"
+                        min={0.1}
+                        max={1000}
                         placeholder={t('pricePlaceholder')}
                         {...field}
                       />

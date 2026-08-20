@@ -99,6 +99,7 @@ export default function OrdersStatusContent() {
                       <FormLabel>{t('status.nameLabel')}</FormLabel>
                       <FormControl>
                         <Input
+                          maxLength={100}
                           placeholder={t('status.namePlaceholder')}
                           disabled={isNameLocked}
                           {...field}
@@ -121,6 +122,7 @@ export default function OrdersStatusContent() {
                       <FormLabel>{t('status.descriptionLabel')}</FormLabel>
                       <FormControl>
                         <Input
+                          maxLength={1000}
                           placeholder={t('status.descriptionPlaceholder')}
                           {...field}
                         />
@@ -145,6 +147,7 @@ export default function OrdersStatusContent() {
                         <FormControl>
                           <Input
                             {...field}
+                            maxLength={7}
                             placeholder={t('status.colorPlaceholder')}
                           />
                         </FormControl>

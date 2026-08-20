@@ -39,9 +39,9 @@
     },
     "errors": {
       "radiusRequired": "Raio é obrigatório.",
-      "radiusInvalid": "Raio deve ser um número maior que 0.",
+      "radiusInvalid": "Raio deve ser um número entre 0,1 e 1000, com no máximo uma casa decimal.",
       "priceRequired": "Valor é obrigatório.",
-      "priceInvalid": "Valor deve ser um número válido."
+      "priceInvalid": "Valor deve ser um número entre 0,1 e 1000, com no máximo duas casas decimais."
     },
     "toasts": {
       "createSuccessTitle": "Faixa adicionada",
