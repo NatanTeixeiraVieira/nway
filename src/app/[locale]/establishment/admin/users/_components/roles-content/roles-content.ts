@@ -69,7 +69,10 @@ export const useRolesContent = () => {
     },
   });
 
-  const roleFieldMap = { ROLE_ALREADY_EXISTS: 'name' } as const;
+  const roleFieldMap = {
+    ROLE_ALREADY_EXISTS: 'name',
+    ROLE_NAME_RESERVED: 'name',
+  } as const;
 
   const {
     mutate: mutateCreate,

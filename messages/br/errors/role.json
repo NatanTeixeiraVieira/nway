@@ -7,6 +7,10 @@
     "ESTABLISHMENT_ID_IS_REQUIRED": {
       "title": "Estabelecimento obrigatório",
       "description": "É necessário informar o estabelecimento."
+    },
+    "ROLE_NAME_RESERVED": {
+      "title": "Nome de cargo reservado",
+      "description": "Esse nome é reservado pelo sistema. Escolha outro nome para o cargo."
     }
   }
 }
