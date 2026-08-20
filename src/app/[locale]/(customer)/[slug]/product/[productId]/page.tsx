@@ -19,7 +19,7 @@ export default async function ProductDetailPage({ params }: Props) {
   const customerSession: boolean = JSON.parse(
     customerSessionCookie ?? '{}',
   ).active;
-  const isAuthenticated = !!(customerAccessToken && customerSession);
+  const isAuthenticated = !!(customerAccessToken || customerSession);
 
   const { data: establishment } =
     await establishmentPublicService.findBySlug(slug);

@@ -213,7 +213,7 @@ const customerAuth = (request: NextRequest) => {
   const customerSession: boolean = JSON.parse(
     customerSessionCookie ?? '{}',
   ).active;
-  const isAuthenticated = !!(customerAccessToken && customerSession);
+  const isAuthenticated = !!(customerAccessToken || customerSession);
 
   const publicRoute = publicRoutes.find((route) => {
     if (!route.path.startsWith('/customer')) {

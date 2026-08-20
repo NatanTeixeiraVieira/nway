@@ -36,7 +36,7 @@ export default async function CustomerHeader({
   const customerSession: boolean = JSON.parse(
     customerSessionCookie ?? '{}',
   ).active;
-  const isAuthenticated = !!(customerAccessToken && customerSession);
+  const isAuthenticated = !!(customerAccessToken || customerSession);
 
   return (
     <header className="bg-card border-b">
