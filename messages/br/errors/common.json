@@ -67,6 +67,14 @@
     "LOGGED_USER_NOT_FOUND": {
       "title": "Sessão inválida",
       "description": "Sua sessão expirou. Faça login novamente."
+    },
+    "FILE_TOO_LARGE": {
+      "title": "Arquivo muito grande",
+      "description": "Cada arquivo pode ter no máximo 5 MB. Reduza o tamanho e tente novamente."
+    },
+    "TOO_MANY_FILES": {
+      "title": "Arquivos demais",
+      "description": "Você enviou mais arquivos do que o permitido. Remova alguns e tente novamente."
     }
   }
 }

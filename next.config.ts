@@ -1,10 +1,50 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+const storageBaseUrl = process.env.NEXT_PUBLIC_STORAGE_BASE_URL;
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+
+// The GrapesJS editor and the published-page renderer both evaluate content
+// the establishment authored, which is why 'unsafe-eval'/'unsafe-inline' are
+// still needed for scripts and styles. The value of the policy here is the
+// rest: locking down where data can be sent and what may frame the app.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  `img-src 'self' data: blob: ${storageBaseUrl ?? ''}`.trim(),
+  `connect-src 'self' ${apiBaseUrl ?? ''}`.trim(),
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+
+const securityHeaders = [
+  { key: 'Content-Security-Policy', value: contentSecurityPolicy },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(self)',
+  },
+  {
+    key: 'Strict-Transport-Security',
+    value: 'max-age=31536000; includeSubDomains; preload',
+  },
+];
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
   images: {
-    remotePatterns: [new URL(`${process.env.NEXT_PUBLIC_STORAGE_BASE_URL}/**`)],
+    // Guarded so a missing env var yields no remote pattern instead of
+    // throwing `Invalid URL` and failing the whole build.
+    remotePatterns: storageBaseUrl ? [new URL(`${storageBaseUrl}/**`)] : [],
+  },
+  async headers() {
+    return [{ source: '/:path*', headers: securityHeaders }];
   },
 };
 

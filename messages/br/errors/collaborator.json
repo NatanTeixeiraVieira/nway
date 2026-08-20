@@ -35,6 +35,10 @@
     "COLLABORATOR_ESTABLISHMENT_REACTIVATION_PENDING": {
       "title": "Reativação pendente de confirmação",
       "description": "Sua conta está aguardando a confirmação do link de reativação enviado por e-mail. Verifique sua caixa de entrada."
+    },
+    "VERIFY_EMAIL_CODE_ATTEMPTS_EXCEEDED": {
+      "title": "Muitas tentativas",
+      "description": "O código foi bloqueado por excesso de tentativas. Solicite um novo código para continuar."
     }
   }
 }
