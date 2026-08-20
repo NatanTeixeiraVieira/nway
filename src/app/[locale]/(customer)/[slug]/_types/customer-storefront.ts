@@ -21,6 +21,7 @@ export type EstablishmentPublic = {
   isOpenNow: boolean;
   nextBoundaryType: 'opens' | 'closes' | null;
   nextBoundaryTime: string | null;
+  nextBoundaryWeekdayName: string | null;
 };
 
 export type PublishedPage = {

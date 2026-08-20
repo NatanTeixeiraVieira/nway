@@ -6,6 +6,7 @@
     "openingHours": {
       "openWithBoundary": "Aberto agora · Fecha às '{time}'",
       "closedWithBoundary": "Fechado · Abre às '{time}'",
+      "closedWithBoundaryAndWeekday": "Fechado · Abre '{weekday}' às '{time}'",
       "open": "Aberto agora",
       "closed": "Fechado"
     },

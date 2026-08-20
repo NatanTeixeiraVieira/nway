@@ -83,10 +83,17 @@ export default async function CustomerHeader({
                     )
                   : t('openingHours.open')
                 : establishment.nextBoundaryTime
-                  ? t('openingHours.closedWithBoundary').replace(
-                      '{time}',
-                      establishment.nextBoundaryTime,
-                    )
+                  ? establishment.nextBoundaryWeekdayName
+                    ? t('openingHours.closedWithBoundaryAndWeekday')
+                        .replace(
+                          '{weekday}',
+                          establishment.nextBoundaryWeekdayName.toLowerCase(),
+                        )
+                        .replace('{time}', establishment.nextBoundaryTime)
+                    : t('openingHours.closedWithBoundary').replace(
+                        '{time}',
+                        establishment.nextBoundaryTime,
+                      )
                   : t('openingHours.closed')}
             </span>
           </div>
