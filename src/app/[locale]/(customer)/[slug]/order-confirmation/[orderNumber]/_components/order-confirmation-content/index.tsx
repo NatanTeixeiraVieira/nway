@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -12,7 +13,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { CheckCircle2 } from 'lucide-react';
 import { useOrderConfirmationContent } from './order-confirmation-content';
 
 type Props = {
@@ -36,7 +36,7 @@ export default function OrderConfirmationContent({
     <div className="mx-auto max-w-xl px-8 py-11">
       <Card className="items-center gap-5 p-8 text-center">
         <div className="bg-success-muted flex size-14 items-center justify-center rounded-xl">
-          <CheckCircle2 className="text-success-foreground size-7" />
+          <Icon name="CheckCircle2" className="text-success-foreground size-7" />
         </div>
 
         <div className="flex flex-col gap-1.5">

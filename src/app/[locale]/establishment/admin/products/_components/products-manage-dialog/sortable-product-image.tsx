@@ -1,10 +1,10 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, X } from 'lucide-react';
 import Image from 'next/image';
 
 type SortableProductImageProps = {
@@ -55,7 +55,7 @@ export default function SortableProductImage({
           {...attributes}
           {...listeners}
         >
-          <GripVertical className="w-4 h-4" />
+          <Icon name="GripVertical" className="w-4 h-4" />
         </button>
         <Button
           type="button"
@@ -64,7 +64,7 @@ export default function SortableProductImage({
           aria-label={removeLabel}
           onClick={onRemove}
         >
-          <X className="w-4 h-4" />
+          <Icon name="X" className="w-4 h-4" />
         </Button>
       </div>
       {isPrimary && (

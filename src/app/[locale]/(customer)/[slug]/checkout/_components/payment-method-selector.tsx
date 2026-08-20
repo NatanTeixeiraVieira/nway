@@ -1,19 +1,19 @@
 'use client';
 
+import { Icon, IconName } from '@/components/icon';
 import { SectionCard } from '@/components/section-card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { Banknote, CreditCard, QrCode, Wallet } from 'lucide-react';
 import { ActivePaymentMethod } from '../_types/payment-method';
 
-const iconByCode: Record<string, typeof CreditCard> = {
-  credit_card: CreditCard,
-  debit_card: CreditCard,
-  pix: QrCode,
-  cash: Banknote,
-  bank_slip: Wallet,
+const iconNameByCode: Record<string, IconName> = {
+  credit_card: 'CreditCard',
+  debit_card: 'CreditCard',
+  pix: 'QrCode',
+  cash: 'Banknote',
+  bank_slip: 'Wallet',
 };
 
 type Props = {
@@ -49,8 +49,8 @@ export default function PaymentMethodSelector({
             className="gap-2.5"
           >
             {paymentMethods.map((method) => {
-              const Icon =
-                (method.code && iconByCode[method.code]) || Wallet;
+              const iconName: IconName =
+                (method.code && iconNameByCode[method.code]) || 'Wallet';
 
               return (
                 <label
@@ -67,7 +67,7 @@ export default function PaymentMethodSelector({
                     value={method.id}
                     id={`payment-method-${method.id}`}
                   />
-                  <Icon className="text-muted-foreground size-[17px]" />
+                  <Icon name={iconName} className="text-muted-foreground size-[17px]" />
                   <span
                     className={cn(
                       'text-[14.5px]',

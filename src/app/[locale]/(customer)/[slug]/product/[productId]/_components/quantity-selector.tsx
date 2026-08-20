@@ -1,5 +1,5 @@
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
-import { Minus, Plus } from 'lucide-react';
 
 const MIN_QUANTITY = 1;
 const MAX_QUANTITY = 99;
@@ -20,7 +20,7 @@ export default function QuantitySelector({ quantity, onChange }: Props) {
         disabled={quantity <= MIN_QUANTITY}
         onClick={() => onChange(Math.max(MIN_QUANTITY, quantity - 1))}
       >
-        <Minus className="size-[15px]" />
+        <Icon name="Minus" className="size-[15px]" />
       </Button>
 
       <span className="w-12 text-center text-[15.5px] font-semibold">
@@ -35,7 +35,7 @@ export default function QuantitySelector({ quantity, onChange }: Props) {
         disabled={quantity >= MAX_QUANTITY}
         onClick={() => onChange(Math.min(MAX_QUANTITY, quantity + 1))}
       >
-        <Plus className="size-[15px]" />
+        <Icon name="Plus" className="size-[15px]" />
       </Button>
     </div>
   );

@@ -15,7 +15,7 @@ import { Switch } from '@/components/ui/switch';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Edit, ExternalLink, GripVertical, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 
 type SortablePageCardProps = {
@@ -59,7 +59,7 @@ export default function SortablePageCard({
               {...attributes}
               {...listeners}
             >
-              <GripVertical className="w-5 h-5" />
+              <Icon name="GripVertical" className="w-5 h-5" />
             </button>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
@@ -72,7 +72,7 @@ export default function SortablePageCard({
                 </Badge>
               </div>
               <CardDescription className="flex items-center gap-1 text-xs">
-                <ExternalLink className="w-3 h-3" />/{page.slug}
+                <Icon name="ExternalLink" className="w-3 h-3" />/{page.slug}
               </CardDescription>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function SortablePageCard({
             className="opacity-100"
           >
             <Button variant="default" size="sm" className="w-full">
-              <Edit className="w-3.5 h-3.5 mr-1" />
+              <Icon name="Pencil" className="w-3.5 h-3.5 mr-1" />
               {t('card.editButton')}
             </Button>
           </Link>
@@ -121,7 +121,7 @@ export default function SortablePageCard({
             onClick={() => onDelete(page)}
             className="text-destructive hover:text-destructive"
           >
-            <Trash2 className="w-3.5 h-3.5 mr-1" />
+            <Icon name="Trash2" className="w-3.5 h-3.5 mr-1" />
             {t('card.deleteButton')}
           </Button>
         </CardFooter>

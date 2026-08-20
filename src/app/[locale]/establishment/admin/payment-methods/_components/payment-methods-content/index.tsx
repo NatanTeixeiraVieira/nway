@@ -1,7 +1,7 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
-import { Loader2 } from 'lucide-react';
 import CustomPaymentMethodsSection from '../custom-payment-methods-section';
 import DefaultPaymentMethodsSection from '../default-payment-methods-section';
 import { usePaymentMethodsContent } from './payment-methods-content';
@@ -40,7 +40,7 @@ export default function PaymentMethodsContent() {
   if (isLoadingPaymentMethods) {
     return (
       <div className="flex items-center justify-center p-8">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
     );
   }

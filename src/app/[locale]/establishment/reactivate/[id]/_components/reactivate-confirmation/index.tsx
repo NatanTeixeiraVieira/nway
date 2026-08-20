@@ -1,7 +1,7 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
-import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
 import { useReactivateConfirmation } from './reactivate-confirmation';
 
 type Props = {
@@ -19,7 +19,7 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
           {(!hasToken || isError) && (
             <>
               <div className="bg-destructive-muted mb-1 flex size-12 items-center justify-center rounded-xl">
-                <XCircle className="text-destructive-strong size-6" />
+                <Icon name="XCircle" className="text-destructive-strong size-6" />
               </div>
               <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('error.title')}
@@ -33,7 +33,7 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
           {hasToken && (isPending || (isSuccess && status === 'payment_required')) && (
             <>
               <div className="bg-accent mb-1 flex size-12 items-center justify-center rounded-xl">
-                <Loader2 className="text-primary size-6 animate-spin" />
+                <Icon name="Loader2" className="text-primary size-6 animate-spin" />
               </div>
               <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('loading.title')}
@@ -47,7 +47,7 @@ export default function ReactivateConfirmation({ establishmentId }: Props) {
           {isSuccess && status === 'active' && (
             <>
               <div className="bg-success-muted mb-1 flex size-12 items-center justify-center rounded-xl">
-                <CheckCircle2 className="text-success-foreground size-6" />
+                <Icon name="CheckCircle2" className="text-success-foreground size-6" />
               </div>
               <h1 className="text-[22px] leading-tight font-semibold tracking-[-0.03em]">
                 {t('success.title')}

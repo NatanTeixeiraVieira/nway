@@ -25,9 +25,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Package } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useCatalog } from './catalog-content';
 import CatalogFilters from './catalog-filters';
@@ -105,7 +105,7 @@ export default function CatalogContent({ slug }: Props) {
           </div>
         ) : products.length === 0 ? (
           <div className="bg-card text-muted-foreground flex flex-col items-center justify-center rounded-xl border py-20 text-center">
-            <Package className="mb-4 size-12 opacity-40" />
+            <Icon name="Package" className="mb-4 size-12 opacity-40" />
             <p className="text-lg font-medium">{t('catalog.emptyState')}</p>
           </div>
         ) : (

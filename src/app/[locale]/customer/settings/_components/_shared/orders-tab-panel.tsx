@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import {
   Pagination,
   PaginationContent,
@@ -11,7 +12,6 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { Translator } from '@/types/validations';
 import { Pagination as PaginationType } from '@/types/pagination';
-import { Package } from 'lucide-react';
 import { CustomerOrderListItem } from '../../_types/customer-order';
 import { OrderCard } from './order-card';
 
@@ -49,7 +49,7 @@ export function OrdersTabPanel({
   if (orders.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center text-muted-foreground">
-        <Package className="mb-4 h-12 w-12 opacity-50" />
+        <Icon name="Package" className="mb-4 h-12 w-12 opacity-50" />
         <p className="text-lg font-medium">
           {isActive
             ? t('orders.emptyStateActive')

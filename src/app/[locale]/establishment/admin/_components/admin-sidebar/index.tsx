@@ -1,6 +1,7 @@
 'use client';
 
 import { BrandMark } from '@/components/brand-mark';
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,7 +21,6 @@ import {
 } from '@/components/ui/sidebar';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
-import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { TranslationAdminSidebarConstants } from './_constants/translation';
 import { useAdminUser } from './use-admin-user';
 
@@ -87,7 +87,7 @@ export function DashboardSidebar() {
                   joao@minhaloja.com
                 </span>
               </div>
-              <ChevronsUpDown className="text-brand-muted ml-auto size-3.5" />
+              <Icon name="ChevronsUpDown" className="text-brand-muted ml-auto size-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56" align="end" side="top" forceMount>
@@ -96,7 +96,7 @@ export function DashboardSidebar() {
               disabled={isLoggingOut}
               onClick={() => logout()}
             >
-              <LogOut className="mr-2 h-4 w-4" />
+              <Icon name="LogOut" className="mr-2 h-4 w-4" />
               <span>{t('logoutLabel')}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>

@@ -1,5 +1,5 @@
+import { Icon } from '@/components/icon';
 import { Translator } from '@/types/validations';
-import { Star } from 'lucide-react';
 
 type Props = {
   averageRating: number | null;
@@ -23,7 +23,7 @@ export default function RatingBadge({
     <div
       className={`text-muted-foreground-soft flex items-center gap-1.5 ${textSize}`}
     >
-      <Star className={`${starSize} fill-amber-400 text-amber-400`} />
+      <Icon name="Star" className={`${starSize} fill-amber-400 text-amber-400`} />
       <span className="text-muted-foreground font-medium">{averageRating}</span>
       <span>
         ·{' '}

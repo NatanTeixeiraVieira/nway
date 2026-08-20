@@ -49,7 +49,7 @@ import {
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Loader2, MapPin, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -186,7 +186,7 @@ const Frete = () => {
           action={
             <DialogTrigger asChild>
               <Button onClick={openNewDialog}>
-                <Plus className="size-4" />
+                <Icon name="Plus" className="size-4" />
                 {t('newButton')}
               </Button>
             </DialogTrigger>
@@ -251,7 +251,7 @@ const Frete = () => {
                 </Button>
                 <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting && (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />
                   )}
                   {editingItem ? t('save') : t('create')}
                 </Button>
@@ -263,7 +263,7 @@ const Frete = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <MapPin className="h-5 w-5" />
+            <Icon name="MapPin" className="h-5 w-5" />
             {t('card.title')}
           </CardTitle>
           <CardDescription>{t('card.description')}</CardDescription>
@@ -271,11 +271,11 @@ const Frete = () => {
         <CardContent>
           {isLoading ? (
             <div className="flex justify-center py-12">
-              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+              <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
             </div>
           ) : deliveryPrices.length === 0 ? (
             <div className="text-center py-12 text-muted-foreground">
-              <MapPin className="h-12 w-12 mx-auto mb-4 opacity-50" />
+              <Icon name="MapPin" className="h-12 w-12 mx-auto mb-4 opacity-50" />
               <p>{t('emptyState.title')}</p>
               <p className="text-sm">{t('emptyState.subtitle')}</p>
             </div>
@@ -310,18 +310,18 @@ const Frete = () => {
                       <TableCell className="text-right">
                         <div className="flex justify-end gap-2">
                           <Button
-                            variant="outline"
+                            variant="ghost"
                             size="icon"
                             onClick={() => openEditDialog(item)}
                           >
-                            <Pencil className="h-4 w-4" />
+                            <Icon name="Pencil" className="h-4 w-4" />
                           </Button>
                           <Button
-                            variant="outline"
+                            variant="ghost"
                             size="icon"
                             onClick={() => setItemToDelete(item.id)}
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Icon name="Trash2" className="h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>
@@ -355,7 +355,7 @@ const Frete = () => {
               }
               disabled={isDeleting}
             >
-              {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isDeleting && <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />}
               {t('deleteDialog.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>

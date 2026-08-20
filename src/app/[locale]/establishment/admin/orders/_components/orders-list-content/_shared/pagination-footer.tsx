@@ -1,8 +1,8 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { Translator } from '@/types/validations';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 type Props = {
   currentPage: number;
@@ -42,7 +42,7 @@ export function PaginationFooter({
           onClick={onPrev}
           disabled={currentPage === 1}
         >
-          <ChevronLeft className="size-3.5" />
+          <Icon name="ChevronLeft" className="size-3.5" />
           {t('list.pagination.previous')}
         </Button>
         <Button
@@ -53,7 +53,7 @@ export function PaginationFooter({
           className="border-accent-border text-accent-foreground font-semibold"
         >
           {t('list.pagination.next')}
-          <ChevronRight className="size-3.5" />
+          <Icon name="ChevronRight" className="size-3.5" />
         </Button>
       </div>
     </>

@@ -34,7 +34,7 @@ import {
 } from '@/components/ui/select';
 import { Masks } from '@/constants/masks';
 import { cn } from '@/lib/utils';
-import { Home, Pencil, Plus, Star, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useAddressesSection } from './addresses-section';
 
 const formatPostalCode = (postalCode: string) =>
@@ -73,7 +73,7 @@ export default function AddressesSection() {
       <CardHeader className="flex flex-row items-start justify-between">
         <div>
           <CardTitle className="flex items-center gap-2 text-xl">
-            <Home className="h-5 w-5" />
+            <Icon name="Home" className="h-5 w-5" />
             {t('addresses.title')}
           </CardTitle>
           <CardDescription>{t('addresses.subtitle')}</CardDescription>
@@ -84,7 +84,7 @@ export default function AddressesSection() {
           onOpenChange={(open) => (open ? setIsDialogOpen(true) : resetDialog())}
         >
           <Button onClick={handleOpenCreate}>
-            <Plus className="h-4 w-4 mr-2" />
+            <Icon name="Plus" className="h-4 w-4 mr-2" />
             {t('addresses.newAddress')}
           </Button>
 
@@ -293,7 +293,7 @@ export default function AddressesSection() {
                   <span className="font-semibold">{address.name}</span>
                   {address.isDefault && (
                     <Badge className="gap-1">
-                      <Star className="h-3 w-3" />
+                      <Icon name="Star" className="h-3 w-3" />
                       {t('addresses.default')}
                     </Badge>
                   )}
@@ -328,18 +328,16 @@ export default function AddressesSection() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label={t('addresses.edit')}
                   onClick={() => handleEdit(address)}
                 >
-                  <Pencil className="h-4 w-4" />
+                  <Icon name="Pencil" className="h-4 w-4" />
                 </Button>
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label={t('addresses.remove')}
                   onClick={() => handleRequestDelete(address)}
                 >
-                  <Trash2 className="h-4 w-4" />
+                  <Icon name="Trash2" className="h-4 w-4" />
                 </Button>
               </div>
             </div>

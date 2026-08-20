@@ -1,3 +1,4 @@
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -7,7 +8,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { Plus } from 'lucide-react';
 import { MAX_PAGES } from '../../page';
 import PageFormDialog from '../page-form-dialog';
 import SortablePageCard from '../sortable-page-card';
@@ -40,7 +40,7 @@ export default function PageTabContent() {
           disabled={isLoadingPages || pagesNumber >= MAX_PAGES}
           onClick={() => setIsDialogOpen(true)}
         >
-          <Plus className="w-4 h-4 mr-2" />
+          <Icon name="Plus" className="w-4 h-4 mr-2" />
           {t('createButton')}
         </Button>
       </div>

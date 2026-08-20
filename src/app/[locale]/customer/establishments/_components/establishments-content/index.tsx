@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
 import { SearchField } from '@/components/search-field';
 import { Card } from '@/components/ui/card';
@@ -20,7 +21,6 @@ import {
 } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { FindAllStatesReponse } from '@/types/states';
-import { Store } from 'lucide-react';
 import EstablishmentCard from '../establishment-card';
 import { ALL_OPTION_VALUE, useEstablishments } from './establishments-content';
 
@@ -113,7 +113,7 @@ export default function EstablishmentsContent({ states }: Props) {
           </div>
         ) : establishments.length === 0 ? (
           <Card className="text-muted-foreground flex flex-col items-center justify-center gap-1 py-20 text-center">
-            <Store className="mb-3 size-12 opacity-40" />
+            <Icon name="Store" className="mb-3 size-12 opacity-40" />
             <p className="text-foreground text-lg font-medium">
               {t('emptyState.title')}
             </p>

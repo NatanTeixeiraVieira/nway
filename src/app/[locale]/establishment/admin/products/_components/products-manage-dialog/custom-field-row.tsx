@@ -17,8 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Icon } from '@/components/icon';
 import { Switch } from '@/components/ui/switch';
-import { Plus, Trash2 } from 'lucide-react';
 import { Control, useFieldArray, useWatch } from 'react-hook-form';
 import { ProductFormData } from '../../_types/product-form-data';
 
@@ -120,7 +120,7 @@ export default function CustomFieldRow({
             className="mt-6"
             onClick={onRemove}
           >
-            <Trash2 className="h-4 w-4 text-destructive" />
+            <Icon name="Trash2" className="h-4 w-4" />
           </Button>
         </div>
 
@@ -174,7 +174,7 @@ export default function CustomFieldRow({
                   disabled={optionsArray.fields.length <= MIN_OPTIONS}
                   onClick={() => optionsArray.remove(optionIndex)}
                 >
-                  <Trash2 className="h-4 w-4 text-destructive" />
+                  <Icon name="Trash2" className="h-4 w-4" />
                 </Button>
               </div>
             ))}
@@ -191,7 +191,7 @@ export default function CustomFieldRow({
                 })
               }
             >
-              <Plus className="mr-1 h-4 w-4" />
+              <Icon name="Plus" className="mr-1 h-4 w-4" />
               {t('form.customFieldAddOption')}
             </Button>
           </div>

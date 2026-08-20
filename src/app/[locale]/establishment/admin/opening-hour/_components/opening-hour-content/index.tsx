@@ -53,7 +53,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
-import { Clock, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { dateToTimeString, useOpeningHour } from './opening-hour-content';
 
 export default function OpeningHourContent() {
@@ -87,7 +87,7 @@ export default function OpeningHourContent() {
           action={
             <DialogTrigger asChild>
               <Button onClick={() => setEditingOpeningHour(null)}>
-                <Plus className="size-4" />
+                <Icon name="Plus" className="size-4" />
                 {t('addButton')}
               </Button>
             </DialogTrigger>
@@ -179,7 +179,7 @@ export default function OpeningHourContent() {
             <Card key={group.weekdayName}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <Clock className="h-5 w-5" />
+                  <Icon name="Clock" className="h-5 w-5" />
                   {group.weekdayName}
                 </CardTitle>
                 <CardDescription>
@@ -218,14 +218,14 @@ export default function OpeningHourContent() {
                                   handleEdit(openingHour, group.weekdayId)
                                 }
                               >
-                                <Pencil className="h-4 w-4" />
+                                <Icon name="Pencil" className="h-4 w-4" />
                               </Button>
                               <Button
                                 variant="ghost"
                                 size="icon"
                                 onClick={() => openDeleteDialog(openingHour.id)}
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Icon name="Trash2" className="h-4 w-4" />
                               </Button>
                             </div>
                           </TableCell>

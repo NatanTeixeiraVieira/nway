@@ -8,8 +8,8 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
+import { Icon } from '@/components/icon';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { CreditCard } from 'lucide-react';
 import { TranslationAdminPaymentMethodsConstants } from '../../_constants/translation';
 import { PaymentMethodDefault } from '../../_types/payment-methods';
 
@@ -34,7 +34,7 @@ export default function DefaultPaymentMethodsSection({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <CreditCard className="h-5 w-5" />
+          <Icon name="CreditCard" className="h-5 w-5" />
           {t('defaultSection.title')}
         </CardTitle>
         <CardDescription>{t('defaultSection.description')}</CardDescription>

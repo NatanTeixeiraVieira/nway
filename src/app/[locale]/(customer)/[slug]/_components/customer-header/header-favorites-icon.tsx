@@ -1,12 +1,12 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
-import { Heart } from 'lucide-react';
 import { FavoriteQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
 import { favoriteService } from '../../_services/favorite.service';
@@ -33,7 +33,7 @@ export default function HeaderFavoritesIcon() {
         'relative opacity-100',
       )}
     >
-      <Heart className="text-muted-foreground size-[17px]" />
+      <Icon name="Heart" className="text-muted-foreground size-[17px]" />
       {count > 0 && (
         <Badge className="absolute -top-1 -right-1 h-4 min-w-4 justify-center rounded-full px-1 text-[10px]">
           {count}

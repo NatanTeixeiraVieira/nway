@@ -1,7 +1,7 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { cn } from '@/lib/utils';
-import { Package } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { ProductDetailImage } from '../_types/product-detail';
@@ -63,7 +63,7 @@ export default function ImageGallery({ images, productName }: Props) {
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="text-muted-foreground size-16 opacity-60" />
+          <Icon name="Package" className="text-muted-foreground size-16 opacity-60" />
         )}
       </button>
 

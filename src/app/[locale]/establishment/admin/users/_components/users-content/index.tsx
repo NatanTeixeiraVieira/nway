@@ -36,7 +36,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Edit, Plus, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useUsersContent } from './users-content';
 
 export default function UsersContent() {
@@ -69,7 +69,7 @@ export default function UsersContent() {
           <p className="text-muted-foreground">{t('description')}</p>
         </div>
         <Button onClick={() => handleOpenUserDialog()}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Icon name="Plus" className="h-4 w-4 mr-2" />
           {t('newUser')}
         </Button>
       </div>
@@ -100,17 +100,17 @@ export default function UsersContent() {
                   <div className="flex items-center gap-2">
                     <Button
                       variant="ghost"
-                      size="sm"
+                      size="icon"
                       onClick={() => handleOpenUserDialog(user)}
                     >
-                      <Edit className="h-4 w-4" />
+                      <Icon name="Pencil" className="h-4 w-4" />
                     </Button>
                     <Button
                       variant="ghost"
-                      size="sm"
+                      size="icon"
                       onClick={() => handleRequestDelete(user)}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Icon name="Trash2" className="h-4 w-4" />
                     </Button>
                   </div>
                 </TableCell>

@@ -11,9 +11,9 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { Translator } from '@/types/validations';
-import { Star } from 'lucide-react';
 
 type Props = {
   t: Translator;
@@ -38,7 +38,8 @@ export default function MyReviewCard({
         </p>
         <div className="flex">
           {Array.from({ length: 5 }, (_, index) => (
-            <Star
+            <Icon
+              name="Star"
               key={index}
               className={
                 index < rating

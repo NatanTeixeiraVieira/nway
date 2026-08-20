@@ -10,8 +10,8 @@ import {
 } from '@/components/ui/pagination';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Pagination as PaginationType } from '@/types/pagination';
+import { Icon } from '@/components/icon';
 import { Translator } from '@/types/validations';
-import { Star } from 'lucide-react';
 import { ProductReviewListItem } from '../../_types/product-review';
 
 type Props = {
@@ -59,7 +59,8 @@ export default function ReviewList({
             <p className="font-medium">{item.customerName}</p>
             <div className="flex">
               {Array.from({ length: 5 }, (_, index) => (
-                <Star
+                <Icon
+                  name="Star"
                   key={index}
                   className={
                     index < item.rating

@@ -46,18 +46,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
-import {
-  ArrowUpDown,
-  CircleAlert,
-  GripVertical,
-  List,
-  Loader2,
-  Package,
-  Pencil,
-  Plus,
-  Save,
-  Trash2,
-} from 'lucide-react';
+import { Icon } from '@/components/icon';
 import Image from 'next/image';
 import { formatCurrency } from '@/utils/format-currency';
 import { useCategories } from './categories-content';
@@ -139,7 +128,7 @@ export default function CategoriesContent() {
           action={
             <DialogTrigger asChild>
               <Button onClick={resetDialog}>
-                <Plus className="size-4" />
+                <Icon name="Plus" className="size-4" />
                 {t('newCategory')}
               </Button>
             </DialogTrigger>
@@ -240,7 +229,7 @@ export default function CategoriesContent() {
       {/* ── Unsaved category-order banner ─────────────────────────────────── */}
       {hasUnsavedChanges && (
         <div className="border-accent-border bg-accent-subtle flex flex-wrap items-center gap-3.5 rounded-lg border px-4.5 py-3.5">
-          <CircleAlert className="text-primary size-[17px] shrink-0" />
+          <Icon name="CircleAlert" className="text-primary size-[17px] shrink-0" />
           <div className="flex flex-col gap-0.5">
             <span className="text-sm font-semibold">{t('unsavedChanges')}</span>
             <span className="text-muted-foreground text-[13px]">
@@ -261,7 +250,7 @@ export default function CategoriesContent() {
               onClick={handleSaveOrder}
               disabled={isUpdatingOrder}
             >
-              <Save className="size-4" />
+              <Icon name="Save" className="size-4" />
               {isUpdatingOrder ? t('saving') : t('saveOrder')}
             </Button>
           </div>
@@ -292,7 +281,7 @@ export default function CategoriesContent() {
                       className="h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent"
                     >
                       {t('name')}
-                      <ArrowUpDown className="ml-1.5 size-3.5" />
+                      <Icon name="ArrowUpDown" className="ml-1.5 size-3.5" />
                     </Button>
                   </TableHead>
                   <TableHead className="pr-0 text-right">
@@ -326,7 +315,7 @@ export default function CategoriesContent() {
                       <TableCell className="pl-0">
                         <div className="flex items-center gap-3">
                           {!searchTerm && !sortConfig && (
-                            <GripVertical className="text-muted-foreground-soft size-4" />
+                            <Icon name="GripVertical" className="text-muted-foreground-soft size-4" />
                           )}
                           <span className="bg-secondary text-muted-foreground flex size-[26px] items-center justify-center rounded-sm text-[12.5px] font-semibold">
                             {category.position}
@@ -343,27 +332,24 @@ export default function CategoriesContent() {
                             size="xs"
                             onClick={() => handleOpenProductsDialog(category)}
                           >
-                            <List className="size-3.5 opacity-60" />
+                            <Icon name="List" className="size-3.5 opacity-60" />
                             {t('products.manageButton')}
                           </Button>
                           <Button
-                            variant="outline"
-                            size="icon-xs"
-                            aria-label={t('editCategory')}
+                            variant="ghost"
+                            size="icon"
                             onClick={() => handleEdit(category)}
                             disabled={isDeleting}
                           >
-                            <Pencil className="size-3.5 opacity-60" />
+                            <Icon name="Pencil" className="h-4 w-4" />
                           </Button>
                           <Button
-                            variant="outline"
-                            size="icon-xs"
-                            aria-label={t('deleteDialog.confirm')}
-                            className="border-destructive-border text-destructive hover:bg-destructive-subtle"
+                            variant="ghost"
+                            size="icon"
                             onClick={() => handleRequestDelete(category)}
                             disabled={isDeleting}
                           >
-                            <Trash2 className="size-3.5" />
+                            <Icon name="Trash2" className="h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>
@@ -428,7 +414,7 @@ export default function CategoriesContent() {
         <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Package className="h-5 w-5" />
+              <Icon name="Package" className="h-5 w-5" />
               {reorderingCategory?.name}
             </DialogTitle>
           </DialogHeader>
@@ -456,9 +442,9 @@ export default function CategoriesContent() {
                         disabled={isUpdatingProductOrder}
                       >
                         {isUpdatingProductOrder ? (
-                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                          <Icon name="Loader2" className="h-4 w-4 mr-2 animate-spin" />
                         ) : (
-                          <Save className="h-4 w-4 mr-2" />
+                          <Icon name="Save" className="h-4 w-4 mr-2" />
                         )}
                         {t('products.saveOrder')}
                       </Button>
@@ -481,11 +467,11 @@ export default function CategoriesContent() {
                   <CardContent>
                     {isLoadingCategoryProducts ? (
                       <div className="flex items-center justify-center py-8">
-                        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                        <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
                       </div>
                     ) : produtosDraggedOrder.length === 0 ? (
                       <div className="text-center py-8 text-muted-foreground">
-                        <Package className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                        <Icon name="Package" className="h-12 w-12 mx-auto mb-4 opacity-50" />
                         <p>{t('products.noProducts')}</p>
                       </div>
                     ) : (
@@ -505,7 +491,7 @@ export default function CategoriesContent() {
                                 : ''
                             }`}
                           >
-                            <GripVertical className="text-muted-foreground-soft size-4 shrink-0" />
+                            <Icon name="GripVertical" className="text-muted-foreground-soft size-4 shrink-0" />
                             <div className="size-12 shrink-0 overflow-hidden rounded-md border">
                               <Image
                                 width={48}

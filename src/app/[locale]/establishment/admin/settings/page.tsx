@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
 import {
   AlertDialog,
@@ -34,7 +35,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, FileText, Loader2, Search, UserX } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -135,11 +135,11 @@ const Settings = () => {
       <Tabs defaultValue="seo" className="gap-7">
         <TabsList variant="line">
           <TabsTrigger value="seo" className="flex items-center gap-2">
-            <Search className="h-4 w-4" />
+            <Icon name="Search" className="h-4 w-4" />
             {t('tabs.seo')}
           </TabsTrigger>
           <TabsTrigger value="account" className="flex items-center gap-2">
-            <UserX className="h-4 w-4" />
+            <Icon name="UserX" className="h-4 w-4" />
             {t('tabs.account')}
           </TabsTrigger>
         </TabsList>
@@ -153,7 +153,7 @@ const Settings = () => {
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <FileText className="h-5 w-5" />
+                  <Icon name="FileText" className="h-5 w-5" />
                   {t('seo.cardTitle')}
                 </CardTitle>
                 <CardDescription>{t('seo.cardDescription')}</CardDescription>
@@ -161,7 +161,7 @@ const Settings = () => {
               <CardContent className="space-y-4">
                 {isLoading ? (
                   <div className="flex justify-center py-8">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                    <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
                   </div>
                 ) : (
                   <>
@@ -235,7 +235,7 @@ const Settings = () => {
                 disabled={isLoading || updateMutation.isPending}
               >
                 {updateMutation.isPending && (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />
                 )}
                 {updateMutation.isPending
                   ? t('seo.saving')
@@ -249,7 +249,7 @@ const Settings = () => {
           <Card className="border-orange-200 dark:border-orange-900">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
-                <AlertTriangle className="h-5 w-5" />
+                <Icon name="AlertTriangle" className="h-5 w-5" />
                 {t('account.deactivateTitle')}
               </CardTitle>
               <CardDescription>
@@ -288,7 +288,7 @@ const Settings = () => {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-orange-600" />
+              <Icon name="AlertTriangle" className="h-5 w-5 text-orange-600" />
               {t('deactivateDialog.title')}
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-3">

@@ -18,9 +18,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Icon } from '@/components/icon';
 import { Translator } from '@/types/validations';
 import { formatCurrency } from '@/utils/format-currency';
-import { ChevronRight, Loader2 } from 'lucide-react';
 import { OrderListItem, Status } from '../../../_types/order';
 
 const formatDateTime = (value: string) =>
@@ -50,7 +50,7 @@ export function OrdersTable({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-14">
-        <Loader2 className="text-muted-foreground size-6 animate-spin" />
+        <Icon name="Loader2" className="text-muted-foreground size-6 animate-spin" />
       </div>
     );
   }
@@ -148,7 +148,7 @@ export function OrdersTable({
                 aria-label={t('list.table.actions')}
                 onClick={() => onViewOrder(order.id)}
               >
-                <ChevronRight className="size-[15px] opacity-60" />
+                <Icon name="ChevronRight" className="size-[15px] opacity-60" />
               </Button>
             </TableCell>
           </TableRow>

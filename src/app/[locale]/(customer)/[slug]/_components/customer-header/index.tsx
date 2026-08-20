@@ -1,9 +1,9 @@
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
-import { Store } from 'lucide-react';
 import { cookies } from 'next/headers';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
@@ -52,7 +52,7 @@ export default async function CustomerHeader({
                 className="h-full w-full object-cover"
               />
             ) : (
-              <Store className="text-muted-foreground size-4" />
+              <Icon name="Store" className="text-muted-foreground size-4" />
             )}
           </div>
           <div className="flex flex-col gap-1">

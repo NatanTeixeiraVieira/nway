@@ -1,10 +1,10 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { OrderStatusBadge } from '@/components/order-status-badge';
 import { Translator } from '@/types/validations';
-import { Calendar, MapPin } from 'lucide-react';
 import { CustomerOrderListItem } from '../../_types/customer-order';
 
 const currencyFormatter = new Intl.NumberFormat('pt-BR', {
@@ -43,7 +43,7 @@ export function OrderCard({ order, isActive, onCancelOrder, t }: Props) {
       </div>
 
       <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Calendar className="h-4 w-4" />
+        <Icon name="Calendar" className="h-4 w-4" />
         {formatDate(order.createdAt)}
       </div>
 
@@ -74,7 +74,7 @@ export function OrderCard({ order, isActive, onCancelOrder, t }: Props) {
 
       <div className="space-y-1 text-sm text-muted-foreground">
         <div className="flex items-center gap-1.5">
-          <MapPin className="h-4 w-4" />
+          <Icon name="MapPin" className="h-4 w-4" />
           {order.deliveryAddress.street}
           {order.deliveryAddress.streetNumber &&
             `, ${order.deliveryAddress.streetNumber}`}

@@ -5,7 +5,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { CircleAlert, Minus, Package, Plus, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import Image from 'next/image';
 import { useState } from 'react';
 import {
@@ -83,7 +83,7 @@ export default function CartItemRow({
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="text-muted-foreground size-8 opacity-60" />
+          <Icon name="Package" className="text-muted-foreground size-8 opacity-60" />
         )}
       </div>
 
@@ -100,7 +100,7 @@ export default function CartItemRow({
             className="text-muted-foreground-soft hover:text-destructive shrink-0"
             onClick={() => onRequestRemove(item.id)}
           >
-            <Trash2 className="size-4" />
+            <Icon name="Trash2" className="size-4" />
           </Button>
         </div>
 
@@ -129,7 +129,7 @@ export default function CartItemRow({
               onClick={() => onDecrease(item.id)}
               aria-label={t('items.decrease')}
             >
-              <Minus className="size-3.5" />
+              <Icon name="Minus" className="size-3.5" />
             </Button>
             <span className="w-[38px] text-center text-sm font-semibold">
               {item.quantity}
@@ -140,7 +140,7 @@ export default function CartItemRow({
               onClick={() => onIncrease(item.id)}
               aria-label={t('items.increase')}
             >
-              <Plus className="size-3.5" />
+              <Icon name="Plus" className="size-3.5" />
             </Button>
           </div>
 
@@ -161,7 +161,7 @@ export default function CartItemRow({
           >
             {isPending && (
               <div className="text-destructive-strong flex items-center gap-2 text-[13.5px] font-semibold">
-                <CircleAlert className="size-[15px]" />
+                <Icon name="CircleAlert" className="size-[15px]" />
                 {t('items.customFieldsPending')}
               </div>
             )}

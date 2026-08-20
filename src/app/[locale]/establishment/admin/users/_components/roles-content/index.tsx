@@ -28,7 +28,7 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Edit, Plus, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useRolesContent } from './roles-content';
 
 export default function RolesContent() {
@@ -61,7 +61,7 @@ export default function RolesContent() {
           <p className="text-muted-foreground">{t('description')}</p>
         </div>
         <Button onClick={() => handleOpenRoleDialog()}>
-          <Plus className="h-4 w-4 mr-2" />
+          <Icon name="Plus" className="h-4 w-4 mr-2" />
           {t('newRole')}
         </Button>
       </div>
@@ -82,18 +82,18 @@ export default function RolesContent() {
                   </Button> */}
                   <Button
                     variant="ghost"
-                    size="sm"
+                    size="icon"
                     onClick={() => handleOpenRoleDialog(role)}
                   >
-                    <Edit className="h-4 w-4" />
+                    <Icon name="Pencil" className="h-4 w-4" />
                   </Button>
                   <Button
                     variant="ghost"
-                    size="sm"
+                    size="icon"
                     onClick={() => handleRequestDelete(role)}
                     // disabled={role.usersCount > 0}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Icon name="Trash2" className="h-4 w-4" />
                   </Button>
                 </div>
               </CardTitle>

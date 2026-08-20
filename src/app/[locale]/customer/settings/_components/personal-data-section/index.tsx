@@ -16,9 +16,9 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import { Icon } from '@/components/icon';
 import { Input } from '@/components/ui/input';
 import { Masks } from '@/constants/masks';
-import { User } from 'lucide-react';
 import { usePersonalDataSection } from './personal-data-section';
 
 export default function PersonalDataSection() {
@@ -37,7 +37,7 @@ export default function PersonalDataSection() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-xl">
-          <User className="h-5 w-5" />
+          <Icon name="User" className="h-5 w-5" />
           {t('personalData.title')}
         </CardTitle>
         <CardDescription>{t('personalData.subtitle')}</CardDescription>

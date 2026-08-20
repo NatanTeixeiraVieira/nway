@@ -29,7 +29,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Edit, Loader2, Plus, Search, Trash2 } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useOrdersStatus } from './orders-status-content';
 
 export default function OrdersStatusContent() {
@@ -63,7 +63,7 @@ export default function OrdersStatusContent() {
   if (isLoadingStatuses) {
     return (
       <div className="flex items-center justify-center p-8">
-        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function OrdersStatusContent() {
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button onClick={handleOpenCreateDialog}>
-              <Plus className="size-4" />
+              <Icon name="Plus" className="size-4" />
               {t('status.newButton')}
             </Button>
           </DialogTrigger>
@@ -200,7 +200,7 @@ export default function OrdersStatusContent() {
         <CardHeader>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full ">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Icon name="Search" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder={t('status.searchPlaceholder')}
                 value={searchTerm}
@@ -271,20 +271,20 @@ export default function OrdersStatusContent() {
                         <div className="flex justify-end gap-2">
                           <Button
                             variant="ghost"
-                            size="sm"
+                            size="icon"
                             onClick={() => handleEdit(status)}
                           >
-                            <Edit className="h-4 w-4" />
+                            <Icon name="Pencil" className="h-4 w-4" />
                           </Button>
                           <Button
                             variant="ghost"
-                            size="sm"
+                            size="icon"
                             onClick={() => deleteStatus(status.id)}
                             disabled={
                               isDeleting || status.isSystem || status.isFinal
                             }
                           >
-                            <Trash2 className="h-4 w-4" />
+                            <Icon name="Trash2" className="h-4 w-4" />
                           </Button>
                         </div>
                       </TableCell>

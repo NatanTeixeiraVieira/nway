@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { SectionCard } from '@/components/section-card';
 import {
   Form,
@@ -22,7 +23,6 @@ import { FetcherResponse } from '@/services/api';
 import { Translator } from '@/types/validations';
 import { FindAllCitiesByStateId } from '@/types/city';
 import { FindAllStatesReponse } from '@/types/states';
-import { MapPin } from 'lucide-react';
 import { FocusEvent } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 import { CustomerAddressFormData } from '@/app/[locale]/customer/settings/_types/customer-address-form-data';
@@ -54,7 +54,7 @@ export default function AddressSection({
     <SectionCard
       title={
         <span className="flex items-center gap-2">
-          <MapPin className="text-muted-foreground size-[17px]" />
+          <Icon name="MapPin" className="text-muted-foreground size-[17px]" />
           {t('address.title')}
         </span>
       }

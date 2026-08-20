@@ -1,3 +1,4 @@
+import { Icon } from '@/components/icon';
 import {
   Dialog,
   DialogContent,
@@ -5,7 +6,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Translator } from '@/types/validations';
-import { Loader2 } from 'lucide-react';
 import { EstablishmentDetail, EstablishmentListItem } from '../../_types/establishment';
 import { EstablishmentStatusBadge } from './establishment-status-badge';
 
@@ -35,7 +35,7 @@ export function EstablishmentDetailDialog({
 
         {isLoading && (
           <div className="flex items-center justify-center p-8">
-            <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+            <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         )}
 

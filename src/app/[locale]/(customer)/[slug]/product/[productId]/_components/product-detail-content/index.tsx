@@ -10,11 +10,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { Icon } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { Heart, ShoppingCart } from 'lucide-react';
 import ImageGallery from '../image-gallery';
 import QuantitySelector from '../quantity-selector';
 import RelatedProductsSection from '../related-products-section';
@@ -151,7 +151,7 @@ export default function ProductDetailContent({
                 )
               }
             >
-              <ShoppingCart className="size-4" />
+              <Icon name="ShoppingCart" className="size-4" />
               {t('productDetail.addToCart')}
             </Button>
 
@@ -167,7 +167,8 @@ export default function ProductDetailContent({
                 })
               }
             >
-              <Heart
+              <Icon
+                name="Heart"
                 className={cn(
                   'size-[17px]',
                   product.isFavorited

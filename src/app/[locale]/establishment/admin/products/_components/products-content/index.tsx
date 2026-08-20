@@ -26,15 +26,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { Icon } from '@/components/icon';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { formatCurrency } from '@/utils/format-currency';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Image as ImageIcon,
-  Pencil,
-  Plus,
-} from 'lucide-react';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import ProductManageDialog from '../products-manage-dialog';
 import { StatusFilter, useProductsContent } from './products-content';
@@ -81,7 +75,7 @@ export default function ProductsContent() {
             }}
             disabled={isCreating || isUpdating}
           >
-            <Plus className="size-4" />
+            <Icon name="Plus" className="size-4" />
             {t('newProduct')}
           </Button>
         }
@@ -170,7 +164,7 @@ export default function ProductsContent() {
                           <Avatar className="size-12 rounded-md">
                             <AvatarImage src={product.mainImageUrl} />
                             <AvatarFallback className="rounded-md">
-                              <ImageIcon className="text-muted-foreground size-5" />
+                              <Icon name="Image" className="text-muted-foreground size-5" />
                             </AvatarFallback>
                           </Avatar>
                           <div className="flex max-w-[340px] min-w-0 flex-col gap-0.5">
@@ -258,13 +252,12 @@ export default function ProductsContent() {
                       <TableCell className="pr-0 text-right">
                         <div className="flex items-center justify-end gap-2">
                           <Button
-                            size="icon-xs"
-                            variant="outline"
-                            aria-label={t('actions')}
+                            variant="ghost"
+                            size="icon"
                             onClick={() => handleEdit(product.id)}
                             disabled={isUpdating}
                           >
-                            <Pencil className="size-3.5 opacity-60" />
+                            <Icon name="Pencil" className="h-4 w-4" />
                           </Button>
                           {/* <AlertDialog>
                             <AlertDialogTrigger asChild>
@@ -329,7 +322,7 @@ export default function ProductsContent() {
                 onClick={() => setCurrentPage(currentPage - 1)}
                 disabled={currentPage === 1}
               >
-                <ChevronLeft className="size-3.5" />
+                <Icon name="ChevronLeft" className="size-3.5" />
                 {t('pagination.previous')}
               </Button>
               <Button
@@ -340,7 +333,7 @@ export default function ProductsContent() {
                 className="border-accent-border text-accent-foreground font-semibold"
               >
                 {t('pagination.next')}
-                <ChevronRight className="size-3.5" />
+                <Icon name="ChevronRight" className="size-3.5" />
               </Button>
             </div>
           </DataPanelFooter>

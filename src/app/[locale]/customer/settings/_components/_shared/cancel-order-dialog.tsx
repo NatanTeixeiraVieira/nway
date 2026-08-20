@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -19,7 +20,6 @@ import {
 } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
 import { Translator } from '@/types/validations';
-import { Loader2 } from 'lucide-react';
 import { UseFormReturn } from 'react-hook-form';
 import { CancelOrderFormData } from '../../_types/cancel-order-form-data';
 import { CustomerOrderListItem } from '../../_types/customer-order';
@@ -84,7 +84,7 @@ export function CancelOrderDialog({
               variant="destructive"
               disabled={!reason?.trim() || isSubmitting}
             >
-              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSubmitting && <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />}
               {isSubmitting
                 ? t('orders.cancelDialog.confirming')
                 : t('orders.cancelDialog.confirm')}

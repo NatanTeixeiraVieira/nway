@@ -25,8 +25,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
+import { Icon } from '@/components/icon';
 import { Translator } from '@/types/validations';
-import { Loader2 } from 'lucide-react';
 import { UseFormReturn } from 'react-hook-form';
 import { EstablishmentListItem } from '../../_types/establishment';
 
@@ -131,7 +131,7 @@ export function DeactivateEstablishmentDialog({
               disabled={isDeactivating}
             >
               {isDeactivating && (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />
               )}
               {t('deactivateDialog.confirm.confirm')}
             </AlertDialogAction>

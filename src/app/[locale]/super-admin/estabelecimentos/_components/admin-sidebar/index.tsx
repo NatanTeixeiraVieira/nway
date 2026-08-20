@@ -1,6 +1,7 @@
 'use client';
 
 import { BrandMark } from '@/components/brand-mark';
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,7 +21,6 @@ import {
 } from '@/components/ui/sidebar';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
-import { ChevronsUpDown, LogOut } from 'lucide-react';
 import { TranslationSuperAdminSidebarConstants } from './_constants/translation';
 import { useSuperAdminUser } from './use-super-admin-user';
 
@@ -83,7 +83,7 @@ export function SuperAdminSidebar() {
                 SA
               </div>
               <span className="text-[13.5px] font-medium">{t('title')}</span>
-              <ChevronsUpDown className="text-brand-muted ml-auto size-3.5" />
+              <Icon name="ChevronsUpDown" className="text-brand-muted ml-auto size-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -97,7 +97,7 @@ export function SuperAdminSidebar() {
               disabled={isLoggingOut}
               onClick={() => logout()}
             >
-              <LogOut className="mr-2 h-4 w-4" />
+              <Icon name="LogOut" className="mr-2 h-4 w-4" />
               <span>{t('logoutLabel')}</span>
             </DropdownMenuItem>
           </DropdownMenuContent>

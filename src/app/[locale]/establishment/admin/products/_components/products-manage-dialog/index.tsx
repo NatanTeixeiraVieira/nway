@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
@@ -46,15 +47,6 @@ import { cn } from '@/lib/utils';
 import { closestCenter, DndContext } from '@dnd-kit/core';
 import { rectSortingStrategy, SortableContext } from '@dnd-kit/sortable';
 import { format } from 'date-fns';
-import {
-  CalendarIcon,
-  Check,
-  ChevronsUpDown,
-  DollarSign,
-  Percent,
-  Upload,
-  X,
-} from 'lucide-react';
 import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { ProductFormData } from '../../_types/product-form-data';
@@ -257,7 +249,7 @@ export default function ProductManageDialog({
                                               );
                                             }}
                                           >
-                                            <X className="h-3 w-3" />
+                                            <Icon name="X" className="h-3 w-3" />
                                           </button>
                                         </Badge>
                                       );
@@ -265,7 +257,7 @@ export default function ProductManageDialog({
                                   </>
                                 )}
                               </div>
-                              <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                              <Icon name="ChevronsUpDown" className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                             </Button>
                           </FormControl>
                         </PopoverTrigger>
@@ -297,7 +289,8 @@ export default function ProductManageDialog({
                                     }
                                   }}
                                 >
-                                  <Check
+                                  <Icon
+                                    name="Check"
                                     className={`mr-2 h-4 w-4 ${
                                       field.value.includes(category.id)
                                         ? 'opacity-100'
@@ -354,7 +347,7 @@ export default function ProductManageDialog({
                 {uploadedImages.length < 8 && (
                   <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6">
                     <div className="text-center">
-                      <Upload className="mx-auto h-12 w-12 text-muted-foreground/50" />
+                      <Icon name="Upload" className="mx-auto h-12 w-12 text-muted-foreground/50" />
                       <div className="mt-4">
                         <label
                           htmlFor="image-upload"
@@ -447,13 +440,13 @@ export default function ProductManageDialog({
                             <SelectContent>
                               <SelectItem value="percent">
                                 <div className="flex items-center gap-2">
-                                  <Percent className="w-4 h-4" />
+                                  <Icon name="Percent" className="w-4 h-4" />
                                   {t('form.percent')}
                                 </div>
                               </SelectItem>
                               <SelectItem value="value">
                                 <div className="flex items-center gap-2">
-                                  <DollarSign className="w-4 h-4" />
+                                  <Icon name="DollarSign" className="w-4 h-4" />
                                   {t('form.fixedValue')}
                                 </div>
                               </SelectItem>
@@ -514,7 +507,7 @@ export default function ProductManageDialog({
                                   ) : (
                                     <span>{t('form.startAt')}</span>
                                   )}
-                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                  <Icon name="Calendar" className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
                               </FormControl>
                             </PopoverTrigger>
@@ -558,7 +551,7 @@ export default function ProductManageDialog({
                                   ) : (
                                     <span>{t('form.endAt')}</span>
                                   )}
-                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                  <Icon name="Calendar" className="ml-auto h-4 w-4 opacity-50" />
                                 </Button>
                               </FormControl>
                             </PopoverTrigger>

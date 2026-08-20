@@ -1,8 +1,8 @@
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
-import { Store } from 'lucide-react';
 import Image from 'next/image';
 import { EstablishmentSearchItem } from '../../_types/establishment-search';
 
@@ -30,7 +30,7 @@ export default function EstablishmentCard({ establishment, t }: Props) {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <Store className="text-muted-foreground size-4" />
+              <Icon name="Store" className="text-muted-foreground size-4" />
             )}
           </div>
 

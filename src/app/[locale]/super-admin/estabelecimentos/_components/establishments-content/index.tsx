@@ -5,6 +5,7 @@ import {
   DataPanelBody,
   DataPanelFilters,
 } from '@/components/data-panel';
+import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
 import { SearchField } from '@/components/search-field';
 import { Button } from '@/components/ui/button';
@@ -16,7 +17,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Ban, CircleCheck, Eye, RotateCcw } from 'lucide-react';
 import { useEstablishmentsContent } from './establishments-content';
 import { DeactivateEstablishmentDialog } from './deactivate-establishment-dialog';
 import { EstablishmentDetailDialog } from './establishment-detail-dialog';
@@ -146,7 +146,7 @@ export default function EstablishmentsContent() {
                       title={t('actions.view')}
                       onClick={() => handleOpenDetailDialog(establishment)}
                     >
-                      <Eye className="h-4 w-4" />
+                      <Icon name="Eye" className="h-4 w-4" />
                     </Button>
 
                     {!establishment.suspended && !establishment.deactivated && (
@@ -157,7 +157,7 @@ export default function EstablishmentsContent() {
                         title={t('actions.suspend')}
                         onClick={() => handleOpenSuspendDialog(establishment)}
                       >
-                        <Ban className="h-4 w-4" />
+                        <Icon name="Ban" className="h-4 w-4" />
                       </Button>
                     )}
 
@@ -171,7 +171,7 @@ export default function EstablishmentsContent() {
                           handleOpenRemoveSuspensionDialog(establishment)
                         }
                       >
-                        <CircleCheck className="h-4 w-4" />
+                        <Icon name="CircleCheck" className="h-4 w-4" />
                       </Button>
                     )}
 
@@ -183,7 +183,7 @@ export default function EstablishmentsContent() {
                         title={t('actions.deactivate')}
                         onClick={() => handleOpenDeactivateDialog(establishment)}
                       >
-                        <Ban className="h-4 w-4" />
+                        <Icon name="Ban" className="h-4 w-4" />
                       </Button>
                     )}
 
@@ -197,7 +197,7 @@ export default function EstablishmentsContent() {
                           handleOpenRemoveDeactivationDialog(establishment)
                         }
                       >
-                        <RotateCcw className="h-4 w-4" />
+                        <Icon name="RotateCcw" className="h-4 w-4" />
                       </Button>
                     )}
                   </div>

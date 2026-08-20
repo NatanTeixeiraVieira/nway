@@ -1,6 +1,6 @@
 'use client';
 
-import { Star } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import { useState } from 'react';
 
 type Props = {
@@ -30,7 +30,8 @@ export default function StarInput({ value, onChange, disabled }: Props) {
             onClick={() => onChange(starValue)}
             className="disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <Star
+            <Icon
+              name="Star"
               className={
                 starValue <= displayValue
                   ? 'h-6 w-6 fill-yellow-400 text-yellow-400'

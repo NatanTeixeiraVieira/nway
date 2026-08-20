@@ -11,6 +11,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/icon';
 import {
   Card,
   CardContent,
@@ -18,7 +19,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { AlertTriangle, UserX } from 'lucide-react';
 import { useAccountSection } from './account-section';
 
 export default function AccountSection() {
@@ -30,7 +30,7 @@ export default function AccountSection() {
       <Card className="border-orange-200 dark:border-orange-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
-            <AlertTriangle className="h-5 w-5" />
+            <Icon name="AlertTriangle" className="h-5 w-5" />
             {t('account.deactivateTitle')}
           </CardTitle>
           <CardDescription>{t('account.deactivateDescription')}</CardDescription>
@@ -49,7 +49,7 @@ export default function AccountSection() {
             className="border-orange-300 text-orange-600 hover:bg-orange-50 dark:border-orange-800 dark:text-orange-400 dark:hover:bg-orange-950/20"
             onClick={() => setDialogOpen(true)}
           >
-            <UserX className="h-4 w-4 mr-2" />
+            <Icon name="UserX" className="h-4 w-4 mr-2" />
             {t('account.deactivateButton')}
           </Button>
         </CardContent>
@@ -59,7 +59,7 @@ export default function AccountSection() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle className="flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-orange-600" />
+              <Icon name="AlertTriangle" className="h-5 w-5 text-orange-600" />
               {t('deactivateDialog.title')}
             </AlertDialogTitle>
             <AlertDialogDescription className="space-y-3">

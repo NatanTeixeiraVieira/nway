@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -9,7 +10,6 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { Plus } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import { PageTemplate } from '../../_types/page-template';
@@ -134,7 +134,7 @@ export default function TemplatePreviewModal({
             disabled={disabled}
             onClick={() => template && onUseTemplate(template)}
           >
-            <Plus className="w-4 h-4 mr-2" />
+            <Icon name="Plus" className="w-4 h-4 mr-2" />
             {t('templates.useTemplateButton')}
           </Button>
         </DialogFooter>

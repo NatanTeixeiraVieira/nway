@@ -1,11 +1,11 @@
 import { CartDeliveryQuote } from '@/app/[locale]/(customer)/[slug]/_types/delivery-price';
+import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
 import { formatCurrency } from '@/utils/format-currency';
-import { ArrowRight } from 'lucide-react';
 
 type Props = {
   establishmentSlug: string;
@@ -69,7 +69,7 @@ export default function OrderSummary({
           )}
         >
           {t('summary.checkout')}
-          <ArrowRight className="size-4" />
+          <Icon name="ArrowRight" className="size-4" />
         </Link>
 
         <Link

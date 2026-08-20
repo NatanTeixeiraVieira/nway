@@ -1,10 +1,10 @@
+import { Icon } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { Translator } from '@/types/validations';
 import { formatCurrency } from '@/utils/format-currency';
-import { Heart, Package, Plus, X } from 'lucide-react';
 import Image from 'next/image';
 import { ProductPublicItem } from '../../_types/product-public';
 import RatingBadge from '../rating-badge';
@@ -66,9 +66,10 @@ export default function ProductCard({
           }}
         >
           {favoriteButton.icon === 'x' ? (
-            <X className="size-4" />
+            <Icon name="X" className="size-4" />
           ) : (
-            <Heart
+            <Icon
+              name="Heart"
               className={cn(
                 'size-[15px]',
                 favoriteButton.isFavorited
@@ -90,7 +91,7 @@ export default function ProductCard({
             className="h-full w-full object-cover"
           />
         ) : (
-          <Package className="text-muted-foreground size-10 opacity-60" />
+          <Icon name="Package" className="text-muted-foreground size-10 opacity-60" />
         )}
       </div>
 
@@ -134,7 +135,7 @@ export default function ProductCard({
             onAddToCart(product);
           }}
         >
-          <Plus className="size-4" />
+          <Icon name="Plus" className="size-4" />
           {t('catalog.addButton')}
         </Button>
       </div>

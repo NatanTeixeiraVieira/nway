@@ -24,8 +24,8 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
+import { Icon } from '@/components/icon';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { CreditCard, Loader2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { UseFormReturn } from 'react-hook-form';
 import { TranslationAdminPaymentMethodsConstants } from '../../_constants/translation';
 import { PaymentMethod, PaymentMethodFormData } from '../../_types/payment-methods';
@@ -89,7 +89,7 @@ export default function CustomPaymentMethodsSection({
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <CreditCard className="h-5 w-5" />
+                  <Icon name="CreditCard" className="h-5 w-5" />
                   {t('customSection.title')}
                 </CardTitle>
                 <CardDescription>
@@ -97,12 +97,12 @@ export default function CustomPaymentMethodsSection({
                 </CardDescription>
               </div>
               <Button onClick={handleOpenCreateDialog} size="sm">
-                <Plus className="h-4 w-4 mr-2" />
+                <Icon name="Plus" className="h-4 w-4 mr-2" />
                 {t('customSection.addButton')}
               </Button>
             </div>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Icon name="Search" className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 placeholder={t('customSection.searchPlaceholder')}
                 value={searchTerm}
@@ -115,7 +115,7 @@ export default function CustomPaymentMethodsSection({
         <CardContent>
           {paymentMethods.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground">
-              <CreditCard className="h-12 w-12 mx-auto mb-3 opacity-50" />
+              <Icon name="CreditCard" className="h-12 w-12 mx-auto mb-3 opacity-50" />
               <p>{t('customSection.emptyState.title')}</p>
               <p className="text-sm mt-1">
                 {t('customSection.emptyState.subtitle')}
@@ -130,7 +130,7 @@ export default function CustomPaymentMethodsSection({
                 >
                   <div className="flex items-center gap-3">
                     {isMethodChangingActivation(method.id) ? (
-                      <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                      <Icon name="Loader2" className="h-4 w-4 animate-spin text-muted-foreground" />
                     ) : (
                       <Switch
                         checked={method.active}
@@ -156,7 +156,7 @@ export default function CustomPaymentMethodsSection({
                       onClick={() => handleEdit(method)}
                       disabled={isDeleting}
                     >
-                      <Pencil className="h-4 w-4" />
+                      <Icon name="Pencil" className="h-4 w-4" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -164,7 +164,7 @@ export default function CustomPaymentMethodsSection({
                       onClick={() => deletePaymentMethod(method.id)}
                       disabled={isDeleting}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Icon name="Trash2" className="h-4 w-4" />
                     </Button>
                   </div>
                 </div>

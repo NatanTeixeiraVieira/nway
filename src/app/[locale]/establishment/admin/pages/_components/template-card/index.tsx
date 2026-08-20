@@ -6,8 +6,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Icon } from '@/components/icon';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { Layout, Plus } from 'lucide-react';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import { PageTemplate } from '../../_types/page-template';
 
@@ -41,7 +41,7 @@ export default function TemplateCard({
     >
       <CardHeader>
         <div className="flex h-32 items-center justify-center rounded-md bg-gradient-to-br from-muted to-muted/50">
-          <Layout className="h-10 w-10 text-muted-foreground" />
+          <Icon name="Layout" className="h-10 w-10 text-muted-foreground" />
         </div>
         <CardTitle className="mt-2">{template.name}</CardTitle>
         <CardDescription>{template.description}</CardDescription>
@@ -55,7 +55,7 @@ export default function TemplateCard({
             onUseTemplate(template);
           }}
         >
-          <Plus className="w-4 h-4 mr-2" />
+          <Icon name="Plus" className="w-4 h-4 mr-2" />
           {t('templates.useTemplateButton')}
         </Button>
       </CardContent>

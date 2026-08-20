@@ -1,5 +1,6 @@
 'use client';
 
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import {
   Form,
@@ -13,7 +14,6 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from '@/components/ui/input-otp';
-import { RefreshCw } from 'lucide-react';
 import { useConfirmationForm } from './confirmation-form';
 
 export default function ConfirmationForm() {
@@ -71,7 +71,7 @@ export default function ConfirmationForm() {
           disabled={resendDisabled}
           className="text-sky-600 text-sm hover:text-sky-700 flex items-center justify-center mx-auto"
         >
-          <RefreshCw className="w-4 h-4 mr-1" />
+          <Icon name="RefreshCw" className="w-4 h-4 mr-1" />
           {resendDisabled
             ? `${t('resendCode')} (${countdown}s)`
             : `${t('resendCode')}`}

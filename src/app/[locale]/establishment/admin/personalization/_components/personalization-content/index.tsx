@@ -28,7 +28,7 @@ import {
 } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Upload } from 'lucide-react';
+import { Icon } from '@/components/icon';
 import Image from 'next/image';
 import { FindAllFonts } from '../../_types/personalization';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
@@ -325,7 +325,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                             />
                           )}
                           {!logoPreview && (
-                            <Upload className="h-8 w-8 text-muted-foreground" />
+                            <Icon name="Upload" className="h-8 w-8 text-muted-foreground" />
                           )}
                         </div>
                       </FormItem>
@@ -362,7 +362,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                           />
                         )}
                         {!faviconPreview && (
-                          <Upload className="h-8 w-8 text-muted-foreground" />
+                          <Icon name="Upload" className="h-8 w-8 text-muted-foreground" />
                         )}
                       </div>
                     </FormItem>

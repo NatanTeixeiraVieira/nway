@@ -8,6 +8,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { Icon } from '@/components/icon';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -27,7 +28,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Translator } from '@/types/validations';
-import { Loader2 } from 'lucide-react';
 import { UseFormReturn } from 'react-hook-form';
 import { EstablishmentListItem } from '../../_types/establishment';
 
@@ -156,7 +156,7 @@ export function SuspendEstablishmentDialog({
               {t('suspendDialog.confirm.cancel')}
             </AlertDialogCancel>
             <AlertDialogAction onClick={onConfirm} disabled={isSuspending}>
-              {isSuspending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSuspending && <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />}
               {t('suspendDialog.confirm.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
