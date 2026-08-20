@@ -7,7 +7,13 @@ import { AppError } from '@/errors/app-error';
 import { buildLoginRedirectPath } from '@/utils/auth-redirect';
 import { redirect } from 'next/navigation';
 
-let baseUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}`;
+const defaultBaseUrl = `${process.env.NEXT_PUBLIC_API_BASE_URL}`;
+
+// Resolved per call, never stored. This used to be a module-level `let` that
+// `applyInitialConfigs` overwrote: one request passing `baseUrl` permanently
+// repointed every later request in the process - and on the server that
+// module is shared across users, while every request carries credentials.
+const resolveBaseUrl = (override?: string) => override ?? defaultBaseUrl;
 
 export type FetcherResponse<R = unknown> = {
   data: R;
@@ -54,16 +60,16 @@ export const api: Api = {
     url: string,
     options?: Options,
   ): Promise<FetcherResponse<Res>> => {
-    applyInitialConfigs({ url: options?.baseUrl });
-
     const init = initHandling(options);
-    let res = await fetch(`${baseUrl}${url}`, init);
+    const base = resolveBaseUrl(options?.baseUrl);
+    let res = await fetch(`${base}${url}`, init);
 
     if (!options?.disableRefresh) {
       res = await handleAuthError(
         res,
-        () => fetch(`${baseUrl}${url}`, init),
+        () => fetch(`${base}${url}`, init),
         options?.authContext,
+        base,
       );
     }
 
@@ -75,8 +81,9 @@ export const api: Api = {
     body?: Body,
     options?: UpsertOptions,
   ): Promise<FetcherResponse<Res>> => {
+    const base = resolveBaseUrl(options?.baseUrl);
     const init = upsertInitHandling(body, options);
-    let res = await fetch(`${baseUrl}${url}`, {
+    let res = await fetch(`${base}${url}`, {
       ...init,
       method: 'POST',
     });
@@ -85,11 +92,12 @@ export const api: Api = {
       res = await handleAuthError(
         res,
         () =>
-          fetch(`${baseUrl}${url}`, {
+          fetch(`${base}${url}`, {
             ...init,
             method: 'POST',
           }),
         options?.authContext,
+        base,
       );
     }
 
@@ -101,10 +109,9 @@ export const api: Api = {
     body?: Body,
     options?: UpsertOptions,
   ): Promise<FetcherResponse<Res>> => {
-    applyInitialConfigs({ url: options?.baseUrl });
-
+    const base = resolveBaseUrl(options?.baseUrl);
     const init = upsertInitHandling(body, options);
-    let res = await fetch(`${baseUrl}${url}`, {
+    let res = await fetch(`${base}${url}`, {
       ...init,
       method: 'PUT',
     });
@@ -113,11 +120,12 @@ export const api: Api = {
       res = await handleAuthError(
         res,
         () =>
-          fetch(`${baseUrl}${url}`, {
+          fetch(`${base}${url}`, {
             ...init,
             method: 'PUT',
           }),
         options?.authContext,
+        base,
       );
     }
 
@@ -129,10 +137,9 @@ export const api: Api = {
     body?: Body,
     options?: UpsertOptions,
   ): Promise<FetcherResponse<Res>> => {
-    applyInitialConfigs({ url: options?.baseUrl });
-
+    const base = resolveBaseUrl(options?.baseUrl);
     const init = upsertInitHandling(body, options);
-    let res = await fetch(`${baseUrl}${url}`, {
+    let res = await fetch(`${base}${url}`, {
       ...init,
       method: 'PATCH',
     });
@@ -141,11 +148,12 @@ export const api: Api = {
       res = await handleAuthError(
         res,
         () =>
-          fetch(`${baseUrl}${url}`, {
+          fetch(`${base}${url}`, {
             ...init,
             method: 'PATCH',
           }),
         options?.authContext,
+        base,
       );
     }
 
@@ -156,8 +164,6 @@ export const api: Api = {
     url: string,
     options?: Options,
   ): Promise<FetcherResponse<Res>> => {
-    applyInitialConfigs({ url: options?.baseUrl });
-
     const deleteOptions: Options = {
       ...options,
     };
@@ -174,8 +180,9 @@ export const api: Api = {
       deleteOptions.headers = headers;
     }
 
+    const base = resolveBaseUrl(options?.baseUrl);
     const init = initHandling(deleteOptions);
-    let res = await fetch(`${baseUrl}${url}`, {
+    let res = await fetch(`${base}${url}`, {
       ...init,
       method: 'DELETE',
     });
@@ -184,11 +191,12 @@ export const api: Api = {
       res = await handleAuthError(
         res,
         () =>
-          fetch(`${baseUrl}${url}`, {
+          fetch(`${base}${url}`, {
             ...init,
             method: 'DELETE',
           }),
         options?.authContext,
+        base,
       );
     }
 
@@ -295,12 +303,13 @@ const handleAuthError = async (
   res: Response,
   request: () => Promise<Response>,
   authContext: AuthContext = 'establishment',
+  base: string = defaultBaseUrl,
 ) => {
   if (res.status !== 401) return res;
 
   const { refreshUrl, loginPath } = AUTH_CONTEXT_CONFIG[authContext];
 
-  const refreshResponse = await fetch(`${baseUrl}${refreshUrl}`, {
+  const refreshResponse = await fetch(`${base}${refreshUrl}`, {
     method: 'POST',
     credentials: 'include',
   });
@@ -308,10 +317,15 @@ const handleAuthError = async (
   if (!refreshResponse.ok) {
     if (typeof window === 'undefined') {
       redirect(loginPath);
-    } else {
-      const currentPath = `${window.location.pathname}${window.location.search}`;
-      window.location.href = buildLoginRedirectPath(loginPath, currentPath);
     }
+
+    // On the client `redirect()` is not available and assigning location does
+    // not stop execution, so return the original 401 instead of firing the
+    // request a second time while the browser is already navigating away.
+    const currentPath = `${window.location.pathname}${window.location.search}`;
+    window.location.href = buildLoginRedirectPath(loginPath, currentPath);
+
+    return res;
   }
 
   const mainRequestResponse = await request();
@@ -323,8 +337,3 @@ const handleAuthError = async (
   return mainRequestResponse;
 };
 
-const applyInitialConfigs = ({ url }: { url?: string }) => {
-  if (!url) return;
-
-  baseUrl = url;
-};

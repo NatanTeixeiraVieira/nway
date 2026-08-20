@@ -75,6 +75,10 @@
     "TOO_MANY_FILES": {
       "title": "Arquivos demais",
       "description": "Você enviou mais arquivos do que o permitido. Remova alguns e tente novamente."
+    },
+    "RESERVED_SLUG": {
+      "title": "URL reservada",
+      "description": "Essa URL é reservada pela plataforma. Escolha outra para o seu estabelecimento."
     }
   }
 }

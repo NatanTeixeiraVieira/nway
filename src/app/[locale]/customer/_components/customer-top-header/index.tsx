@@ -9,6 +9,7 @@ import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
 import { cookies } from 'next/headers';
+import { isSessionActive } from '@/utils/session-cookie';
 
 export default async function CustomerTopHeader() {
   const t = await getTranslations(TranslationCustomerStorefrontConstants.path);
@@ -17,12 +18,9 @@ export default async function CustomerTopHeader() {
   const customerAccessToken = cookieStore.get(
     CookiesConstants.CUSTOMER_ACCESS_TOKEN,
   )?.value;
-  const customerSessionCookie = cookieStore.get(
-    CookiesConstants.CUSTOMER_SESSION,
-  )?.value;
-  const customerSession: boolean = JSON.parse(
-    customerSessionCookie ?? '{}',
-  ).active;
+  const customerSession = isSessionActive(
+    cookieStore.get(CookiesConstants.CUSTOMER_SESSION)?.value,
+  );
   const isAuthenticated = !!(customerAccessToken || customerSession);
 
   return (

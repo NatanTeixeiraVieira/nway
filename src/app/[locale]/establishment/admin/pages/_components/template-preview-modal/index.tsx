@@ -13,6 +13,7 @@ import { useGetTranslations } from '@/i18n/get-translations';
 import { useEffect, useRef, useState } from 'react';
 import { TranslationAdminPagesConstants } from '../../_constants/translation';
 import { PageTemplate } from '../../_types/page-template';
+import { sanitizeCss } from '@/utils/sanitize-css';
 
 const MIN_PREVIEW_HEIGHT = 320;
 
@@ -51,7 +52,7 @@ export default function TemplatePreviewModal({
 
       if (cancelled) return;
       setPreviewDocument(
-        `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8" /><style>${template.previewCss}</style></head><body>${sanitizedBody}</body></html>`,
+        `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8" /><style>${sanitizeCss(template.previewCss)}</style></head><body>${sanitizedBody}</body></html>`,
       );
     })();
 

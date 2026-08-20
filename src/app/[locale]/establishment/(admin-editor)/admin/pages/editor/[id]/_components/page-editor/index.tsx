@@ -62,7 +62,11 @@ export default function PageEditor() {
             // e serão aplicadas ao locale 'en' via messagesAdd
             youtubeAssetProvider.init({}),
           ],
-          licenseKey: 'DEMO_LOCALHOST_KEY',
+          // Falls back to the demo key so local development keeps working;
+          // a real deployment must set the env var.
+          licenseKey:
+            process.env.NEXT_PUBLIC_GRAPESJS_LICENSE_KEY ??
+            'DEMO_LOCALHOST_KEY',
           theme: 'light',
           customTheme: {
             default: {

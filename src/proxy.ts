@@ -13,6 +13,7 @@ import {
 } from './constants/redirects';
 import { routing } from './i18n/routing';
 import { pathnameKey } from './utils/navigation';
+import { isSessionActive } from './utils/session-cookie';
 
 type RouteConfig = {
   path: string;
@@ -60,6 +61,12 @@ const publicRoutes: RouteConfig[] = [
   },
 ];
 
+// Segment-wise, not substring: `path.includes('/establishment')` also matched
+// a storefront whose slug merely starts with the word, sending its public page
+// to the admin login.
+const hasSegment = (pathname: string, segment: string): boolean =>
+  pathname.split('/').filter(Boolean).includes(segment);
+
 const buildLoginRedirectResponse = (request: NextRequest, loginPath: string) => {
   const redirectUrl = request.nextUrl.clone();
   const currentPath = `${request.nextUrl.pathname}${request.nextUrl.search}`;
@@ -100,7 +107,7 @@ export function proxy(request: NextRequest) {
 const establishmentAuth = (request: NextRequest) => {
   const path = request.nextUrl.pathname;
 
-  if (!path.includes('/establishment')) {
+  if (!hasSegment(path, 'establishment')) {
     return null;
   }
 
@@ -114,12 +121,9 @@ const establishmentAuth = (request: NextRequest) => {
   const establishmentAccessToken = request.cookies.get(
     CookiesConstants.ESTABLISHMENT_ACCESS_TOKEN,
   )?.value;
-  const establishmentSessionCookie = request.cookies.get(
-    CookiesConstants.ESTABLISHMENT_SESSION,
-  )?.value;
-  const establishmentSession: boolean = JSON.parse(
-    establishmentSessionCookie ?? '{}',
-  ).active;
+  const establishmentSession = isSessionActive(
+    request.cookies.get(CookiesConstants.ESTABLISHMENT_SESSION)?.value,
+  );
 
   if ((!establishmentAccessToken || !establishmentSession) && publicRoute) {
     return null;
@@ -153,7 +157,7 @@ const establishmentAuth = (request: NextRequest) => {
 const superAdminAuth = (request: NextRequest) => {
   const path = request.nextUrl.pathname;
 
-  if (!path.includes('/super-admin')) {
+  if (!hasSegment(path, 'super-admin')) {
     return null;
   }
 
@@ -167,12 +171,9 @@ const superAdminAuth = (request: NextRequest) => {
   const superAdminAccessToken = request.cookies.get(
     CookiesConstants.SUPER_ADMIN_ACCESS_TOKEN,
   )?.value;
-  const superAdminSessionCookie = request.cookies.get(
-    CookiesConstants.SUPER_ADMIN_SESSION,
-  )?.value;
-  const superAdminSession: boolean = JSON.parse(
-    superAdminSessionCookie ?? '{}',
-  ).active;
+  const superAdminSession = isSessionActive(
+    request.cookies.get(CookiesConstants.SUPER_ADMIN_SESSION)?.value,
+  );
 
   if ((!superAdminAccessToken || !superAdminSession) && publicRoute) {
     return null;
@@ -207,12 +208,9 @@ const customerAuth = (request: NextRequest) => {
   const customerAccessToken = request.cookies.get(
     CookiesConstants.CUSTOMER_ACCESS_TOKEN,
   )?.value;
-  const customerSessionCookie = request.cookies.get(
-    CookiesConstants.CUSTOMER_SESSION,
-  )?.value;
-  const customerSession: boolean = JSON.parse(
-    customerSessionCookie ?? '{}',
-  ).active;
+  const customerSession = isSessionActive(
+    request.cookies.get(CookiesConstants.CUSTOMER_SESSION)?.value,
+  );
   const isAuthenticated = !!(customerAccessToken || customerSession);
 
   const publicRoute = publicRoutes.find((route) => {

@@ -2,6 +2,7 @@ import { CookiesConstants } from '@/constants/cookies';
 import { cookies } from 'next/headers';
 import { establishmentPublicService } from '../../_services/establishment-public.service';
 import ProductDetailContent from './_components/product-detail-content';
+import { isSessionActive } from '@/utils/session-cookie';
 
 type Params = { slug: string; productId: string };
 type Props = { params: Promise<Params> };
@@ -13,12 +14,9 @@ export default async function ProductDetailPage({ params }: Props) {
   const customerAccessToken = cookieStore.get(
     CookiesConstants.CUSTOMER_ACCESS_TOKEN,
   )?.value;
-  const customerSessionCookie = cookieStore.get(
-    CookiesConstants.CUSTOMER_SESSION,
-  )?.value;
-  const customerSession: boolean = JSON.parse(
-    customerSessionCookie ?? '{}',
-  ).active;
+  const customerSession = isSessionActive(
+    cookieStore.get(CookiesConstants.CUSTOMER_SESSION)?.value,
+  );
   const isAuthenticated = !!(customerAccessToken || customerSession);
 
   const { data: establishment } =

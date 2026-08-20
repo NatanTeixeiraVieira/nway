@@ -17,6 +17,7 @@ import {
   tableComponent,
   youtubeAssetProvider,
 } from '@grapesjs/studio-sdk-plugins';
+import { sanitizeCss } from '@/utils/sanitize-css';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { establishmentPublicService } from '../../../_services/establishment-public.service';
@@ -61,7 +62,10 @@ export default function PublishedPageContent({ slug, pageSlug }: Props) {
 
       const editor = await createStudioHeadlessEditor({
         gjsScript: grapesjs,
-        licenseKey: 'DEMO_LOCALHOST_KEY',
+        // Falls back to the demo key so local development keeps working;
+        // a real deployment must set the env var.
+        licenseKey:
+          process.env.NEXT_PUBLIC_GRAPESJS_LICENSE_KEY ?? 'DEMO_LOCALHOST_KEY',
         plugins: [
           tableComponent.init({}),
           listPagesComponent.init({}),
@@ -84,7 +88,7 @@ export default function PublishedPageContent({ slug, pageSlug }: Props) {
       if (cancelled) return;
 
       setHtml({ __html: DOMPurify.sanitize(editor.getHtml()) });
-      setCss(editor.getCss() ?? '');
+      setCss(sanitizeCss(editor.getCss() ?? ''));
     })();
 
     return () => {

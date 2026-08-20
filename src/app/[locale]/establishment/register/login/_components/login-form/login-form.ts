@@ -21,6 +21,7 @@ import { useLoginSchema } from '../../_validations/login-schema';
 const ESTABLISHMENT_STEP_FIELD_CODES: Record<string, string> = {
   CNPJ_ALREADY_EXISTS: 'cnpj',
   SLUG_ALREADY_EXISTS: 'urlSlug',
+  RESERVED_SLUG: 'urlSlug',
 };
 
 export const useLoginForm = () => {

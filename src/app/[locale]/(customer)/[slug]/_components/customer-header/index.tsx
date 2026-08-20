@@ -12,6 +12,7 @@ import HeaderAccountMenu from './header-account-menu';
 import HeaderCartIcon from './header-cart-icon';
 import HeaderFavoritesIcon from './header-favorites-icon';
 import HeaderSearchInput from './header-search-input';
+import { isSessionActive } from '@/utils/session-cookie';
 
 type Props = {
   slug: string;
@@ -30,12 +31,9 @@ export default async function CustomerHeader({
   const customerAccessToken = cookieStore.get(
     CookiesConstants.CUSTOMER_ACCESS_TOKEN,
   )?.value;
-  const customerSessionCookie = cookieStore.get(
-    CookiesConstants.CUSTOMER_SESSION,
-  )?.value;
-  const customerSession: boolean = JSON.parse(
-    customerSessionCookie ?? '{}',
-  ).active;
+  const customerSession = isSessionActive(
+    cookieStore.get(CookiesConstants.CUSTOMER_SESSION)?.value,
+  );
   const isAuthenticated = !!(customerAccessToken || customerSession);
 
   return (
