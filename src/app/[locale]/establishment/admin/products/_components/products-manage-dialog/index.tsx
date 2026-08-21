@@ -364,7 +364,7 @@ export default function ProductManageDialog({
                             id="image-upload"
                             type="file"
                             multiple
-                            accept="image/*"
+                            accept="image/jpeg,image/png"
                             className="hidden"
                             onChange={handleImageUpload}
                           />

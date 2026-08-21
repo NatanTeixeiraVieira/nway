@@ -307,7 +307,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                         <FormControl>
                           <Input
                             type="file"
-                            accept="image/*"
+                            accept="image/jpeg,image/png"
                             onChange={(e) =>
                               field.onChange(e.target.files?.[0] ?? null)
                             }
@@ -344,7 +344,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                       <FormControl>
                         <Input
                           type="file"
-                          accept="image/x-icon,image/png"
+                          accept="image/png"
                           onChange={(e) =>
                             field.onChange(e.target.files?.[0] ?? null)
                           }
