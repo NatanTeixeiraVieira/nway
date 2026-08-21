@@ -11,6 +11,10 @@
     "ROLE_NAME_RESERVED": {
       "title": "Nome de cargo reservado",
       "description": "Esse nome é reservado pelo sistema. Escolha outro nome para o cargo."
+    },
+    "FUNCTIONALITY_NOT_FOUND": {
+      "title": "Permissão não encontrada",
+      "description": "Uma das permissões selecionadas não existe mais. Recarregue a página e tente novamente."
     }
   }
 }

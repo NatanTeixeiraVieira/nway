@@ -173,6 +173,7 @@ const Settings = () => {
                           <FormLabel>{t('seo.nameLabel')}</FormLabel>
                           <FormControl>
                             <Input
+                              maxLength={150}
                               placeholder={t('seo.namePlaceholder')}
                               {...field}
                             />
@@ -192,7 +193,7 @@ const Settings = () => {
                         <FormItem>
                           <FormLabel>{t('seo.descriptionLabel')}</FormLabel>
                           <FormControl>
-                            <Textarea
+                            <Textarea maxLength={160}
                               placeholder={t('seo.descriptionPlaceholder')}
                               className="min-h-[100px]"
                               {...field}
@@ -214,6 +215,7 @@ const Settings = () => {
                           <FormLabel>{t('seo.slugLabel')}</FormLabel>
                           <FormControl>
                             <Input
+                              maxLength={150}
                               placeholder={t('seo.slugPlaceholder')}
                               {...field}
                             />

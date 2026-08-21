@@ -18,17 +18,13 @@ type OpeningHourFormValues = z.infer<typeof openingHourSchemaInfer>;
 const OPENING_HOURS_QUERY_KEY = ['opening-hours'] as const;
 const WEEKDAYS_QUERY_KEY = ['weekdays'] as const;
 
-export function timeStringToDate(time: string): Date {
-  const [hours, minutes] = time.split(':').map(Number);
-  const date = new Date();
-  date.setHours(hours, minutes, 0, 0);
-  return date;
-}
-
+// An opening time is a wall-clock value for the establishment, not an
+// instant, so it travels as a plain "HH:mm" string in both directions. It
+// used to be turned into a Date on the way out, which the browser serialised
+// as UTC and the API shifted back using the *server's* timezone - correct
+// only while both happened to share one.
 export function dateToTimeString(value: string | Date): string {
-  return value.toString();
-  // const date = typeof value === 'string' ? new Date(value) : value;
-  // return date.toTimeString().slice(0, 5);
+  return value.toString().slice(0, 5);
 }
 
 export const useOpeningHour = () => {
@@ -151,8 +147,8 @@ export const useOpeningHour = () => {
   const handleSubmit = form.handleSubmit((values: OpeningHourFormValues) => {
     const payload = {
       weekdayId: values.weekdayId,
-      startDate: timeStringToDate(values.startTime),
-      endDate: timeStringToDate(values.endTime),
+      startDate: values.startTime,
+      endDate: values.endTime,
     };
 
     if (editingOpeningHour) {

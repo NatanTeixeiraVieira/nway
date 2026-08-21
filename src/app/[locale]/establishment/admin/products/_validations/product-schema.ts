@@ -52,7 +52,8 @@ const createProductSchema = (t?: Translator) => {
             id: z.string().optional(),
             label: z
               .string()
-              .min(1, translate('errors.customFieldLabelRequired')),
+              .min(1, translate('errors.customFieldLabelRequired'))
+              .max(150, translate('errors.customFieldLabelTooLong')),
             fieldType: z.enum(['text', 'radio']),
             required: z.boolean(),
             displayOrder: z.number(),
@@ -61,7 +62,8 @@ const createProductSchema = (t?: Translator) => {
                 id: z.string().optional(),
                 label: z
                   .string()
-                  .min(1, translate('errors.customFieldOptionLabelRequired')),
+                  .min(1, translate('errors.customFieldOptionLabelRequired'))
+                  .max(100, translate('errors.customFieldOptionLabelTooLong')),
                 displayOrder: z.number(),
               }),
             ),
@@ -87,6 +89,19 @@ const createProductSchema = (t?: Translator) => {
           code: z.ZodIssueCode.custom,
           message: translate('errors.promotionValueExceedsPrice'),
           path: ['promotion', 'value'],
+        });
+      }
+    })
+    .superRefine((data, ctx) => {
+      // The Promotion value object already rejects this on the API side; the
+      // refinement exists so the user sees it inline instead of a 422.
+      if (!data.promotion?.startAt || !data.promotion?.endAt) return;
+
+      if (data.promotion.endAt <= data.promotion.startAt) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: translate('errors.promotionEndBeforeStart'),
+          path: ['promotion', 'endAt'],
         });
       }
     })

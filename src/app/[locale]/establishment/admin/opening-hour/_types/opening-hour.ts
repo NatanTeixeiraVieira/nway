@@ -1,14 +1,15 @@
 import { FindAll } from '@/types/pagination';
 
 export type CreateOpeningHourRequest = {
-  startDate: Date;
-  endDate: Date;
+  /** Wall-clock time as HH:mm — see dateToTimeString. */
+  startDate: string;
+  endDate: string;
   weekdayId: string;
 };
 
 export type UpdateOpeningHourRequest = {
-  startDate: Date;
-  endDate: Date;
+  startDate: string;
+  endDate: string;
   weekdayId: string;
   openingHourId: string;
 };

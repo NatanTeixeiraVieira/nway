@@ -79,6 +79,7 @@ export function RemoveSuspensionDialog({
                   </FormLabel>
                   <FormControl>
                     <Textarea
+                      maxLength={1000}
                       rows={4}
                       placeholder={t(
                         'removeSuspensionDialog.reasonPlaceholder',

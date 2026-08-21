@@ -87,6 +87,10 @@
     "DEACTIVATION_NOT_FOUND": {
       "title": "Desativação não encontrada",
       "description": "Não foi possível localizar o registro de desativação deste estabelecimento."
+    },
+    "INVALID_OPENING_HOUR_RANGE": {
+      "title": "Horário inválido",
+      "description": "O horário final deve ser depois do horário inicial."
     }
   }
 }

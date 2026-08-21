@@ -100,6 +100,7 @@ export function SuspendEstablishmentDialog({
                   <FormLabel>{t('suspendDialog.reasonLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
+                      maxLength={1000}
                       rows={4}
                       placeholder={t('suspendDialog.reasonPlaceholder')}
                       {...field}

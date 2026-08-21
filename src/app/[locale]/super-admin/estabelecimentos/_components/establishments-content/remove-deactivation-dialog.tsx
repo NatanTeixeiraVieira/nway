@@ -76,6 +76,7 @@ export function RemoveDeactivationDialog({
                   </FormLabel>
                   <FormControl>
                     <Textarea
+                      maxLength={1000}
                       rows={4}
                       placeholder={t(
                         'removeDeactivationDialog.reasonPlaceholder',

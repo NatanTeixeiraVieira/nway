@@ -4,6 +4,23 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const storageBaseUrl = process.env.NEXT_PUBLIC_STORAGE_BASE_URL;
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
 
+// CSP matches a source with a path *exactly* unless that path ends in `/`.
+// Both of these env vars carry a path (`.../api`, `.../object/public`), so
+// using them verbatim would allow only those exact URLs and block every real
+// request. Only the origin is meaningful here.
+const toOrigin = (url: string | undefined): string => {
+  if (!url) return '';
+
+  try {
+    return new URL(url).origin;
+  } catch {
+    return '';
+  }
+};
+
+const storageOrigin = toOrigin(storageBaseUrl);
+const apiOrigin = toOrigin(apiBaseUrl);
+
 // The GrapesJS editor and the published-page renderer both evaluate content
 // the establishment authored, which is why 'unsafe-eval'/'unsafe-inline' are
 // still needed for scripts and styles. The value of the policy here is the
@@ -13,8 +30,8 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
-  `img-src 'self' data: blob: ${storageBaseUrl ?? ''}`.trim(),
-  `connect-src 'self' ${apiBaseUrl ?? ''}`.trim(),
+  `img-src 'self' data: blob: ${storageOrigin}`.trim(),
+  `connect-src 'self' ${apiOrigin} ${storageOrigin}`.replace(/\s+/g, ' ').trim(),
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -100,7 +100,10 @@
       "nameTooLong": "O nome deve ter no máximo 250 caracteres.",
       "descriptionTooLong": "A descrição deve ter no máximo 5000 caracteres.",
       "priceTooHigh": "O preço deve ser no máximo 999.999,99.",
-      "priceDecimals": "O preço deve ter no máximo duas casas decimais."
+      "priceDecimals": "O preço deve ter no máximo duas casas decimais.",
+      "promotionEndBeforeStart": "A data final da promoção deve ser depois da inicial.",
+      "customFieldLabelTooLong": "O rótulo deve ter no máximo 150 caracteres.",
+      "customFieldOptionLabelTooLong": "A opção deve ter no máximo 100 caracteres."
     },
     "toasts": {
       "createSuccess": "Produto criado com sucesso!",

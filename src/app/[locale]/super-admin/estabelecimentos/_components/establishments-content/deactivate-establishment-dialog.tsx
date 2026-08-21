@@ -74,6 +74,7 @@ export function DeactivateEstablishmentDialog({
                   <FormLabel>{t('deactivateDialog.reasonLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
+                      maxLength={1000}
                       rows={4}
                       placeholder={t('deactivateDialog.reasonPlaceholder')}
                       {...field}

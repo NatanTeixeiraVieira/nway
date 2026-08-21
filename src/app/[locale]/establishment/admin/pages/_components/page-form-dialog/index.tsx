@@ -82,7 +82,11 @@ export default function PageFormDialog({
                 <FormItem>
                   <FormLabel>{t('title')}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t('titlePlaceholder')} {...field} />
+                    <Input
+                      maxLength={255}
+                      placeholder={t('titlePlaceholder')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -95,7 +99,11 @@ export default function PageFormDialog({
                 <FormItem>
                   <FormLabel>{t('menuLabel')}</FormLabel>
                   <FormControl>
-                    <Input placeholder={t('menuLabelPlaceholder')} {...field} />
+                    <Input
+                      maxLength={100}
+                      placeholder={t('menuLabelPlaceholder')}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

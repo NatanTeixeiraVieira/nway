@@ -44,7 +44,9 @@
       "nameRequired": "Nome do site é obrigatório.",
       "descriptionMaxLength": "Descrição deve ter no máximo 160 caracteres.",
       "slugRequired": "Slug é obrigatório.",
-      "slugInvalid": "Slug deve conter apenas letras minúsculas, números e hífens."
+      "slugInvalid": "Slug deve conter apenas letras minúsculas, números e hífens.",
+      "nameMaxLength": "O nome deve ter no máximo 150 caracteres.",
+      "slugMaxLength": "A URL deve ter no máximo 150 caracteres."
     },
     "toasts": {
       "saveSuccess": "Configurações salvas com sucesso!",

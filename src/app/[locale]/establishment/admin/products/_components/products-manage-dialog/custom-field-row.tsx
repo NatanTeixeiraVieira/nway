@@ -62,6 +62,7 @@ export default function CustomFieldRow({
                   <FormControl>
                     <Input
                       {...field}
+                      maxLength={150}
                       placeholder={t('form.customFieldLabelPlaceholder')}
                     />
                   </FormControl>
@@ -158,6 +159,7 @@ export default function CustomFieldRow({
                       <FormControl>
                         <Input
                           {...field}
+                          maxLength={100}
                           placeholder={t(
                             'form.customFieldOptionPlaceholder',
                           )}

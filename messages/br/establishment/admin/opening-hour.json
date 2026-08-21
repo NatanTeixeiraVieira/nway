@@ -30,7 +30,10 @@
     "errors": {
       "weekdayRequired": "Selecione um dia da semana.",
       "startTimeRequired": "Informe o horário inicial.",
-      "endTimeRequired": "Informe o horário final."
+      "endTimeRequired": "Informe o horário final.",
+      "startTimeInvalid": "Informe um horário válido no formato HH:mm.",
+      "endTimeInvalid": "Informe um horário válido no formato HH:mm.",
+      "endTimeBeforeStartTime": "O horário final deve ser depois do inicial."
     },
     "toasts": {
       "createSuccess": "Horário criado com sucesso!",
