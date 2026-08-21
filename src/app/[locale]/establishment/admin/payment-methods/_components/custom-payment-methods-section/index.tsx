@@ -225,7 +225,7 @@ export default function CustomPaymentMethodsSection({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>
+                    <FormLabel required>
                       {t('customSection.dialog.nameLabel')}
                     </FormLabel>
                     <FormControl>

@@ -75,7 +75,7 @@ export function SuspendEstablishmentDialog({
               name="durationInDays"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('suspendDialog.durationLabel')}</FormLabel>
+                  <FormLabel required>{t('suspendDialog.durationLabel')}</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
@@ -97,7 +97,7 @@ export function SuspendEstablishmentDialog({
               name="reason"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('suspendDialog.reasonLabel')}</FormLabel>
+                  <FormLabel required>{t('suspendDialog.reasonLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
                       maxLength={1000}

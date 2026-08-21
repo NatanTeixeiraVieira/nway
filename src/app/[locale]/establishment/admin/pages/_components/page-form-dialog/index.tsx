@@ -80,7 +80,7 @@ export default function PageFormDialog({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('title')}</FormLabel>
+                  <FormLabel required>{t('title')}</FormLabel>
                   <FormControl>
                     <Input
                       maxLength={255}
@@ -97,7 +97,7 @@ export default function PageFormDialog({
               name="menuLabel"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('menuLabel')}</FormLabel>
+                  <FormLabel required>{t('menuLabel')}</FormLabel>
                   <FormControl>
                     <Input
                       maxLength={100}

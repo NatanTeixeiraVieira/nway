@@ -74,7 +74,7 @@ export function RemoveSuspensionDialog({
               name="reason"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>
+                  <FormLabel required>
                     {t('removeSuspensionDialog.reasonLabel')}
                   </FormLabel>
                   <FormControl>

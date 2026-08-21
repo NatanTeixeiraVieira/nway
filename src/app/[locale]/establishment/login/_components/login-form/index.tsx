@@ -47,7 +47,7 @@ export default function EstablishmentLoginForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('email')}</FormLabel>
+                  <FormLabel required>{t('email')}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -65,7 +65,7 @@ export default function EstablishmentLoginForm() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('password')}</FormLabel>
+                  <FormLabel required>{t('password')}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"

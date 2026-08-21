@@ -103,7 +103,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                       name={name}
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>
+                          <FormLabel required>
                             {t(`colorFields.${name}.label`)}
                           </FormLabel>
                           <div className="flex gap-2 items-center">
@@ -156,7 +156,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="font"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('typographyCard.fontLabel')}</FormLabel>
+                      <FormLabel required>{t('typographyCard.fontLabel')}</FormLabel>
                       <FormControl>
                         <Select
                           value={field.value}
@@ -186,7 +186,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="baseFontSize"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>
+                      <FormLabel required>
                         {t('typographyCard.fontSizeLabel')}
                       </FormLabel>
                       <FormControl>
@@ -259,7 +259,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>
+                      <FormLabel required>
                         {t('visualIdentityCard.nameLabel')}
                       </FormLabel>
                       <FormControl>

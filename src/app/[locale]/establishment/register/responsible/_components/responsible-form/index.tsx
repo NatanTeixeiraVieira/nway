@@ -23,7 +23,7 @@ export default function ResponsibleForm() {
         name="name"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t('responsibleName')}</FormLabel>
+            <FormLabel required>{t('responsibleName')}</FormLabel>
             <FormControl>
               <Input
                 placeholder={t('placeholders.responsibleName')}
@@ -41,7 +41,7 @@ export default function ResponsibleForm() {
           name="cpf"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('responsibleCpf')}</FormLabel>
+              <FormLabel required>{t('responsibleCpf')}</FormLabel>
               <FormControl>
                 <Input
                   placeholder={t('placeholders.responsibleCpf')}
@@ -59,7 +59,7 @@ export default function ResponsibleForm() {
           name="phoneNumber"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('responsiblePhoneNumber')}</FormLabel>
+              <FormLabel required>{t('responsiblePhoneNumber')}</FormLabel>
               <FormControl>
                 <Input
                   placeholder={t('placeholders.responsiblePhoneNumber')}

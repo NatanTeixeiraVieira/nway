@@ -96,7 +96,7 @@ export default function OrdersStatusContent() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('status.nameLabel')}</FormLabel>
+                      <FormLabel required>{t('status.nameLabel')}</FormLabel>
                       <FormControl>
                         <Input
                           maxLength={100}
@@ -119,7 +119,7 @@ export default function OrdersStatusContent() {
                   name="description"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('status.descriptionLabel')}</FormLabel>
+                      <FormLabel required>{t('status.descriptionLabel')}</FormLabel>
                       <FormControl>
                         <Input
                           maxLength={1000}
@@ -136,7 +136,7 @@ export default function OrdersStatusContent() {
                   name="color"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('status.colorLabel')}</FormLabel>
+                      <FormLabel required>{t('status.colorLabel')}</FormLabel>
                       <div className="flex items-center gap-2">
                         <input
                           type="color"

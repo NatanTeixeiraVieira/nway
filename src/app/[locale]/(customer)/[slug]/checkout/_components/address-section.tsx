@@ -92,7 +92,7 @@ export default function AddressSection({
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('address.form.name')}</FormLabel>
+                    <FormLabel required>{t('address.form.name')}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder={t('address.form.namePlaceholder')}
@@ -109,7 +109,7 @@ export default function AddressSection({
                 name="postalCode"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('address.form.postalCode')}</FormLabel>
+                    <FormLabel required>{t('address.form.postalCode')}</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="00000-000"
@@ -129,7 +129,7 @@ export default function AddressSection({
               name="street"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('address.form.street')}</FormLabel>
+                  <FormLabel required>{t('address.form.street')}</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -191,7 +191,7 @@ export default function AddressSection({
                 name="city"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('address.form.city')}</FormLabel>
+                    <FormLabel required>{t('address.form.city')}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="w-full">
@@ -216,7 +216,7 @@ export default function AddressSection({
                 name="state"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('address.form.state')}</FormLabel>
+                    <FormLabel required>{t('address.form.state')}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="w-full">

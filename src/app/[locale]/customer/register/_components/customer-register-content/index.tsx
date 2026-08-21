@@ -47,7 +47,7 @@ export default function CustomerRegisterContent() {
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('name')}</FormLabel>
+                    <FormLabel required>{t('name')}</FormLabel>
                     <FormControl>
                       <Input placeholder={t('placeholders.name')} {...field} />
                     </FormControl>
@@ -61,7 +61,7 @@ export default function CustomerRegisterContent() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('email')}</FormLabel>
+                    <FormLabel required>{t('email')}</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
@@ -79,7 +79,7 @@ export default function CustomerRegisterContent() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('password')}</FormLabel>
+                    <FormLabel required>{t('password')}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
@@ -97,7 +97,7 @@ export default function CustomerRegisterContent() {
                 name="confirmPassword"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('confirmPassword')}</FormLabel>
+                    <FormLabel required>{t('confirmPassword')}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
@@ -124,6 +124,7 @@ export default function CustomerRegisterContent() {
                         />
                       </FormControl>
                       <label htmlFor="terms" className="text-sm">
+                        <span className="text-destructive">* </span>
                         {t('termsAcceptPrefix')}{' '}
                         <Link href="#" className="text-primary link-animated">
                           {t('termsLink')}

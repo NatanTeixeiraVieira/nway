@@ -170,7 +170,7 @@ const Settings = () => {
                       name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>{t('seo.nameLabel')}</FormLabel>
+                          <FormLabel required>{t('seo.nameLabel')}</FormLabel>
                           <FormControl>
                             <Input
                               maxLength={150}
@@ -212,7 +212,7 @@ const Settings = () => {
                       name="slug"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>{t('seo.slugLabel')}</FormLabel>
+                          <FormLabel required>{t('seo.slugLabel')}</FormLabel>
                           <FormControl>
                             <Input
                               maxLength={150}

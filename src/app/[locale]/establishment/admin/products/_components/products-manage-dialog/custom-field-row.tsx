@@ -58,7 +58,7 @@ export default function CustomFieldRow({
               name={`customFields.${index}.label`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('form.customFieldLabel')}</FormLabel>
+                  <FormLabel required>{t('form.customFieldLabel')}</FormLabel>
                   <FormControl>
                     <Input
                       {...field}
@@ -76,7 +76,7 @@ export default function CustomFieldRow({
               name={`customFields.${index}.fieldType`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('form.customFieldType')}</FormLabel>
+                  <FormLabel required>{t('form.customFieldType')}</FormLabel>
                   <Select
                     onValueChange={(value) => {
                       field.onChange(value);

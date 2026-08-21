@@ -71,7 +71,7 @@ export function RemoveDeactivationDialog({
               name="reason"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>
+                  <FormLabel required>
                     {t('removeDeactivationDialog.reasonLabel')}
                   </FormLabel>
                   <FormControl>

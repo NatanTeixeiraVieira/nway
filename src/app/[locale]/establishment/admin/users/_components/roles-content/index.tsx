@@ -131,7 +131,7 @@ export default function RolesContent() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('dialog.nameLabel')}</FormLabel>
+                  <FormLabel required>{t('dialog.nameLabel')}</FormLabel>
                   <FormControl>
                     <Input
                       placeholder={t('dialog.namePlaceholder')}

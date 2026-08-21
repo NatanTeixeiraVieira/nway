@@ -38,7 +38,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="postalCode"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('postalCode')}
               </FormLabel>
               <FormControl>
@@ -59,7 +59,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="state"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('state')}
               </FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
@@ -86,7 +86,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="city"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('city')}
               </FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
@@ -115,7 +115,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="neighborhood"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('neighborhood')}
               </FormLabel>
               <FormControl>
@@ -134,7 +134,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="street"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('street')}
               </FormLabel>
               <FormControl>
@@ -152,7 +152,7 @@ export default function AddressForm({ states }: AddressFormProps) {
           name="streetNumber"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-muted-foreground">
+              <FormLabel required className="text-muted-foreground">
                 {t('streetNumber')}
               </FormLabel>
               <FormControl>

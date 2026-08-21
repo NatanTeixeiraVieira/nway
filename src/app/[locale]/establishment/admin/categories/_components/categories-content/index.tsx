@@ -147,7 +147,7 @@ export default function CategoriesContent() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('categoryName')}</FormLabel>
+                      <FormLabel required>{t('categoryName')}</FormLabel>
                       <FormControl>
                         <Input
                           placeholder={t('categoryNamePlaceholder')}

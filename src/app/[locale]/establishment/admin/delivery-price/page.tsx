@@ -209,7 +209,7 @@ const Frete = () => {
                 name="radiusKm"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('radiusLabel')}</FormLabel>
+                    <FormLabel required>{t('radiusLabel')}</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -229,7 +229,7 @@ const Frete = () => {
                 name="price"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('priceLabel')}</FormLabel>
+                    <FormLabel required>{t('priceLabel')}</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

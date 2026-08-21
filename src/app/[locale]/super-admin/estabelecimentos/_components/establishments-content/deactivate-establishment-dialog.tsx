@@ -71,7 +71,7 @@ export function DeactivateEstablishmentDialog({
               name="reason"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('deactivateDialog.reasonLabel')}</FormLabel>
+                  <FormLabel required>{t('deactivateDialog.reasonLabel')}</FormLabel>
                   <FormControl>
                     <Textarea
                       maxLength={1000}

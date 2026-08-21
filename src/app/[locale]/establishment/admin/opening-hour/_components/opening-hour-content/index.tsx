@@ -108,7 +108,7 @@ export default function OpeningHourContent() {
                 name="weekdayId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('weekdayLabel')}</FormLabel>
+                    <FormLabel required>{t('weekdayLabel')}</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -132,7 +132,7 @@ export default function OpeningHourContent() {
                 name="startTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('startTime')}</FormLabel>
+                    <FormLabel required>{t('startTime')}</FormLabel>
                     <FormControl>
                       <Input type="time" {...field} />
                     </FormControl>
@@ -145,7 +145,7 @@ export default function OpeningHourContent() {
                 name="endTime"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('endTime')}</FormLabel>
+                    <FormLabel required>{t('endTime')}</FormLabel>
                     <FormControl>
                       <Input type="time" {...field} />
                     </FormControl>

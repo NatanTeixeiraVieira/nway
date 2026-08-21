@@ -25,7 +25,7 @@ export default function EstablishmentForm() {
           name={'cnpj'}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('cnpj')}</FormLabel>
+              <FormLabel required>{t('cnpj')}</FormLabel>
               <FormControl>
                 <Input
                   placeholder={t('placeholders.cnpj')}
@@ -44,7 +44,7 @@ export default function EstablishmentForm() {
           name="legalName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('socialReason')}</FormLabel>
+              <FormLabel required>{t('socialReason')}</FormLabel>
               <FormControl>
                 <Input
                   placeholder={t('placeholders.socialReason')}
@@ -64,7 +64,7 @@ export default function EstablishmentForm() {
           name="establishmentName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('name')}</FormLabel>
+              <FormLabel required>{t('name')}</FormLabel>
               <FormControl>
                 <Input placeholder={t('placeholders.name')} {...field} />
               </FormControl>
@@ -78,7 +78,7 @@ export default function EstablishmentForm() {
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t('phoneNumber')}</FormLabel>
+              <FormLabel required>{t('phoneNumber')}</FormLabel>
               <FormControl>
                 <Input
                   placeholder={t('placeholders.phoneNumber')}
@@ -97,7 +97,7 @@ export default function EstablishmentForm() {
         name="urlSlug"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t('url')}</FormLabel>
+            <FormLabel required>{t('url')}</FormLabel>
             <div className="flex items-stretch overflow-hidden rounded-md border border-input focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2">
               <div className="flex items-center bg-muted px-3 text-sm text-muted-foreground">
                 https://usenway.com/br/

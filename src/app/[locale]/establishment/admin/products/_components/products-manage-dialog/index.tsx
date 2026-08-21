@@ -127,7 +127,7 @@ export default function ProductManageDialog({
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.productName')}</FormLabel>
+                      <FormLabel required>{t('form.productName')}</FormLabel>
                       <FormControl>
                         <Input
                           {...field}
@@ -145,7 +145,7 @@ export default function ProductManageDialog({
                   name="price"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('form.price')}</FormLabel>
+                      <FormLabel required>{t('form.price')}</FormLabel>
                       <FormControl>
                         <Input
                           type="number"
@@ -210,7 +210,7 @@ export default function ProductManageDialog({
                   name="categories"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>{t('form.categories')}</FormLabel>
+                      <FormLabel required>{t('form.categories')}</FormLabel>
                       <Popover
                         open={openCategories}
                         onOpenChange={setOpenCategories}

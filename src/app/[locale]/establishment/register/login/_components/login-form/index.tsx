@@ -22,7 +22,7 @@ export default function EstablishmentRegisterLoginForm() {
         name="email"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t('email')}</FormLabel>
+            <FormLabel required>{t('email')}</FormLabel>
             <FormControl>
               <Input
                 type="email"
@@ -40,7 +40,7 @@ export default function EstablishmentRegisterLoginForm() {
         name="password"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t('password')}</FormLabel>
+            <FormLabel required>{t('password')}</FormLabel>
             <FormControl>
               <Input
                 type="password"
@@ -58,7 +58,7 @@ export default function EstablishmentRegisterLoginForm() {
         name="confirmPassword"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>{t('confirmPassword')}</FormLabel>
+            <FormLabel required>{t('confirmPassword')}</FormLabel>
             <FormControl>
               <Input
                 type="password"

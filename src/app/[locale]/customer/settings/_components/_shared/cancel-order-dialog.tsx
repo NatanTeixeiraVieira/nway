@@ -57,7 +57,7 @@ export function CancelOrderDialog({
             name="reason"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>{t('orders.cancelDialog.reasonLabel')}</FormLabel>
+                <FormLabel required>{t('orders.cancelDialog.reasonLabel')}</FormLabel>
                 <FormControl>
                   <Textarea
                     {...field}

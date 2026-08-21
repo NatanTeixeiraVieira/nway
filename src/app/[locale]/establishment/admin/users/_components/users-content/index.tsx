@@ -135,7 +135,7 @@ export default function UsersContent() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('dialog.fullName')}</FormLabel>
+                  <FormLabel required>{t('dialog.fullName')}</FormLabel>
                   <FormControl>
                     <Input
                       placeholder={t('dialog.fullNamePlaceholder')}
@@ -152,7 +152,7 @@ export default function UsersContent() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('dialog.email')}</FormLabel>
+                  <FormLabel required>{t('dialog.email')}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -170,7 +170,7 @@ export default function UsersContent() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('dialog.password')}</FormLabel>
+                  <FormLabel required={!selectedUser}>{t('dialog.password')}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -188,7 +188,7 @@ export default function UsersContent() {
               name="roleId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('dialog.role')}</FormLabel>
+                  <FormLabel required>{t('dialog.role')}</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="w-full">

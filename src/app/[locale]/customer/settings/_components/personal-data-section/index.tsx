@@ -50,7 +50,7 @@ export default function PersonalDataSection() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('personalData.name')}</FormLabel>
+                  <FormLabel required>{t('personalData.name')}</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -64,7 +64,7 @@ export default function PersonalDataSection() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('personalData.email')}</FormLabel>
+                  <FormLabel required>{t('personalData.email')}</FormLabel>
                   <FormControl>
                     <Input type="email" {...field} />
                   </FormControl>
