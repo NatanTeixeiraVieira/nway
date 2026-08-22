@@ -33,6 +33,17 @@ const publicRoutes: RouteConfig[] = [
     includes: true,
   },
   {
+    // Forgot/reset password: reachable without an established session (the
+    // user may be locked out of their account entirely). No redirectTo — an
+    // authenticated visitor can still choose to reset their password.
+    path: '/establishment/forgot-password',
+    includes: true,
+  },
+  {
+    path: '/establishment/reset-password',
+    includes: true,
+  },
+  {
     // RF031 reactivation-confirmation link: the establishment admin is
     // locked out (deactivated/reactivation_pending), so this must be
     // reachable without an established session. No redirectTo — an
@@ -48,6 +59,14 @@ const publicRoutes: RouteConfig[] = [
   {
     path: '/customer/login',
     redirectTo: customerRedirectWhenAuthenticated,
+    includes: true,
+  },
+  {
+    path: '/customer/forgot-password',
+    includes: true,
+  },
+  {
+    path: '/customer/reset-password',
     includes: true,
   },
   {

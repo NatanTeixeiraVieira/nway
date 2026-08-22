@@ -39,6 +39,10 @@
     "VERIFY_EMAIL_CODE_ATTEMPTS_EXCEEDED": {
       "title": "Muitas tentativas",
       "description": "O código foi bloqueado por excesso de tentativas. Solicite um novo código para continuar."
+    },
+    "RESET_PASSWORD_TOKEN_INVALID_OR_EXPIRED": {
+      "title": "Link inválido ou expirado",
+      "description": "Este link de redefinição de senha é inválido, já foi utilizado ou expirou. Solicite um novo link."
     }
   }
 }

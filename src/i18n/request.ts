@@ -37,6 +37,8 @@ export default getRequestConfig(async () => {
     },
     customer: {
       ...(await getFile('customer/login')),
+      ...(await getFile('customer/forgot-password')),
+      ...(await getFile('customer/reset-password')),
       ...(await getFile('customer/register')),
       ...(await getFile('customer/establishments')),
       ...(await getFile('customer/storefront')),
@@ -52,6 +54,8 @@ export default getRequestConfig(async () => {
         success: (await getFile('establishment/register/success')).success,
       },
       ...(await getFile('establishment/login')),
+      ...(await getFile('establishment/forgot-password')),
+      ...(await getFile('establishment/reset-password')),
       ...(await getFile('establishment/reactivate')),
       admin: {
         ...(await getFile('establishment/admin/categories')),

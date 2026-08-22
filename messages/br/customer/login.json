@@ -8,6 +8,7 @@
     "enterButtonLoading": "Entrando...",
     "registerLinkQuestion": "Não tem uma conta?",
     "registerLink": "Cadastre-se aqui",
+    "forgotPasswordLink": "Esqueci minha senha",
     "placeholders": {
       "email": "joao@gmail.com",
       "password": ""

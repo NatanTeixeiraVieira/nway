@@ -11,6 +11,10 @@
     "CPF_ALREADY_DEFINED": {
       "title": "CPF já cadastrado",
       "description": "Este perfil já possui um CPF cadastrado."
+    },
+    "RESET_PASSWORD_TOKEN_INVALID_OR_EXPIRED": {
+      "title": "Link inválido ou expirado",
+      "description": "Este link de redefinição de senha é inválido, já foi utilizado ou expirou. Solicite um novo link."
     }
   }
 }

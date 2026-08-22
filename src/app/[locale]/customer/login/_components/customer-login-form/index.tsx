@@ -67,6 +67,13 @@ export default function CustomerLoginForm() {
               )}
             />
 
+            <Link
+              href="/customer/forgot-password"
+              className="text-primary -mt-3 block text-right text-sm"
+            >
+              {t('forgotPasswordLink')}
+            </Link>
+
             <Button
               disabled={isLoginPending}
               type="submit"

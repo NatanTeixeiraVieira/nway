@@ -78,6 +78,13 @@ export default function EstablishmentLoginForm() {
               )}
             />
 
+            <Link
+              href="/establishment/forgot-password"
+              className="text-primary -mt-3 block text-right text-sm"
+            >
+              {t('forgotPasswordLink')}
+            </Link>
+
             <Button
               disabled={isLoginPending}
               type="submit"
