@@ -5,7 +5,6 @@
       "loadingButton": "Enviando...",
       "backButton": "Voltar",
       "restartButton": "Reiniciar",
-      "title": "Cadastro de Estabelecimento",
       "errors": {
         "forbiddenStepError": "Por favor, preencha os passos anteriores para acessar este passo",
         "genericError": "Desculpe, ocorreu um erro inesperado."
