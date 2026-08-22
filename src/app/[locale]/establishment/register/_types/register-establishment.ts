@@ -25,6 +25,7 @@ export type RegisterEstablishmentFormSteps = Partial<{
   };
   confirmation: {
     establishmentId: string;
+    lastCodeSentAt: number;
   };
 }>;
 

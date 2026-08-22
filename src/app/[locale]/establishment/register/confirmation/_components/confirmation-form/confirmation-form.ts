@@ -8,10 +8,25 @@ import { resetFormDataCookies } from '../../../_actions/steps-action';
 import { TranslationRegisterEstablishmentConfirmationConstants } from '../../_constants/translation';
 import { checkEmailService } from '../../_services/check-email';
 import { paymentService } from '../../_services/payment';
+import { resendCheckEmailService } from '../../_services/resend-check-email';
 import { ConfirmationFormData } from '../../_types/confirmation';
 import { useConfirmationSchema } from '../../_validations/confirmation-schema';
 
-export const useConfirmationForm = () => {
+const RESEND_COOLDOWN_SECONDS = 30;
+
+const computeRemainingCooldownSeconds = (lastCodeSentAt: number): number => {
+  const elapsedMs = Date.now() - lastCodeSentAt;
+  const remainingMs = RESEND_COOLDOWN_SECONDS * 1000 - elapsedMs;
+  return Math.max(0, Math.ceil(remainingMs / 1000));
+};
+
+type UseConfirmationFormProps = {
+  initialLastCodeSentAt: number;
+};
+
+export const useConfirmationForm = ({
+  initialLastCodeSentAt,
+}: UseConfirmationFormProps) => {
   const t = useGetTranslations(
     TranslationRegisterEstablishmentConfirmationConstants.path,
   );
@@ -57,28 +72,35 @@ export const useConfirmationForm = () => {
 
   useErrorHandling({ error: errorInitCheckout });
 
-  const [resendDisabled, setResendDisabled] = useState<boolean>(false);
-  const [countdown, setCountdown] = useState<number>(30);
+  const [countdown, setCountdown] = useState<number>(() =>
+    computeRemainingCooldownSeconds(initialLastCodeSentAt),
+  );
+  const resendDisabled = countdown > 0;
 
   useEffect(() => {
-    if (resendDisabled && countdown > 0) {
-      const timer = setTimeout(() => setCountdown(countdown - 1), 1000);
-      return () => clearTimeout(timer);
-    }
+    if (countdown <= 0) return;
 
-    if (countdown === 0) {
-      setResendDisabled(false);
-    }
-  }, [resendDisabled, countdown]);
+    const timer = setTimeout(() => setCountdown((current) => current - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [countdown]);
 
-  const handleResendCode = async (): Promise<void> => {
-    form.setValue('pin', '');
+  const {
+    mutate: mutateResendCode,
+    isPending: isResendPending,
+    error: resendError,
+  } = useMutation({
+    mutationFn: resendCheckEmailService.resend,
 
-    setResendDisabled(true);
-    setCountdown(30);
+    onSuccess: () => {
+      form.setValue('pin', '');
+      setCountdown(RESEND_COOLDOWN_SECONDS);
+    },
+  });
 
-    // Simulate API call to resend code
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+  useErrorHandling({ error: resendError });
+
+  const handleResendCode = (): void => {
+    mutateResendCode();
   };
 
   const handleSubmit = form.handleSubmit(async ({ pin }) => {
@@ -87,7 +109,7 @@ export const useConfirmationForm = () => {
 
   return {
     form,
-    resendDisabled,
+    resendDisabled: resendDisabled || isResendPending,
     countdown,
     isPending: isCheckEmailPending || isInitCheckoutPending,
     t,

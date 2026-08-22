@@ -43,6 +43,14 @@
     "RESET_PASSWORD_TOKEN_INVALID_OR_EXPIRED": {
       "title": "Link inválido ou expirado",
       "description": "Este link de redefinição de senha é inválido, já foi utilizado ou expirou. Solicite um novo link."
+    },
+    "RESEND_VERIFY_EMAIL_CODE_COOLDOWN": {
+      "title": "Aguarde para reenviar",
+      "description": "Aguarde alguns instantes antes de solicitar um novo código."
+    },
+    "EMAIL_ALREADY_VERIFIED": {
+      "title": "Email já verificado",
+      "description": "Este email já foi verificado."
     }
   }
 }

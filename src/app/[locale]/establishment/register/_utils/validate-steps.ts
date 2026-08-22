@@ -24,14 +24,29 @@ export const validateSteps = async (
   data: RegisterEstablishmentFormSteps | null,
   currentStepField: keyof RegisterEstablishmentFormSteps,
 ) => {
+  const t = await getTranslations(
+    TranslationRegisterEstablishmentConstants.commonPath,
+  );
+
+  // The login step's password is never persisted (it's sensitive and only
+  // needed for the register POST), so re-validating the login step's own
+  // schema here would always fail. What actually proves that step was
+  // completed is that registration succeeded and produced an establishmentId.
+  if (currentStepField === 'confirmation') {
+    const hasCompletedLoginStep =
+      !!data?.login?.email && !!data?.confirmation?.establishmentId;
+
+    if (!hasCompletedLoginStep) {
+      throw new AppError(403, 'Forbidden', t('errors.forbiddenStepError'));
+    }
+
+    return;
+  }
+
   const previousStep = StepsList[getPreviousStepIndex(currentStepField)];
   const getSchema = getPreviousGetSchema(currentStepField);
 
   if (!getSchema) return;
-
-  const t = await getTranslations(
-    TranslationRegisterEstablishmentConstants.commonPath,
-  );
 
   const prevSchema = await getSchema();
   const isResponsibleFormDataValid = prevSchema.safeParse(

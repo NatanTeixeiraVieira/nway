@@ -16,7 +16,13 @@ import {
 } from '@/components/ui/input-otp';
 import { useConfirmationForm } from './confirmation-form';
 
-export default function ConfirmationForm() {
+type ConfirmationFormProps = {
+  initialLastCodeSentAt: number;
+};
+
+export default function ConfirmationForm({
+  initialLastCodeSentAt,
+}: ConfirmationFormProps) {
   const {
     countdown,
     isPending,
@@ -25,7 +31,7 @@ export default function ConfirmationForm() {
     t,
     handleResendCode,
     handleSubmit,
-  } = useConfirmationForm();
+  } = useConfirmationForm({ initialLastCodeSentAt });
 
   return (
     <Form form={form} onSubmit={handleSubmit}>
@@ -63,7 +69,6 @@ export default function ConfirmationForm() {
       </div>
 
       <div className="text-center my-4">
-        {/* TODO Validate to don't let send code if reload the page */}
         <Button
           type="button"
           variant="link"
