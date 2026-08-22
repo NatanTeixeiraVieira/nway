@@ -74,10 +74,7 @@ export default function ProductDetailContent({
         <div className="flex flex-col gap-5.5">
           <div className="flex flex-col gap-3">
             {category && (
-              <div className="flex items-center gap-2.5">
-                <span className="eyebrow-rule" />
-                <span className="eyebrow-label">{category.name}</span>
-              </div>
+              <span className="eyebrow-label">{category.name}</span>
             )}
 
             <h1 className="text-[34px] leading-[1.08] font-semibold tracking-[-0.04em]">

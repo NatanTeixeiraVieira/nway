@@ -48,10 +48,7 @@ export default function CookieConsent() {
       aria-label={t('regionLabel')}
       className="animate-in fade-in slide-in-from-bottom-4 fixed bottom-4 left-4 z-50 max-w-[420px] gap-3.5 p-5 shadow-lg duration-500 max-sm:right-4 max-sm:left-4 max-sm:max-w-none"
     >
-      <div className="flex items-center gap-2.5">
-        <span className="eyebrow-rule" />
-        <span className="eyebrow-label">{t('eyebrow')}</span>
-      </div>
+      <span className="eyebrow-label">{t('eyebrow')}</span>
 
       <h2 className="text-[15px] leading-none font-semibold tracking-[-0.02em]">
         {t('title')}

@@ -16,12 +16,7 @@ export function AuthHeader({ eyebrow, title, subtitle, className }: Props) {
     <div className={cn('flex flex-col items-center gap-3 text-center', className)}>
       <BrandMark className="mb-1 size-11" />
 
-      {eyebrow && (
-        <div className="flex items-center gap-2.5">
-          <span className="eyebrow-rule" />
-          <span className="eyebrow-label">{eyebrow}</span>
-        </div>
-      )}
+      {eyebrow && <span className="eyebrow-label">{eyebrow}</span>}
 
       <h1 className="text-[26px] leading-tight font-semibold tracking-[-0.035em]">
         {title}

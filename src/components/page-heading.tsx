@@ -2,7 +2,7 @@ import { cn } from '@/lib/utils';
 import { ReactNode } from 'react';
 
 type Props = {
-  /** Uppercase micro-label rendered after the short blue rule. */
+  /** Uppercase micro-label. */
   eyebrow?: ReactNode;
   title: ReactNode;
   /** Sentence under the title, for screens that explain themselves. */
@@ -29,12 +29,7 @@ export function PageHeading({
       )}
     >
       <div className="flex flex-col gap-2.5">
-        {eyebrow && (
-          <div className="flex items-center gap-2.5">
-            <span className="eyebrow-rule" />
-            <span className="eyebrow-label">{eyebrow}</span>
-          </div>
-        )}
+        {eyebrow && <span className="eyebrow-label">{eyebrow}</span>}
         <h1
           className={cn(
             'font-semibold tracking-[-0.04em] leading-none',

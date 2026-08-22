@@ -310,11 +310,6 @@
          hover:after:scale-x-100 hover:after:origin-bottom-left;
 }
 
-/* v4 signature: a short blue rule preceding an uppercase micro-label. */
-.eyebrow-rule {
-  @apply h-[3px] w-[22px] shrink-0 rounded-[2px] bg-primary;
-}
-
 .eyebrow-label {
   @apply text-[10.5px] font-semibold tracking-[0.14em] uppercase text-muted-foreground-soft;
 }
