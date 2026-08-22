@@ -63,6 +63,8 @@ export function Personalization({ fonts }: PersonalizationProps) {
     form,
     logoPreview,
     faviconPreview,
+    handleLogoChange,
+    handleFaviconChange,
     isCreating,
     handleSubmit,
   } = usePersonalizationContent({ fonts });
@@ -108,16 +110,14 @@ export function Personalization({ fonts }: PersonalizationProps) {
                           </FormLabel>
                           <div className="flex gap-2 items-center">
                             <FormControl>
-                              <div>
-                                <Input
-                                  type="color"
-                                  value={field.value}
-                                  onChange={(e) =>
-                                    field.onChange(e.target.value)
-                                  }
-                                  className="w-20 cursor-pointer"
-                                />
-                              </div>
+                              <Input
+                                type="color"
+                                value={field.value}
+                                onChange={(e) =>
+                                  field.onChange(e.target.value)
+                                }
+                                className="w-20 cursor-pointer"
+                              />
                             </FormControl>
                             <FormControl>
                               <Input
@@ -298,7 +298,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                 <FormField
                   control={form.control}
                   name="logo"
-                  render={({ field }) => {
+                  render={() => {
                     return (
                       <FormItem>
                         <FormLabel>
@@ -309,7 +309,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                             type="file"
                             accept="image/jpeg,image/png"
                             onChange={(e) =>
-                              field.onChange(e.target.files?.[0] ?? null)
+                              handleLogoChange(e.target.files?.[0] ?? null)
                             }
                           />
                         </FormControl>
@@ -336,7 +336,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                 <FormField
                   control={form.control}
                   name="favicon"
-                  render={({ field }) => (
+                  render={() => (
                     <FormItem>
                       <FormLabel>
                         {t('visualIdentityCard.faviconLabel')}
@@ -346,7 +346,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
                           type="file"
                           accept="image/png"
                           onChange={(e) =>
-                            field.onChange(e.target.files?.[0] ?? null)
+                            handleFaviconChange(e.target.files?.[0] ?? null)
                           }
                         />
                       </FormControl>

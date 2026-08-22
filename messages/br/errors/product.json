@@ -44,6 +44,10 @@
       "title": "Período de promoção inválido",
       "description": "O período informado para a promoção não é válido."
     },
+    "PROMOTION_END_DATE_IN_PAST": {
+      "title": "Data de término inválida",
+      "description": "A data de término da promoção não pode estar no passado."
+    },
     "CUSTOM_FIELD_OPTIONS_QUANTITY_INVALID": {
       "title": "Opções inválidas",
       "description": "Campos de seleção devem ter entre 2 e 5 opções."

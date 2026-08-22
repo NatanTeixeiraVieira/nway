@@ -21,6 +21,7 @@ import { useProductSchema } from '../../_validations/product-schema';
 const productFieldMap = {
   PRODUCT_ALREADY_EXISTS: 'name',
   PRODUCT_NAME_ALREADY_EXISTS: 'name',
+  PROMOTION_END_DATE_IN_PAST: 'promotion.endAt',
 } as const;
 
 type UseProductManageDialogProps = Pick<

@@ -102,6 +102,7 @@
       "priceTooHigh": "O preço deve ser no máximo 999.999,99.",
       "priceDecimals": "O preço deve ter no máximo duas casas decimais.",
       "promotionEndBeforeStart": "A data final da promoção deve ser depois da inicial.",
+      "promotionEndInPast": "A data final da promoção não pode estar no passado.",
       "customFieldLabelTooLong": "O rótulo deve ter no máximo 150 caracteres.",
       "customFieldOptionLabelTooLong": "A opção deve ter no máximo 100 caracteres."
     },

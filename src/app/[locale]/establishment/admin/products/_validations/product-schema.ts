@@ -104,6 +104,14 @@ const createProductSchema = (t?: Translator) => {
           path: ['promotion', 'endAt'],
         });
       }
+
+      if (data.promotion.endAt < new Date()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: translate('errors.promotionEndInPast'),
+          path: ['promotion', 'endAt'],
+        });
+      }
     })
     .superRefine((data, ctx) => {
       data.customFields.forEach((field, index) => {

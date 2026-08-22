@@ -39,6 +39,11 @@ import {
 import { Icon } from '@/components/icon';
 import { useUsersContent } from './users-content';
 
+// Matches the backend's reserved, single-per-establishment admin role
+// (RoleAdminName in nway-api) - it can never be deleted, so the action is
+// hidden here rather than left to fail with a 403 after confirmation.
+const ESTABLISHMENT_ADMIN_ROLE_NAME = 'ESTABLISHMENT_ADMIN';
+
 export default function UsersContent() {
   const {
     form,
@@ -105,13 +110,15 @@ export default function UsersContent() {
                     >
                       <Icon name="Pencil" className="h-4 w-4" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => handleRequestDelete(user)}
-                    >
-                      <Icon name="Trash2" className="h-4 w-4" />
-                    </Button>
+                    {user.role.name !== ESTABLISHMENT_ADMIN_ROLE_NAME && (
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={() => handleRequestDelete(user)}
+                      >
+                        <Icon name="Trash2" className="h-4 w-4" />
+                      </Button>
+                    )}
                   </div>
                 </TableCell>
               </TableRow>

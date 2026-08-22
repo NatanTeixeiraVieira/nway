@@ -1,7 +1,6 @@
 import { toast } from '@/components/ui/sonner';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { urlToFile } from '@/utils/file';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -68,18 +67,6 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     });
     setLogoPreview(personalizationSettings.logoImagePath ?? '');
     setFaviconPreview(personalizationSettings.faviconImagePath ?? '');
-
-    const loadInitialData = async () => {
-      const logo = await urlToFile(personalizationSettings.logoImagePath ?? '');
-      const favicon = await urlToFile(
-        personalizationSettings.faviconImagePath ?? '',
-      );
-
-      form.setValue('logo', logo);
-      form.setValue('favicon', favicon);
-    };
-
-    loadInitialData();
   }, [personalizationSettings]);
 
   const form = useForm<PersonalizationFormData>({
@@ -108,6 +95,22 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     name: 'baseFontSize',
   });
 
+  const handleLogoChange = (file: File | null) => {
+    form.setValue('logo', file);
+    setLogoPreview((previous) => {
+      if (previous.startsWith('blob:')) URL.revokeObjectURL(previous);
+      return file ? URL.createObjectURL(file) : '';
+    });
+  };
+
+  const handleFaviconChange = (file: File | null) => {
+    form.setValue('favicon', file);
+    setFaviconPreview((previous) => {
+      if (previous.startsWith('blob:')) URL.revokeObjectURL(previous);
+      return file ? URL.createObjectURL(file) : '';
+    });
+  };
+
   const handleSubmit = form.handleSubmit(
     ({ logo, favicon, baseFontSize, font, ...dto }) => {
       mutateCreate({
@@ -132,6 +135,8 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     isCreating,
     logoPreview,
     faviconPreview,
+    handleLogoChange,
+    handleFaviconChange,
     handleSubmit,
   };
 };

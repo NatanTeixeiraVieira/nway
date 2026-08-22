@@ -11,10 +11,18 @@ export const productService = {
   async findAllPaginated(params?: {
     page?: number;
     limit?: number;
+    search?: string;
+    categoryId?: string;
+    active?: boolean;
   }): Promise<FetcherResponse<FindProductsPaginated>> {
     const searchParams = new URLSearchParams();
     if (params?.page) searchParams.set('page', String(params.page));
     if (params?.limit) searchParams.set('limit', String(params.limit));
+    if (params?.search) searchParams.set('search', params.search);
+    if (params?.categoryId) searchParams.set('categoryId', params.categoryId);
+    if (params?.active !== undefined) {
+      searchParams.set('active', String(params.active));
+    }
 
     const query = searchParams.toString();
     const url = query ? `/v1/product?${query}` : '/v1/product';

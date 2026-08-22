@@ -2,7 +2,7 @@
 
 import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { categoryService } from '../../../categories/_services/category.service';
 import { ProductQueryKeys } from '../../_constants/query-keys';
@@ -20,12 +20,15 @@ export type StatusFilter = 'all' | 'active' | 'inactive';
 
 type Product = FindProductsPaginated['items'][number];
 
+const SEARCH_DEBOUNCE_MS = 400;
+
 export const useProductsContent = () => {
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const queryClient = useQueryClient();
 
   // Local state for UI
   const [searchTerm, setSearchTerm] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [currentPage, setCurrentPage] = useState(1);
@@ -33,16 +36,52 @@ export const useProductsContent = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
 
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, SEARCH_DEBOUNCE_MS);
+
+    return () => clearTimeout(timeout);
+  }, [searchTerm]);
+
+  const [appliedFilters, setAppliedFilters] = useState({
+    debouncedSearch,
+    statusFilter,
+    categoryFilter,
+  });
+
+  if (
+    appliedFilters.debouncedSearch !== debouncedSearch ||
+    appliedFilters.statusFilter !== statusFilter ||
+    appliedFilters.categoryFilter !== categoryFilter
+  ) {
+    setAppliedFilters({ debouncedSearch, statusFilter, categoryFilter });
+    setCurrentPage(1);
+  }
+
+  const active =
+    statusFilter === 'all' ? undefined : statusFilter === 'active';
+  const categoryId = categoryFilter === 'all' ? undefined : categoryFilter;
+
   const {
     data: productsResponse,
     isLoading: isLoadingProducts,
     error: productsError,
   } = useQuery({
-    queryKey: ProductQueryKeys.list(currentPage, itemsPerPage),
+    queryKey: ProductQueryKeys.list({
+      page: currentPage,
+      limit: itemsPerPage,
+      search: debouncedSearch || undefined,
+      categoryId,
+      active,
+    }),
     queryFn: async () => {
       const response = await productService.findAllPaginated({
         page: currentPage,
         limit: itemsPerPage,
+        search: debouncedSearch || undefined,
+        categoryId,
+        active,
       });
       return response.data;
     },
@@ -59,31 +98,11 @@ export const useProductsContent = () => {
     },
   });
 
-  const products = productsResponse?.items || [];
-
-  // Filters and pagination
-  // const filteredProducts = useMemo(() => {
-  //   return products.filter((product) => {
-  //     const matchesSearch =
-  //       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-  //       product.description.toLowerCase().includes(searchTerm.toLowerCase());
-  //     const matchesStatus =
-  //       statusFilter === 'all' ||
-  //       (statusFilter === 'active' && product.active) ||
-  //       (statusFilter === 'inactive' && !product.active);
-  //     const matchesCategory =
-  //       categoryFilter === 'all' || product.categories.includes(categoryFilter);
-
-  //     return matchesSearch && matchesStatus && matchesCategory;
-  //   });
-  // }, [products, searchTerm, statusFilter, categoryFilter]);
-  const filteredProducts = products;
-
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-  const paginatedProducts = filteredProducts.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage,
-  );
+  // Search/status/category filtering happens server-side (see queryFn above);
+  // the response already carries only the current page.
+  const products = productsResponse?.items ?? [];
+  const totalItems = productsResponse?.meta.totalItems ?? 0;
+  const totalPages = productsResponse?.meta.totalPages ?? 1;
 
   // Mutation for create product
   const {
@@ -265,8 +284,8 @@ export const useProductsContent = () => {
 
   return {
     // State
-    products: paginatedProducts,
-    totalProducts: filteredProducts.length,
+    products,
+    totalProducts: totalItems,
     searchTerm,
     statusFilter,
     categoryFilter,
