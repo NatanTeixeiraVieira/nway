@@ -91,7 +91,7 @@ export default function RolesContent() {
                     variant="ghost"
                     size="icon"
                     onClick={() => handleRequestDelete(role)}
-                    // disabled={role.usersCount > 0}
+                    disabled={role.collaboratorsCount > 0}
                   >
                     <Icon name="Trash2" className="h-4 w-4" />
                   </Button>
@@ -107,10 +107,10 @@ export default function RolesContent() {
                     {role.functionalities.length}
                   </Badge>
                 </div>
-                {/* <div className="flex items-center justify-between text-sm">
-                  <span>Usuários:</span>
-                  <Badge variant="outline">{role.usersCount}</Badge>
-                </div> */}
+                <div className="flex items-center justify-between text-sm">
+                  <span>{t('card.collaboratorsLabel')}</span>
+                  <Badge variant="outline">{role.collaboratorsCount}</Badge>
+                </div>
               </div>
             </CardContent>
           </Card>

@@ -4,6 +4,7 @@ export type FindRole = {
   id: string;
   name: string;
   description: string;
+  collaboratorsCount: number;
   functionalities: {
     id: string;
     name: string;

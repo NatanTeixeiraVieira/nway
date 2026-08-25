@@ -2,19 +2,19 @@
   "users": {
     "page": {
       "title": "Usuários e Permissões",
-      "description": "Gerencie roles e usuários do sistema"
+      "description": "Gerencie funções e usuários do sistema"
     },
     "tabs": {
-      "roles": "Roles",
+      "roles": "Funções",
       "usuarios": "Usuários"
     },
     "title": "Usuários",
-    "description": "Gerencie os usuários e suas roles",
+    "description": "Gerencie os usuários e suas funções",
     "newUser": "Novo Usuário",
     "table": {
       "name": "Nome",
       "email": "Email",
-      "role": "Role",
+      "role": "Função",
       "status": "Status",
       "actions": "Ações"
     },
@@ -25,15 +25,15 @@
     "dialog": {
       "editTitle": "Editar Usuário",
       "newTitle": "Novo Usuário",
-      "description": "Configure os dados do usuário e sua role",
+      "description": "Configure os dados do usuário e sua função",
       "fullName": "Nome Completo",
       "fullNamePlaceholder": "Nome do usuário",
       "email": "Email",
       "emailPlaceholder": "email@empresa.com",
       "password": "Senha",
       "passwordPlaceholder": "Senha do usuário",
-      "role": "Role",
-      "rolePlaceholder": "Selecione uma role",
+      "role": "Função",
+      "rolePlaceholder": "Selecione uma função",
       "active": "Ativo",
       "cancel": "Cancelar",
       "create": "Criar Usuário",
@@ -49,7 +49,7 @@
       "nameRequired": "O nome do usuário é obrigatório.",
       "passwordRequired": "A senha é obrigatória.",
       "passwordMin": "A senha deve conter pelo menos 8 caracteres.",
-      "roleRequired": "A role é obrigatória."
+      "roleRequired": "A função é obrigatória."
     },
     "toasts": {
       "createSuccess": "Usuário criado com sucesso.",

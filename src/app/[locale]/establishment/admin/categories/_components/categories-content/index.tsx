@@ -48,6 +48,7 @@ import {
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { Icon } from '@/components/icon';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/utils/format-currency';
 import { useCategories } from './categories-content';
 
@@ -278,10 +279,24 @@ export default function CategoriesContent() {
                     <Button
                       variant="ghost"
                       onClick={() => handleSort('name')}
-                      className="h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent"
+                      className={cn(
+                        'h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent',
+                        sortConfig?.key === 'name'
+                          ? 'text-foreground'
+                          : 'text-muted-foreground',
+                      )}
                     >
                       {t('name')}
-                      <Icon name="ArrowUpDown" className="ml-1.5 size-3.5" />
+                      <Icon
+                        name={
+                          sortConfig?.key !== 'name'
+                            ? 'ArrowUpDown'
+                            : sortConfig.direction === 'asc'
+                              ? 'ArrowUp'
+                              : 'ArrowDown'
+                        }
+                        className="ml-1.5 size-3.5"
+                      />
                     </Button>
                   </TableHead>
                   <TableHead className="pr-0 text-right">

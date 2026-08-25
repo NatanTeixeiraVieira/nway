@@ -15,6 +15,10 @@
     "FUNCTIONALITY_NOT_FOUND": {
       "title": "Permissão não encontrada",
       "description": "Uma das permissões selecionadas não existe mais. Recarregue a página e tente novamente."
+    },
+    "ROLE_HAS_COLLABORATORS": {
+      "title": "Função em uso",
+      "description": "Essa função ainda está atribuída a um ou mais usuários. Remova ou reatribua esses usuários antes de excluí-la."
     }
   }
 }

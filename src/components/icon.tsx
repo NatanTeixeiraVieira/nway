@@ -1,6 +1,8 @@
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   ArrowUpDown,
   Ban,
   Banknote,
@@ -54,7 +56,9 @@ import {
 
 const iconRegistry = {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   ArrowUpDown,
   Ban,
   Banknote,
