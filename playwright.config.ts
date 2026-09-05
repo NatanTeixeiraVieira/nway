@@ -14,7 +14,6 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: [['html', { outputFolder: 'e2e/.report' }]],
-  globalSetup: './e2e/global-setup.ts',
   use: {
     baseURL: BASE_URL,
     trace: 'on-first-retry',
@@ -32,16 +31,38 @@ export default defineConfig({
   ],
   webServer: [
     {
+      // Everything the app needs before it's safe to boot — containers,
+      // a Postgres readiness wait, a full schema reset, migrations, and
+      // the baseline seed — runs to completion *before* `nest start`.
+      // This can't live in Playwright's `globalSetup` instead: Playwright
+      // starts `webServer` first and only runs `globalSetup` once the
+      // server already answers its health check. An earlier version put
+      // this logic in globalSetup, which meant the app booted against
+      // whatever the `test` schema happened to contain, then had that
+      // schema dropped and rebuilt underneath it mid-run — a background
+      // cron job (ExpireEstablishmentSuspensionsJob) hit a table that
+      // existed without a column migrations hadn't gotten to yet.
       command:
-        'npx dotenv-cli -e ../nway-api/.env.test -- pnpm --dir ../nway-api start',
+        'pnpm --dir ../nway-api e2e:prepare && pnpm --dir ../nway-api e2e:start',
       url: API_BASE_URL,
+      // Safe to reuse locally: .env.test's PORT (3334) never collides
+      // with .env.development's PORT (3333), so an already-running normal
+      // dev backend never gets mistaken for this one. Re-running e2e:prepare
+      // against an already-running instance would only happen if that
+      // instance is itself a leftover from a prior E2E run.
       reuseExistingServer: !process.env.CI,
-      timeout: 60_000,
+      timeout: 180_000,
     },
     {
       command: 'pnpm dev',
       url: BASE_URL,
-      reuseExistingServer: !process.env.CI,
+      // Never reuse an existing server here, even locally: a frontend dev
+      // server started the normal way (`.env.development`) binds the same
+      // port 3000 but points at the dev backend on 3333, not the test
+      // backend on 3334 below. Reusing it would silently run specs
+      // against the wrong API. Failing to bind port 3000 (because a dev
+      // server is already running) is a much clearer failure than that.
+      reuseExistingServer: false,
       timeout: 60_000,
       env: {
         NEXT_PUBLIC_API_BASE_URL: API_BASE_URL,

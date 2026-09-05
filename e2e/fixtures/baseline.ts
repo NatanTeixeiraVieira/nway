@@ -1,17 +1,34 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
+// Kept in sync with playwright.config.ts / auth.setup.ts by hand — there's
+// no single source of truth to import from without circular config loading.
+export const API_BASE_URL = 'http://localhost:3334/api';
+
 // Typed accessor for the baseline fixture written by nway-api's
 // `pnpm e2e:seed` (see e2e/global-setup.ts and e2e/README.md). Import this
 // from any colocated spec instead of reading/parsing the JSON file
 // directly, so the shape only needs updating in one place as
 // nway-api/scripts/e2e-seed.ts grows.
+type EstablishmentBaseline = {
+  id: string;
+  slug: string;
+  collaboratorEmail: string;
+  productId?: string;
+  secondProductId?: string;
+  promoActiveProductId?: string;
+  promoExpiredProductId?: string;
+  activePaymentMethodId?: string;
+  inactivePaymentMethodId?: string;
+  nonCancellableStatusId?: string;
+  finalStatusId?: string;
+  deliveryPriceId?: string;
+};
+
 export type Baseline = {
   password: string;
-  establishments: {
-    a: { id: string; slug: string; collaboratorEmail: string };
-    b: { id: string; slug: string; collaboratorEmail: string };
-  };
+  deliveryPriceTiers: { radiusKm: number; price: number }[];
+  establishments: Record<'a' | 'b' | 'c' | 'd', EstablishmentBaseline>;
   customers: Record<
     '1' | '2',
     { id: string; email: string; addressId: string | null }
@@ -26,6 +43,8 @@ export function readBaseline(): Baseline {
 export const AUTH_STATE = {
   establishmentA: path.join(__dirname, '../.auth/establishment-a.json'),
   establishmentB: path.join(__dirname, '../.auth/establishment-b.json'),
+  establishmentC: path.join(__dirname, '../.auth/establishment-c.json'),
+  establishmentD: path.join(__dirname, '../.auth/establishment-d.json'),
   customer1: path.join(__dirname, '../.auth/customer-1.json'),
   customer2: path.join(__dirname, '../.auth/customer-2.json'),
   superAdmin: path.join(__dirname, '../.auth/super-admin.json'),

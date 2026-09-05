@@ -1,22 +1,10 @@
 import { test as setup, request } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { readBaseline } from './fixtures/baseline';
 
 const API_BASE_URL = 'http://localhost:3334/api';
 const AUTH_DIR = path.join(__dirname, '.auth');
-
-type Baseline = {
-  password: string;
-  establishments: {
-    a: { id: string; slug: string; collaboratorEmail: string };
-    b: { id: string; slug: string; collaboratorEmail: string };
-  };
-  customers: Record<'1' | '2', { id: string; email: string }>;
-};
-
-function readBaseline(): Baseline {
-  return JSON.parse(readFileSync(path.join(AUTH_DIR, 'baseline.json'), 'utf-8'));
-}
 
 // Keycloak's own bootstrap admin user (see nway-api's .env.test /
 // docker-compose.yaml) — not something e2e-seed.ts provisions.
@@ -78,6 +66,30 @@ setup('authenticate establishment B', async () => {
       password: baseline.password,
     },
     path.join(AUTH_DIR, 'establishment-b.json'),
+  );
+});
+
+setup('authenticate establishment C', async () => {
+  const baseline = readBaseline();
+  await loginAndSaveState(
+    '/v1/collaborator/login',
+    {
+      email: baseline.establishments.c.collaboratorEmail,
+      password: baseline.password,
+    },
+    path.join(AUTH_DIR, 'establishment-c.json'),
+  );
+});
+
+setup('authenticate establishment D', async () => {
+  const baseline = readBaseline();
+  await loginAndSaveState(
+    '/v1/collaborator/login',
+    {
+      email: baseline.establishments.d.collaboratorEmail,
+      password: baseline.password,
+    },
+    path.join(AUTH_DIR, 'establishment-d.json'),
   );
 });
 

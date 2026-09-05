@@ -1,0 +1,80 @@
+import { test, expect, request } from '@playwright/test';
+import { AUTH_STATE, API_BASE_URL, readBaseline } from '@e2e/fixtures/baseline';
+
+// Tier: Máxima — freight directly determines the charged total.
+//
+// cart-delivery-quote.service.ts computes a live haversine distance (via
+// the real PostalCodeService HTTP call — see checkout-order-creation.spec's
+// comment on that dependency) to the cheapest delivery-price tier covering
+// it. Establishment A's seeded tiers are 5km/10km with nothing beyond, a
+// deliberate coverage gap.
+//
+// Only the covered-vs-uncovered boundary is asserted here (customer 1 is
+// ~0km away — within the first tier; customer 2 is ~360km away — beyond
+// both tiers). Asserting the exact 5km/10km tier edges would need
+// addresses at a live-verified precise distance, which isn't practical to
+// pin down without querying the real geocoding API ourselves.
+
+async function resetCartWithProduct(storageState: string, productId: string) {
+  const api = await request.newContext({ baseURL: API_BASE_URL, storageState });
+  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  for (const item of existingCart.items ?? []) {
+    await api.delete(`/v1/customer/cart/items/${item.id}`);
+  }
+  await api.post('/v1/customer/cart/items', {
+    data: { productId, quantity: 1 },
+  });
+  return api;
+}
+
+test.describe('within range', () => {
+  test.use({ storageState: AUTH_STATE.customer1 });
+
+  test('quotes the cheapest covering tier', async () => {
+    const baseline = readBaseline();
+    const api = await resetCartWithProduct(
+      AUTH_STATE.customer1,
+      baseline.establishments.a.productId!,
+    );
+
+    const quote = await (
+      await api.get('/v1/customer/cart/delivery-price')
+    ).json();
+
+    expect(quote.available).toBe(true);
+    expect(quote.price).toBe(5.9);
+
+    await api.dispose();
+  });
+});
+
+test.describe('beyond every tier', () => {
+  test.use({ storageState: AUTH_STATE.customer2 });
+
+  test('reports unavailable and blocks order creation', async ({ page }) => {
+    const baseline = readBaseline();
+    const api = await resetCartWithProduct(
+      AUTH_STATE.customer2,
+      baseline.establishments.a.productId!,
+    );
+
+    const quote = await (
+      await api.get('/v1/customer/cart/delivery-price')
+    ).json();
+
+    expect(quote.available).toBe(false);
+    expect(quote.price).toBeNull();
+    await api.dispose();
+
+    await page.goto(`/br/${baseline.establishments.a.slug}/checkout`);
+    await expect(
+      page.getByText('Frete indisponível para este endereço'),
+    ).toBeVisible();
+
+    await page.getByText('Cartão de Crédito', { exact: true }).click();
+    await page.getByRole('button', { name: 'Confirmar Pedido' }).click();
+
+    await expect(page.getByText('Entrega indisponível')).toBeVisible();
+    expect(page.url()).not.toContain('/order-confirmation/');
+  });
+});
