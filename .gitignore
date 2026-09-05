@@ -43,3 +43,8 @@ next-env.d.ts
 
 .claude
 CLAUDE.md
+
+# playwright
+/e2e/.auth
+/e2e/.report
+/test-results

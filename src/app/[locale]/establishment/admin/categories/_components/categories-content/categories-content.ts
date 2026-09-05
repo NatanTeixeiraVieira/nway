@@ -1,9 +1,12 @@
 'use client';
 
+import { useDragReorder } from '@/hooks/use-drag-reorder';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { DragStartEvent } from '@dnd-kit/core';
+import { arrayMove } from '@dnd-kit/sortable';
 import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -42,7 +45,6 @@ export const useCategories = () => {
     direction: 'asc' | 'desc';
   } | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [draggedItem, setDraggedItem] = useState<string | null>(null);
   const [originalOrder, setOriginalOrder] = useState<Category[]>([]);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
 
@@ -58,9 +60,6 @@ export const useCategories = () => {
   const [originalProductOrder, setOriginalProductOrder] = useState<
     CategoryProducts[]
   >([]);
-  const [draggedProductItem, setDraggedProductItem] = useState<string | null>(
-    null,
-  );
   const [hasUnsavedProductChanges, setHasUnsavedProductChanges] =
     useState(false);
 
@@ -154,7 +153,6 @@ export const useCategories = () => {
       setProdutosDraggedOrder([]);
       setOriginalProductOrder([]);
       setHasUnsavedProductChanges(false);
-      setDraggedProductItem(null);
     }
   }, [isReorderProductDialogOpen]);
 
@@ -339,46 +337,38 @@ export const useCategories = () => {
     mutateDelete(categoryToDelete.id);
   };
 
-  const handleDragStart = (e: React.DragEvent, id: string) => {
-    setDraggedItem(id);
+  const categoryDragReorder = useDragReorder({
+    items: filteredAndSortedCategories,
+    getId: (category) => category.id,
+    disabled: !!searchTerm || !!sortConfig,
+    onReorder: (oldIndex, newIndex) => {
+      const newCategories = arrayMove(
+        filteredAndSortedCategories,
+        oldIndex,
+        newIndex,
+      );
+
+      queryClient.setQueryData<FindCategoriesPaginated>(
+        ['categories', currentPage, ITEMS_PER_PAGE],
+        (current) => {
+          if (!current) return current as never;
+          return {
+            ...current,
+            items: newCategories.map((cat, index) => ({
+              ...cat,
+              position: index + 1,
+            })),
+          };
+        },
+      );
+
+      setHasUnsavedChanges(true);
+    },
+  });
+
+  const handleCategoryDragStart = (event: DragStartEvent) => {
     if (!hasUnsavedChanges) setOriginalOrder([...filteredAndSortedCategories]);
-    e.dataTransfer.effectAllowed = 'move';
-  };
-
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-  };
-
-  const handleDrop = (e: React.DragEvent, targetId: string) => {
-    e.preventDefault();
-    if (!draggedItem || draggedItem === targetId) return;
-
-    const currentList = filteredAndSortedCategories;
-    const draggedIndex = currentList.findIndex((cat) => cat.id === draggedItem);
-    const targetIndex = currentList.findIndex((cat) => cat.id === targetId);
-    if (draggedIndex === -1 || targetIndex === -1) return;
-
-    const newCategories = [...currentList];
-    const [draggedCategory] = newCategories.splice(draggedIndex, 1);
-    newCategories.splice(targetIndex, 0, draggedCategory);
-
-    queryClient.setQueryData<FindCategoriesPaginated>(
-      ['categories', currentPage, ITEMS_PER_PAGE],
-      (current) => {
-        if (!current) return current as never;
-        return {
-          ...current,
-          items: newCategories.map((cat, index) => ({
-            ...cat,
-            position: index + 1,
-          })),
-        };
-      },
-    );
-
-    setHasUnsavedChanges(true);
-    setDraggedItem(null);
+    categoryDragReorder.handleDragStart(event);
   };
 
   const handleSaveOrder = () => {
@@ -430,38 +420,17 @@ export const useCategories = () => {
   };
 
   // ─── Product drag-and-drop handlers ──────────────────────────────────────
-  const handleProductDragStart = (e: React.DragEvent, productId: string) => {
-    setDraggedProductItem(productId);
-    e.dataTransfer.effectAllowed = 'move';
-  };
-
-  const handleProductDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-  };
-
-  const handleProductDrop = (e: React.DragEvent, targetId: string) => {
-    e.preventDefault();
-    if (!draggedProductItem || draggedProductItem === targetId) return;
-
-    const draggedIndex = produtosDraggedOrder.findIndex(
-      (p) => p.id === draggedProductItem,
-    );
-    const targetIndex = produtosDraggedOrder.findIndex(
-      (p) => p.id === targetId,
-    );
-    if (draggedIndex === -1 || targetIndex === -1) return;
-
-    const newOrder = [...produtosDraggedOrder];
-    const [dragged] = newOrder.splice(draggedIndex, 1);
-    newOrder.splice(targetIndex, 0, dragged);
-
-    setProdutosDraggedOrder(
-      newOrder.map((p, i) => ({ ...p, position: i + 1 })),
-    );
-    setHasUnsavedProductChanges(true);
-    setDraggedProductItem(null);
-  };
+  const productDragReorder = useDragReorder({
+    items: produtosDraggedOrder,
+    getId: (produto) => produto.id,
+    onReorder: (oldIndex, newIndex) => {
+      const newOrder = arrayMove(produtosDraggedOrder, oldIndex, newIndex);
+      setProdutosDraggedOrder(
+        newOrder.map((p, i) => ({ ...p, position: i + 1 })),
+      );
+      setHasUnsavedProductChanges(true);
+    },
+  });
 
   const salvarOrdemProdutos = () => {
     if (!reorderingCategory) return;
@@ -523,11 +492,11 @@ export const useCategories = () => {
 
     // Product ordering
     produtosDraggedOrder,
-    draggedProductItem,
     hasUnsavedProductChanges,
-    handleProductDragStart,
-    handleProductDragOver,
-    handleProductDrop,
+    productDragSensors: productDragReorder.sensors,
+    handleProductDragStart: productDragReorder.handleDragStart,
+    handleProductDragOver: productDragReorder.handleDragOver,
+    handleProductDragEnd: productDragReorder.handleDragEnd,
     salvarOrdemProdutos,
     cancelarOrdemProdutos,
     // removerProdutoDaCategoria,
@@ -557,11 +526,11 @@ export const useCategories = () => {
     itemsPerPage: ITEMS_PER_PAGE,
 
     // Category drag-and-drop
-    draggedItem,
     hasUnsavedChanges,
-    handleDragStart,
-    handleDragOver,
-    handleDrop,
+    categoryDragSensors: categoryDragReorder.sensors,
+    handleCategoryDragStart,
+    handleCategoryDragOver: categoryDragReorder.handleDragOver,
+    handleCategoryDragEnd: categoryDragReorder.handleDragEnd,
     handleSaveOrder,
     handleCancelOrder,
     isUpdatingOrder,

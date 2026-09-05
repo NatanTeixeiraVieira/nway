@@ -90,6 +90,8 @@ export default function ProductManageDialog({
     handleImageUpload,
     removeImage,
     imageDragSensors,
+    handleImageDragStart,
+    handleImageDragOver,
     handleImageDragEnd,
     resetDialog,
     calculatePromotionalPrice,
@@ -381,6 +383,8 @@ export default function ProductManageDialog({
                   <DndContext
                     sensors={imageDragSensors}
                     collisionDetection={closestCenter}
+                    onDragStart={handleImageDragStart}
+                    onDragOver={handleImageDragOver}
                     onDragEnd={handleImageDragEnd}
                   >
                     <SortableContext

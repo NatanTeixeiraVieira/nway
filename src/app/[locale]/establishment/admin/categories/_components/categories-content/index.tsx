@@ -8,7 +8,6 @@ import {
 } from '@/components/data-panel';
 import { PageHeading } from '@/components/page-heading';
 import { SearchField } from '@/components/search-field';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -47,10 +46,18 @@ import {
 } from '@/components/ui/table';
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { Icon } from '@/components/icon';
-import Image from 'next/image';
+import {
+  closestCenter,
+  DndContext,
+} from '@dnd-kit/core';
+import {
+  SortableContext,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
 import { cn } from '@/lib/utils';
-import { formatCurrency } from '@/utils/format-currency';
 import { useCategories } from './categories-content';
+import SortableCategoryRow from './sortable-category-row';
+import SortableProductOrderRow from './sortable-product-order-row';
 
 export default function CategoriesContent() {
   const {
@@ -74,12 +81,12 @@ export default function CategoriesContent() {
     startIndex,
     itemsPerPage,
     filteredAndSortedCategories,
-    draggedItem,
     hasUnsavedChanges,
     hasUnsavedProductChanges,
-    handleDragStart,
-    handleDragOver,
-    handleDrop,
+    categoryDragSensors,
+    handleCategoryDragStart,
+    handleCategoryDragOver,
+    handleCategoryDragEnd,
     handleSaveOrder,
     handleCancelOrder,
     isUpdatingOrder,
@@ -95,10 +102,10 @@ export default function CategoriesContent() {
     isReorderProductDialogOpen,
     setIsReorderProductDialogOpen,
     produtosDraggedOrder,
-    draggedProductItem,
+    productDragSensors,
     handleProductDragStart,
     handleProductDragOver,
-    handleProductDrop,
+    handleProductDragEnd,
     salvarOrdemProdutos,
     cancelarOrdemProdutos,
     // removerProdutoDaCategoria,
@@ -271,108 +278,79 @@ export default function CategoriesContent() {
           />
         </DataPanelFilters>
         <DataPanelBody>
-            <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-[110px] pl-0">{t('order')}</TableHead>
-                  <TableHead>
-                    <Button
-                      variant="ghost"
-                      onClick={() => handleSort('name')}
-                      className={cn(
-                        'h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent',
-                        sortConfig?.key === 'name'
-                          ? 'text-foreground'
-                          : 'text-muted-foreground',
-                      )}
-                    >
-                      {t('name')}
-                      <Icon
-                        name={
-                          sortConfig?.key !== 'name'
-                            ? 'ArrowUpDown'
-                            : sortConfig.direction === 'asc'
-                              ? 'ArrowUp'
-                              : 'ArrowDown'
-                        }
-                        className="ml-1.5 size-3.5"
-                      />
-                    </Button>
-                  </TableHead>
-                  <TableHead className="pr-0 text-right">
-                    {t('actions')}
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {paginatedCategories.length === 0 ? (
+            <DndContext
+              sensors={categoryDragSensors}
+              collisionDetection={closestCenter}
+              onDragStart={handleCategoryDragStart}
+              onDragOver={handleCategoryDragOver}
+              onDragEnd={handleCategoryDragEnd}
+            >
+              <Table className="[&_tbody_tr:nth-child(even)]:bg-zebra">
+                <TableHeader>
                   <TableRow>
-                    <TableCell colSpan={3} className="py-14 text-center">
-                      <div className="text-muted-foreground">
-                        {searchTerm
-                          ? t('noCategoriesFound')
-                          : t('noCategoriesRegistered')}
-                      </div>
-                    </TableCell>
+                    <TableHead className="w-[110px] pl-0">{t('order')}</TableHead>
+                    <TableHead>
+                      <Button
+                        variant="ghost"
+                        onClick={() => handleSort('name')}
+                        className={cn(
+                          'h-auto p-0 text-[10.5px] font-semibold tracking-[0.13em] uppercase hover:bg-transparent',
+                          sortConfig?.key === 'name'
+                            ? 'text-foreground'
+                            : 'text-muted-foreground',
+                        )}
+                      >
+                        {t('name')}
+                        <Icon
+                          name={
+                            sortConfig?.key !== 'name'
+                              ? 'ArrowUpDown'
+                              : sortConfig.direction === 'asc'
+                                ? 'ArrowUp'
+                                : 'ArrowDown'
+                          }
+                          className="ml-1.5 size-3.5"
+                        />
+                      </Button>
+                    </TableHead>
+                    <TableHead className="pr-0 text-right">
+                      {t('actions')}
+                    </TableHead>
                   </TableRow>
-                ) : (
-                  paginatedCategories.map((category) => (
-                    <TableRow
-                      key={category.id}
-                      draggable={!searchTerm && !sortConfig}
-                      onDragStart={(e) => handleDragStart(e, category.id)}
-                      onDragOver={handleDragOver}
-                      onDrop={(e) => handleDrop(e, category.id)}
-                      className={`${
-                        draggedItem === category.id ? 'opacity-50' : ''
-                      } ${!searchTerm && !sortConfig ? 'cursor-move' : ''}`}
-                    >
-                      <TableCell className="pl-0">
-                        <div className="flex items-center gap-3">
-                          {!searchTerm && !sortConfig && (
-                            <Icon name="GripVertical" className="text-muted-foreground-soft size-4" />
-                          )}
-                          <span className="bg-secondary text-muted-foreground flex size-[26px] items-center justify-center rounded-sm text-[12.5px] font-semibold">
-                            {category.position}
-                          </span>
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-[14.5px] font-medium">
-                        {category.name}
-                      </TableCell>
-                      <TableCell className="pr-0 text-right">
-                        <div className="flex items-center justify-end gap-2">
-                          <Button
-                            variant="outline"
-                            size="xs"
-                            onClick={() => handleOpenProductsDialog(category)}
-                          >
-                            <Icon name="List" className="size-3.5 opacity-60" />
-                            {t('products.manageButton')}
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleEdit(category)}
-                            disabled={isDeleting}
-                          >
-                            <Icon name="Pencil" className="h-4 w-4" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => handleRequestDelete(category)}
-                            disabled={isDeleting}
-                          >
-                            <Icon name="Trash2" className="h-4 w-4" />
-                          </Button>
+                </TableHeader>
+                <TableBody>
+                  {paginatedCategories.length === 0 ? (
+                    <TableRow>
+                      <TableCell colSpan={3} className="py-14 text-center">
+                        <div className="text-muted-foreground">
+                          {searchTerm
+                            ? t('noCategoriesFound')
+                            : t('noCategoriesRegistered')}
                         </div>
                       </TableCell>
                     </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+                  ) : (
+                    <SortableContext
+                      items={paginatedCategories.map((category) => category.id)}
+                      strategy={verticalListSortingStrategy}
+                    >
+                      {paginatedCategories.map((category) => (
+                        <SortableCategoryRow
+                          key={category.id}
+                          category={category}
+                          disabled={!!searchTerm || !!sortConfig}
+                          isDeleting={isDeleting}
+                          manageProductsLabel={t('products.manageButton')}
+                          onOpenProductsDialog={handleOpenProductsDialog}
+                          onEdit={handleEdit}
+                          onRequestDelete={handleRequestDelete}
+                        />
+                      ))}
+                    </SortableContext>
+                  )}
+                </TableBody>
+              </Table>
+            </DndContext>
         </DataPanelBody>
 
           {totalPages > 1 && (
@@ -490,51 +468,30 @@ export default function CategoriesContent() {
                         <p>{t('products.noProducts')}</p>
                       </div>
                     ) : (
-                      <div className="space-y-2">
-                        {produtosDraggedOrder.map((produto) => (
-                          <div
-                            key={produto.id}
-                            draggable
-                            onDragStart={(e) =>
-                              handleProductDragStart(e, produto.id)
-                            }
-                            onDragOver={handleProductDragOver}
-                            onDrop={(e) => handleProductDrop(e, produto.id)}
-                            className={`flex cursor-move items-center gap-4 rounded-lg border p-4 transition-opacity hover:bg-secondary/60 ${
-                              draggedProductItem === produto.id
-                                ? 'opacity-50'
-                                : ''
-                            }`}
-                          >
-                            <Icon name="GripVertical" className="text-muted-foreground-soft size-4 shrink-0" />
-                            <div className="size-12 shrink-0 overflow-hidden rounded-md border">
-                              <Image
-                                width={48}
-                                height={48}
-                                src={produto.mainImageUrl}
-                                alt={produto.name}
-                                className="h-full w-full object-cover"
+                      <DndContext
+                        sensors={productDragSensors}
+                        collisionDetection={closestCenter}
+                        onDragStart={handleProductDragStart}
+                        onDragOver={handleProductDragOver}
+                        onDragEnd={handleProductDragEnd}
+                      >
+                        <SortableContext
+                          items={produtosDraggedOrder.map((produto) => produto.id)}
+                          strategy={verticalListSortingStrategy}
+                        >
+                          <div className="space-y-2">
+                            {produtosDraggedOrder.map((produto, index) => (
+                              <SortableProductOrderRow
+                                key={produto.id}
+                                produto={produto}
+                                position={index + 1}
+                                activeLabel={t('products.status.active')}
+                                inactiveLabel={t('products.status.inactive')}
                               />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <h4 className="truncate text-[14.5px] font-medium">
-                                {produto.name}
-                              </h4>
-                              <p className="text-muted-foreground-soft text-[12.5px]">
-                                {formatCurrency(produto.price)}
-                              </p>
-                            </div>
-                            <Badge
-                              variant={produto.active ? 'success' : 'neutral'}
-                              className="shrink-0"
-                            >
-                              {produto.active
-                                ? t('products.status.active')
-                                : t('products.status.inactive')}
-                            </Badge>
+                            ))}
                           </div>
-                        ))}
-                      </div>
+                        </SortableContext>
+                      </DndContext>
                     )}
                   </CardContent>
                 </Card>

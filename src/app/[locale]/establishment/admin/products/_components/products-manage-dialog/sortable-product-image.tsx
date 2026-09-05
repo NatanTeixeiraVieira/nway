@@ -1,6 +1,7 @@
 'use client';
 
 import { Icon } from '@/components/icon';
+import { PositionBadge } from '@/components/position-badge';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useSortable } from '@dnd-kit/sortable';
@@ -37,7 +38,11 @@ export default function SortableProductImage({
   };
 
   return (
-    <div ref={setNodeRef} style={style} className="relative group">
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`relative group rounded-lg ${isDragging ? 'ring-primary shadow-lg ring-2' : ''}`}
+    >
       <div className="aspect-square rounded-lg overflow-hidden bg-muted">
         <Image
           width={100}
@@ -67,8 +72,11 @@ export default function SortableProductImage({
           <Icon name="X" className="w-4 h-4" />
         </Button>
       </div>
+      <div className="absolute top-2 left-2">
+        <PositionBadge position={index + 1} />
+      </div>
       {isPrimary && (
-        <Badge className="absolute top-2 left-2" variant="secondary">
+        <Badge className="absolute top-2 right-2" variant="secondary">
           {primaryLabel}
         </Badge>
       )}

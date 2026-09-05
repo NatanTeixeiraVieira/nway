@@ -1,13 +1,8 @@
 import { urlToFile } from '@/utils/file';
+import { useDragReorder } from '@/hooks/use-drag-reorder';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import {
-  DragEndEvent,
-  PointerSensor,
-  useSensor,
-  useSensors,
-} from '@dnd-kit/core';
 import { arrayMove } from '@dnd-kit/sortable';
 import { useEffect, useRef, useState } from 'react';
 import { useFieldArray, useForm, useWatch } from 'react-hook-form';
@@ -199,28 +194,18 @@ export const useProductManageDialog = ({
     });
   };
 
-  const imageDragSensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
-  );
-
-  const handleImageDragEnd = (event: DragEndEvent) => {
-    const { active, over } = event;
-    if (!over || active.id === over.id) return;
-
-    const activeId = String(active.id);
-    const overId = String(over.id);
-
-    const oldIndex = uploadedImages.indexOf(activeId);
-    const newIndex = uploadedImages.indexOf(overId);
-    if (oldIndex === -1 || newIndex === -1) return;
-
-    setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
-    setUploadedFiles((prev) =>
-      oldIndex < prev.length && newIndex < prev.length
-        ? arrayMove(prev, oldIndex, newIndex)
-        : prev,
-    );
-  };
+  const imageDragReorder = useDragReorder({
+    items: uploadedImages,
+    getId: (image) => image,
+    onReorder: (oldIndex, newIndex) => {
+      setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
+      setUploadedFiles((prev) =>
+        oldIndex < prev.length && newIndex < prev.length
+          ? arrayMove(prev, oldIndex, newIndex)
+          : prev,
+      );
+    },
+  });
 
   const resetDialog = () => {
     setIsPromotionActive(false);
@@ -284,8 +269,10 @@ export const useProductManageDialog = ({
     handlePromotionToggle,
     handleImageUpload,
     removeImage,
-    imageDragSensors,
-    handleImageDragEnd,
+    imageDragSensors: imageDragReorder.sensors,
+    handleImageDragStart: imageDragReorder.handleDragStart,
+    handleImageDragOver: imageDragReorder.handleDragOver,
+    handleImageDragEnd: imageDragReorder.handleDragEnd,
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
