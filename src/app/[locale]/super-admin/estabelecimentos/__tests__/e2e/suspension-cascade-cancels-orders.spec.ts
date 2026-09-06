@@ -20,15 +20,15 @@ test('suspending an establishment cancels its active orders but leaves final one
 
   const createOrderAgainstC = async () => {
     const existingCart = await (
-      await customerApi.get('/v1/customer/cart')
+      await customerApi.get('v1/customer/cart')
     ).json();
     for (const item of existingCart.items ?? []) {
-      await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+      await customerApi.delete(`v1/customer/cart/items/${item.id}`);
     }
-    await customerApi.post('/v1/customer/cart/items', {
+    await customerApi.post('v1/customer/cart/items', {
       data: { productId: establishmentC.productId, quantity: 1 },
     });
-    const response = await customerApi.post('/v1/customer/orders', {
+    const response = await customerApi.post('v1/customer/orders', {
       data: { establishmentPaymentMethodId: establishmentC.activePaymentMethodId },
     });
     const { orderNumber } = await response.json();
@@ -43,7 +43,7 @@ test('suspending an establishment cancels its active orders but leaves final one
 
   const findOrderId = async (orderNumber: number) => {
     const { items } = await (
-      await customerApi.get('/v1/customer/orders?page=1&limit=20')
+      await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=false')
     ).json();
     return items.find((item: { orderNumber: number }) => item.orderNumber === orderNumber)
       .id;
@@ -58,7 +58,7 @@ test('suspending an establishment cancels its active orders but leaves final one
   });
   const finalizedOrderId = await findOrderId(orderNumbers[0]);
   const finalizeResponse = await establishmentCApi.put(
-    `/v1/order/${finalizedOrderId}/finish`,
+    `v1/order/${finalizedOrderId}/finish`,
     {},
   );
   expect(finalizeResponse.ok()).toBe(true);
@@ -70,14 +70,17 @@ test('suspending an establishment cancels its active orders but leaves final one
     storageState: AUTH_STATE.superAdmin,
   });
   const suspendResponse = await superAdminApi.post(
-    `/v1/super-admin/establishments/${establishmentC.id}/suspend`,
+    `v1/super-admin/establishments/${establishmentC.id}/suspend`,
     { data: { durationInDays: 7, reason: 'E2E suspension-cascade test' } },
   );
   expect(suspendResponse.ok()).toBe(true);
   await superAdminApi.dispose();
 
+  // All three orders are final by now — one delivered, two canceled by
+  // the suspension cascade — so isFinal=true is what finds them (a
+  // canceled order is final too, per FindOrdersQueryDto's isFinal doc).
   const { items: ordersAfter } = await (
-    await customerApi.get('/v1/customer/orders?page=1&limit=20')
+    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=true')
   ).json();
 
   const finalized = ordersAfter.find(

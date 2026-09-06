@@ -24,22 +24,22 @@ test('once the cart replaces to another establishment, checkout validates agains
     storageState: AUTH_STATE.customer1,
   });
 
-  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  const existingCart = await (await api.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await api.delete(`/v1/customer/cart/items/${item.id}`);
+    await api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await api.post('/v1/customer/cart/items', {
+  await api.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 1 },
   });
-  await api.post('/v1/customer/cart/items', {
+  await api.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.b.productId, quantity: 1, replace: true },
   });
 
-  const cart = await (await api.get('/v1/customer/cart')).json();
+  const cart = await (await api.get('v1/customer/cart')).json();
   expect(cart.establishment.id).toBe(baseline.establishments.b.id);
 
   // A's payment method must now be rejected — the cart belongs to B.
-  const rejected = await api.post('/v1/customer/orders', {
+  const rejected = await api.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId:
         baseline.establishments.a.activePaymentMethodId,
@@ -48,7 +48,7 @@ test('once the cart replaces to another establishment, checkout validates agains
   expect(rejected.ok()).toBe(false);
 
   // B's own payment method is accepted.
-  const accepted = await api.post('/v1/customer/orders', {
+  const accepted = await api.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId:
         baseline.establishments.b.activePaymentMethodId,

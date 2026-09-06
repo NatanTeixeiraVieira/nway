@@ -40,5 +40,8 @@ test('customer creates and then removes an address', async ({ page }) => {
   await addressRow.getByRole('button').last().click();
   await page.getByRole('button', { name: 'Deletar' }).click();
 
-  await expect(page.getByText(addressName, { exact: true })).not.toBeVisible();
+  // Scoped to the list row, not a bare page-wide text search: the same
+  // name can also appear in a default-address selector elsewhere on the
+  // page, which this deletion doesn't touch.
+  await expect(addressRow).not.toBeVisible();
 });

@@ -3,7 +3,14 @@ import path from 'node:path';
 
 // Kept in sync with playwright.config.ts / auth.setup.ts by hand — there's
 // no single source of truth to import from without circular config loading.
-export const API_BASE_URL = 'http://localhost:3334/api';
+//
+// Trailing slash matters: every request.newContext({ baseURL: API_BASE_URL })
+// consumer calls e.g. api.get('v1/x') (no leading slash) so the path is
+// appended to this base rather than resolved as absolute-from-origin per
+// the WHATWG URL algorithm (`new URL('v1/x', '.../api/')` ==
+// '.../api/v1/x', but without the trailing slash here it'd resolve to
+// 'http://host/v1/x', dropping '/api' entirely).
+export const API_BASE_URL = 'http://localhost:3334/api/';
 
 // Typed accessor for the baseline fixture written by nway-api's
 // `pnpm e2e:seed` (see e2e/global-setup.ts and e2e/README.md). Import this

@@ -29,14 +29,14 @@ test('an active order survives establishment self-deactivation (current behavior
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.customer1,
   });
-  const existingCart = await (await customerApi.get('/v1/customer/cart')).json();
+  const existingCart = await (await customerApi.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await customerApi.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customerApi.post('/v1/customer/cart/items', {
+  await customerApi.post('v1/customer/cart/items', {
     data: { productId: establishmentD.productId, quantity: 1 },
   });
-  const orderResponse = await customerApi.post('/v1/customer/orders', {
+  const orderResponse = await customerApi.post('v1/customer/orders', {
     data: { establishmentPaymentMethodId: establishmentD.activePaymentMethodId },
   });
   const { orderNumber } = await orderResponse.json();
@@ -45,12 +45,12 @@ test('an active order survives establishment self-deactivation (current behavior
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.establishmentD,
   });
-  const deactivateResponse = await establishmentApi.put('/v1/establishment/deactivate');
+  const deactivateResponse = await establishmentApi.put('v1/establishment/deactivate');
   expect(deactivateResponse.ok()).toBe(true);
   await establishmentApi.dispose();
 
   const { items } = await (
-    await customerApi.get('/v1/customer/orders?page=1&limit=20')
+    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=false')
   ).json();
   const order = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,

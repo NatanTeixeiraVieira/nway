@@ -3,7 +3,12 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { readBaseline } from './fixtures/baseline';
 
-const API_BASE_URL = 'http://localhost:3334/api';
+// Trailing slash matters: request.newContext({ baseURL }) resolves paths
+// via the WHATWG URL algorithm, which drops baseURL's own path entirely
+// when it has no trailing slash (`new URL('v1/x', '.../api')` ==
+// 'http://host/v1/x', not '.../api/v1/x'). Paired with the relative
+// (no leading slash) loginPath below.
+const API_BASE_URL = 'http://localhost:3334/api/';
 const AUTH_DIR = path.join(__dirname, '.auth');
 
 // Keycloak's own bootstrap admin user (see nway-api's .env.test /
@@ -48,7 +53,7 @@ async function loginAndSaveState(
 setup('authenticate establishment A', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/collaborator/login',
+    'v1/collaborator/login',
     {
       email: baseline.establishments.a.collaboratorEmail,
       password: baseline.password,
@@ -60,7 +65,7 @@ setup('authenticate establishment A', async () => {
 setup('authenticate establishment B', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/collaborator/login',
+    'v1/collaborator/login',
     {
       email: baseline.establishments.b.collaboratorEmail,
       password: baseline.password,
@@ -72,7 +77,7 @@ setup('authenticate establishment B', async () => {
 setup('authenticate establishment C', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/collaborator/login',
+    'v1/collaborator/login',
     {
       email: baseline.establishments.c.collaboratorEmail,
       password: baseline.password,
@@ -84,7 +89,7 @@ setup('authenticate establishment C', async () => {
 setup('authenticate establishment D', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/collaborator/login',
+    'v1/collaborator/login',
     {
       email: baseline.establishments.d.collaboratorEmail,
       password: baseline.password,
@@ -96,7 +101,7 @@ setup('authenticate establishment D', async () => {
 setup('authenticate customer 1', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/customer/login',
+    'v1/customer/login',
     { email: baseline.customers['1'].email, password: baseline.password },
     path.join(AUTH_DIR, 'customer-1.json'),
   );
@@ -105,7 +110,7 @@ setup('authenticate customer 1', async () => {
 setup('authenticate customer 2', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(
-    '/v1/customer/login',
+    'v1/customer/login',
     { email: baseline.customers['2'].email, password: baseline.password },
     path.join(AUTH_DIR, 'customer-2.json'),
   );
@@ -114,7 +119,7 @@ setup('authenticate customer 2', async () => {
 setup('authenticate super admin', async () => {
   const credentials = readSuperAdminCredentials();
   await loginAndSaveState(
-    '/v1/super-admin/login',
+    'v1/super-admin/login',
     credentials,
     path.join(AUTH_DIR, 'super-admin.json'),
   );

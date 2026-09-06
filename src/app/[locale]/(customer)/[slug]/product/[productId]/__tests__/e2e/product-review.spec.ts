@@ -19,14 +19,14 @@ test('customer submits a star rating for a product they received', async ({
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.customer1,
   });
-  const existingCart = await (await customerApi.get('/v1/customer/cart')).json();
+  const existingCart = await (await customerApi.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await customerApi.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customerApi.post('/v1/customer/cart/items', {
+  await customerApi.post('v1/customer/cart/items', {
     data: { productId: establishmentA.productId, quantity: 1 },
   });
-  const orderResponse = await customerApi.post('/v1/customer/orders', {
+  const orderResponse = await customerApi.post('v1/customer/orders', {
     data: { establishmentPaymentMethodId: establishmentA.activePaymentMethodId },
   });
   const { orderNumber } = await orderResponse.json();
@@ -36,14 +36,25 @@ test('customer submits a star rating for a product they received', async ({
     storageState: AUTH_STATE.establishmentA,
   });
   const { items } = await (
-    await adminApi.get(`/v1/order?page=1&limit=10&search=${orderNumber}`)
+    await adminApi.get(`v1/order?page=1&limit=10&search=${orderNumber}`)
   ).json();
   const orderId = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,
   ).id;
-  await adminApi.put(`/v1/order/${orderId}/finish`, {});
+  await adminApi.put(`v1/order/${orderId}/finish`, {});
   await adminApi.dispose();
   await customerApi.dispose();
+
+  // The cookie-consent notice renders fixed bottom-left and intercepts
+  // clicks on this page's rating buttons, which sit in that same corner —
+  // pre-acknowledge it so it never mounts.
+  await page.context().addCookies([
+    {
+      name: 'cookie_consent',
+      value: 'acknowledged',
+      url: 'http://localhost:3000',
+    },
+  ]);
 
   await page.goto(
     `/br/${establishmentA.slug}/product/${establishmentA.productId}`,
@@ -65,7 +76,7 @@ test('customer submits a star rating for a product they received', async ({
     storageState: AUTH_STATE.customer1,
   });
   const myStatus = await (
-    await statusApi.get(`/v1/product-review/product/${establishmentA.productId}/me`)
+    await statusApi.get(`v1/product-review/product/${establishmentA.productId}/me`)
   ).json();
   expect(myStatus.review.rating).toBe(5);
   await statusApi.dispose();

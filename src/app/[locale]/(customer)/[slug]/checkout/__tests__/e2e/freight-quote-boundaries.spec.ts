@@ -17,11 +17,11 @@ import { AUTH_STATE, API_BASE_URL, readBaseline } from '@e2e/fixtures/baseline';
 
 async function resetCartWithProduct(storageState: string, productId: string) {
   const api = await request.newContext({ baseURL: API_BASE_URL, storageState });
-  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  const existingCart = await (await api.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await api.delete(`/v1/customer/cart/items/${item.id}`);
+    await api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await api.post('/v1/customer/cart/items', {
+  await api.post('v1/customer/cart/items', {
     data: { productId, quantity: 1 },
   });
   return api;
@@ -38,7 +38,7 @@ test.describe('within range', () => {
     );
 
     const quote = await (
-      await api.get('/v1/customer/cart/delivery-price')
+      await api.get('v1/customer/cart/delivery-price')
     ).json();
 
     expect(quote.available).toBe(true);
@@ -59,12 +59,23 @@ test.describe('beyond every tier', () => {
     );
 
     const quote = await (
-      await api.get('/v1/customer/cart/delivery-price')
+      await api.get('v1/customer/cart/delivery-price')
     ).json();
 
     expect(quote.available).toBe(false);
     expect(quote.price).toBeNull();
     await api.dispose();
+
+    // The cookie-consent notice renders fixed bottom-left and intercepts
+    // clicks on the payment-method list, which sits in that same corner —
+    // pre-acknowledge it so it never mounts.
+    await page.context().addCookies([
+      {
+        name: 'cookie_consent',
+        value: 'acknowledged',
+        url: 'http://localhost:3000',
+      },
+    ]);
 
     await page.goto(`/br/${baseline.establishments.a.slug}/checkout`);
     await expect(

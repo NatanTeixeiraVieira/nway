@@ -20,15 +20,15 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
     storageState: AUTH_STATE.customer1,
   });
   const existingCart = await (
-    await customerApi.get('/v1/customer/cart')
+    await customerApi.get('v1/customer/cart')
   ).json();
   for (const item of existingCart.items ?? []) {
-    await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await customerApi.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customerApi.post('/v1/customer/cart/items', {
+  await customerApi.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 1 },
   });
-  const orderResponse = await customerApi.post('/v1/customer/orders', {
+  const orderResponse = await customerApi.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId:
         baseline.establishments.a.activePaymentMethodId,
@@ -42,7 +42,7 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
     storageState: AUTH_STATE.establishmentA,
   });
   const { items } = await (
-    await asA.get(`/v1/order?page=1&limit=10&search=${orderNumber}`)
+    await asA.get(`v1/order?page=1&limit=10&search=${orderNumber}`)
   ).json();
   const orderId = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,
@@ -54,11 +54,11 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
   });
 
   const attempts = [
-    { label: 'order (GET)', run: () => asB.get(`/v1/order/${orderId}`) },
+    { label: 'order (GET)', run: () => asB.get(`v1/order/${orderId}`) },
     {
       label: 'order (PUT status)',
       run: () =>
-        asB.put(`/v1/order/${orderId}/status`, {
+        asB.put(`v1/order/${orderId}/status`, {
           data: { statusId: baseline.establishments.b.nonCancellableStatusId },
         }),
     },
@@ -66,7 +66,7 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
       label: 'payment method (PUT)',
       run: () =>
         asB.put(
-          `/v1/payment-method/${baseline.establishments.a.activePaymentMethodId}`,
+          `v1/payment-method/${baseline.establishments.a.activePaymentMethodId}`,
           { data: { name: 'Hijacked' } },
         ),
     },
@@ -74,14 +74,14 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
       label: 'delivery price (PUT)',
       run: () =>
         asB.put(
-          `/v1/delivery-price/${baseline.establishments.a.deliveryPriceId}`,
+          `v1/delivery-price/${baseline.establishments.a.deliveryPriceId}`,
           { data: { radiusKm: 1, price: 1 } },
         ),
     },
     {
       label: 'status (PUT)',
       run: () =>
-        asB.put(`/v1/status/${baseline.establishments.a.nonCancellableStatusId}`, {
+        asB.put(`v1/status/${baseline.establishments.a.nonCancellableStatusId}`, {
           data: {
             name: 'Hijacked',
             description: 'Hijacked',
@@ -102,16 +102,27 @@ test('establishment B cannot read or mutate establishment A\'s resources', async
     expect(response.status()).toBeLessThan(500);
   }
 
-  // Confirm the resources genuinely weren't touched, not just that the
+  // Confirm the resource genuinely wasn't touched, not just that the
   // response looked like an error.
+  //
+  // `GET /v1/payment-method` (bare, no `/default`) only lists establishment-
+  // custom methods (payment_method_id IS NULL server-side) — the seeded
+  // "Cartão de Crédito" is catalog-linked, so it never appears there.
+  // `GET /v1/payment-method/default` is the right endpoint, but its `name`
+  // is the catalog's own (joined from `payment_methods`), not this
+  // establishment's row — it would read "Cartão de Crédito" regardless of
+  // whether the hijack attempt above landed, so it can't independently
+  // confirm the name specifically. `active` *is* sourced from this
+  // establishment's own row, so it's the field this check can actually see.
   const paymentMethodsAfter = await (
-    await asA.get('/v1/payment-method?page=1&limit=50')
+    await asA.get('v1/payment-method/default')
   ).json();
   const paymentMethodAfter = paymentMethodsAfter.items.find(
-    (item: { id: string }) =>
-      item.id === baseline.establishments.a.activePaymentMethodId,
+    (item: { establishmentPaymentMethodId: string }) =>
+      item.establishmentPaymentMethodId ===
+      baseline.establishments.a.activePaymentMethodId,
   );
-  expect(paymentMethodAfter.name).toBe('Cartão de Crédito');
+  expect(paymentMethodAfter.active).toBe(true);
 
   await asA.dispose();
   await asB.dispose();

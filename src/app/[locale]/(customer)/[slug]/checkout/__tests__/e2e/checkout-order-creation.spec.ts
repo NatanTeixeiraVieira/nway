@@ -27,12 +27,12 @@ test.beforeEach(async () => {
   // Reset to a known cart state: this customer is shared across specs, so
   // clear out anything a previous test left behind before adding exactly
   // what this test needs.
-  const existingCart = await (await cartApi.get('/v1/customer/cart')).json();
+  const existingCart = await (await cartApi.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await cartApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await cartApi.delete(`v1/customer/cart/items/${item.id}`);
   }
 
-  await cartApi.post('/v1/customer/cart/items', {
+  await cartApi.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 2 },
   });
 
@@ -45,6 +45,17 @@ test('customer completes checkout with an existing default address', async ({
   const baseline = readBaseline();
   const slug = baseline.establishments.a.slug;
 
+  // The cookie-consent notice renders fixed bottom-left and intercepts
+  // clicks on the payment-method list, which sits in that same corner —
+  // pre-acknowledge it so it never mounts.
+  await page.context().addCookies([
+    {
+      name: 'cookie_consent',
+      value: 'acknowledged',
+      url: 'http://localhost:3000',
+    },
+  ]);
+
   await page.goto(`/br/${slug}/checkout`);
 
   // Existing default address ("Casa", seeded by e2e-seed.ts) is shown
@@ -52,9 +63,9 @@ test('customer completes checkout with an existing default address', async ({
   // form when the customer has no default address.
   await expect(page.getByText('Casa', { exact: true })).toBeVisible();
 
-  await expect(
-    page.getByRole('heading', { name: 'Método de Pagamento' }),
-  ).toBeVisible();
+  // SectionCard renders its title as a styled <span>, not a heading
+  // element — matches how every other section on this page is asserted.
+  await expect(page.getByText('Método de Pagamento')).toBeVisible();
   await page.getByText('Cartão de Crédito', { exact: true }).click();
 
   const confirmButton = page.getByRole('button', { name: 'Confirmar Pedido' });
@@ -81,7 +92,7 @@ test('customer completes checkout with an existing default address', async ({
     storageState: AUTH_STATE.establishmentA,
   });
   const ordersResponse = await adminApi.get(
-    `/v1/order?page=1&limit=10&search=${orderNumber}`,
+    `v1/order?page=1&limit=10&search=${orderNumber}`,
   );
   const { items } = await ordersResponse.json();
   const order = items.find((item: { orderNumber: number }) =>
@@ -101,7 +112,7 @@ test('customer completes checkout with an existing default address', async ({
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.customer1,
   });
-  const cartAfter = await (await cartApi.get('/v1/customer/cart')).json();
+  const cartAfter = await (await cartApi.get('v1/customer/cart')).json();
   expect(cartAfter.items).toHaveLength(0);
   await cartApi.dispose();
 });
@@ -115,16 +126,16 @@ test('rejects an inactive payment method (API-level — the UI never offers one)
   });
 
   const existingCart = await (
-    await customerApi.get('/v1/customer/cart')
+    await customerApi.get('v1/customer/cart')
   ).json();
   for (const item of existingCart.items ?? []) {
-    await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await customerApi.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customerApi.post('/v1/customer/cart/items', {
+  await customerApi.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 1 },
   });
 
-  const response = await customerApi.post('/v1/customer/orders', {
+  const response = await customerApi.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId:
         baseline.establishments.a.inactivePaymentMethodId,

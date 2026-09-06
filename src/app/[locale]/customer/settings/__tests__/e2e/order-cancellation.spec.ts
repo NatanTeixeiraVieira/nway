@@ -12,14 +12,14 @@ async function createOrderAgainstA(customerApi: import('@playwright/test').APIRe
   const baseline = readBaseline();
   const establishmentA = baseline.establishments.a;
 
-  const existingCart = await (await customerApi.get('/v1/customer/cart')).json();
+  const existingCart = await (await customerApi.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await customerApi.delete(`/v1/customer/cart/items/${item.id}`);
+    await customerApi.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customerApi.post('/v1/customer/cart/items', {
+  await customerApi.post('v1/customer/cart/items', {
     data: { productId: establishmentA.productId, quantity: 1 },
   });
-  const response = await customerApi.post('/v1/customer/orders', {
+  const response = await customerApi.post('v1/customer/orders', {
     data: { establishmentPaymentMethodId: establishmentA.activePaymentMethodId },
   });
   const { orderNumber } = await response.json();
@@ -31,7 +31,7 @@ async function findOrderId(
   orderNumber: number,
 ) {
   const { items } = await (
-    await customerApi.get('/v1/customer/orders?page=1&limit=20')
+    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=false')
   ).json();
   return items.find((item: { orderNumber: number }) => item.orderNumber === orderNumber)
     .id;
@@ -47,13 +47,16 @@ test('a cancellable order can be canceled, and a second cancel attempt is reject
   const orderId = await findOrderId(customerApi, orderNumber);
 
   const cancelResponse = await customerApi.put(
-    `/v1/customer/orders/${orderId}/cancel`,
+    `v1/customer/orders/${orderId}/cancel`,
     { data: { reason: 'changed my mind' } },
   );
   expect(cancelResponse.ok()).toBe(true);
 
+  // A canceled order is final (see FindOrdersQueryDto's isFinal doc: it
+  // covers both delivered and canceled), so it no longer shows up under
+  // isFinal=false.
   const { items } = await (
-    await customerApi.get('/v1/customer/orders?page=1&limit=20')
+    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=true')
   ).json();
   const canceled = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,
@@ -62,7 +65,7 @@ test('a cancellable order can be canceled, and a second cancel attempt is reject
 
   // Second cancel attempt is rejected, not a silent no-op.
   const secondCancel = await customerApi.put(
-    `/v1/customer/orders/${orderId}/cancel`,
+    `v1/customer/orders/${orderId}/cancel`,
     { data: { reason: 'trying again' } },
   );
   expect(secondCancel.ok()).toBe(false);
@@ -86,18 +89,18 @@ test('a status with allowCancellation false rejects cancellation', async () => {
     storageState: AUTH_STATE.establishmentA,
   });
   // nonCancellableStatusId is seeded with allowCancellation: false.
-  await adminApi.put(`/v1/order/${orderId}/status`, {
+  await adminApi.put(`v1/order/${orderId}/status`, {
     data: { statusId: establishmentA.nonCancellableStatusId },
   });
 
   const cancelResponse = await customerApi.put(
-    `/v1/customer/orders/${orderId}/cancel`,
+    `v1/customer/orders/${orderId}/cancel`,
     { data: { reason: 'trying anyway' } },
   );
   expect(cancelResponse.ok()).toBe(false);
 
   const { items } = await (
-    await customerApi.get('/v1/customer/orders?page=1&limit=20')
+    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=false')
   ).json();
   const stillActive = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,

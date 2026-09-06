@@ -30,11 +30,11 @@ async function resetCartWith(productId: string) {
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.customer1,
   });
-  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  const existingCart = await (await api.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await api.delete(`/v1/customer/cart/items/${item.id}`);
+    await api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await api.post('/v1/customer/cart/items', { data: { productId, quantity: 1 } });
+  await api.post('v1/customer/cart/items', { data: { productId, quantity: 1 } });
   return api;
 }
 
@@ -42,11 +42,11 @@ test('an active promotion discounts both the cart display and the order charge',
   const baseline = readBaseline();
   const api = await resetCartWith(baseline.establishments.a.promoActiveProductId!);
 
-  const cart = await (await api.get('/v1/customer/cart')).json();
+  const cart = await (await api.get('v1/customer/cart')).json();
   expect(cart.items[0].unitPrice).toBe(80);
   expect(cart.items[0].discountPercent).toBe(20);
 
-  const orderResponse = await api.post('/v1/customer/orders', {
+  const orderResponse = await api.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId: baseline.establishments.a.activePaymentMethodId,
     },
@@ -59,7 +59,7 @@ test('an active promotion discounts both the cart display and the order charge',
     storageState: AUTH_STATE.establishmentA,
   });
   const { items } = await (
-    await adminApi.get(`/v1/order?page=1&limit=10&search=${orderNumber}`)
+    await adminApi.get(`v1/order?page=1&limit=10&search=${orderNumber}`)
   ).json();
   const order = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,
@@ -75,11 +75,11 @@ test('a lapsed promotion is ignored at both the cart display and the order charg
   const baseline = readBaseline();
   const api = await resetCartWith(baseline.establishments.a.promoExpiredProductId!);
 
-  const cart = await (await api.get('/v1/customer/cart')).json();
+  const cart = await (await api.get('v1/customer/cart')).json();
   expect(cart.items[0].unitPrice).toBe(100);
   expect(cart.items[0].discountPercent).toBeNull();
 
-  const orderResponse = await api.post('/v1/customer/orders', {
+  const orderResponse = await api.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId: baseline.establishments.a.activePaymentMethodId,
     },
@@ -92,7 +92,7 @@ test('a lapsed promotion is ignored at both the cart display and the order charg
     storageState: AUTH_STATE.establishmentA,
   });
   const { items } = await (
-    await adminApi.get(`/v1/order?page=1&limit=10&search=${orderNumber}`)
+    await adminApi.get(`v1/order?page=1&limit=10&search=${orderNumber}`)
   ).json();
   const order = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,

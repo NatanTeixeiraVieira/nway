@@ -15,11 +15,11 @@ async function seedCartWithEstablishmentBItem() {
     storageState: AUTH_STATE.customer1,
   });
 
-  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  const existingCart = await (await api.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await api.delete(`/v1/customer/cart/items/${item.id}`);
+    await api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await api.post('/v1/customer/cart/items', {
+  await api.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.b.productId, quantity: 1 },
   });
 
@@ -45,7 +45,7 @@ test('canceling the replace dialog leaves the original establishment cart untouc
     page.getByRole('heading', { name: 'Substituir carrinho?' }),
   ).not.toBeVisible();
 
-  const cart = await (await api.get('/v1/customer/cart')).json();
+  const cart = await (await api.get('v1/customer/cart')).json();
   expect(cart.items).toHaveLength(1);
   expect(cart.items[0].productId).toBe(baseline.establishments.b.productId);
 
@@ -69,7 +69,7 @@ test('confirming replace swaps the cart to the new establishment only', async ({
 
   await expect(page.getByText('Carrinho substituído.')).toBeVisible();
 
-  const cart = await (await api.get('/v1/customer/cart')).json();
+  const cart = await (await api.get('v1/customer/cart')).json();
   expect(cart.items).toHaveLength(1);
   expect(cart.items[0].productId).toBe(baseline.establishments.a.productId);
 

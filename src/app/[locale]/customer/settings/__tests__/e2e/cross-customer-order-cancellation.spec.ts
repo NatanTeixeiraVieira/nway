@@ -15,15 +15,15 @@ test('a customer cannot cancel another customer\'s order', async () => {
     storageState: AUTH_STATE.customer1,
   });
   const existingCart = await (
-    await customer1Api.get('/v1/customer/cart')
+    await customer1Api.get('v1/customer/cart')
   ).json();
   for (const item of existingCart.items ?? []) {
-    await customer1Api.delete(`/v1/customer/cart/items/${item.id}`);
+    await customer1Api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await customer1Api.post('/v1/customer/cart/items', {
+  await customer1Api.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 1 },
   });
-  const orderResponse = await customer1Api.post('/v1/customer/orders', {
+  const orderResponse = await customer1Api.post('v1/customer/orders', {
     data: {
       establishmentPaymentMethodId:
         baseline.establishments.a.activePaymentMethodId,
@@ -32,7 +32,7 @@ test('a customer cannot cancel another customer\'s order', async () => {
   const { orderNumber } = await orderResponse.json();
 
   const { items } = await (
-    await customer1Api.get('/v1/customer/orders?page=1&limit=20')
+    await customer1Api.get('v1/customer/orders?page=1&limit=20&isFinal=false')
   ).json();
   const orderId = items.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,
@@ -44,7 +44,7 @@ test('a customer cannot cancel another customer\'s order', async () => {
   });
 
   const cancelResponse = await customer2Api.put(
-    `/v1/customer/orders/${orderId}/cancel`,
+    `v1/customer/orders/${orderId}/cancel`,
     { data: { reason: 'attempted cross-customer cancellation' } },
   );
 
@@ -54,7 +54,7 @@ test('a customer cannot cancel another customer\'s order', async () => {
 
   // Order untouched — still cancellable by its real owner.
   const { items: itemsAfter } = await (
-    await customer1Api.get('/v1/customer/orders?page=1&limit=20')
+    await customer1Api.get('v1/customer/orders?page=1&limit=20&isFinal=false')
   ).json();
   const orderAfter = itemsAfter.find(
     (item: { orderNumber: number }) => item.orderNumber === orderNumber,

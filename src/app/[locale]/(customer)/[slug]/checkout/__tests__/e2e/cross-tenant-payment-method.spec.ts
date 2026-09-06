@@ -15,15 +15,15 @@ test('rejects an order paid with another establishment\'s payment method id', as
     storageState: AUTH_STATE.customer1,
   });
 
-  const existingCart = await (await api.get('/v1/customer/cart')).json();
+  const existingCart = await (await api.get('v1/customer/cart')).json();
   for (const item of existingCart.items ?? []) {
-    await api.delete(`/v1/customer/cart/items/${item.id}`);
+    await api.delete(`v1/customer/cart/items/${item.id}`);
   }
-  await api.post('/v1/customer/cart/items', {
+  await api.post('v1/customer/cart/items', {
     data: { productId: baseline.establishments.a.productId, quantity: 1 },
   });
 
-  const response = await api.post('/v1/customer/orders', {
+  const response = await api.post('v1/customer/orders', {
     data: {
       // Establishment A's cart, but establishment B's payment method id.
       establishmentPaymentMethodId:
