@@ -1,6 +1,7 @@
 import {
   getStepsData,
   resetFormDataCookies,
+  restartRegistration,
   setStepsData,
 } from '../_actions/steps-action';
 import { RegisterEstablishmentFormSteps } from '../_types/register-establishment';
@@ -18,5 +19,9 @@ export const registerEstablishmentStepsService = {
 
   clearData: async (): Promise<void> => {
     return await resetFormDataCookies();
+  },
+
+  restart: async (): Promise<void> => {
+    return await restartRegistration();
   },
 };

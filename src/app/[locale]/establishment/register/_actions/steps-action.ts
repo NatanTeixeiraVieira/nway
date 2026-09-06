@@ -1,6 +1,8 @@
 'use server';
 
 import { cookies } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { StepsList } from '../_constants/steps';
 import { SetRegisterEstablishmentFormSteps } from '../_services/register-establishment-steps';
 import { RegisterEstablishmentFormSteps } from '../_types/register-establishment';
 
@@ -32,4 +34,10 @@ export const setStepsData = async (
 export const resetFormDataCookies = async () => {
   const cookiesStore = await cookies();
   cookiesStore.delete(cookieName);
+};
+
+export const restartRegistration = async () => {
+  const cookiesStore = await cookies();
+  cookiesStore.delete(cookieName);
+  redirect(StepsList[0].path);
 };
