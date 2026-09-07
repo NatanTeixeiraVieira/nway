@@ -16,7 +16,6 @@
       "title": "Nenhum estabelecimento encontrado",
       "description": "Tente ajustar os filtros ou a busca."
     },
-    "loading": "Carregando estabelecimentos...",
-    "resultsCount": "{count} estabelecimentos"
+    "loading": "Carregando estabelecimentos..."
   }
 }

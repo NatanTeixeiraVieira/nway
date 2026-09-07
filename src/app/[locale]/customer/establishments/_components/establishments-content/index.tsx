@@ -48,14 +48,7 @@ export default function EstablishmentsContent({ states }: Props) {
   return (
     <div className="mx-auto max-w-[1240px] px-8 py-11">
       <div className="flex min-w-0 flex-col gap-6">
-        <PageHeading
-          eyebrow={
-            meta
-              ? t('resultsCount').replace('{count}', String(meta.totalItems))
-              : undefined
-          }
-          title={t('title')}
-        />
+        <PageHeading title={t('title')} />
 
         <div className="flex flex-wrap items-center gap-2.5">
           <SearchField
