@@ -16,8 +16,9 @@ export default function HeaderFavoritesIcon() {
 
   const { data } = useQuery({
     queryKey: FavoriteQueryKeys.count,
-    queryFn: async () =>
-      (await favoriteService.count({ disableRefresh: true })).data,
+    // See header-cart-icon.tsx: disableRefresh so this can't race and
+    // override CustomerAuthGate's own verification/in-place swap.
+    queryFn: async () => (await favoriteService.count({ disableRefresh: true })).data,
     retry: false,
   });
 

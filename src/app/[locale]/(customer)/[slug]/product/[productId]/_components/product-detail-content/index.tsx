@@ -48,7 +48,7 @@ export default function ProductDetailContent({
     handleConfirmReplace,
     handleRelatedProductClick,
     handleToggleFavorite,
-  } = useProductDetail({ slug, productId });
+  } = useProductDetail({ slug, productId, isAuthenticated });
 
   if (isLoading || !product) {
     return (

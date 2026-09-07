@@ -15,8 +15,13 @@ export default function HeaderCartIcon() {
 
   const { data: cart } = useQuery({
     queryKey: CartQueryKeys.cart,
-    queryFn: async () =>
-      (await cartService.getCart({ disableRefresh: true })).data,
+    // disableRefresh: this icon only ever renders once CustomerAuthGate has
+    // decided the customer is authenticated. Letting a 401 here trigger its
+    // own refresh+hard-redirect (the default `api` behavior) would race
+    // that gate's own verification and hard-navigate away even when the
+    // gate is about to correctly swap to login/register in place instead.
+    // See use-customer-auth-state.ts.
+    queryFn: async () => (await cartService.getCart({ disableRefresh: true })).data,
     retry: false,
   });
 

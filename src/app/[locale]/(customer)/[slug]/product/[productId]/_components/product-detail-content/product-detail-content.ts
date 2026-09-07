@@ -17,9 +17,10 @@ import { ProductPublicItem } from '../../../../_types/product-public';
 type Props = {
   slug: string;
   productId: string;
+  isAuthenticated: boolean;
 };
 
-export const useProductDetail = ({ slug, productId }: Props) => {
+export const useProductDetail = ({ slug, productId, isAuthenticated }: Props) => {
   const t = useGetTranslations(TranslationCustomerStorefrontConstants.path);
   const router = useRouter();
 
@@ -67,13 +68,13 @@ export const useProductDetail = ({ slug, productId }: Props) => {
     conflictProduct,
     setConflictProduct,
     handleConfirmReplace,
-  } = useAddToCart();
+  } = useAddToCart(isAuthenticated);
 
   const handleRelatedProductClick = (relatedProductId: string) => {
     router.push(`/${slug}/product/${relatedProductId}`);
   };
 
-  const { toggleFavorite } = useToggleFavorite([
+  const { toggleFavorite } = useToggleFavorite(isAuthenticated, [
     ProductPublicQueryKeys.detail(establishmentId ?? '', productId),
   ]);
 

@@ -23,7 +23,12 @@ export default function HeaderAccountMenu() {
   const { mutate: logout, isPending: isLoggingOut } = useMutation({
     mutationFn: customerLogoutService.logout,
     onSettled: () => {
-      router.push(customerRedirectWhenNotAuthenticated);
+      // Hard navigation, not router.push: this header (and others gated on
+      // server-read cookies) can otherwise be served stale from Next's
+      // client-side Router Cache/back-forward cache on a later visit to an
+      // already-cached route (Link, back/forward) after logout clears the
+      // cookies. Mirrors the hard redirect api.ts already does on a 401.
+      window.location.href = customerRedirectWhenNotAuthenticated;
     },
   });
 

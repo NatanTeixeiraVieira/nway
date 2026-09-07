@@ -1,3 +1,4 @@
+import CustomerAuthGate from '@/app/[locale]/(customer)/[slug]/_components/customer-header/customer-auth-gate';
 import HeaderAccountMenu from '@/app/[locale]/(customer)/[slug]/_components/customer-header/header-account-menu';
 import HeaderCartIcon from '@/app/[locale]/(customer)/[slug]/_components/customer-header/header-cart-icon';
 import HeaderFavoritesIcon from '@/app/[locale]/(customer)/[slug]/_components/customer-header/header-favorites-icon';
@@ -5,23 +6,13 @@ import { TranslationCustomerStorefrontConstants } from '@/app/[locale]/(customer
 import { BrandMark } from '@/components/brand-mark';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
-import { CookiesConstants } from '@/constants/cookies';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
-import { cookies } from 'next/headers';
-import { isSessionActive } from '@/utils/session-cookie';
+import { getCustomerAuthState } from '@/utils/customer-auth';
 
 export default async function CustomerTopHeader() {
   const t = await getTranslations(TranslationCustomerStorefrontConstants.path);
-
-  const cookieStore = await cookies();
-  const customerAccessToken = cookieStore.get(
-    CookiesConstants.CUSTOMER_ACCESS_TOKEN,
-  )?.value;
-  const customerSession = isSessionActive(
-    cookieStore.get(CookiesConstants.CUSTOMER_SESSION)?.value,
-  );
-  const isAuthenticated = !!(customerAccessToken || customerSession);
+  const authState = await getCustomerAuthState();
 
   return (
     <header className="bg-card border-b">
@@ -40,36 +31,40 @@ export default async function CustomerTopHeader() {
         <div className="flex-1" />
 
         <div className="flex items-center gap-1.5">
-          {isAuthenticated ? (
-            <>
-              <HeaderAccountMenu />
-              <HeaderFavoritesIcon />
-              <HeaderCartIcon />
-            </>
-          ) : (
-            <>
-              <Link
-                href="/customer/login"
-                animated={false}
-                className={cn(
-                  buttonVariants({ variant: 'ghost', size: 'sm' }),
-                  'opacity-100',
-                )}
-              >
-                {t('auth.login')}
-              </Link>
-              <Link
-                href="/customer/register"
-                animated={false}
-                className={cn(
-                  buttonVariants({ size: 'sm' }),
-                  'h-[42px] rounded-lg px-4 font-semibold opacity-100',
-                )}
-              >
-                {t('auth.register')}
-              </Link>
-            </>
-          )}
+          <CustomerAuthGate
+            authState={authState}
+            authenticated={
+              <>
+                <HeaderAccountMenu />
+                <HeaderFavoritesIcon />
+                <HeaderCartIcon />
+              </>
+            }
+            unauthenticated={
+              <>
+                <Link
+                  href="/customer/login"
+                  animated={false}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'opacity-100',
+                  )}
+                >
+                  {t('auth.login')}
+                </Link>
+                <Link
+                  href="/customer/register"
+                  animated={false}
+                  className={cn(
+                    buttonVariants({ size: 'sm' }),
+                    'h-[42px] rounded-lg px-4 font-semibold opacity-100',
+                  )}
+                >
+                  {t('auth.register')}
+                </Link>
+              </>
+            }
+          />
         </div>
       </div>
     </header>

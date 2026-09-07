@@ -20,9 +20,10 @@ export const ALL_OPTION_VALUE = 'all';
 
 type Props = {
   slug: string;
+  isAuthenticated: boolean;
 };
 
-export const useCatalog = ({ slug }: Props) => {
+export const useCatalog = ({ slug, isAuthenticated }: Props) => {
   const t = useGetTranslations(TranslationCustomerStorefrontConstants.path);
   const router = useRouter();
   const pathname = usePathname();
@@ -165,9 +166,9 @@ export const useCatalog = ({ slug }: Props) => {
     conflictProduct,
     setConflictProduct,
     handleConfirmReplace,
-  } = useAddToCart();
+  } = useAddToCart(isAuthenticated);
 
-  const { toggleFavorite } = useToggleFavorite([
+  const { toggleFavorite } = useToggleFavorite(isAuthenticated, [
     ProductPublicQueryKeys.search(establishmentId ?? '', searchQueryParams),
   ]);
 

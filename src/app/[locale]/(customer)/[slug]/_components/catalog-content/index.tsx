@@ -35,9 +35,10 @@ import ProductCard from './product-card';
 
 type Props = {
   slug: string;
+  isAuthenticated: boolean;
 };
 
-export default function CatalogContent({ slug }: Props) {
+export default function CatalogContent({ slug, isAuthenticated }: Props) {
   const router = useRouter();
   const {
     t,
@@ -58,7 +59,7 @@ export default function CatalogContent({ slug }: Props) {
     setConflictProduct,
     handleConfirmReplace,
     handleToggleFavorite,
-  } = useCatalog({ slug });
+  } = useCatalog({ slug, isAuthenticated });
 
   return (
     <div className="mx-auto max-w-[1240px] px-8 py-11">

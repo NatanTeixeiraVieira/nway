@@ -31,7 +31,9 @@ export const useFavoritesContent = () => {
   });
   useErrorHandling({ error });
 
-  const { toggleFavorite: mutateRemove } = useToggleFavorite();
+  // /customer/favorites is gated by the proxy middleware, so a customer can
+  // only ever reach this hook already authenticated.
+  const { toggleFavorite: mutateRemove } = useToggleFavorite(true);
 
   const handlePageChange = (nextPage: number) => {
     const nextParams = new URLSearchParams(searchParams.toString());
@@ -56,7 +58,7 @@ export const useFavoritesContent = () => {
     conflictProduct,
     setConflictProduct,
     handleConfirmReplace,
-  } = useAddToCart();
+  } = useAddToCart(true);
 
   return {
     t,
