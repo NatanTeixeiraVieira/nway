@@ -8,7 +8,7 @@
       "title": "URL em uso",
       "description": "Essa URL já está sendo usada por outro estabelecimento."
     },
-    "SUBSCTIPTION_NOT_FOUND": {
+    "SUBSCRIPTION_NOT_FOUND": {
       "title": "Assinatura não encontrada",
       "description": "Não foi possível encontrar a assinatura deste estabelecimento."
     },
@@ -91,6 +91,10 @@
     "INVALID_OPENING_HOUR_RANGE": {
       "title": "Horário inválido",
       "description": "O horário final deve ser depois do horário inicial."
+    },
+    "ESTABLISHMENT_HAS_PENDING_ORDERS": {
+      "title": "Existem pedidos em andamento",
+      "description": "Só é possível desativar a conta quando todos os pedidos estiverem entregues ou cancelados."
     }
   }
 }

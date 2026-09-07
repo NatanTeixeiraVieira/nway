@@ -118,7 +118,18 @@ export default function CartItemRow({
               {item.discountPercent}% OFF
             </Badge>
           )}
+          {!item.active && (
+            <Badge variant="destructive" className="h-[22px] px-2 text-[11.5px]">
+              {t('items.unavailable')}
+            </Badge>
+          )}
         </div>
+
+        {!item.active && (
+          <p className="text-destructive text-[12.5px]">
+            {t('items.unavailableHint')}
+          </p>
+        )}
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="bg-card flex h-9 items-center overflow-hidden rounded-md border">

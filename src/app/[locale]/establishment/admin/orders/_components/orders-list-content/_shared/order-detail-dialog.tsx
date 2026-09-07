@@ -72,6 +72,10 @@ export function OrderDetailDialog({
 }: Props) {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
 
+  // The final status is reachable only through the finalize button: setting it
+  // here would leave the order without a finishedAt and permanently stuck.
+  const selectableStatuses = statuses.filter((status) => !status.isFinal);
+
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
@@ -251,7 +255,7 @@ export function OrderDetailDialog({
                           </SelectValue>
                         </SelectTrigger>
                         <SelectContent>
-                          {statuses.map((status) => (
+                          {selectableStatuses.map((status) => (
                             <SelectItem key={status.id} value={status.id}>
                               <div className="flex items-center gap-2">
                                 <div

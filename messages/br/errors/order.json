@@ -36,6 +36,10 @@
       "title": "Pedido já cancelado",
       "description": "Este pedido já foi cancelado anteriormente."
     },
+    "FINAL_STATUS_REQUIRES_FINISH": {
+      "title": "Status indisponível",
+      "description": "Para marcar o pedido como entregue, use o botão de finalizar pedido."
+    },
     "ORDER_CANCELLATION_NOT_ALLOWED": {
       "title": "Cancelamento não permitido",
       "description": "O status atual deste pedido não permite cancelamento."
@@ -47,6 +51,10 @@
     "CUSTOM_FIELD_ANSWERS_REQUIRED": {
       "title": "Campos obrigatórios pendentes",
       "description": "Preencha os campos obrigatórios dos itens do carrinho para continuar."
+    },
+    "PRODUCT_NO_LONGER_AVAILABLE": {
+      "title": "Produto indisponível",
+      "description": "Um dos itens do seu carrinho não está mais disponível. Remova o item para continuar."
     }
   }
 }

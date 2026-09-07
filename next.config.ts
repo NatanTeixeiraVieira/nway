@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
     remotePatterns: storageBaseUrl ? [new URL(`${storageBaseUrl}/**`)] : [],
   },
   async headers() {
+    // Next's dev server HMR websocket doesn't match this CSP's connect-src,
+    // and the strict policy only matters for what actually ships — so it's
+    // scoped to production builds.
+    if (process.env.NODE_ENV !== 'production') return [];
+
     return [{ source: '/:path*', headers: securityHeaders }];
   },
 };

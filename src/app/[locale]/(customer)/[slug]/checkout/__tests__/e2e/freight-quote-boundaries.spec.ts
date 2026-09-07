@@ -83,9 +83,35 @@ test.describe('beyond every tier', () => {
     ).toBeVisible();
 
     await page.getByText('Cartão de Crédito', { exact: true }).click();
-    await page.getByRole('button', { name: 'Confirmar Pedido' }).click();
 
-    await expect(page.getByText('Entrega indisponível')).toBeVisible();
+    // The confirm button is now disabled while the quote is unavailable
+    // (checkout-content.ts's canConfirm), instead of firing a request the API
+    // would reject with DELIVERY_NOT_AVAILABLE_FOR_ADDRESS.
+    await expect(
+      page.getByRole('button', { name: 'Confirmar Pedido' }),
+    ).toBeDisabled();
+    await expect(
+      page.getByText(
+        'Não entregamos no endereço padrão da sua conta. Altere o endereço para continuar.',
+      ),
+    ).toBeVisible();
     expect(page.url()).not.toContain('/order-confirmation/');
+
+    // The API rejects it regardless of what the UI allows.
+    const directApi = await request.newContext({
+      baseURL: API_BASE_URL,
+      storageState: AUTH_STATE.customer2,
+    });
+    const rejected = await directApi.post('v1/customer/orders', {
+      data: {
+        establishmentPaymentMethodId:
+          baseline.establishments.a.activePaymentMethodId,
+      },
+    });
+    expect(rejected.ok()).toBe(false);
+    expect((await rejected.json()).message).toBe(
+      'DELIVERY_NOT_AVAILABLE_FOR_ADDRESS',
+    );
+    await directApi.dispose();
   });
 });

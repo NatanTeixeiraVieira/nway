@@ -186,7 +186,7 @@ export default function ProductsContent() {
                       </TableCell>
                       <TableCell>
                         <div className="flex flex-col">
-                          {product.promotion?.active ? (
+                          {product.promotion?.inEffect ? (
                             <>
                               {product.promotion.showOriginal && (
                                 <span className="text-muted-foreground-soft text-[12.5px] line-through">

@@ -23,6 +23,10 @@
     "PAGE_CONTENT_EMPTY": {
       "title": "Página sem conteúdo",
       "description": "Edite a página no editor antes de ativá-la, ela ainda não tem nenhum conteúdo salvo."
+    },
+    "PAGE_LIMIT_REACHED": {
+      "title": "Limite de páginas atingido",
+      "description": "Você já atingiu o limite máximo de páginas personalizadas."
     }
   }
 }

@@ -17,7 +17,9 @@
       "removeSuccess": "Item removido do carrinho.",
       "customFieldsPending": "Preencha os campos obrigatórios deste item.",
       "customFieldTextPlaceholder": "Digite sua resposta",
-      "customFieldsSave": "Salvar"
+      "customFieldsSave": "Salvar",
+      "unavailable": "Indisponível",
+      "unavailableHint": "Este produto não está mais disponível. Remova-o para finalizar o pedido."
     },
     "summary": {
       "title": "Resumo do Pedido",

@@ -9,9 +9,9 @@ import { useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
 import { productService } from '../../_services/product.service';
-import { PromotionType } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductSchema } from '../../_validations/product-schema';
+import { calculatePromotionalPrice } from '../../_utils/promotional-price';
 
 const productFieldMap = {
   PRODUCT_ALREADY_EXISTS: 'name',
@@ -227,17 +227,6 @@ export const useProductManageDialog = ({
     setUploadedImages([]);
     setUploadedFiles([]);
     setOpenCategories(false);
-  };
-
-  const calculatePromotionalPrice = (
-    price: number,
-    type: PromotionType,
-    discount: number,
-  ) => {
-    const rawFinalPrice =
-      type === 'percent' ? price - (price * discount) / 100 : price - discount;
-
-    return Math.max(Math.round(rawFinalPrice * 100) / 100, 0);
   };
 
   const wasOpenRef = useRef(isOpen);

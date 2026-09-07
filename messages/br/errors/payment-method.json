@@ -23,6 +23,10 @@
     "ESTABLISHMENT_ALREADY_HAS_PAYMENT_METHOD": {
       "title": "Forma de pagamento já cadastrada",
       "description": "Este estabelecimento já possui essa forma de pagamento cadastrada."
+    },
+    "PAYMENT_METHOD_IN_USE": {
+      "title": "Forma de pagamento em uso",
+      "description": "Existem pedidos em andamento com esta forma de pagamento. Conclua ou cancele esses pedidos antes de excluí-la."
     }
   }
 }

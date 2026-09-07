@@ -5,12 +5,11 @@ import { ProjectData } from '@grapesjs/studio-sdk';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Editor } from 'grapesjs';
 import { useParams } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pageService } from '../../_services/page.service';
 import { PagesEditorPageParams } from '../../page';
 
 export const usePageEditor = () => {
-  const editorRef = useRef<Editor>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
 
   const { id } = useParams<PagesEditorPageParams>();
@@ -25,6 +24,7 @@ export const usePageEditor = () => {
       return response.data;
     },
   });
+  useErrorHandling({ error: pageError });
 
   useEffect(() => {
     if (!page || !editor) return;
@@ -45,7 +45,6 @@ export const usePageEditor = () => {
   useErrorHandling({ error: updateError });
 
   const handleSave = (projectData: ProjectData) => {
-    console.log('🚀 ~ handleSave ~ projectData:', projectData);
     mutateUpdate({ id, content: projectData });
   };
 
@@ -53,5 +52,5 @@ export const usePageEditor = () => {
     setEditor(editor);
   };
 
-  return { editorRef, page, handleSave, handleEditorReady };
+  return { page, isLoadingPage, handleSave, handleEditorReady };
 };

@@ -205,11 +205,20 @@ export const useCheckoutContent = ({ slug }: Props) => {
       ),
     );
 
+  const hasUnavailableItems = !!cart?.items.some((item) => !item.active);
+
+  // Only meaningful once there is a default address; without one the quote is
+  // never fetched and the freight is calculated on confirm instead.
+  const isDeliveryUnavailable =
+    hasDefaultAddress && !isLoadingDeliveryQuote && !deliveryQuote?.available;
+
   const canConfirm =
     !!selectedPaymentMethodId &&
     !isConfirming &&
     (cart?.itemCount ?? 0) > 0 &&
-    !hasMissingCustomFieldAnswers;
+    !hasMissingCustomFieldAnswers &&
+    !hasUnavailableItems &&
+    !isDeliveryUnavailable;
 
   return {
     t,
@@ -235,5 +244,7 @@ export const useCheckoutContent = ({ slug }: Props) => {
     isConfirming,
     canConfirm,
     hasMissingCustomFieldAnswers,
+    hasUnavailableItems,
+    isDeliveryUnavailable,
   };
 };

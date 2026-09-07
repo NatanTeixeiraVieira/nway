@@ -11,6 +11,10 @@
     "CATEGORY_NAME_ALREADY_EXISTS": {
       "title": "Nome já em uso",
       "description": "Já existe uma categoria com esse nome."
+    },
+    "CATEGORY_HAS_PRODUCTS": {
+      "title": "Categoria com produtos",
+      "description": "Esta categoria ainda tem produtos vinculados. Remova os produtos dela antes de excluí-la."
     }
   }
 }

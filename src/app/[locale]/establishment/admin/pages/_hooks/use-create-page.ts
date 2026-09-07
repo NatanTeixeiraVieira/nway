@@ -2,13 +2,10 @@ import { pageService } from '@/app/[locale]/establishment/(admin-editor)/admin/p
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { ProjectData } from '@grapesjs/studio-sdk';
 import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { applyPageMetadata } from '../_utils/apply-page-metadata';
 import { PagesFormData } from '../_types/pages-form-data';
 
 export const useCreatePage = () => {
-  const router = useRouter();
-
   const {
     mutate: mutateSetContent,
     isPending: isSettingContent,
@@ -16,7 +13,7 @@ export const useCreatePage = () => {
   } = useMutation({
     mutationFn: pageService.update,
     onSuccess: (_data, variables) => {
-      router.push(`pages/editor/${variables.id}`);
+      window.open(`pages/editor/${variables.id}`, '_blank');
     },
   });
   useErrorHandling({ error: setContentError });

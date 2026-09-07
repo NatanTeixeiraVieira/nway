@@ -11,10 +11,10 @@ import { productService } from '../../_services/product.service';
 import {
   CreateProductRequest,
   FindProductsPaginated,
-  PromotionType,
   UpdateProductRequest,
 } from '../../_types/product';
 import { ProductFormData } from '../../_types/product-form-data';
+import { calculatePromotionalPrice } from '../../_utils/promotional-price';
 
 export type StatusFilter = 'all' | 'active' | 'inactive';
 
@@ -270,17 +270,6 @@ export const useProductsContent = () => {
   // const toggleStatus = async (id: string) => {
   //   mutateToggleStatus(id);
   // };
-
-  const calculatePromotionalPrice = (
-    price: number,
-    type: PromotionType,
-    discount: number,
-  ) => {
-    const rawFinalPrice =
-      type === 'percent' ? price - (price * discount) / 100 : price - discount;
-
-    return Math.max(Math.round(rawFinalPrice * 100) / 100, 0);
-  };
 
   return {
     // State

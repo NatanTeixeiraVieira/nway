@@ -1,27 +1,28 @@
 import { test, expect, request } from '@playwright/test';
 import { AUTH_STATE, API_BASE_URL, readBaseline } from '@e2e/fixtures/baseline';
 
-// Tier: Alta (multi-table transaction) — CHARACTERIZATION TEST, not a
-// correctness assertion.
+// Tier: Alta (multi-table transaction) — correctness assertion.
 //
-// deactivate-account.usecase.ts's uow.do only does
-// `establishment.deactivate() + paymentService.cancelSubscription` — it
-// never calls CancelOrdersBySuspensionService, unlike the platform-initiated
-// suspend/deactivate path (see suspension-cascade-cancels-orders.spec.ts),
-// which does. This asymmetry may be intentional (self-deactivation isn't
-// "for cause" the way a platform suspension is) or may be a gap.
+// This used to be a characterization test: self-deactivation left active
+// orders untouched, unlike the platform-initiated suspend/deactivate path,
+// which cancels them through CancelOrdersBySuspensionService. That asymmetry
+// is now resolved in the other direction — instead of cascading, an
+// establishment may not deactivate itself while an order is still in flight
+// (deactivate-account.usecase.ts, ESTABLISHMENT_HAS_PENDING_ORDERS). "In
+// flight" is the same definition the suspension cascade uses to pick orders:
+// not cancelled and not in the final status.
 //
-// This spec asserts CURRENT behavior only — an active order survives
-// self-deactivation — so it will start failing the moment someone "fixes"
-// this without an explicit decision either way. Treat a failure here as a
-// prompt to ask the team which behavior is actually intended, not as a
-// regression to silently patch. See nway/CLAUDE.md's Testing section for
-// the pointer to this file.
+// Scope note: the spec stops at "the pending-order rule no longer blocks"
+// rather than asserting the deactivation succeeds. e2e-seed.ts leaves
+// subscriptionId null and PaymentModule wires the real Stripe client even
+// under .env.test, so the happy path ends in a live cancelSubscription call
+// that a seeded establishment can never satisfy. Asserting the rule's own two
+// branches is what this suite can honestly prove.
 //
-// Uses a dedicated establishment (D) since self-deactivation is
-// permanent and can never share an establishment with another spec.
+// Uses a dedicated establishment (D) since self-deactivation is permanent and
+// can never share an establishment with another spec.
 
-test('an active order survives establishment self-deactivation (current behavior, not necessarily correct)', async () => {
+test('self-deactivation is refused while an order is in flight, and stops being refused once it is settled', async () => {
   const baseline = readBaseline();
   const establishmentD = baseline.establishments.d;
 
@@ -39,27 +40,32 @@ test('an active order survives establishment self-deactivation (current behavior
   const orderResponse = await customerApi.post('v1/customer/orders', {
     data: { establishmentPaymentMethodId: establishmentD.activePaymentMethodId },
   });
-  const { orderNumber } = await orderResponse.json();
+  const { id: orderId } = await orderResponse.json();
 
   const establishmentApi = await request.newContext({
     baseURL: API_BASE_URL,
     storageState: AUTH_STATE.establishmentD,
   });
-  const deactivateResponse = await establishmentApi.put('v1/establishment/deactivate');
-  expect(deactivateResponse.ok()).toBe(true);
-  await establishmentApi.dispose();
 
-  const { items } = await (
-    await customerApi.get('v1/customer/orders?page=1&limit=20&isFinal=false')
-  ).json();
-  const order = items.find(
-    (item: { orderNumber: number }) => item.orderNumber === orderNumber,
+  const refused = await establishmentApi.put('v1/establishment/deactivate');
+  expect(refused.status()).toBe(409);
+  expect((await refused.json()).message).toBe(
+    'ESTABLISHMENT_HAS_PENDING_ORDERS',
   );
 
-  // Current behavior: NOT cancelled. If this starts failing, that's the
-  // asymmetry being fixed — confirm it's a deliberate decision before
-  // updating this assertion.
-  expect(order.canceledAt).toBeNull();
+  // Settle the order and the rule stops firing — what comes after it is the
+  // subscription/Stripe step this suite deliberately does not exercise.
+  const cancelResponse = await customerApi.put(
+    `v1/customer/orders/${orderId}/cancel`,
+    { data: { reason: 'Encerrando a conta' } },
+  );
+  expect(cancelResponse.ok()).toBe(true);
 
+  const afterSettling = await establishmentApi.put('v1/establishment/deactivate');
+  expect((await afterSettling.json()).message).not.toBe(
+    'ESTABLISHMENT_HAS_PENDING_ORDERS',
+  );
+
+  await establishmentApi.dispose();
   await customerApi.dispose();
 });

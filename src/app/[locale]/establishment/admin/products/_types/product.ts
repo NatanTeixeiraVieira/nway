@@ -74,6 +74,13 @@ export type Promotion = {
   value: number;
   showOriginal: boolean;
   active: boolean;
+  /**
+   * Whether the promotion is discounting the price right now. `active` alone
+   * only says it is configured — the date window decides whether customers are
+   * actually paying less, and the API computes it so panel and storefront can
+   * never disagree.
+   */
+  inEffect: boolean;
 };
 
 export type FindProductsPaginated = Pagination<{

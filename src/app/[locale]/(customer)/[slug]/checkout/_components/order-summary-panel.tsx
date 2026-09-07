@@ -19,6 +19,8 @@ type Props = {
   isConfirming: boolean;
   canConfirm: boolean;
   hasMissingCustomFieldAnswers: boolean;
+  hasUnavailableItems: boolean;
+  isDeliveryUnavailable: boolean;
 };
 
 export default function OrderSummaryPanel({
@@ -31,6 +33,8 @@ export default function OrderSummaryPanel({
   isConfirming,
   canConfirm,
   hasMissingCustomFieldAnswers,
+  hasUnavailableItems,
+  isDeliveryUnavailable,
 }: Props) {
   const subtotal = cart?.subtotal ?? 0;
 
@@ -67,6 +71,14 @@ export default function OrderSummaryPanel({
               {item.discountPercent != null && (
                 <Badge variant="promo" className="h-[22px] px-2 text-[11.5px]">
                   {item.discountPercent}% OFF
+                </Badge>
+              )}
+              {!item.active && (
+                <Badge
+                  variant="destructive"
+                  className="h-[22px] px-2 text-[11.5px]"
+                >
+                  {t('summary.itemUnavailable')}
                 </Badge>
               )}
             </span>
@@ -109,6 +121,21 @@ export default function OrderSummaryPanel({
             <Link href="/customer/cart" animated={false} className="underline">
               {t('summary.goToCart')}
             </Link>
+          </p>
+        )}
+
+        {!canConfirm && hasUnavailableItems && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.unavailableItems')}{' '}
+            <Link href="/customer/cart" animated={false} className="underline">
+              {t('summary.goToCart')}
+            </Link>
+          </p>
+        )}
+
+        {!canConfirm && isDeliveryUnavailable && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.deliveryUnavailableBlock')}
           </p>
         )}
       </div>

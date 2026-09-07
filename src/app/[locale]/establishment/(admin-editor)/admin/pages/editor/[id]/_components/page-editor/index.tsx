@@ -18,17 +18,32 @@ import {
 } from '@grapesjs/studio-sdk-plugins';
 import StudioEditor from '@grapesjs/studio-sdk/react';
 import '@grapesjs/studio-sdk/style';
+import grapesjs from 'grapesjs';
+import { Loader2 } from 'lucide-react';
 import { usePageEditor } from './page-editor';
 import { ptBR } from './pt-br';
 
 export default function PageEditor() {
-  const { editorRef, page, handleSave, handleEditorReady } = usePageEditor();
+  const { page, isLoadingPage, handleSave, handleEditorReady } =
+    usePageEditor();
+
+  if (isLoadingPage || !page) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <Loader2 className="size-8 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <>
       <StudioEditor
         onReady={handleEditorReady}
         options={{
+          // Avoids loading grapesjs itself from the SDK's default jsdelivr
+          // CDN, which the app's CSP (next.config.ts) blocks by design.
+          gjsScript: grapesjs,
+          gjsStyle: '/grapesjs/grapes.min.css',
           pages: {
             add: false,
             duplicate: false,
@@ -109,7 +124,7 @@ export default function PageEditor() {
           },
           project: {
             type: 'web',
-            default: page?.content ?? {},
+            default: page.content,
           },
           storage: {
             type: 'self',
@@ -117,7 +132,7 @@ export default function PageEditor() {
               handleSave(project);
             },
             onLoad: async () => {
-              return { project: page?.content ?? {} };
+              return { project: page.content };
             },
             autosaveChanges: Number.MAX_SAFE_INTEGER,
           },
