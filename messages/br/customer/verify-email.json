@@ -11,7 +11,7 @@
     },
     "error": {
       "title": "Não foi possível confirmar seu email",
-      "description": "Este link é inválido, já foi utilizado ou expirou. Solicite um novo link de confirmação na tela de login."
+      "description": "Este link é inválido, já foi utilizado ou expirou."
     }
   }
 }

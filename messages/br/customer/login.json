@@ -9,7 +9,6 @@
     "registerLinkQuestion": "Não tem uma conta?",
     "registerLink": "Cadastre-se aqui",
     "forgotPasswordLink": "Esqueci minha senha",
-    "resendVerifyEmailLink": "Reenviar email de confirmação",
     "placeholders": {
       "email": "joao@gmail.com",
       "password": ""

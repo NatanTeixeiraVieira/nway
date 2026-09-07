@@ -67,20 +67,12 @@ export default function CustomerLoginForm() {
               )}
             />
 
-            <div className="-mt-3 flex flex-col items-end gap-1">
-              <Link
-                href="/customer/forgot-password"
-                className="text-primary text-sm"
-              >
-                {t('forgotPasswordLink')}
-              </Link>
-              <Link
-                href="/customer/resend-verify-email"
-                className="text-primary text-sm"
-              >
-                {t('resendVerifyEmailLink')}
-              </Link>
-            </div>
+            <Link
+              href="/customer/forgot-password"
+              className="text-primary -mt-3 block text-right text-sm"
+            >
+              {t('forgotPasswordLink')}
+            </Link>
 
             <Button
               disabled={isLoginPending}

@@ -40,7 +40,6 @@ export default getRequestConfig(async () => {
       ...(await getFile('customer/forgot-password')),
       ...(await getFile('customer/reset-password')),
       ...(await getFile('customer/verify-email')),
-      ...(await getFile('customer/resend-verify-email')),
       ...(await getFile('customer/register')),
       ...(await getFile('customer/establishments')),
       ...(await getFile('customer/storefront')),
