@@ -32,7 +32,7 @@ export function SuperAdminSidebar() {
   const menuItems = [
     {
       title: t('menu.establishments'),
-      url: '/super-admin/estabelecimentos',
+      url: '/super-admin/establishments',
     },
   ];
 

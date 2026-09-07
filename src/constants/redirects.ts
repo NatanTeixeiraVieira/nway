@@ -4,4 +4,5 @@ export const establishmentRedirectWhenAuthenticated =
 export const customerRedirectWhenNotAuthenticated = '/customer/login';
 export const customerRedirectWhenAuthenticated = '/customer/establishments';
 export const superAdminRedirectWhenNotAuthenticated = '/super-admin/login';
-export const superAdminRedirectWhenAuthenticated = '/super-admin/dashboard';
+export const superAdminRedirectWhenAuthenticated =
+  '/super-admin/establishments';
