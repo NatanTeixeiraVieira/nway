@@ -31,7 +31,7 @@
       "passwordsDoNotMatch": "As senhas não conferem."
     },
     "toasts": {
-      "createSuccess": "Conta criada com sucesso!",
+      "createSuccess": "Conta criada! Verifique seu email para confirmar o cadastro.",
       "createError": "Não foi possível criar a conta."
     }
   }

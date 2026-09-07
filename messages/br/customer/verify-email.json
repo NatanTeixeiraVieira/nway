@@ -1,0 +1,17 @@
+{
+  "verifyEmail": {
+    "loading": {
+      "title": "Confirmando seu email...",
+      "description": "Estamos confirmando seu cadastro. Isso leva só um instante."
+    },
+    "success": {
+      "title": "Email confirmado com sucesso",
+      "description": "Sua conta está ativa. Você já pode fazer login.",
+      "loginLink": "Ir para o login"
+    },
+    "error": {
+      "title": "Não foi possível confirmar seu email",
+      "description": "Este link é inválido, já foi utilizado ou expirou. Solicite um novo link de confirmação na tela de login."
+    }
+  }
+}

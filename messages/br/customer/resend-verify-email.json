@@ -1,0 +1,20 @@
+{
+  "resendVerifyEmail": {
+    "title": "Reenviar confirmação de email",
+    "subtitle": "Informe seu email e enviaremos um novo link de confirmação, caso a conta ainda não esteja confirmada.",
+    "email": "Email",
+    "placeholders": {
+      "email": "joao@gmail.com"
+    },
+    "sendButton": "Reenviar link de confirmação",
+    "sendButtonLoading": "Enviando...",
+    "backToLoginLink": "Voltar para o login",
+    "success": {
+      "title": "Verifique seu email",
+      "description": "Se este email estiver cadastrado e ainda não confirmado, você receberá um novo link de confirmação em instantes."
+    },
+    "errors": {
+      "emailInvalid": "Email inválido."
+    }
+  }
+}

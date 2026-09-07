@@ -15,6 +15,14 @@
     "RESET_PASSWORD_TOKEN_INVALID_OR_EXPIRED": {
       "title": "Link inválido ou expirado",
       "description": "Este link de redefinição de senha é inválido, já foi utilizado ou expirou. Solicite um novo link."
+    },
+    "EMAIL_NOT_VERIFIED": {
+      "title": "Confirme seu email antes de entrar",
+      "description": "Enviamos um link de confirmação para o seu email quando você criou a conta. Verifique sua caixa de entrada ou solicite um novo link."
+    },
+    "EMAIL_VERIFICATION_TOKEN_INVALID_OR_EXPIRED": {
+      "title": "Link de confirmação inválido ou expirado",
+      "description": "Este link de confirmação de email é inválido, já foi utilizado ou expirou. Solicite um novo link."
     }
   }
 }
