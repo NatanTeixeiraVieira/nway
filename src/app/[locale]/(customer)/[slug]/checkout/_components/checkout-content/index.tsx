@@ -34,6 +34,7 @@ export default function CheckoutContent({ slug }: Props) {
     hasMissingCustomFieldAnswers,
     hasUnavailableItems,
     isDeliveryUnavailable,
+    isEstablishmentClosed,
   } = useCheckoutContent({ slug });
 
   return (
@@ -82,6 +83,7 @@ export default function CheckoutContent({ slug }: Props) {
             hasMissingCustomFieldAnswers={hasMissingCustomFieldAnswers}
             hasUnavailableItems={hasUnavailableItems}
             isDeliveryUnavailable={isDeliveryUnavailable}
+            isEstablishmentClosed={isEstablishmentClosed}
           />
         </div>
       )}

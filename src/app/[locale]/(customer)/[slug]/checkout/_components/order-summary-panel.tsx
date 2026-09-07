@@ -21,6 +21,7 @@ type Props = {
   hasMissingCustomFieldAnswers: boolean;
   hasUnavailableItems: boolean;
   isDeliveryUnavailable: boolean;
+  isEstablishmentClosed: boolean;
 };
 
 export default function OrderSummaryPanel({
@@ -35,6 +36,7 @@ export default function OrderSummaryPanel({
   hasMissingCustomFieldAnswers,
   hasUnavailableItems,
   isDeliveryUnavailable,
+  isEstablishmentClosed,
 }: Props) {
   const subtotal = cart?.subtotal ?? 0;
 
@@ -136,6 +138,12 @@ export default function OrderSummaryPanel({
         {!canConfirm && isDeliveryUnavailable && (
           <p className="text-destructive text-center text-[12.5px]">
             {t('summary.deliveryUnavailableBlock')}
+          </p>
+        )}
+
+        {!canConfirm && isEstablishmentClosed && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.establishmentClosed')}
           </p>
         )}
       </div>

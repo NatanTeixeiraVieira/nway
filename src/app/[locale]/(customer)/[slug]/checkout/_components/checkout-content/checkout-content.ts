@@ -19,6 +19,7 @@ import { customerAddressService } from '../../../_services/customer-address.serv
 import { cartDeliveryPriceService } from '../../../_services/delivery-price.service';
 import { CheckoutQueryKeys } from '../../_constants/query-keys';
 import { TranslationCustomerCheckoutConstants } from '../../_constants/translation';
+import { establishmentPublicService } from '../../../_services/establishment-public.service';
 import { orderService } from '../../_services/order.service';
 import { paymentMethodService } from '../../_services/payment-method.service';
 
@@ -137,6 +138,15 @@ export const useCheckoutContent = ({ slug }: Props) => {
     enabled: hasDefaultAddress,
   });
 
+  // ─── Establishment (opening hours) ─────────────────────────────────────
+  const { data: establishment } = useQuery({
+    queryKey: CheckoutQueryKeys.establishment,
+    queryFn: async () =>
+      (await establishmentPublicService.findBySlug(slug)).data,
+  });
+
+  const isEstablishmentClosed = !!establishment && !establishment.isOpenNow;
+
   // ─── Payment methods ────────────────────────────────────────────────────
   const {
     data: paymentMethodsData,
@@ -218,7 +228,8 @@ export const useCheckoutContent = ({ slug }: Props) => {
     (cart?.itemCount ?? 0) > 0 &&
     !hasMissingCustomFieldAnswers &&
     !hasUnavailableItems &&
-    !isDeliveryUnavailable;
+    !isDeliveryUnavailable &&
+    !isEstablishmentClosed;
 
   return {
     t,
@@ -246,5 +257,6 @@ export const useCheckoutContent = ({ slug }: Props) => {
     hasMissingCustomFieldAnswers,
     hasUnavailableItems,
     isDeliveryUnavailable,
+    isEstablishmentClosed,
   };
 };

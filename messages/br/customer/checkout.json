@@ -34,7 +34,8 @@
       "goToCart": "Ir para o carrinho",
       "itemUnavailable": "Indisponível",
       "unavailableItems": "Um ou mais itens do seu carrinho não estão mais disponíveis. Remova-os para continuar.",
-      "deliveryUnavailableBlock": "Não entregamos no endereço padrão da sua conta. Altere o endereço para continuar."
+      "deliveryUnavailableBlock": "Não entregamos no endereço padrão da sua conta. Altere o endereço para continuar.",
+      "establishmentClosed": "Este estabelecimento está fechado no momento e não pode receber pedidos."
     }
   }
 }
