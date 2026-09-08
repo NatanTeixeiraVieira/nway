@@ -5,12 +5,12 @@ import { useCustomerAddressSchema } from '@/app/[locale]/customer/settings/_vali
 import { QueryKeys } from '@/constants/query-keys';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
+import { useRouter } from '@/i18n/navigation';
 import { cityService } from '@/services/city';
 import { postalCodeInfosService } from '@/services/postal-code-infos.service';
 import { statesService } from '@/services/states';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { FocusEvent, useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { CartQueryKeys } from '../../../_constants/query-keys';

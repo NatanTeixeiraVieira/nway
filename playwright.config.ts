@@ -58,12 +58,7 @@ export default defineConfig({
       command:
         'pnpm --dir ../nway-api e2e:prepare && pnpm --dir ../nway-api e2e:start',
       url: API_HEALTH_URL,
-      // Safe to reuse locally: .env.test's PORT (3334) never collides
-      // with .env.development's PORT (3333), so an already-running normal
-      // dev backend never gets mistaken for this one. Re-running e2e:prepare
-      // against an already-running instance would only happen if that
-      // instance is itself a leftover from a prior E2E run.
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 180_000,
     },
     {
