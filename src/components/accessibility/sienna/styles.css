@@ -1,7 +1,8 @@
 .asw-menu-btn {
   left: auto !important;
-  right: 20px !important;
-  bottom: 20px !important;
+  right: 0.25rem !important;
+  bottom: 1rem !important;
+  scale: 0.7;
 }
 
 .asw-menu {
