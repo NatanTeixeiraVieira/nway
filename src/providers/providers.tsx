@@ -1,5 +1,6 @@
 'use client';
 
+import Sienna from '@/components/accessibility/sienna';
 import { Toaster } from '@/components/ui/sonner';
 import { queryClient } from '@/lib/query-client';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -14,6 +15,7 @@ export default function Providers({ children }: ProvidersProps) {
     <QueryClientProvider client={queryClient}>
       {children}
       <Toaster />
+      <Sienna />
     </QueryClientProvider>
   );
 }
