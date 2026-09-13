@@ -18,7 +18,6 @@ import {
 } from '@grapesjs/studio-sdk-plugins';
 import StudioEditor from '@grapesjs/studio-sdk/react';
 import '@grapesjs/studio-sdk/style';
-import grapesjs from 'grapesjs';
 import { Loader2 } from 'lucide-react';
 import { usePageEditor } from './page-editor';
 import { ptBR } from './pt-br';
@@ -40,10 +39,6 @@ export default function PageEditor() {
       <StudioEditor
         onReady={handleEditorReady}
         options={{
-          // Avoids loading grapesjs itself from the SDK's default jsdelivr
-          // CDN, which the app's CSP (next.config.ts) blocks by design.
-          gjsScript: grapesjs,
-          gjsStyle: '/grapesjs/grapes.min.css',
           pages: {
             add: false,
             duplicate: false,
