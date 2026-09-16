@@ -27,15 +27,14 @@ const apiOrigin = toOrigin(apiBaseUrl);
 // rest: locking down where data can be sent and what may frame the app.
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.jsdelivr.net",
+  "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://cdn.jsdelivr.net https://vlibras.gov.br",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
-  "script-src 'self' 'unsafe-eval' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
-  `img-src 'self' data: blob: ${storageOrigin}`.trim(),
-  `connect-src 'self' ${apiOrigin} ${storageOrigin}`
+  "font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br https://cdn.jsdelivr.net",
+  `img-src 'self' data: blob: ${storageOrigin} https://vlibras.gov.br https://cdn.jsdelivr.net`.trim(),
+  `connect-src 'self' ${apiOrigin} ${storageOrigin} https://cdn.jsdelivr.net https://vlibras.gov.br`
     .replace(/\s+/g, ' ')
     .trim(),
+  "frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
