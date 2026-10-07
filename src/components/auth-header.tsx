@@ -13,7 +13,9 @@ type Props = {
 /** Logo + eyebrow + title + subtitle — header used by every auth screen. */
 export function AuthHeader({ eyebrow, title, subtitle, className }: Props) {
   return (
-    <div className={cn('flex flex-col items-center gap-3 text-center', className)}>
+    <div
+      className={cn('flex flex-col items-center gap-3 text-center', className)}
+    >
       <BrandMark className="mb-1 size-11" />
 
       {eyebrow && <span className="eyebrow-label">{eyebrow}</span>}

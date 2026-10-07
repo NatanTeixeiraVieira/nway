@@ -1,8 +1,8 @@
 'use client';
 
-import { BrandMark } from '@/components/brand-mark';
 import { Icon } from '@/components/icon';
 import Link from '@/components/link';
+import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -33,11 +33,23 @@ export function DashboardSidebar() {
     { title: t('menu.products'), url: '/establishment/admin/products' },
     { title: t('menu.categories'), url: '/establishment/admin/categories' },
     { title: t('menu.orders'), url: '/establishment/admin/orders' },
-    { title: t('menu.paymentMethods'), url: '/establishment/admin/payment-methods' },
+    {
+      title: t('menu.paymentMethods'),
+      url: '/establishment/admin/payment-methods',
+    },
     { title: t('menu.pages'), url: '/establishment/admin/pages' },
-    { title: t('menu.personalization'), url: '/establishment/admin/personalization' },
-    { title: t('menu.openingHourss'), url: '/establishment/admin/opening-hour' },
-    { title: t('menu.deliveryPrice'), url: '/establishment/admin/delivery-price' },
+    {
+      title: t('menu.personalization'),
+      url: '/establishment/admin/personalization',
+    },
+    {
+      title: t('menu.openingHourss'),
+      url: '/establishment/admin/opening-hour',
+    },
+    {
+      title: t('menu.deliveryPrice'),
+      url: '/establishment/admin/delivery-price',
+    },
     { title: t('menu.settings'), url: '/establishment/admin/settings' },
     { title: t('menu.users'), url: '/establishment/admin/users' },
   ];
@@ -46,10 +58,7 @@ export function DashboardSidebar() {
     <Sidebar collapsible="offcanvas" className="border-0">
       <SidebarHeader className="gap-0 p-0">
         <div className="flex items-center gap-3 px-6 pt-7 pb-8">
-          <BrandMark inverted className="size-[30px] rounded-md" />
-          <span className="text-lg leading-none font-bold tracking-[-0.03em]">
-            NWay
-          </span>
+          <Logo />
         </div>
       </SidebarHeader>
 
@@ -62,7 +71,11 @@ export function DashboardSidebar() {
                 isActive={pathname === item.url}
                 className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground h-10 rounded-md px-3.5 text-sm data-[active=true]:font-semibold"
               >
-                <Link href={item.url} animated={false} className="text-inherit opacity-100">
+                <Link
+                  href={item.url}
+                  animated={false}
+                  className="text-inherit opacity-100"
+                >
                   <span>{item.title}</span>
                 </Link>
               </SidebarMenuButton>
@@ -87,10 +100,18 @@ export function DashboardSidebar() {
                   joao@minhaloja.com
                 </span>
               </div>
-              <Icon name="ChevronsUpDown" className="text-brand-muted ml-auto size-3.5" />
+              <Icon
+                name="ChevronsUpDown"
+                className="text-brand-muted ml-auto size-3.5"
+              />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56" align="end" side="top" forceMount>
+          <DropdownMenuContent
+            className="w-56"
+            align="end"
+            side="top"
+            forceMount
+          >
             <DropdownMenuItem
               className="text-destructive focus:text-destructive"
               disabled={isLoggingOut}

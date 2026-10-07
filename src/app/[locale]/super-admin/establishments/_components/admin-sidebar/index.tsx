@@ -1,8 +1,8 @@
 'use client';
 
-import { BrandMark } from '@/components/brand-mark';
 import { Icon } from '@/components/icon';
 import Link from '@/components/link';
+import Logo from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -40,13 +40,15 @@ export function SuperAdminSidebar() {
     <Sidebar collapsible="offcanvas" className="border-0">
       <SidebarHeader className="gap-0 p-0">
         <div className="flex items-center gap-3 px-6 pt-7 pb-8">
-          <BrandMark inverted className="size-[30px] rounded-md" />
+          <Logo />
+
+          {/* <BrandMark inverted className="size-[30px] rounded-md" />
           <div className="flex flex-col gap-0.5">
             <span className="text-lg leading-none font-bold tracking-[-0.03em]">
               {t('title')}
             </span>
             <span className="text-brand-muted text-xs">{t('subtitle')}</span>
-          </div>
+          </div> */}
         </div>
       </SidebarHeader>
 
@@ -83,7 +85,10 @@ export function SuperAdminSidebar() {
                 SA
               </div>
               <span className="text-[13.5px] font-medium">{t('title')}</span>
-              <Icon name="ChevronsUpDown" className="text-brand-muted ml-auto size-3.5" />
+              <Icon
+                name="ChevronsUpDown"
+                className="text-brand-muted ml-auto size-3.5"
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent

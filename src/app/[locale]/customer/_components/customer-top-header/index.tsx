@@ -3,8 +3,8 @@ import HeaderAccountMenu from '@/app/[locale]/(customer)/[slug]/_components/cust
 import HeaderCartIcon from '@/app/[locale]/(customer)/[slug]/_components/customer-header/header-cart-icon';
 import HeaderFavoritesIcon from '@/app/[locale]/(customer)/[slug]/_components/customer-header/header-favorites-icon';
 import { TranslationCustomerStorefrontConstants } from '@/app/[locale]/(customer)/[slug]/_constants/translation';
-import { BrandMark } from '@/components/brand-mark';
 import Link from '@/components/link';
+import Logo from '@/components/logo';
 import { buttonVariants } from '@/components/ui/button';
 import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
@@ -22,10 +22,7 @@ export default async function CustomerTopHeader() {
           animated={false}
           className="flex items-center gap-2.5 opacity-100"
         >
-          <BrandMark className="size-[38px]" />
-          <span className="text-brand text-lg font-bold tracking-[-0.03em]">
-            NWay
-          </span>
+          <Logo />
         </Link>
 
         <div className="flex-1" />
