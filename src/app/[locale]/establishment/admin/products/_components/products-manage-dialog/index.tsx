@@ -93,7 +93,6 @@ export default function ProductManageDialog({
     handleImageDragStart,
     handleImageDragOver,
     handleImageDragEnd,
-    resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
   } = useProductManageDialog({ isOpen, editingProductId, onSubmit, error });
@@ -678,7 +677,7 @@ export default function ProductManageDialog({
             <Button
               type="button"
               variant="outline"
-              onClick={resetDialog}
+              onClick={() => onOpenChange(false)}
               disabled={isLoading}
             >
               {t('cancel')}
