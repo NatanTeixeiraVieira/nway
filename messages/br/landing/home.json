@@ -1,0 +1,157 @@
+{
+  "home": {
+    "metaTitle": "Sua loja online de delivery",
+    "header": {
+      "nav": {
+        "features": "Recursos",
+        "howItWorks": "Como funciona",
+        "customers": "Para clientes"
+      },
+      "login": "Entrar",
+      "register": "Cadastrar meu negócio",
+      "customerLogin": "Sou cliente",
+      "menu": "Abrir menu",
+      "menuTitle": "Navegação"
+    },
+    "hero": {
+      "eyebrow": "Plataforma de delivery para o seu negócio",
+      "title": "Sua loja online, do catálogo à entrega.",
+      "description": "Monte sua vitrine, receba pedidos em tempo real e acompanhe cada entrega em um só painel. Seus clientes pedem direto pela sua página, com a sua marca.",
+      "primaryCta": "Criar minha loja",
+      "secondaryCta": "Encontrar onde pedir",
+      "searchLabel": "Procurando onde pedir?",
+      "searchPlaceholder": "Buscar estabelecimentos",
+      "searchSubmit": "Buscar"
+    },
+    "preview": {
+      "storeName": "Cantina da Praça",
+      "storeOpen": "Aberto agora",
+      "products": {
+        "first": "Lasanha à bolonhesa",
+        "second": "Nhoque ao sugo",
+        "third": "Tiramisù"
+      },
+      "orderLabel": "Pedido #1042",
+      "orderStatus": "Em preparo",
+      "orderTotal": "Total",
+      "steps": {
+        "received": "Recebido",
+        "preparing": "Em preparo",
+        "delivering": "Saiu para entrega"
+      },
+      "deliveryChip": "Frete calculado pela distância"
+    },
+    "features": {
+      "eyebrow": "Recursos",
+      "title": "Tudo que sua loja precisa para vender online",
+      "description": "Ferramentas pensadas para o dia a dia de quem vende: do cadastro de produtos ao acompanhamento de cada pedido.",
+      "items": {
+        "catalog": {
+          "title": "Catálogo e categorias",
+          "description": "Cadastre produtos com fotos, preços e promoções, organizados em categorias que você reordena quando quiser."
+        },
+        "orders": {
+          "title": "Pedidos em tempo real",
+          "description": "Novos pedidos chegam na hora no painel. Atualize o status e o cliente acompanha cada etapa."
+        },
+        "pages": {
+          "title": "Páginas personalizadas",
+          "description": "Crie páginas extras para a sua loja com um editor visual de arrastar e soltar."
+        },
+        "personalization": {
+          "title": "Vitrine com a sua marca",
+          "description": "Logo, favicon e cores da sua identidade aplicados em toda a experiência de compra."
+        },
+        "delivery": {
+          "title": "Frete por raio",
+          "description": "Defina faixas de distância e valores. O frete é calculado automaticamente para cada endereço."
+        },
+        "openingHours": {
+          "title": "Horários de funcionamento",
+          "description": "Configure os dias e horários de atendimento e mostre aos clientes quando a loja está aberta."
+        },
+        "payments": {
+          "title": "Formas de pagamento",
+          "description": "Ative os métodos de pagamento padrão e crie opções próprias do seu estabelecimento."
+        },
+        "team": {
+          "title": "Equipe e permissões",
+          "description": "Convide colaboradores e defina o que cada um pode acessar no painel."
+        }
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "Como funciona",
+      "title": "Do cadastro ao primeiro pedido em poucos passos",
+      "steps": {
+        "register": {
+          "title": "Cadastre seu negócio",
+          "description": "Informe os dados do estabelecimento, endereço e responsável, e ative sua assinatura."
+        },
+        "setup": {
+          "title": "Monte catálogo e vitrine",
+          "description": "Adicione produtos, configure frete, horários e pagamentos, e personalize a aparência da loja."
+        },
+        "sell": {
+          "title": "Receba pedidos",
+          "description": "Compartilhe o link da sua loja e acompanhe cada pedido até a entrega, direto do painel."
+        }
+      }
+    },
+    "customers": {
+      "eyebrow": "Para clientes",
+      "title": "Peça dos estabelecimentos da sua cidade",
+      "description": "Encontre lojas perto de você, monte seu pedido e acompanhe tudo até chegar na sua porta.",
+      "items": {
+        "search": "Busque estabelecimentos por nome, estado ou cidade",
+        "favorites": "Salve seus produtos favoritos",
+        "cart": "Monte o carrinho e finalize em poucos cliques",
+        "tracking": "Acompanhe o status do pedido em tempo real",
+        "reviews": "Avalie os produtos que você pediu",
+        "history": "Consulte seu histórico de pedidos"
+      },
+      "registerCta": "Criar minha conta",
+      "exploreCta": "Explorar estabelecimentos",
+      "preview": {
+        "searchPlaceholder": "Buscar estabelecimentos",
+        "open": "Aberto agora",
+        "closed": "Fechado",
+        "stores": {
+          "first": {
+            "name": "Cantina da Praça",
+            "location": "Curitiba · PR"
+          },
+          "second": {
+            "name": "Empório Verde",
+            "location": "Curitiba · PR"
+          },
+          "third": {
+            "name": "Padaria Aurora",
+            "location": "São José dos Pinhais · PR"
+          }
+        }
+      }
+    },
+    "cta": {
+      "title": "Pronto para colocar sua loja no ar?",
+      "description": "Crie sua conta, monte seu catálogo e comece a receber pedidos com a sua marca.",
+      "button": "Cadastrar meu negócio",
+      "login": "Já tenho conta"
+    },
+    "footer": {
+      "tagline": "Plataforma de delivery para estabelecimentos e seus clientes.",
+      "establishments": "Estabelecimentos",
+      "customers": "Clientes",
+      "legal": "Legal",
+      "links": {
+        "establishmentRegister": "Cadastrar negócio",
+        "establishmentLogin": "Entrar no painel",
+        "customerRegister": "Criar conta",
+        "customerLogin": "Entrar",
+        "explore": "Buscar estabelecimentos",
+        "privacy": "Privacidade e cookies"
+      },
+      "copyright": "Todos os direitos reservados."
+    }
+  }
+}

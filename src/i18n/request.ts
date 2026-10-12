@@ -71,7 +71,10 @@ export default getRequestConfig(async () => {
         ...(await getFile('establishment/admin/payment-methods')),
         ...(await getFile('establishment/admin/orders')),
         ...(await getFile('establishment/admin/settings')),
-},
+      },
+    },
+    landing: {
+      ...(await getFile('landing/home')),
     },
     superAdmin: {
       ...(await getFile('super-admin/login')),

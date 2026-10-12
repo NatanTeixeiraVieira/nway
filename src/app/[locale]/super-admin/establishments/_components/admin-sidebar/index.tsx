@@ -40,7 +40,7 @@ export function SuperAdminSidebar() {
     <Sidebar collapsible="offcanvas" className="border-0">
       <SidebarHeader className="gap-0 p-0">
         <div className="flex items-center gap-3 px-6 pt-7 pb-8">
-          <Logo />
+          <Logo inverted />
 
           {/* <BrandMark inverted className="size-[30px] rounded-md" />
           <div className="flex flex-col gap-0.5">
