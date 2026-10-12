@@ -19,15 +19,17 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { usePathname } from '@/i18n/navigation';
 import { TranslationAdminSidebarConstants } from './_constants/translation';
+import { getInitials } from './get-initials';
 import { useAdminUser } from './use-admin-user';
 
 export function DashboardSidebar() {
   const t = useGetTranslations(TranslationAdminSidebarConstants.path);
   const pathname = usePathname();
-  const { logout, isLoggingOut } = useAdminUser();
+  const { user, isLoading, logout, isLoggingOut } = useAdminUser();
 
   const menuItems = [
     { title: t('menu.products'), url: '/establishment/admin/products' },
@@ -91,15 +93,29 @@ export function DashboardSidebar() {
               variant="ghost"
               className="text-sidebar-foreground hover:bg-sidebar-accent/15 hover:text-sidebar-foreground h-auto w-full justify-start gap-2.5 rounded-none px-5 py-4"
             >
-              <div className="bg-brand-accent flex size-8 shrink-0 items-center justify-center rounded-md text-[12.5px] font-semibold text-white">
-                JS
-              </div>
-              <div className="flex min-w-0 flex-col items-start leading-tight">
-                <span className="text-[13.5px] font-medium">João Silva</span>
-                <span className="text-brand-muted max-w-[140px] truncate text-xs">
-                  joao@minhaloja.com
-                </span>
-              </div>
+              {isLoading || !user ? (
+                <>
+                  <Skeleton className="size-8 shrink-0 rounded-md" />
+                  <div className="flex flex-col items-start gap-1.5">
+                    <Skeleton className="h-3.5 w-24" />
+                    <Skeleton className="h-3 w-32" />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="bg-brand-accent flex size-8 shrink-0 items-center justify-center rounded-md text-[12.5px] font-semibold text-white">
+                    {getInitials(user.name)}
+                  </div>
+                  <div className="flex min-w-0 flex-col items-start leading-tight">
+                    <span className="max-w-[140px] truncate text-[13.5px] font-medium">
+                      {user.name}
+                    </span>
+                    <span className="text-brand-muted max-w-[140px] truncate text-xs">
+                      {user.email}
+                    </span>
+                  </div>
+                </>
+              )}
               <Icon
                 name="ChevronsUpDown"
                 className="text-brand-muted ml-auto size-3.5"
