@@ -1,4 +1,3 @@
-import { BrandMark } from '@/components/brand-mark';
 import { Icon } from '@/components/icon';
 import Link from '@/components/link';
 import { buttonVariants } from '@/components/ui/button';
@@ -12,17 +11,8 @@ type Props = {
 export default function CtaSection({ t }: Props) {
   return (
     <section className="mx-auto max-w-[1240px] px-5 pb-20 sm:px-8 lg:pb-24">
-      <div className="bg-brand relative isolate overflow-hidden rounded-2xl px-6 py-12 sm:px-14 sm:py-16">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 -right-24 -z-10 hidden -translate-y-1/2 sm:block"
-        >
-          <span className="border-brand-border block size-[340px] rotate-45 rounded-[56px] border" />
-          <span className="bg-brand-card absolute inset-[70px] rotate-45 rounded-[36px]" />
-        </div>
-
+      <div className="bg-brand rounded-2xl px-6 py-12 sm:px-14 sm:py-16">
         <div className="flex max-w-[560px] flex-col items-start gap-5">
-          <BrandMark inverted className="size-11" />
           <h2 className="text-3xl leading-tight font-semibold tracking-[-0.04em] text-balance text-white sm:text-[38px]">
             {t('cta.title')}
           </h2>

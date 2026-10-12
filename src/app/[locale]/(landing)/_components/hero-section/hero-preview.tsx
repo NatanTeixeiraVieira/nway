@@ -1,4 +1,3 @@
-import { BrandMark } from '@/components/brand-mark';
 import { Icon, IconName } from '@/components/icon';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
@@ -67,7 +66,9 @@ export default function HeroPreview({ t }: Props) {
 
       <Card className="gap-0 overflow-hidden py-0 shadow-xl shadow-black/5">
         <div className="bg-brand flex items-center gap-3 px-5 py-4">
-          <BrandMark inverted className="size-9" />
+          <span className="text-brand flex size-9 shrink-0 items-center justify-center rounded-lg bg-white">
+            <Icon name="Store" className="size-4" />
+          </span>
           <div className="flex min-w-0 flex-col gap-0.5">
             <span className="truncate text-[15px] font-semibold text-white">
               {t('preview.storeName')}

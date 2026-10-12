@@ -1,7 +1,6 @@
 {
   "sidebar": {
     "title": "Super Admin",
-    "subtitle": "Painel de controle",
     "menu": {
       "establishments": "Estabelecimentos"
     },

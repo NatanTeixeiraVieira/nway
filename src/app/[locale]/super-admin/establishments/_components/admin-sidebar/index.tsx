@@ -41,14 +41,6 @@ export function SuperAdminSidebar() {
       <SidebarHeader className="gap-0 p-0">
         <div className="flex items-center gap-3 px-6 pt-7 pb-8">
           <Logo inverted />
-
-          {/* <BrandMark inverted className="size-[30px] rounded-md" />
-          <div className="flex flex-col gap-0.5">
-            <span className="text-lg leading-none font-bold tracking-[-0.03em]">
-              {t('title')}
-            </span>
-            <span className="text-brand-muted text-xs">{t('subtitle')}</span>
-          </div> */}
         </div>
       </SidebarHeader>
 
