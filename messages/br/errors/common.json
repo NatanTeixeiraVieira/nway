@@ -72,6 +72,10 @@
       "title": "Usuário não encontrado",
       "description": "Não encontramos o usuário informado. Verifique os dados e tente novamente."
     },
+    "POSTAL_CODE_SERVICE_UNAVAILABLE": {
+      "title": "Consulta de CEP indisponível",
+      "description": "Não foi possível consultar o CEP agora. Tente novamente em instantes."
+    },
     "FILE_TOO_LARGE": {
       "title": "Arquivo muito grande",
       "description": "Cada arquivo pode ter no máximo 5 MB. Reduza o tamanho e tente novamente."
