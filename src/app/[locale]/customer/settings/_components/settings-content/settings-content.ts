@@ -76,6 +76,13 @@ export const useSettingsContent = () => {
       toast.success(t('toasts.orderCancelSuccess'));
       resetCancelDialog();
     },
+    // A conflict means the store moved the order on meanwhile; refetch so the
+    // list stops offering a cancel that is no longer possible.
+    onError: () => {
+      queryClient.invalidateQueries({
+        predicate: (query) => query.queryKey[0] === 'customerOrders',
+      });
+    },
   });
   useErrorHandling({ error: cancelError });
 

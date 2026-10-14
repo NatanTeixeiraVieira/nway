@@ -32,6 +32,10 @@
       "title": "Pedido já finalizado",
       "description": "Este pedido já foi marcado como entregue."
     },
+    "ORDER_STATUS_CHANGED_CONCURRENTLY": {
+      "title": "Pedido atualizado",
+      "description": "O status do pedido mudou enquanto você fazia esta ação. Confira o estado atual e tente novamente se ainda fizer sentido."
+    },
     "ORDER_ALREADY_CANCELED": {
       "title": "Pedido já cancelado",
       "description": "Este pedido já foi cancelado anteriormente."

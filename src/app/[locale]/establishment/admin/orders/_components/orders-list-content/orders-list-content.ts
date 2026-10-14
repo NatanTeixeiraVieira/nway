@@ -51,7 +51,11 @@ export const useOrdersList = () => {
 
   useErrorHandling({ error: orderDetailError });
 
-  const { mutate: changeStatus, isPending: isChangingStatus } = useMutation({
+  const {
+    mutate: changeStatus,
+    isPending: isChangingStatus,
+    error: changeStatusError,
+  } = useMutation({
     mutationFn: ({
       orderId,
       statusId,
@@ -63,7 +67,14 @@ export const useOrdersList = () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       toast.success(t('toasts.orderStatusUpdateSuccess'));
     },
+    // A conflict means the order was canceled or moved on meanwhile; refetch
+    // so the panel shows its real state.
+    onError: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
+    },
   });
+
+  useErrorHandling({ error: changeStatusError });
 
   const handleChangeStatus = (orderId: string, statusId: string) => {
     changeStatus({ orderId, statusId });
@@ -78,6 +89,9 @@ export const useOrdersList = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       toast.success(t('toasts.orderFinalizeSuccess'));
+    },
+    onError: () => {
+      queryClient.invalidateQueries({ queryKey: ['orders'] });
     },
   });
 
