@@ -3,6 +3,7 @@
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import { ORDERS_REFETCH_INTERVAL_MS } from '../../../_constants/polling';
 import { OrdersQueryKeys } from '../../../_constants/query-keys';
 import { ordersService } from '../../../_services/orders.service';
 
@@ -60,6 +61,8 @@ export const usePendingOrdersTab = () => {
       });
       return response.data;
     },
+    refetchInterval: ORDERS_REFETCH_INTERVAL_MS,
+    refetchIntervalInBackground: true,
   });
 
   useErrorHandling({ error: ordersError });

@@ -299,6 +299,19 @@ const AUTH_CONTEXT_CONFIG: Record<
   },
 };
 
+export const refreshEstablishmentSession = async (): Promise<boolean> => {
+  try {
+    const response = await fetch(
+      `${defaultBaseUrl}${AUTH_CONTEXT_CONFIG.establishment.refreshUrl}`,
+      { method: 'POST', credentials: 'include' },
+    );
+
+    return response.ok;
+  } catch {
+    return false;
+  }
+};
+
 const handleAuthError = async (
   res: Response,
   request: () => Promise<Response>,
