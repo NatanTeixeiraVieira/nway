@@ -1,13 +1,16 @@
 import { urlToFile } from '@/utils/file';
+import { AppError } from '@/errors/app-error';
 import { useDragReorder } from '@/hooks/use-drag-reorder';
 import { useErrorHandling } from '@/hooks/use-error-handling';
+import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { arrayMove } from '@dnd-kit/sortable';
 import { useEffect, useRef, useState } from 'react';
-import { useFieldArray, useForm, useWatch } from 'react-hook-form';
+import { FieldErrors, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { ProductManageDialogProps } from '.';
 import { ProductQueryKeys } from '../../_constants/query-keys';
+import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { productService } from '../../_services/product.service';
 import { ProductFormData } from '../../_types/product-form-data';
 import { useProductSchema } from '../../_validations/product-schema';
@@ -17,7 +20,59 @@ const productFieldMap = {
   PRODUCT_ALREADY_EXISTS: 'name',
   PRODUCT_NAME_ALREADY_EXISTS: 'name',
   PROMOTION_END_DATE_IN_PAST: 'promotion.endAt',
+  INVALID_PROMOTION_VALUE: 'promotion.value',
+  INVALID_PROMOTION_DATE_RANGE: 'promotion.endAt',
 } as const;
+
+const IMAGE_ERROR_CODES = new Set([
+  'INVALID_IMAGE_TYPE',
+  'INVALID_IMAGE_SIZE',
+  'IMAGES_QUANTITY_EXCEEDED',
+  'FILE_TOO_LARGE',
+  'TOO_MANY_FILES',
+]);
+
+// Mirrors ALLOWED_EXTENSIONS, PRODUCT_IMAGE_MAX_SIZE and PRODUCT_MAX_IMAGES
+// in the API's product image value object.
+const ALLOWED_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg'];
+const PRODUCT_IMAGE_MAX_SIZE = 5 * 1024 * 1024;
+export const PRODUCT_MAX_IMAGES = 8;
+
+export type ProductDialogTab =
+  | 'produto'
+  | 'imagens'
+  | 'promocao'
+  | 'campos-personalizados';
+
+const TAB_ORDER: ProductDialogTab[] = [
+  'produto',
+  'imagens',
+  'promocao',
+  'campos-personalizados',
+];
+
+const getFieldTab = (field: string): ProductDialogTab => {
+  if (field.startsWith('promotion')) return 'promocao';
+  if (field.startsWith('customFields')) return 'campos-personalizados';
+  return 'produto';
+};
+
+const getTabsWithErrors = (
+  errors: FieldErrors<ProductFormData>,
+  hasImageError: boolean,
+) => {
+  const tabs = new Set(Object.keys(errors).map(getFieldTab));
+  if (hasImageError) tabs.add('imagens');
+  return tabs;
+};
+
+const getFirstTab = (tabs: Set<ProductDialogTab>) =>
+  TAB_ORDER.find((tab) => tabs.has(tab));
+
+const isAllowedImage = (file: File) => {
+  const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
+  return ALLOWED_IMAGE_EXTENSIONS.includes(extension);
+};
 
 type UseProductManageDialogProps = Pick<
   ProductManageDialogProps,
@@ -34,6 +89,9 @@ export const useProductManageDialog = ({
   const [uploadedFiles, setUploadedFiles] = useState<File[]>([]);
   const [openCategories, setOpenCategories] = useState(false);
   const [isPromotionActive, setIsPromotionActive] = useState(false);
+  const [activeTab, setActiveTab] = useState<ProductDialogTab>('produto');
+  const [imageError, setImageError] = useState<string | null>(null);
+  const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const { productSchema } = useProductSchema();
 
   const { data: editingProduct } = useQuery({
@@ -68,7 +126,42 @@ export const useProductManageDialog = ({
     error: error ?? null,
     form,
     fieldMap: productFieldMap,
+    fieldPathPrefix: 'dto.',
+    fieldLabels: {
+      images: t('form.images'),
+      customFields: t('form.customFields'),
+      promotion: t('form.promotion'),
+    },
   });
+
+  const { errors } = form.formState;
+  const tabsWithErrors = getTabsWithErrors(errors, !!imageError);
+
+  // Server errors land on the form one render after `error` changes (the
+  // setError calls above), so the tab switch waits for `errors` to update.
+  const focusErrorTabRef = useRef(false);
+
+  useEffect(() => {
+    if (!error) return;
+    focusErrorTabRef.current = true;
+
+    if (!(error instanceof AppError)) return;
+    const hasImageServerError =
+      error.codes.some((code) => IMAGE_ERROR_CODES.has(code)) ||
+      error.fieldErrors.some(({ field }) => field.startsWith('images'));
+    if (hasImageServerError) {
+      focusErrorTabRef.current = false;
+      setActiveTab('imagens');
+    }
+  }, [error]);
+
+  const formErrorTab = getFirstTab(getTabsWithErrors(errors, false));
+
+  useEffect(() => {
+    if (!focusErrorTabRef.current || !formErrorTab) return;
+    focusErrorTabRef.current = false;
+    setActiveTab(formErrorTab);
+  }, [formErrorTab]);
 
   const promotionType = useWatch({
     control: form.control,
@@ -101,7 +194,7 @@ export const useProductManageDialog = ({
           name: editingProduct.name,
           active: editingProduct.active,
           canBeReviewed: editingProduct.canBeReviewed,
-          description: editingProduct.description,
+          description: editingProduct.description ?? '',
           price: editingProduct.price,
           promotion: editingProduct.promotion
             ? {
@@ -171,10 +264,36 @@ export const useProductManageDialog = ({
   };
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
+    const selected = Array.from(e.target.files || []);
+    e.target.value = '';
+
+    const invalidType = selected.some((file) => !isAllowedImage(file));
+    const tooLarge = selected.some(
+      (file) => file.size > PRODUCT_IMAGE_MAX_SIZE,
+    );
+    const files = selected.filter(
+      (file) => isAllowedImage(file) && file.size <= PRODUCT_IMAGE_MAX_SIZE,
+    );
+    const exceedsLimit =
+      uploadedFiles.length + files.length > PRODUCT_MAX_IMAGES;
+
+    setImageError(
+      invalidType
+        ? t('errors.imageInvalidType')
+        : tooLarge
+          ? t('errors.imageTooLarge')
+          : exceedsLimit
+            ? t('errors.imagesLimitExceeded')
+            : null,
+    );
+
     const newImages = files.map((file) => URL.createObjectURL(file));
-    setUploadedImages((prev) => [...prev, ...newImages].slice(0, 8));
-    setUploadedFiles((prev) => [...prev, ...files].slice(0, 8));
+    setUploadedImages((prev) =>
+      [...prev, ...newImages].slice(0, PRODUCT_MAX_IMAGES),
+    );
+    setUploadedFiles((prev) =>
+      [...prev, ...files].slice(0, PRODUCT_MAX_IMAGES),
+    );
   };
 
   const removeImage = (index: number) => {
@@ -209,6 +328,8 @@ export const useProductManageDialog = ({
 
   const resetDialog = () => {
     setIsPromotionActive(false);
+    setActiveTab('produto');
+    setImageError(null);
     form.reset({
       name: '',
       description: '',
@@ -239,14 +360,37 @@ export const useProductManageDialog = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  const handleSubmit = form.handleSubmit((data) => {
-    onSubmit(data, uploadedFiles, !!editingProductId);
-  });
+  const validateImages = () => {
+    if (uploadedFiles.length > 0) return true;
+    setImageError(t('errors.imagesRequired'));
+    return false;
+  };
+
+  const handleSubmit = form.handleSubmit(
+    (data) => {
+      if (!validateImages()) {
+        setActiveTab('imagens');
+        return;
+      }
+      onSubmit(data, uploadedFiles, !!editingProductId);
+    },
+    (invalidErrors) => {
+      const hasImageError = !validateImages();
+      const firstTab = getFirstTab(
+        getTabsWithErrors(invalidErrors, hasImageError),
+      );
+      if (firstTab) setActiveTab(firstTab);
+    },
+  );
 
   return {
     form,
     customFieldsArray,
     uploadedImages,
+    imageError,
+    activeTab,
+    setActiveTab,
+    tabsWithErrors,
     openCategories,
     isPromotionActive,
     promotionType,

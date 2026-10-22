@@ -22,6 +22,45 @@ type Product = FindProductsPaginated['items'][number];
 
 const SEARCH_DEBOUNCE_MS = 400;
 
+// The schema already guarantees every promotion field is filled once the
+// promotion is active, so nothing here needs a fallback.
+const toProductRequestDto = (
+  formData: ProductFormData,
+): CreateProductRequest['dto'] => {
+  const promotion = formData.promotion;
+
+  return {
+    name: formData.name,
+    description: formData.description || null,
+    price: formData.price,
+    active: formData.active,
+    canBeReviewed: formData.canBeReviewed ?? true,
+    categories: formData.categories,
+    promotion: promotion?.active
+      ? {
+          type: promotion.type!,
+          value: promotion.value!,
+          showOriginal: !!promotion.showOriginal,
+          startAt: promotion.startAt!,
+          endAt: promotion.endAt!,
+          active: true,
+        }
+      : null,
+    customFields: formData.customFields.map((field) => ({
+      id: field.id,
+      label: field.label,
+      fieldType: field.fieldType,
+      required: field.required,
+      displayOrder: field.displayOrder,
+      options: field.options.map((option) => ({
+        id: option.id,
+        label: option.label,
+        displayOrder: option.displayOrder,
+      })),
+    })),
+  };
+};
+
 export const useProductsContent = () => {
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const queryClient = useQueryClient();
@@ -111,46 +150,8 @@ export const useProductsContent = () => {
     error: createError,
   } = useMutation({
     mutationFn: async (data: { formData: ProductFormData; images: File[] }) => {
-      const promotionActive =
-        data.formData.promotion?.active &&
-        data.formData.promotion?.type &&
-        data.formData.promotion?.value !== undefined;
-      const promotionData = promotionActive
-        ? {
-            type:
-              data.formData.promotion!.type === 'percent'
-                ? 'percent'
-                : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.value!,
-            showOriginal: !!data.formData.promotion!.showOriginal,
-            startAt: data.formData.promotion!.startAt || new Date(),
-            endAt: data.formData.promotion!.endAt || new Date(),
-            active: !!data.formData.promotion!.active,
-          }
-        : null;
-
       const createData: CreateProductRequest = {
-        dto: {
-          name: data.formData.name,
-          description: data.formData.description || null,
-          price: data.formData.price,
-          active: data.formData.active,
-          canBeReviewed: data.formData.canBeReviewed ?? true,
-          categories: data.formData.categories,
-          promotion: promotionData,
-          customFields: data.formData.customFields.map((field) => ({
-            id: field.id,
-            label: field.label,
-            fieldType: field.fieldType,
-            required: field.required,
-            displayOrder: field.displayOrder,
-            options: field.options.map((option) => ({
-              id: option.id,
-              label: option.label,
-              displayOrder: option.displayOrder,
-            })),
-          })),
-        },
+        dto: toProductRequestDto(data.formData),
         images: data.images,
       };
 
@@ -174,47 +175,9 @@ export const useProductsContent = () => {
       images: File[];
       productId: string;
     }) => {
-      const promotionActive =
-        data.formData.promotion?.active &&
-        data.formData.promotion?.type &&
-        data.formData.promotion?.value !== undefined;
-      const promotionData = promotionActive
-        ? {
-            type:
-              data.formData.promotion!.type === 'percent'
-                ? 'percent'
-                : ('value' as 'percent' | 'value'),
-            value: data.formData.promotion!.value!,
-            showOriginal: data.formData.promotion!.showOriginal!,
-            startAt: data.formData.promotion!.startAt || new Date(),
-            endAt: data.formData.promotion!.endAt || new Date(),
-            active: !!data.formData.promotion!.active,
-          }
-        : null;
-
       const updateData: UpdateProductRequest = {
         id: data.productId,
-        dto: {
-          name: data.formData.name,
-          description: data.formData.description || null,
-          price: data.formData.price,
-          active: data.formData.active,
-          canBeReviewed: data.formData.canBeReviewed ?? true,
-          categories: data.formData.categories,
-          promotion: promotionData,
-          customFields: data.formData.customFields.map((field) => ({
-            id: field.id,
-            label: field.label,
-            fieldType: field.fieldType,
-            required: field.required,
-            displayOrder: field.displayOrder,
-            options: field.options.map((option) => ({
-              id: option.id,
-              label: option.label,
-              displayOrder: option.displayOrder,
-            })),
-          })),
-        },
+        dto: toProductRequestDto(data.formData),
         images: data.images,
       };
 

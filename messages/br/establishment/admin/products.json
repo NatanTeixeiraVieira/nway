@@ -74,7 +74,8 @@
       "customFieldRequired": "Obrigatório",
       "customFieldOptions": "Opções",
       "customFieldOptionPlaceholder": "Digite a opção",
-      "customFieldAddOption": "Adicionar Opção"
+      "customFieldAddOption": "Adicionar Opção",
+      "imagesHelper": "PNG ou JPG até 5MB (mínimo 1, máximo 8 imagens)"
     },
     "promotion": {
       "title": "Gerenciar Promoção",
@@ -104,7 +105,18 @@
       "promotionEndBeforeStart": "A data final da promoção deve ser depois da inicial.",
       "promotionEndInPast": "A data final da promoção não pode estar no passado.",
       "customFieldLabelTooLong": "O rótulo deve ter no máximo 150 caracteres.",
-      "customFieldOptionLabelTooLong": "A opção deve ter no máximo 100 caracteres."
+      "customFieldOptionLabelTooLong": "A opção deve ter no máximo 100 caracteres.",
+      "priceRequired": "Informe o preço do produto.",
+      "tooManyCategories": "Selecione no máximo 50 categorias.",
+      "promotionTypeRequired": "Selecione o tipo de promoção.",
+      "promotionValueRequired": "Informe o valor do desconto.",
+      "promotionValuePositive": "O desconto deve ser maior que zero.",
+      "promotionStartAtRequired": "Informe a data de início da promoção.",
+      "promotionEndAtRequired": "Informe a data de término da promoção.",
+      "imagesRequired": "Adicione pelo menos uma imagem do produto.",
+      "imageInvalidType": "Apenas imagens PNG ou JPG são permitidas. Arquivos de outros formatos foram ignorados.",
+      "imageTooLarge": "Cada imagem deve ter no máximo 5MB. Arquivos maiores foram ignorados.",
+      "imagesLimitExceeded": "O produto pode ter no máximo 8 imagens. As excedentes foram ignoradas."
     },
     "toasts": {
       "createSuccess": "Produto criado com sucesso!",

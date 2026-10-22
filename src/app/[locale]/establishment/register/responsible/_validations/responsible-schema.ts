@@ -10,18 +10,18 @@ import { TranslationRegisterEstablishmentResponsibleConstants } from '../_consta
 
 const getSchema = (t: Translator) => {
   return z.object({
-    name: requiredCommonFieldSchema(t('errors.nameRequired')).min(
-      3,
-      t('errors.nameMinLength'),
-    ),
+    name: requiredCommonFieldSchema(t('errors.nameRequired'))
+      .min(3, t('errors.nameMinLength'))
+      .max(80, t('errors.nameTooLong')),
     cpf: requiredCommonFieldSchema(t('errors.cpfInvalid'))
       .max(14, t('errors.cpfInvalid'))
       .refine((value) => isValidCPF(value), {
         message: t('errors.cpfInvalid'),
       }),
-    phoneNumber: requiredCommonFieldSchema(t('errors.phoneRequired'))
-      .min(10, t('errors.phoneInvalid'))
-      .max(11, t('errors.phoneInvalid')),
+    phoneNumber: requiredCommonFieldSchema(t('errors.phoneRequired')).regex(
+      /^\d{10,11}$/,
+      t('errors.phoneInvalid'),
+    ),
   });
 };
 

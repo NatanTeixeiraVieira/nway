@@ -22,6 +22,7 @@ export const useStepsFormData = <T extends FieldValues>({
       form.reset(stepsData[dataKey] as unknown as T, {
         keepDefaultValues: true,
         keepDirty: true,
+        keepErrors: true,
       });
     });
 

@@ -1,11 +1,10 @@
 import { toast } from '@/components/ui/sonner';
-import { AppError, AppErrorFieldError } from '@/errors/app-error';
+import { AppError } from '@/errors/app-error';
 import {
-  KNOWN_ERROR_CODES,
-  KNOWN_VALIDATION_CODES,
-} from '@/errors/known-error-codes';
+  resolveBusinessMessage,
+  resolveFieldDescription,
+} from '@/errors/resolve-error-message';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { Translator } from '@/types/validations';
 import { useEffect } from 'react';
 import { FieldPath, FieldValues, UseFormReturn } from 'react-hook-form';
 
@@ -16,44 +15,41 @@ type Props<T extends FieldValues = FieldValues> = {
   onError?: (error: Error | AppError) => void;
   form?: UseFormReturn<T>;
   fieldMap?: FieldMap<T>;
+  // Stripped from every `fieldErrors[].field` before lookup, for endpoints
+  // whose payload is nested under a wrapper key (e.g. multipart `dto.`).
+  fieldPathPrefix?: string;
+  // Titles the fallback toast with the field's label when a field error
+  // can't be attached to the form, so the user still knows what's wrong.
+  fieldLabels?: Partial<Record<string, string>>;
 };
 
 type ToastEntry = { title: string; description: string };
 
-const resolveBusinessMessage = (
-  t: Translator,
-  code: string,
-  part: 'title' | 'description',
-) => {
-  const key = KNOWN_ERROR_CODES.has(code) ? code : 'GENERIC_ERROR';
-  return t(`${key}.${part}`);
-};
-
-const resolveFieldDescription = (
-  t: Translator,
-  tValidation: Translator,
-  fieldError: AppErrorFieldError,
-) =>
-  fieldError.codes
-    .map((code) =>
-      fieldError.source === 'validation'
-        ? KNOWN_VALIDATION_CODES.has(code)
-          ? tValidation(code)
-          : t('GENERIC_ERROR.description')
-        : resolveBusinessMessage(t, code, 'description'),
-    )
-    .join(' ');
-
 const fieldExistsOnForm = <T extends FieldValues>(
   form: UseFormReturn<T>,
   field: FieldPath<T>,
-) => form.getValues(field) !== undefined;
+) => {
+  if (form.getValues(field) !== undefined) return true;
+
+  // A registered-but-empty leaf (e.g. `promotion.value` right after the
+  // promotion is enabled) reads as undefined; its parent object doesn't.
+  const parentPath = field.split('.').slice(0, -1).join('.');
+  if (!parentPath) return false;
+
+  const parent: unknown = form.getValues(parentPath as FieldPath<T>);
+  return typeof parent === 'object' && parent !== null;
+};
+
+const stripPrefix = (field: string, prefix?: string) =>
+  prefix && field.startsWith(prefix) ? field.slice(prefix.length) : field;
 
 export const useErrorHandling = <T extends FieldValues = FieldValues>({
   error,
   onError,
   form,
   fieldMap,
+  fieldPathPrefix,
+  fieldLabels,
 }: Props<T>) => {
   const t = useGetTranslations('common.errorMessages');
   const tValidation = useGetTranslations('common.validationMessages');
@@ -78,8 +74,9 @@ export const useErrorHandling = <T extends FieldValues = FieldValues>({
     );
 
     error.fieldErrors.forEach((fieldError) => {
+      const field = stripPrefix(fieldError.field, fieldPathPrefix);
       const targetField = (fieldMap?.[fieldError.codes[0]] ??
-        fieldError.field) as FieldPath<T>;
+        field) as FieldPath<T>;
       const canSetField = Boolean(form) && fieldExistsOnForm(form!, targetField);
 
       if (canSetField) {
@@ -90,9 +87,10 @@ export const useErrorHandling = <T extends FieldValues = FieldValues>({
       }
 
       const title =
-        fieldError.source === 'domain'
+        fieldLabels?.[field] ??
+        (fieldError.source === 'domain'
           ? resolveBusinessMessage(t, fieldError.codes[0], 'title')
-          : t('GENERIC_ERROR.title');
+          : t('GENERIC_ERROR.title'));
       unresolved.push({
         title,
         description: resolveFieldDescription(t, tValidation, fieldError),
@@ -123,7 +121,13 @@ export const useErrorHandling = <T extends FieldValues = FieldValues>({
 
     if (unresolved.length > 0) {
       toast.error(unresolved[0].title, {
-        description: unresolved.map((entry) => entry.description).join(' '),
+        description: unresolved
+          .map((entry) =>
+            unresolved.length > 1 && entry.title !== unresolved[0].title
+              ? `${entry.title}: ${entry.description}`
+              : entry.description,
+          )
+          .join(' '),
       });
     }
   }, [error]);

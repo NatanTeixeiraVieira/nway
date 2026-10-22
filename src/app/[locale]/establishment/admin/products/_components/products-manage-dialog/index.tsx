@@ -51,7 +51,11 @@ import { Category } from '../../../categories/_types/category';
 import { TranslationAdminProductsConstants } from '../../_constants/translation';
 import { ProductFormData } from '../../_types/product-form-data';
 import CustomFieldRow from './custom-field-row';
-import { useProductManageDialog } from './product-manage-dialog';
+import {
+  ProductDialogTab,
+  PRODUCT_MAX_IMAGES,
+  useProductManageDialog,
+} from './product-manage-dialog';
 import SortableProductImage from './sortable-product-image';
 
 export type ProductManageDialogProps = {
@@ -78,6 +82,10 @@ export default function ProductManageDialog({
     form,
     customFieldsArray,
     uploadedImages,
+    imageError,
+    activeTab,
+    setActiveTab,
+    tabsWithErrors,
     openCategories,
     isPromotionActive,
     price,
@@ -111,14 +119,30 @@ export default function ProductManageDialog({
           onSubmit={handleSubmit}
           className="space-y-6 overflow-y-auto"
         >
-          <Tabs defaultValue="produto" className="w-full h-145">
+          <Tabs
+            value={activeTab}
+            onValueChange={(value) => setActiveTab(value as ProductDialogTab)}
+            className="w-full h-145"
+          >
             <TabsList className="grid w-full grid-cols-4">
-              <TabsTrigger value="produto">{t('form.productName')}</TabsTrigger>
-              <TabsTrigger value="imagens">{t('form.images')}</TabsTrigger>
-              <TabsTrigger value="promocao">{t('form.promotion')}</TabsTrigger>
-              <TabsTrigger value="campos-personalizados">
-                {t('form.customFields')}
-              </TabsTrigger>
+              {(
+                [
+                  ['produto', t('form.productName')],
+                  ['imagens', t('form.images')],
+                  ['promocao', t('form.promotion')],
+                  ['campos-personalizados', t('form.customFields')],
+                ] as const
+              ).map(([tab, label]) => (
+                <TabsTrigger key={tab} value={tab}>
+                  {label}
+                  {tabsWithErrors.has(tab) && (
+                    <span
+                      aria-hidden
+                      className="ml-1.5 size-1.5 rounded-full bg-destructive"
+                    />
+                  )}
+                </TabsTrigger>
+              ))}
             </TabsList>
 
             <TabsContent value="produto" className="space-y-4">
@@ -345,11 +369,18 @@ export default function ProductManageDialog({
                     {t('form.imagesTitle')}
                   </h3>
                   <span className="text-sm text-muted-foreground">
-                    {uploadedImages.length}/8 {t('form.imagesCountSuffix')}
+                    {uploadedImages.length}/{PRODUCT_MAX_IMAGES}{' '}
+                    {t('form.imagesCountSuffix')}
                   </span>
                 </div>
 
-                {uploadedImages.length < 8 && (
+                {imageError && (
+                  <p role="alert" className="text-destructive text-xs">
+                    {imageError}
+                  </p>
+                )}
+
+                {uploadedImages.length < PRODUCT_MAX_IMAGES && (
                   <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6">
                     <div className="text-center">
                       <Icon name="Upload" className="mx-auto h-12 w-12 text-muted-foreground/50" />
@@ -371,7 +402,7 @@ export default function ProductManageDialog({
                           />
                         </label>
                         <p className="mt-2 text-xs text-muted-foreground">
-                          PNG, JPG e SVG até 5MB (máximo 8 imagens)
+                          {t('form.imagesHelper')}
                         </p>
                       </div>
                     </div>

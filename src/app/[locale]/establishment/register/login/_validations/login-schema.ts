@@ -10,7 +10,9 @@ import { TranslationRegisterEstablishmentLoginConstants } from '../_constants/tr
 const getSchema = (t: Translator) => {
   return z
     .object({
-      email: z.email(t('errors.emailInvalid')),
+      email: z
+        .email(t('errors.emailInvalid'))
+        .max(255, t('errors.emailTooLong')),
       password: requiredCommonFieldSchema(t('errors.passwordRequired')).min(
         8,
         t('errors.passwordMinLength'),

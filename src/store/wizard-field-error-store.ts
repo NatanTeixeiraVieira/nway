@@ -1,27 +1,37 @@
+import { AppErrorFieldError } from '@/errors/app-error';
 import { create } from 'zustand';
 
-type WizardFieldError = { field: string; code: string };
+export type WizardFieldError = Pick<AppErrorFieldError, 'codes' | 'source'> & {
+  step: string;
+  field: string;
+};
 
 type WizardFieldErrorStore = {
-  pendingFieldError: WizardFieldError | null;
-  setPendingFieldError: (fieldError: WizardFieldError) => void;
-  consumePendingFieldError: () => WizardFieldError | null;
+  pendingFieldErrors: WizardFieldError[];
+  setPendingFieldErrors: (fieldErrors: WizardFieldError[]) => void;
+  consumePendingFieldErrors: (step: string) => WizardFieldError[];
 };
 
 /**
- * Carries a single backend field error across a client-side redirect between
- * steps of a multi-step wizard, for the rare case where the step that throws
- * the error doesn't own the field it applies to (e.g. a later step submits
- * data collected on an earlier, already-committed step).
+ * Carries backend field errors across client-side redirects between steps
+ * of a multi-step wizard, for the case where the step that receives the
+ * error doesn't own the fields it applies to (e.g. a later step submits data
+ * collected on earlier, already-committed steps). Each step consumes only
+ * its own entries, so errors for later steps survive until they're reached.
  */
 export const useWizardFieldErrorStore = create<WizardFieldErrorStore>(
   (set, get) => ({
-    pendingFieldError: null,
-    setPendingFieldError: (fieldError) => set({ pendingFieldError: fieldError }),
-    consumePendingFieldError: () => {
-      const current = get().pendingFieldError;
-      set({ pendingFieldError: null });
-      return current;
+    pendingFieldErrors: [],
+    setPendingFieldErrors: (fieldErrors) =>
+      set({ pendingFieldErrors: fieldErrors }),
+    consumePendingFieldErrors: (step) => {
+      const { pendingFieldErrors } = get();
+      set({
+        pendingFieldErrors: pendingFieldErrors.filter(
+          (fieldError) => fieldError.step !== step,
+        ),
+      });
+      return pendingFieldErrors.filter((fieldError) => fieldError.step === step);
     },
   }),
 );

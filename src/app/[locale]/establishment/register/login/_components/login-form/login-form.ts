@@ -5,24 +5,16 @@ import { useWizardFieldErrorStore } from '@/store/wizard-field-error-store';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
-import { StepsInfos, StepsList } from '../../../_constants/steps';
+import { StepsList } from '../../../_constants/steps';
+import { useWizardFieldErrors } from '../../../_hooks/use-wizard-field-errors';
 import { registerEstablishmentStepsService } from '../../../_services/register-establishment-steps';
+import { splitRegisterError } from '../../../_utils/split-register-error';
 import { TranslationRegisterEstablishmentLoginConstants } from '../../_constants/translation';
 import { registerEstablishmnentService } from '../../_services/register-establishment';
 import { LoginFormData } from '../../_types/login';
 import { useLoginSchema } from '../../_validations/login-schema';
-
-// CNPJ_ALREADY_EXISTS/SLUG_ALREADY_EXISTS are thrown by the register call made
-// on this (login) step, but the `cnpj`/`urlSlug` fields live on the earlier
-// establishment step, already submitted. See the wizard field-error escape
-// hatch documented in the root/frontend CLAUDE.md.
-const ESTABLISHMENT_STEP_FIELD_CODES: Record<string, string> = {
-  CNPJ_ALREADY_EXISTS: 'cnpj',
-  SLUG_ALREADY_EXISTS: 'urlSlug',
-  RESERVED_SLUG: 'urlSlug',
-};
 
 export const useLoginForm = () => {
   const t = useGetTranslations(
@@ -60,7 +52,7 @@ export const useLoginForm = () => {
 
         cnpj: steps.establishment.cnpj,
 
-        establishmentName: steps.establishment.legalName,
+        establishmentName: steps.establishment.establishmentName,
         establishmentPhoneNumber: `55${steps.establishment.phone}`,
         slug: steps.establishment.urlSlug,
         email: loginData.email,
@@ -81,27 +73,35 @@ export const useLoginForm = () => {
     },
   });
 
-  const setPendingFieldError = useWizardFieldErrorStore(
-    (state) => state.setPendingFieldError,
+  const setPendingFieldErrors = useWizardFieldErrorStore(
+    (state) => state.setPendingFieldErrors,
   );
 
-  const establishmentStepCode =
-    error instanceof AppError
-      ? error.codes.find((code) => code in ESTABLISHMENT_STEP_FIELD_CODES)
-      : undefined;
+  useWizardFieldErrors({ form, step: 'login' });
+
+  // Most of the register payload was collected on earlier steps, so a field
+  // error usually belongs to a form that isn't mounted here. See the wizard
+  // field-error escape hatch documented in the frontend CLAUDE.md.
+  const crossStepError = useMemo(() => {
+    if (!(error instanceof AppError)) return null;
+
+    const { fieldErrors, leftover } = splitRegisterError(error);
+    const firstStep = StepsList.find(({ name }) =>
+      fieldErrors.some(({ step }) => step === name && step !== 'login'),
+    );
+
+    return firstStep ? { fieldErrors, leftover, firstStep } : null;
+  }, [error]);
 
   useEffect(() => {
-    if (!establishmentStepCode) return;
+    if (!crossStepError) return;
 
-    setPendingFieldError({
-      field: ESTABLISHMENT_STEP_FIELD_CODES[establishmentStepCode],
-      code: establishmentStepCode,
-    });
-    router.push(StepsInfos.establishment.path);
-  }, [establishmentStepCode]);
+    setPendingFieldErrors(crossStepError.fieldErrors);
+    router.push(crossStepError.firstStep.path);
+  }, [crossStepError]);
 
   useErrorHandling({
-    error: establishmentStepCode ? null : error,
+    error: crossStepError ? crossStepError.leftover : error,
     form,
     fieldMap: { EMAIL_ALREADY_IN_USE: 'email' },
   });

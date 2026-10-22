@@ -9,16 +9,28 @@ import { TranslationRegisterEstablishmentAddressConstants } from '../_constants/
 
 const getSchema = (t: Translator) => {
   return z.object({
-    postalCode: requiredCommonFieldSchema(t('errors.postalCodeRequired')).min(
-      8,
+    postalCode: requiredCommonFieldSchema(t('errors.postalCodeRequired')).regex(
+      /^\d{8}$/,
       t('errors.postalCodeInvalid'),
     ),
     state: requiredCommonFieldSchema(t('errors.stateRequired')),
     city: requiredCommonFieldSchema(t('errors.cityRequired')),
-    neighborhood: requiredCommonFieldSchema(t('errors.neighborhoodRequired')),
-    street: requiredCommonFieldSchema(t('errors.streetRequired')),
-    streetNumber: requiredCommonFieldSchema(t('errors.numberRequired')),
-    complement: z.string().optional(),
+    neighborhood: requiredCommonFieldSchema(
+      t('errors.neighborhoodRequired'),
+    ).max(80, t('errors.neighborhoodTooLong')),
+    street: requiredCommonFieldSchema(t('errors.streetRequired')).max(
+      120,
+      t('errors.streetTooLong'),
+    ),
+    streetNumber: requiredCommonFieldSchema(t('errors.numberRequired')).max(
+      10,
+      t('errors.numberTooLong'),
+    ),
+    complement: z
+      .string()
+      .trim()
+      .max(150, t('errors.complementTooLong'))
+      .optional(),
   });
 };
 

@@ -1,20 +1,32 @@
-import { KNOWN_ERROR_CODES } from '@/errors/known-error-codes';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useQuerySuccess } from '@/hooks/use-query-success';
 import { useGetTranslations } from '@/i18n/get-translations';
-import { useWizardFieldErrorStore } from '@/store/wizard-field-error-store';
 import { isValidCNPJ } from '@/validations/common-schemas';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
-import { FocusEvent, useEffect, useState } from 'react';
+import { ChangeEvent, FocusEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useMutateStepsForm } from '../../../_hooks/use-mutate-steps-form';
 import { useStepsFormData } from '../../../_hooks/use-steps-form-data';
+import { useWizardFieldErrors } from '../../../_hooks/use-wizard-field-errors';
 import { RegisterEstablishmentQueryKeys } from '../../_constants/query-keys';
 import { TranslationRegisterEstablishmentConstants } from '../../_constants/translation';
 import { cnpjInfosService } from '../../_services/cnpj-infos';
 import { EstablishmentFormData } from '../../_types/establishment';
 import { useEstablishmentSchema } from '../../_validations/establishment-schema';
+
+// Keeps the input within what the API's slug format accepts while the user
+// types. A trailing hyphen is left alone so "minha-" can become "minha-loja";
+// the schema rejects it if it's still there on submit.
+const normalizeSlugInput = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s_]+/g, '-')
+    .replace(/[^a-z0-9-]/g, '')
+    .replace(/-{2,}/g, '-')
+    .replace(/^-+/, '');
 
 export const useEstablishmentForm = () => {
   const t = useGetTranslations(TranslationRegisterEstablishmentConstants.path);
@@ -52,23 +64,7 @@ export const useEstablishmentForm = () => {
 
   useStepsFormData({ form, dataKey: 'establishment' });
 
-  const tErrors = useGetTranslations('common.errorMessages');
-  const consumePendingFieldError = useWizardFieldErrorStore(
-    (state) => state.consumePendingFieldError,
-  );
-
-  useEffect(() => {
-    const pending = consumePendingFieldError();
-    if (!pending) return;
-
-    const key = KNOWN_ERROR_CODES.has(pending.code)
-      ? pending.code
-      : 'GENERIC_ERROR';
-    form.setError(pending.field as keyof EstablishmentFormData, {
-      message: tErrors(`${key}.description`),
-    });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useWizardFieldErrors({ form, step: 'establishment' });
 
   const handleSubmit = form.handleSubmit(
     (establishment: EstablishmentFormData) => {
@@ -88,10 +84,18 @@ export const useEstablishmentForm = () => {
     form.setValue('legalName', '');
   };
 
+  const handleUrlSlugChange = (
+    event: ChangeEvent<HTMLInputElement>,
+    onChange: (value: string) => void,
+  ) => {
+    onChange(normalizeSlugInput(event.target.value));
+  };
+
   return {
     form,
     mutation,
     handleCnpjBlur,
+    handleUrlSlugChange,
     t,
     handleSubmit,
   };

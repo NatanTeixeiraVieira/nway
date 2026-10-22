@@ -14,8 +14,14 @@ import FormActionButtons from '../../../_components/form-action-buttons';
 import { useEstablishmentForm } from './establishment-form';
 
 export default function EstablishmentForm() {
-  const { form, mutation, handleCnpjBlur, t, handleSubmit } =
-    useEstablishmentForm();
+  const {
+    form,
+    mutation,
+    handleCnpjBlur,
+    handleUrlSlugChange,
+    t,
+    handleSubmit,
+  } = useEstablishmentForm();
 
   return (
     <Form form={form} onSubmit={handleSubmit} className="space-y-4">
@@ -104,7 +110,9 @@ export default function EstablishmentForm() {
               </div>
               <Input
                 placeholder={t('placeholders.url')}
+                maxLength={150}
                 {...field}
+                onChange={(event) => handleUrlSlugChange(event, field.onChange)}
                 className="flex-1 border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>

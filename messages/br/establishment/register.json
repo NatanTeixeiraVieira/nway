@@ -36,7 +36,6 @@
         }
       }
     },
-
     "address": {
       "loginQuestion": "Já tem uma conta?",
       "loginLink": "Faça login",
@@ -62,10 +61,13 @@
         "cityRequired": "Selecione uma cidade.",
         "neighborhoodRequired": "Bairro é obrigatório.",
         "streetRequired": "Rua é obrigatória.",
-        "numberRequired": "Número é obrigatório."
+        "numberRequired": "Número é obrigatório.",
+        "neighborhoodTooLong": "O bairro deve ter no máximo 80 caracteres.",
+        "streetTooLong": "A rua deve ter no máximo 120 caracteres.",
+        "numberTooLong": "O número deve ter no máximo 10 caracteres.",
+        "complementTooLong": "O complemento deve ter no máximo 150 caracteres."
       }
     },
-
     "responsible": {
       "responsibleName": "Nome do responsável",
       "responsibleCpf": "CPF do responsável",
@@ -80,10 +82,10 @@
         "nameMinLength": "O nome deve conter pelo menos 3 caracteres.",
         "cpfInvalid": "CPF inválido.",
         "phoneRequired": "O telefone é obrigatório.",
-        "phoneInvalid": "Telefone inválido."
+        "phoneInvalid": "Telefone inválido.",
+        "nameTooLong": "O nome deve ter no máximo 80 caracteres."
       }
     },
-
     "company": {
       "cnpj": "CNPJ",
       "socialReason": "Razão social",
@@ -104,10 +106,15 @@
         "legalNameRequired": "A razão social é obrigatória.",
         "establishmentNameRequired": "Nome do estabelecimento é obrigatório.",
         "phoneRequired": "Telefone é obrigatório.",
-        "urlSlugRequired": "URL é obrigatória."
+        "urlSlugRequired": "URL é obrigatória.",
+        "establishmentNameMinLength": "O nome do estabelecimento deve ter pelo menos 3 caracteres.",
+        "establishmentNameTooLong": "O nome do estabelecimento deve ter no máximo 150 caracteres.",
+        "phoneInvalid": "Telefone inválido.",
+        "urlSlugTooLong": "A URL deve ter no máximo 150 caracteres.",
+        "urlSlugInvalid": "Use apenas letras minúsculas sem acento, números e hífens entre palavras (ex.: minha-loja).",
+        "urlSlugReserved": "Esse endereço é reservado pelo sistema. Escolha outro."
       }
     },
-
     "login": {
       "email": "Email",
       "password": "Senha",
@@ -122,10 +129,10 @@
         "passwordRequired": "A senha é obrigatória.",
         "passwordMinLength": "A senha deve ter no mínimo 8 caracteres.",
         "confirmPasswordRequired": "A confirmação de senha é obrigatória.",
-        "passwordsDoNotMatch": "As senhas não conferem."
+        "passwordsDoNotMatch": "As senhas não conferem.",
+        "emailTooLong": "O email deve ter no máximo 255 caracteres."
       }
     },
-
     "confirmation": {
       "title": "Verifique seu email",
       "subtitle": "Enviamos um código de 6 dígitos para ",

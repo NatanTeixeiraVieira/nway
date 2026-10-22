@@ -8,6 +8,7 @@ import { useForm } from 'react-hook-form';
 import { AddressFormProps } from '.';
 import { useMutateStepsForm } from '../../../_hooks/use-mutate-steps-form';
 import { useStepsFormData } from '../../../_hooks/use-steps-form-data';
+import { useWizardFieldErrors } from '../../../_hooks/use-wizard-field-errors';
 import { useStepsStore } from '../../../_store/steps';
 import { AddressQueryKeys } from '../../_constants/query-keys';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
@@ -94,6 +95,7 @@ export const useAddressForm = ({ states }: Props) => {
   }, [postalCodeInfosData]);
 
   useStepsFormData({ form, dataKey: 'address' });
+  useWizardFieldErrors({ form, step: 'address' });
 
   const handleSubmit = form.handleSubmit((address: AddressFormData) => {
     mutation.mutate({ address });
