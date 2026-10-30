@@ -1,5 +1,6 @@
 'use client';
 
+import { EditLockNotice } from '@/components/edit-lock-notice';
 import { Icon } from '@/components/icon';
 import { PageHeading } from '@/components/page-heading';
 import {
@@ -32,6 +33,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { AppError } from '@/errors/app-error';
+import { useEditLock } from '@/hooks/use-edit-lock';
+import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -42,6 +46,7 @@ import { toast } from 'sonner';
 import * as z from 'zod';
 import { TranslationAdminSettingsConstants } from './_constants/translation';
 import { settingsService } from './_services/settings.service';
+import { EstablishmentSettings } from './_types/settings';
 import {
   settingsSchemaInfer,
   useSettingsSchema,
@@ -54,6 +59,7 @@ const ESTABLISHMENT_SETTINGS_QUERY_KEY = ['establishment-settings'];
 const Settings = () => {
   const queryClient = useQueryClient();
   const t = useGetTranslations(TranslationAdminSettingsConstants.path);
+  const tEditLock = useGetTranslations('common.editLock');
   const { settingsSchema } = useSettingsSchema();
   const [deactivateDialogOpen, setDeactivateDialogOpen] = useState(false);
 
@@ -66,7 +72,7 @@ const Settings = () => {
     },
   });
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: ESTABLISHMENT_SETTINGS_QUERY_KEY,
     queryFn: async () => {
       const response = await settingsService.findAllEstablishmentSettings();
@@ -74,28 +80,92 @@ const Settings = () => {
     },
   });
 
+  const applySettings = (settings: EstablishmentSettings) => {
+    form.reset({
+      name: settings.name,
+      description: settings.description ?? '',
+      slug: settings.slug,
+    });
+  };
+
   useEffect(() => {
-    if (data) {
-      form.reset({
-        name: data.name,
-        description: data.description ?? '',
-        slug: data.slug,
-      });
-    }
+    if (data) applySettings(data);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, form]);
+
+  const reloadSettings = async () => {
+    const { data: fresh } = await refetch();
+    if (fresh) applySettings(fresh);
+  };
+
+  // Opening this screen isn't editing yet: the lock is only taken on the
+  // first change, and until then it just watches whether someone else is.
+  // Settings and personalization share the establishment's lock.
+  const editLock = useEditLock({
+    resource: { type: 'establishment-settings' },
+    mode: 'demand',
+    onTakenOver: (previousHolder) => {
+      reloadSettings();
+      toast.success(
+        previousHolder
+          ? tEditLock('toasts.released').replace('{name}', previousHolder.name)
+          : tEditLock('toasts.releasedGeneric'),
+      );
+    },
+    onResumed: (changed) => {
+      if (!changed) return;
+      reloadSettings();
+      toast.info(tEditLock('toasts.reloaded'));
+    },
+  });
+
+  const { isDirty } = form.formState;
+
+  useEffect(() => {
+    if (isDirty && editLock.status === 'idle') editLock.acquire();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDirty, editLock.status]);
+
+  // Someone else got there first: drop the local changes.
+  useEffect(() => {
+    if (editLock.status === 'locked' && data) applySettings(data);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editLock.status]);
 
   const router = useRouter();
 
   const updateMutation = useMutation({
-    mutationFn: settingsService.update,
+    mutationFn: (request: Parameters<typeof settingsService.update>[0]) =>
+      settingsService.update(request, editLock.sessionHeaders),
     onSuccess: async () => {
+      // The form must be clean before releasing, otherwise the dirty-state
+      // effect takes the lock right back (the refetched data only resets it
+      // after the release).
+      form.reset(form.getValues());
       await queryClient.invalidateQueries({
         queryKey: ESTABLISHMENT_SETTINGS_QUERY_KEY,
       });
       toast.success(t('toasts.saveSuccess'));
+      // Saved means nothing pending here anymore: let others edit.
+      editLock.release();
     },
-    onError: () => {
-      toast.error(t('toasts.saveError'));
+  });
+
+  useErrorHandling({
+    error: updateMutation.error,
+    form,
+    fieldMap: {
+      SLUG_ALREADY_EXISTS: 'slug',
+      RESERVED_SLUG: 'slug',
+      INVALID_SLUG: 'slug',
+    },
+    onError: (error) => {
+      if (
+        error instanceof AppError &&
+        error.codes.includes('EDIT_LOCK_NOT_HELD')
+      ) {
+        editLock.verify();
+      }
     },
   });
 
@@ -111,7 +181,9 @@ const Settings = () => {
     },
   });
 
-  const onSubmit = (formData: SettingsFormData) => {
+  const onSubmit = async (formData: SettingsFormData) => {
+    if (!(await editLock.acquire())) return;
+
     updateMutation.mutate({
       name: formData.name,
       description:
@@ -150,6 +222,12 @@ const Settings = () => {
           className="space-y-6"
         >
           <TabsContent value="seo" className="space-y-4">
+            <EditLockNotice
+              status={editLock.status}
+              holder={editLock.holder}
+              idleExpiresAt={editLock.idleExpiresAt}
+              onRetry={editLock.retry}
+            />
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -164,7 +242,10 @@ const Settings = () => {
                     <Icon name="Loader2" className="h-6 w-6 animate-spin text-muted-foreground" />
                   </div>
                 ) : (
-                  <>
+                  <fieldset
+                    disabled={editLock.isReadOnly}
+                    className="space-y-4"
+                  >
                     <FormField
                       control={form.control}
                       name="name"
@@ -227,14 +308,16 @@ const Settings = () => {
                         </FormItem>
                       )}
                     />
-                  </>
+                  </fieldset>
                 )}
               </CardContent>
             </Card>
             <div className="flex justify-end">
               <Button
                 type="submit"
-                disabled={isLoading || updateMutation.isPending}
+                disabled={
+                  isLoading || updateMutation.isPending || editLock.isReadOnly
+                }
               >
                 {updateMutation.isPending && (
                   <Icon name="Loader2" className="mr-2 h-4 w-4 animate-spin" />

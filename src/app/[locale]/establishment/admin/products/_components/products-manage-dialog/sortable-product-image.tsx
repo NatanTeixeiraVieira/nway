@@ -16,6 +16,7 @@ type SortableProductImageProps = {
   dragLabel: string;
   removeLabel: string;
   onRemove: () => void;
+  disabled?: boolean;
 };
 
 export default function SortableProductImage({
@@ -26,9 +27,10 @@ export default function SortableProductImage({
   dragLabel,
   removeLabel,
   onRemove,
+  disabled,
 }: SortableProductImageProps) {
   const { attributes, listeners, transform, transition, isDragging, setNodeRef } =
-    useSortable({ id });
+    useSortable({ id, disabled });
 
   const style = {
     transform: CSS.Transform.toString(transform),

@@ -62,6 +62,18 @@ setup('authenticate establishment A', async () => {
   );
 });
 
+setup('authenticate establishment A second collaborator', async () => {
+  const baseline = readBaseline();
+  const email = baseline.establishments.a.secondCollaboratorEmail;
+  if (!email) throw new Error('Baseline has no second collaborator for A');
+
+  await loginAndSaveState(
+    'v1/collaborator/login',
+    { email, password: baseline.password },
+    path.join(AUTH_DIR, 'establishment-a-second.json'),
+  );
+});
+
 setup('authenticate establishment B', async () => {
   const baseline = readBaseline();
   await loginAndSaveState(

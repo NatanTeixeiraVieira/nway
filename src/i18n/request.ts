@@ -26,6 +26,7 @@ export default getRequestConfig(async () => {
         ...(await getFile('errors/category')).errorMessages,
         ...(await getFile('errors/page')).errorMessages,
         ...(await getFile('errors/reference')).errorMessages,
+        ...(await getFile('errors/edit-lock')).errorMessages,
       },
       validationMessages: {
         ...(await getFile('errors/validation-constraints')).validationMessages,
@@ -34,6 +35,7 @@ export default getRequestConfig(async () => {
       ...(await getFile('common/metadata')),
       ...(await getFile('common/cookies')),
       ...(await getFile('common/privacy')),
+      ...(await getFile('common/edit-lock')),
     },
     customer: {
       ...(await getFile('customer/login')),

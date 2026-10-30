@@ -17,10 +17,12 @@ export const settingsService = {
 
   update: async (
     data: UpdateSettingsRequest,
+    headers?: Record<string, string>,
   ): Promise<FetcherResponse<void>> => {
     const response = await api.put<void>(
       `/v1/establishment/update-settings`,
       data,
+      { headers },
     );
 
     return response;

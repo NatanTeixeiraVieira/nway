@@ -1,0 +1,27 @@
+{
+  "editLock": {
+    "badge": "Em edição por '{name}'",
+    "locked": {
+      "title": "'{name}' está editando este item",
+      "description": "Você está no modo leitura. Assim que '{name}' terminar, a edição é liberada para você automaticamente.",
+      "sameCollaboratorTitle": "Você já está editando este item em outra aba",
+      "sameCollaboratorDescription": "Feche a outra aba para editar por aqui. A edição é liberada automaticamente assim que ela for fechada.",
+      "retry": "Tentar agora"
+    },
+    "lost": {
+      "title": "Sua sessão de edição expirou por inatividade",
+      "description": "Para continuar editando, retome a sessão.",
+      "resume": "Retomar edição"
+    },
+    "idle": {
+      "title": "A edição será liberada em '{time}' por inatividade",
+      "description": "Qualquer interação com a página mantém a edição com você."
+    },
+    "toasts": {
+      "released": "'{name}' terminou a edição. Você já pode editar.",
+      "releasedGeneric": "A edição foi liberada. Você já pode editar.",
+      "reloaded": "Outro colaborador alterou este item enquanto sua sessão estava expirada. Os dados foram recarregados."
+    },
+    "backToPages": "Voltar para páginas"
+  }
+}

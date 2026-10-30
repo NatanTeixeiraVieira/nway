@@ -23,6 +23,8 @@ const badgeVariants = cva(
         success:
           "bg-success-muted text-success-foreground font-semibold [a&]:hover:bg-success-muted/80",
         neutral: "bg-secondary text-foreground [a&]:hover:bg-secondary/80",
+        warning:
+          "bg-warning-muted text-warning-foreground font-semibold [a&]:hover:bg-warning-muted/80",
       },
     },
     defaultVariants: {

@@ -1,6 +1,7 @@
 import { pageService } from '@/app/[locale]/establishment/(admin-editor)/admin/pages/editor/[id]/_services/page.service';
 import { SimplePage } from '@/app/[locale]/establishment/(admin-editor)/admin/pages/editor/[id]/_types/page';
 import { toast } from '@/components/ui/sonner';
+import { EDIT_LOCK_HEARTBEAT_INTERVAL_MS } from '@/constants/edit-lock';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -59,6 +60,8 @@ export const usePageTabContent = () => {
       const response = await pageService.findAllEstablishmentPages();
       return response.data;
     },
+    // Keeps the "Em edição por" badges in step with the edit-lock heartbeat.
+    refetchInterval: EDIT_LOCK_HEARTBEAT_INTERVAL_MS,
   });
 
   const handleCreateSubmit = (data: PagesFormData) => {

@@ -1,4 +1,5 @@
 import { SimplePage } from '@/app/[locale]/establishment/(admin-editor)/admin/pages/editor/[id]/_types/page';
+import { EditLockBadge } from '@/components/edit-lock-badge';
 import Link from '@/components/link';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -70,6 +71,12 @@ export default function SortablePageCard({
                 >
                   {page.isActive ? t('card.active') : t('card.inactive')}
                 </Badge>
+                {page.editingBy && (
+                  <EditLockBadge
+                    holderName={page.editingBy.name}
+                    className="shrink-0"
+                  />
+                )}
               </div>
               <CardDescription className="flex items-center gap-1 text-xs">
                 <Icon name="ExternalLink" className="w-3 h-3" />/{page.slug}

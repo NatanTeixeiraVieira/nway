@@ -1,3 +1,4 @@
+import { EditLockEditor } from '@/services/edit-lock.service';
 import { Pagination } from '@/types/pagination';
 
 export type FindRole = {
@@ -9,6 +10,7 @@ export type FindRole = {
     id: string;
     name: string;
   }[];
+  editingBy: EditLockEditor | null;
 };
 
 export type FindRolesPaginated = Pagination<FindRole>;

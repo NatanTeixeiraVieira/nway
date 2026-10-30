@@ -5,6 +5,7 @@ import common from '../../messages/br/errors/common.json';
 import customer from '../../messages/br/errors/customer.json';
 import customerAddresses from '../../messages/br/errors/customer-addresses.json';
 import deliveryPrice from '../../messages/br/errors/delivery-price.json';
+import editLock from '../../messages/br/errors/edit-lock.json';
 import establishment from '../../messages/br/errors/establishment.json';
 import order from '../../messages/br/errors/order.json';
 import page from '../../messages/br/errors/page.json';
@@ -24,6 +25,7 @@ const errorMessageFiles = [
   customer,
   customerAddresses,
   deliveryPrice,
+  editLock,
   establishment,
   order,
   page,

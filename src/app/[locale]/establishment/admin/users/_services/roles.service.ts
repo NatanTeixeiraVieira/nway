@@ -29,11 +29,11 @@ export const rolesService = {
     return await api.post<CreateRolesResponse>('/v1/role', data);
   },
 
-  async update({
-    id,
-    ...body
-  }: UpdateRoleRequest): Promise<FetcherResponse<void>> {
-    return await api.put<void>(`/v1/role/${id}`, body);
+  async update(
+    { id, ...body }: UpdateRoleRequest,
+    headers?: Record<string, string>,
+  ): Promise<FetcherResponse<void>> {
+    return await api.put<void>(`/v1/role/${id}`, body, { headers });
   },
 
   async delete(id: string): Promise<FetcherResponse<void>> {

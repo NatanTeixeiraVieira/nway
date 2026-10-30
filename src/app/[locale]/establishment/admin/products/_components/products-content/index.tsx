@@ -26,6 +26,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
+import { EditLockBadge } from '@/components/edit-lock-badge';
 import { Icon } from '@/components/icon';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { formatCurrency } from '@/utils/format-currency';
@@ -220,21 +221,28 @@ export default function ProductsContent() {
                         </div>
                       </TableCell>
                       <TableCell>
-                        <Badge
-                          variant={product.active ? 'success' : 'neutral'}
-                          className="gap-2"
-                        >
-                          <span
-                            className={
-                              product.active
-                                ? 'bg-success size-1.5 rounded-full'
-                                : 'bg-muted-foreground-soft size-1.5 rounded-full'
-                            }
-                          />
-                          {product.active
-                            ? t('table.active')
-                            : t('table.inactive')}
-                        </Badge>
+                        <div className="flex flex-col items-start gap-1">
+                          <Badge
+                            variant={product.active ? 'success' : 'neutral'}
+                            className="gap-2"
+                          >
+                            <span
+                              className={
+                                product.active
+                                  ? 'bg-success size-1.5 rounded-full'
+                                  : 'bg-muted-foreground-soft size-1.5 rounded-full'
+                              }
+                            />
+                            {product.active
+                              ? t('table.active')
+                              : t('table.inactive')}
+                          </Badge>
+                          {product.editingBy && (
+                            <EditLockBadge
+                              holderName={product.editingBy.name}
+                            />
+                          )}
+                        </div>
                       </TableCell>
                       <TableCell>
                         {product.promotion?.active ? (

@@ -1,5 +1,6 @@
 'use client';
 
+import { EDIT_LOCK_HEARTBEAT_INTERVAL_MS } from '@/constants/edit-lock';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -124,6 +125,8 @@ export const useProductsContent = () => {
       });
       return response.data;
     },
+    // Keeps the "Em edição por" badges in step with the edit-lock heartbeat.
+    refetchInterval: EDIT_LOCK_HEARTBEAT_INTERVAL_MS,
   });
 
   const { data: categoriesData } = useQuery({
@@ -174,6 +177,7 @@ export const useProductsContent = () => {
       formData: ProductFormData;
       images: File[];
       productId: string;
+      headers?: Record<string, string>;
     }) => {
       const updateData: UpdateProductRequest = {
         id: data.productId,
@@ -181,10 +185,13 @@ export const useProductsContent = () => {
         images: data.images,
       };
 
-      return await productService.update(updateData);
+      return await productService.update(updateData, data.headers);
     },
-    onSuccess: () => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({ queryKey: ProductQueryKeys.lists() });
+      queryClient.invalidateQueries({
+        queryKey: ProductQueryKeys.findById(variables.productId),
+      });
       toast.success(t('toasts.updateSuccess'));
       setIsDialogOpen(false);
       setEditingProductId(null);
@@ -209,12 +216,14 @@ export const useProductsContent = () => {
     data: ProductFormData,
     images: File[],
     isEdit: boolean,
+    headers?: Record<string, string>,
   ) => {
     if (isEdit && editingProductId) {
       mutateUpdate({
         formData: data,
         images,
         productId: editingProductId,
+        headers,
       });
       return;
     }

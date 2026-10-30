@@ -1,3 +1,4 @@
+import { EditLockEditor } from '@/services/edit-lock.service';
 import { Pagination } from '@/types/pagination';
 
 export type PromotionType = 'percent' | 'value';
@@ -96,6 +97,7 @@ export type FindProductsPaginated = Pagination<{
     id: 'bf64f4bd-9854-4fe4-9dbb-919b07e1806b';
     name: 'teste';
   }[];
+  editingBy: EditLockEditor | null;
 }>;
 
 export type FindProductById = {

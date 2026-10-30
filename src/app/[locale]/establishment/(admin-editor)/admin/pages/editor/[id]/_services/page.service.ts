@@ -31,11 +31,11 @@ export const pageService = {
     return response;
   },
 
-  async update({
-    id,
-    ...dto
-  }: UpdatePageRequest): Promise<FetcherResponse<void>> {
-    const response = await api.put<void>(`/v1/page/${id}`, dto);
+  async update(
+    { id, ...dto }: UpdatePageRequest,
+    headers?: Record<string, string>,
+  ): Promise<FetcherResponse<void>> {
+    const response = await api.put<void>(`/v1/page/${id}`, dto, { headers });
 
     return response;
   },

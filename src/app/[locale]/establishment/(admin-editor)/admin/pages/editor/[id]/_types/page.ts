@@ -1,3 +1,4 @@
+import { EditLockEditor } from '@/services/edit-lock.service';
 import { FindAll } from '@/types/pagination';
 import { ProjectData } from '@grapesjs/studio-sdk';
 
@@ -32,6 +33,7 @@ export type SimplePage = {
   templateCode: string | null;
   slug: string;
   isActive: boolean;
+  editingBy: EditLockEditor | null;
 };
 
 export type FindAllEstablishmentPages = FindAll<SimplePage>;

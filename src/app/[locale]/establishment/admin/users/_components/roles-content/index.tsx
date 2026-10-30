@@ -1,5 +1,7 @@
 'use client';
 
+import { EditLockBadge } from '@/components/edit-lock-badge';
+import { EditLockNotice } from '@/components/edit-lock-notice';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -36,6 +38,8 @@ export default function RolesContent() {
     form,
     isRoleDialogOpen,
     selectedRole,
+    editLock,
+    isReadOnly,
     roles,
     functionalities,
     isDeleteDialogOpen,
@@ -98,6 +102,12 @@ export default function RolesContent() {
                 </div>
               </CardTitle>
               <CardDescription>{role.description}</CardDescription>
+              {role.editingBy && (
+                <EditLockBadge
+                  holderName={role.editingBy.name}
+                  className="w-fit"
+                />
+              )}
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
@@ -125,108 +135,119 @@ export default function RolesContent() {
             </DialogTitle>
           </DialogHeader>
 
+          {selectedRole && (
+            <EditLockNotice
+              status={editLock.status}
+              holder={editLock.holder}
+              idleExpiresAt={editLock.idleExpiresAt}
+              onRetry={editLock.retry}
+            />
+          )}
+
           <Form form={form} onSubmit={handleSubmit} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="name"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel required>{t('dialog.nameLabel')}</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t('dialog.namePlaceholder')}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="description"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('dialog.descriptionLabel')}</FormLabel>
-                  <FormControl>
-                    <Input
-                      placeholder={t('dialog.descriptionPlaceholder')}
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="functionalities"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{t('dialog.functionalitiesLabel')}</FormLabel>
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-2 p-3 bg-muted rounded-lg">
-                      <Checkbox
-                        id="select-all"
-                        checked={
-                          field.value.length === functionalities?.items.length
-                        }
-                        onCheckedChange={(checked) => {
-                          if (checked) {
-                            field.onChange(
-                              functionalities?.items.map((f) => f.id),
-                            );
-                          } else {
-                            field.onChange([]);
-                          }
-                        }}
+            <fieldset disabled={isReadOnly} className="contents">
+              <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel required>{t('dialog.nameLabel')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t('dialog.namePlaceholder')}
+                        {...field}
                       />
-                      <Label htmlFor="select-all" className="font-medium">
-                        {t('dialog.selectAllLabel')}
-                      </Label>
-                    </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                    <div className="grid grid-cols-1 gap-2 ml-6">
-                      {functionalities?.items.map((functionality) => (
-                        <div
-                          key={functionality.id}
-                          className="flex items-center space-x-2 "
-                        >
-                          <Checkbox
-                            id={functionality.id}
-                            checked={field.value.includes(functionality.id)}
-                            onCheckedChange={(checked) => {
-                              if (checked) {
-                                field.onChange([
-                                  ...field.value,
-                                  functionality.id,
-                                ]);
-                              } else {
-                                field.onChange(
-                                  field.value.filter(
-                                    (id: string) => id !== functionality.id,
-                                  ),
-                                );
-                              }
-                            }}
-                            className="cursor-pointer"
-                          />
-                          <Label
-                            htmlFor={functionality.id}
-                            className="text-sm text-muted-foreground cursor-pointer"
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('dialog.descriptionLabel')}</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder={t('dialog.descriptionPlaceholder')}
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="functionalities"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('dialog.functionalitiesLabel')}</FormLabel>
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-2 p-3 bg-muted rounded-lg">
+                        <Checkbox
+                          id="select-all"
+                          checked={
+                            field.value.length === functionalities?.items.length
+                          }
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              field.onChange(
+                                functionalities?.items.map((f) => f.id),
+                              );
+                            } else {
+                              field.onChange([]);
+                            }
+                          }}
+                        />
+                        <Label htmlFor="select-all" className="font-medium">
+                          {t('dialog.selectAllLabel')}
+                        </Label>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-2 ml-6">
+                        {functionalities?.items.map((functionality) => (
+                          <div
+                            key={functionality.id}
+                            className="flex items-center space-x-2 "
                           >
-                            {functionality.name}
-                          </Label>
-                        </div>
-                      ))}
+                            <Checkbox
+                              id={functionality.id}
+                              checked={field.value.includes(functionality.id)}
+                              onCheckedChange={(checked) => {
+                                if (checked) {
+                                  field.onChange([
+                                    ...field.value,
+                                    functionality.id,
+                                  ]);
+                                } else {
+                                  field.onChange(
+                                    field.value.filter(
+                                      (id: string) => id !== functionality.id,
+                                    ),
+                                  );
+                                }
+                              }}
+                              className="cursor-pointer"
+                            />
+                            <Label
+                              htmlFor={functionality.id}
+                              className="text-sm text-muted-foreground cursor-pointer"
+                            >
+                              {functionality.name}
+                            </Label>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </fieldset>
 
             <DialogFooter>
               <Button
@@ -237,11 +258,13 @@ export default function RolesContent() {
               >
                 {t('dialog.cancel')}
               </Button>
-              <Button disabled={isCreating || isUpdating} type="submit">
-                {selectedRole
-                  ? t('dialog.updateButton')
-                  : t('dialog.createButton')}
-              </Button>
+              {!isReadOnly && (
+                <Button disabled={isCreating || isUpdating} type="submit">
+                  {selectedRole
+                    ? t('dialog.updateButton')
+                    : t('dialog.createButton')}
+                </Button>
+              )}
             </DialogFooter>
           </Form>
         </DialogContent>

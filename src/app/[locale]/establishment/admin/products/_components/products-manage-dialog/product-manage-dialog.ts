@@ -1,6 +1,8 @@
+import { toast } from '@/components/ui/sonner';
 import { urlToFile } from '@/utils/file';
 import { AppError } from '@/errors/app-error';
 import { useDragReorder } from '@/hooks/use-drag-reorder';
+import { useEditLock } from '@/hooks/use-edit-lock';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -91,10 +93,12 @@ export const useProductManageDialog = ({
   const [isPromotionActive, setIsPromotionActive] = useState(false);
   const [activeTab, setActiveTab] = useState<ProductDialogTab>('produto');
   const [imageError, setImageError] = useState<string | null>(null);
+  const [reloadToken, setReloadToken] = useState(0);
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
+  const tEditLock = useGetTranslations('common.editLock');
   const { productSchema } = useProductSchema();
 
-  const { data: editingProduct } = useQuery({
+  const { data: editingProduct, refetch: refetchEditingProduct } = useQuery({
     queryKey: ProductQueryKeys.findById(editingProductId),
     queryFn: async () => {
       if (!editingProductId) return;
@@ -103,6 +107,35 @@ export const useProductManageDialog = ({
     },
     enabled: !!editingProductId,
   });
+
+  // Re-applies the freshest product to the form even when the refetched
+  // data is identical (react-query would keep the same reference).
+  const reloadEditingProduct = async () => {
+    await refetchEditingProduct();
+    setReloadToken((token) => token + 1);
+  };
+
+  const editLock = useEditLock({
+    resource:
+      isOpen && editingProductId
+        ? { type: 'product', id: editingProductId }
+        : null,
+    onTakenOver: (previousHolder) => {
+      reloadEditingProduct();
+      toast.success(
+        previousHolder
+          ? tEditLock('toasts.released').replace('{name}', previousHolder.name)
+          : tEditLock('toasts.releasedGeneric'),
+      );
+    },
+    onResumed: (changed) => {
+      if (!changed) return;
+      reloadEditingProduct();
+      toast.info(tEditLock('toasts.reloaded'));
+    },
+  });
+
+  const isReadOnly = !!editingProductId && editLock.isReadOnly;
 
   const form = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
@@ -153,6 +186,9 @@ export const useProductManageDialog = ({
       focusErrorTabRef.current = false;
       setActiveTab('imagens');
     }
+
+    if (error.codes.includes('EDIT_LOCK_NOT_HELD')) editLock.verify();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [error]);
 
   const formErrorTab = getFirstTab(getTabsWithErrors(errors, false));
@@ -251,7 +287,7 @@ export const useProductManageDialog = ({
     };
 
     loadInitialData();
-  }, [editingProduct, form]);
+  }, [editingProduct, form, reloadToken]);
 
   const handlePromotionToggle = (active: boolean) => {
     setIsPromotionActive(active);
@@ -368,11 +404,18 @@ export const useProductManageDialog = ({
 
   const handleSubmit = form.handleSubmit(
     (data) => {
+      if (isReadOnly) return;
+
       if (!validateImages()) {
         setActiveTab('imagens');
         return;
       }
-      onSubmit(data, uploadedFiles, !!editingProductId);
+      onSubmit(
+        data,
+        uploadedFiles,
+        !!editingProductId,
+        editLock.sessionHeaders,
+      );
     },
     (invalidErrors) => {
       const hasImageError = !validateImages();
@@ -385,6 +428,8 @@ export const useProductManageDialog = ({
 
   return {
     form,
+    editLock,
+    isReadOnly,
     customFieldsArray,
     uploadedImages,
     imageError,

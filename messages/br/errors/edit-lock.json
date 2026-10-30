@@ -1,0 +1,16 @@
+{
+  "errorMessages": {
+    "EDIT_LOCK_NOT_HELD": {
+      "title": "Edição não liberada",
+      "description": "Outro colaborador assumiu a edição deste item ou sua sessão de edição expirou. Suas alterações não foram salvas."
+    },
+    "EDIT_LOCK_LOST": {
+      "title": "Sessão de edição encerrada",
+      "description": "Sua sessão de edição deste item foi encerrada."
+    },
+    "INVALID_EDIT_SESSION": {
+      "title": "Sessão de edição inválida",
+      "description": "Recarregue a página e tente novamente."
+    }
+  }
+}

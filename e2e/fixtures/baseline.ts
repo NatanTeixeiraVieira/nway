@@ -21,6 +21,7 @@ type EstablishmentBaseline = {
   id: string;
   slug: string;
   collaboratorEmail: string;
+  secondCollaboratorEmail?: string;
   productId?: string;
   secondProductId?: string;
   promoActiveProductId?: string;
@@ -49,6 +50,11 @@ export function readBaseline(): Baseline {
 
 export const AUTH_STATE = {
   establishmentA: path.join(__dirname, '../.auth/establishment-a.json'),
+  // Another collaborator of establishment A, for two-people-same-data flows.
+  establishmentASecond: path.join(
+    __dirname,
+    '../.auth/establishment-a-second.json',
+  ),
   establishmentB: path.join(__dirname, '../.auth/establishment-b.json'),
   establishmentC: path.join(__dirname, '../.auth/establishment-c.json'),
   establishmentD: path.join(__dirname, '../.auth/establishment-d.json'),

@@ -16,17 +16,54 @@ import {
   tableComponent,
   youtubeAssetProvider,
 } from '@grapesjs/studio-sdk-plugins';
+import { EditLockNotice } from '@/components/edit-lock-notice';
+import { Button } from '@/components/ui/button';
+import { useGetTranslations } from '@/i18n/get-translations';
 import StudioEditor from '@grapesjs/studio-sdk/react';
 import '@grapesjs/studio-sdk/style';
 import { Loader2 } from 'lucide-react';
+import NextLink from 'next/link';
 import { usePageEditor } from './page-editor';
 import { ptBR } from './pt-br';
 
 export default function PageEditor() {
-  const { page, isLoadingPage, handleSave, handleEditorReady } =
-    usePageEditor();
+  const {
+    page,
+    isLoadingPage,
+    editLock,
+    isEditorReady,
+    handleSave,
+    handleEditorReady,
+  } = usePageEditor();
+  const tEditLock = useGetTranslations('common.editLock');
 
-  if (isLoadingPage || !page) {
+  // The editor is only mounted for whoever holds the lock; once mounted it
+  // stays (so unsaved work survives a lost lock) and the notice floats on top.
+  const isWaitingForLock =
+    editLock.status === 'idle' || editLock.status === 'acquiring';
+
+  if (editLock.status === 'locked' && !isEditorReady) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center p-4">
+        <EditLockNotice
+          status={editLock.status}
+          holder={editLock.holder}
+          idleExpiresAt={editLock.idleExpiresAt}
+          onRetry={editLock.retry}
+          className="w-full max-w-lg"
+          secondaryAction={
+            <Button type="button" variant="ghost" size="sm" asChild>
+              <NextLink href="/establishment/admin/pages">
+                {tEditLock('backToPages')}
+              </NextLink>
+            </Button>
+          }
+        />
+      </div>
+    );
+  }
+
+  if (isLoadingPage || !page || (isWaitingForLock && !isEditorReady)) {
     return (
       <div className="flex h-screen w-full items-center justify-center">
         <Loader2 className="size-8 animate-spin text-muted-foreground" />
@@ -36,6 +73,13 @@ export default function PageEditor() {
 
   return (
     <>
+      <EditLockNotice
+        status={editLock.status}
+        holder={editLock.holder}
+        idleExpiresAt={editLock.idleExpiresAt}
+        onRetry={editLock.retry}
+        className="fixed right-4 bottom-4 z-50 max-w-md shadow-lg"
+      />
       <StudioEditor
         onReady={handleEditorReady}
         options={{
