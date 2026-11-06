@@ -40,7 +40,9 @@ test('a product being edited by one collaborator is read-only for another until 
 
   // 1. The first collaborator opens the product and holds the edit.
   const editorDialog = await openEditDialog(editorPage);
-  await expect(editorDialog.getByLabel('Nome do Produto')).toBeEnabled();
+  await expect(
+    editorDialog.getByRole('textbox', { name: 'Nome do Produto' }),
+  ).toBeEnabled();
 
   // 2. The second one sees who is editing, both in the listing...
   await viewerPage.goto('/br/establishment/admin/products');
@@ -55,7 +57,9 @@ test('a product being edited by one collaborator is read-only for another until 
   await expect(
     viewerDialog.getByText(`${editorName} está editando este item`),
   ).toBeVisible();
-  await expect(viewerDialog.getByLabel('Nome do Produto')).toBeDisabled();
+  await expect(
+    viewerDialog.getByRole('textbox', { name: 'Nome do Produto' }),
+  ).toBeDisabled();
   await expect(
     viewerDialog.getByRole('button', { name: /Atualizar/ }),
   ).toHaveCount(0);
@@ -64,7 +68,9 @@ test('a product being edited by one collaborator is read-only for another until 
   await editorDialog.getByRole('button', { name: 'Cancelar' }).click();
   await viewerDialog.getByRole('button', { name: 'Tentar agora' }).click();
 
-  await expect(viewerDialog.getByLabel('Nome do Produto')).toBeEnabled();
+  await expect(
+    viewerDialog.getByRole('textbox', { name: 'Nome do Produto' }),
+  ).toBeEnabled();
   await expect(
     viewerDialog.getByText(`${editorName} está editando este item`),
   ).toHaveCount(0);

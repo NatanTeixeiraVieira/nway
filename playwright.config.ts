@@ -16,7 +16,7 @@ export default defineConfig({
   testDir: '.',
   testMatch: '**/__tests__/e2e/**/*.spec.ts',
   // Many specs share and mutate the same seeded customer1/customer2
-  // account's cart concurrently (e2e-seed.ts only seeds two customers,
+  // account's cart concurrently (e2e-seed.ts only seeds a few customers,
   // reused broadly across specs — unlike establishments, which get
   // dedicated ones where a spec needs exclusive ownership). Running in
   // parallel causes genuine races on that shared, mutable cart state, not

@@ -128,6 +128,15 @@ setup('authenticate customer 2', async () => {
   );
 });
 
+setup('authenticate customer 3', async () => {
+  const baseline = readBaseline();
+  await loginAndSaveState(
+    'v1/customer/login',
+    { email: baseline.customers['3'].email, password: baseline.password },
+    path.join(AUTH_DIR, 'customer-3.json'),
+  );
+});
+
 setup('authenticate super admin', async () => {
   const credentials = readSuperAdminCredentials();
   await loginAndSaveState(

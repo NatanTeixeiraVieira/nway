@@ -42,7 +42,7 @@ export default function HeaderSearchInput({ slug }: Props) {
 
   return (
     <SearchField
-      containerClassName="hidden max-w-[380px] flex-1 sm:block sm:w-auto"
+      containerClassName="order-last basis-full sm:order-none sm:w-auto sm:max-w-[380px] sm:flex-1 sm:basis-auto"
       className="bg-background h-[42px]"
       value={value}
       onChange={(event) => setValue(event.target.value)}

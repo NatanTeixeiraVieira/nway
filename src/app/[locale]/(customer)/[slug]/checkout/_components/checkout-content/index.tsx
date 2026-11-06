@@ -24,6 +24,7 @@ export default function CheckoutContent({ slug }: Props) {
     citiesData,
     deliveryQuote,
     isLoadingDeliveryQuote,
+    isDeliveryQuoteEnabled,
     paymentMethods,
     isLoadingPaymentMethods,
     selectedPaymentMethodId,
@@ -34,6 +35,9 @@ export default function CheckoutContent({ slug }: Props) {
     hasMissingCustomFieldAnswers,
     hasUnavailableItems,
     isDeliveryUnavailable,
+    isDeliveryQuoteFailed,
+    isPostalCodeMissing,
+    isPaymentMethodMissing,
     isEstablishmentClosed,
   } = useCheckoutContent({ slug });
 
@@ -77,12 +81,16 @@ export default function CheckoutContent({ slug }: Props) {
             hasDefaultAddress={hasDefaultAddress}
             deliveryQuote={deliveryQuote}
             isLoadingDeliveryQuote={isLoadingDeliveryQuote}
+            isDeliveryQuoteEnabled={isDeliveryQuoteEnabled}
             onConfirm={handleConfirm}
             isConfirming={isConfirming}
             canConfirm={canConfirm}
             hasMissingCustomFieldAnswers={hasMissingCustomFieldAnswers}
             hasUnavailableItems={hasUnavailableItems}
             isDeliveryUnavailable={isDeliveryUnavailable}
+            isDeliveryQuoteFailed={isDeliveryQuoteFailed}
+            isPostalCodeMissing={isPostalCodeMissing}
+            isPaymentMethodMissing={isPaymentMethodMissing}
             isEstablishmentClosed={isEstablishmentClosed}
           />
         </div>

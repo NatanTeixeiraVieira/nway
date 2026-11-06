@@ -1,0 +1,8 @@
+{
+  "error": {
+    "title": "Algo deu errado",
+    "description": "Não foi possível carregar esta tela. Tente novamente ou volte ao painel.",
+    "retry": "Tentar novamente",
+    "backToPanel": "Voltar ao painel"
+  }
+}

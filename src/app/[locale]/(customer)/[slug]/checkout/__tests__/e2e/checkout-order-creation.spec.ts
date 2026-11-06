@@ -66,7 +66,14 @@ test('customer completes checkout with an existing default address', async ({
   // SectionCard renders its title as a styled <span>, not a heading
   // element — matches how every other section on this page is asserted.
   await expect(page.getByText('Método de Pagamento')).toBeVisible();
+
+  const missingPaymentMethodMessage = page.getByText(
+    'Selecione uma forma de pagamento para continuar.',
+  );
+  await expect(missingPaymentMethodMessage).toBeVisible();
+
   await page.getByText('Cartão de Crédito', { exact: true }).click();
+  await expect(missingPaymentMethodMessage).toBeHidden();
 
   const confirmButton = page.getByRole('button', { name: 'Confirmar Pedido' });
   await expect(confirmButton).toBeEnabled();

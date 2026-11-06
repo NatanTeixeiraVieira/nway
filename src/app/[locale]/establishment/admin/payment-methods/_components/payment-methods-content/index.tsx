@@ -28,7 +28,9 @@ export default function PaymentMethodsContent() {
     itemsPerPage,
     handleOpenCreateDialog,
     handleEdit,
-    deletePaymentMethod,
+    paymentMethodToDelete,
+    setPaymentMethodToDelete,
+    handleConfirmDelete,
     resetDialog,
     handleToggleCustomPaymentMethod,
     handleToggleDefaultPaymentMethod,
@@ -81,7 +83,9 @@ export default function PaymentMethodsContent() {
         onPageChange={setCurrentPage}
         handleOpenCreateDialog={handleOpenCreateDialog}
         handleEdit={handleEdit}
-        deletePaymentMethod={deletePaymentMethod}
+        paymentMethodToDelete={paymentMethodToDelete}
+        setPaymentMethodToDelete={setPaymentMethodToDelete}
+        handleConfirmDelete={handleConfirmDelete}
         resetDialog={resetDialog}
         onToggleActive={handleToggleCustomPaymentMethod}
         isMethodChangingActivation={isCustomMethodChangingActivation}

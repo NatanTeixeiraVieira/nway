@@ -49,7 +49,9 @@ type CustomPaymentMethodsSectionProps = {
   onPageChange: (page: number) => void;
   handleOpenCreateDialog: () => void;
   handleEdit: (paymentMethod: PaymentMethod) => void;
-  deletePaymentMethod: (id: string) => void;
+  paymentMethodToDelete: PaymentMethod | null;
+  setPaymentMethodToDelete: (paymentMethod: PaymentMethod | null) => void;
+  handleConfirmDelete: () => void;
   resetDialog: () => void;
   onToggleActive: (paymentMethod: PaymentMethod, active: boolean) => void;
   isMethodChangingActivation: (id: string) => boolean;
@@ -74,7 +76,9 @@ export default function CustomPaymentMethodsSection({
   onPageChange,
   handleOpenCreateDialog,
   handleEdit,
-  deletePaymentMethod,
+  paymentMethodToDelete,
+  setPaymentMethodToDelete,
+  handleConfirmDelete,
   resetDialog,
   onToggleActive,
   isMethodChangingActivation,
@@ -161,7 +165,7 @@ export default function CustomPaymentMethodsSection({
                     <Button
                       variant="ghost"
                       size="icon"
-                      onClick={() => deletePaymentMethod(method.id)}
+                      onClick={() => setPaymentMethodToDelete(method)}
                       disabled={isDeleting}
                     >
                       <Icon name="Trash2" className="h-4 w-4" />
@@ -257,6 +261,52 @@ export default function CustomPaymentMethodsSection({
               </DialogFooter>
             </div>
           </Form>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog
+        open={!!paymentMethodToDelete}
+        onOpenChange={(open) => {
+          if (!open) setPaymentMethodToDelete(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('customSection.deleteDialog.title')}</DialogTitle>
+            <DialogDescription>
+              {t('customSection.deleteDialog.description')}
+            </DialogDescription>
+          </DialogHeader>
+
+          {paymentMethodToDelete && (
+            <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
+              <span className="text-muted-foreground">
+                {t('customSection.dialog.nameLabel')}:
+              </span>{' '}
+              <span className="font-medium">{paymentMethodToDelete.name}</span>
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setPaymentMethodToDelete(null)}
+              disabled={isDeleting}
+            >
+              {t('customSection.dialog.cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting
+                ? t('customSection.deleteDialog.deleting')
+                : t('customSection.deleteDialog.confirm')}
+            </Button>
+          </DialogFooter>
         </DialogContent>
       </Dialog>
     </>

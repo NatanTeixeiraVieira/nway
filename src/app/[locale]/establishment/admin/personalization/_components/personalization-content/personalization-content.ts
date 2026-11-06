@@ -1,10 +1,12 @@
 import { toast } from '@/components/ui/sonner';
 import { AppError } from '@/errors/app-error';
 import { useEditLock } from '@/hooks/use-edit-lock';
+import { useUnsavedChangesGuard } from '@/hooks/use-unsaved-changes-guard';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AdminSidebarQueryKeys } from '../../../_components/admin-sidebar/_constants/query-keys';
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { PersonalizationProps } from '.';
@@ -69,6 +71,9 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
       editLock.release();
       queryClient.invalidateQueries({
         queryKey: PersonalizationQueryKeys.findPersonalizationSettings(),
+      });
+      queryClient.invalidateQueries({
+        queryKey: AdminSidebarQueryKeys.adminUser,
       });
     },
   });
@@ -152,6 +157,10 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
 
   const { isDirty } = form.formState;
 
+  const unsavedChangesGuard = useUnsavedChangesGuard(
+    isDirty && !editLock.isReadOnly,
+  );
+
   useEffect(() => {
     if (isDirty && editLock.status === 'idle') editLock.acquire();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -217,5 +226,6 @@ export const usePersonalizationContent = ({ fonts }: Props) => {
     handleLogoChange,
     handleFaviconChange,
     handleSubmit,
+    unsavedChangesGuard,
   };
 };

@@ -20,6 +20,10 @@
       "myAccount": "Minha conta",
       "logout": "Sair"
     },
+    "navigation": {
+      "open": "Abrir menu",
+      "description": "Produtos e páginas da loja"
+    },
     "auth": {
       "login": "Entrar",
       "register": "Cadastrar"

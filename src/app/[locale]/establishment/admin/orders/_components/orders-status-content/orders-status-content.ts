@@ -26,6 +26,7 @@ export const useOrdersStatus = () => {
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingStatus, setEditingStatus] = useState<Status | null>(null);
+  const [statusToDelete, setStatusToDelete] = useState<Status | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -152,10 +153,16 @@ export const useOrdersStatus = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['order-statuses'] });
       toast.success(t('toasts.statusDeleteSuccess'));
+      setStatusToDelete(null);
       resetDialog();
     },
   });
   useErrorHandling({ error: deleteError });
+
+  const handleConfirmDelete = () => {
+    if (!statusToDelete) return;
+    deleteStatus(statusToDelete.id);
+  };
 
   const isNameLocked = !!editingStatus?.isSystem || !!editingStatus?.isFinal;
   const isCancellationLocked = !!editingStatus?.isFinal;
@@ -192,7 +199,9 @@ export const useOrdersStatus = () => {
     itemsPerPage,
     handleOpenCreateDialog,
     handleEdit,
-    deleteStatus,
+    statusToDelete,
+    setStatusToDelete,
+    handleConfirmDelete,
     resetDialog,
   };
 };

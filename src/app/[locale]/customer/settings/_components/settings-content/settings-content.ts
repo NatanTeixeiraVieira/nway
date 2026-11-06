@@ -7,6 +7,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
+import { CUSTOMER_ORDERS_REFETCH_INTERVAL_MS } from '../../_constants/polling';
 import { TranslationCustomerSettingsConstants } from '../../_constants/translation';
 import { SettingsQueryKeys } from '../../_constants/query-keys';
 import { customerOrdersService } from '../../_services/customer-orders.service';
@@ -33,6 +34,11 @@ const useOrdersTab = (isFinal: boolean) => {
           isFinal,
         })
       ).data,
+    refetchInterval: CUSTOMER_ORDERS_REFETCH_INTERVAL_MS,
+    // 'always' because the global staleTime is Infinity, so `true` would never
+    // refetch here.
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: 'always',
   });
 
   useErrorHandling({ error });

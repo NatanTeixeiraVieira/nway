@@ -26,6 +26,12 @@
         "previous": "Anterior",
         "next": "Próximo"
       },
+      "deleteDialog": {
+        "title": "Remover método de pagamento",
+        "description": "Tem certeza que deseja remover este método de pagamento? Ele deixará de aparecer para os clientes no checkout. Esta ação não pode ser desfeita.",
+        "confirm": "Remover",
+        "deleting": "Removendo..."
+      },
       "dialog": {
         "editTitle": "Editar Método de Pagamento",
         "addTitle": "Adicionar Método de Pagamento",

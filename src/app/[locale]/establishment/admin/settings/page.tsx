@@ -39,6 +39,7 @@ import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { AdminSidebarQueryKeys } from '../_components/admin-sidebar/_constants/query-keys';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -144,6 +145,9 @@ const Settings = () => {
       form.reset(form.getValues());
       await queryClient.invalidateQueries({
         queryKey: ESTABLISHMENT_SETTINGS_QUERY_KEY,
+      });
+      queryClient.invalidateQueries({
+        queryKey: AdminSidebarQueryKeys.adminUser,
       });
       toast.success(t('toasts.saveSuccess'));
       // Saved means nothing pending here anymore: let others edit.

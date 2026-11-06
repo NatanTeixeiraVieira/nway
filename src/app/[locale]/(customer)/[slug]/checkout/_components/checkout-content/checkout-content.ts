@@ -68,7 +68,11 @@ export const useCheckoutContent = ({ slug }: Props) => {
   useErrorHandling({ error: cartError });
 
   // ─── Address ──────────────────────────────────────────────────────────────
-  const { data: addressesData, error: addressesError } = useQuery({
+  const {
+    data: addressesData,
+    isLoading: isLoadingAddresses,
+    error: addressesError,
+  } = useQuery({
     queryKey: CheckoutQueryKeys.addresses,
     queryFn: async () => (await customerAddressService.findAll()).data,
   });
@@ -126,17 +130,27 @@ export const useCheckoutContent = ({ slug }: Props) => {
   const handleCepBlur = (event: FocusEvent<HTMLInputElement>) => {
     const { value } = event.target;
 
-    if (value.length === 8) {
-      setPostalCode(value);
-    }
+    setPostalCode(value.length === 8 ? value : '');
   };
 
-  // ─── Delivery quote (only meaningful once there's a saved default address) ─
-  const { data: deliveryQuote, isLoading: isLoadingDeliveryQuote } = useQuery({
-    queryKey: CheckoutQueryKeys.deliveryQuote,
-    queryFn: async () => (await cartDeliveryPriceService.getQuote()).data,
-    enabled: hasDefaultAddress,
+  // ─── Delivery quote ───────────────────────────────────────────────────────
+  // The API quotes the default address when there is one, so the typed postal
+  // code only takes part while the customer has none.
+  const quotePostalCode = hasDefaultAddress ? '' : postalCode;
+  const isDeliveryQuoteEnabled = hasDefaultAddress || !!postalCode;
+
+  const {
+    data: deliveryQuote,
+    isLoading: isLoadingDeliveryQuote,
+    error: deliveryQuoteError,
+  } = useQuery({
+    queryKey: CheckoutQueryKeys.deliveryQuote(quotePostalCode),
+    queryFn: async () =>
+      (await cartDeliveryPriceService.getQuote(quotePostalCode || undefined))
+        .data,
+    enabled: isDeliveryQuoteEnabled,
   });
+  useErrorHandling({ error: deliveryQuoteError });
 
   // ─── Establishment (opening hours) ─────────────────────────────────────
   const { data: establishment } = useQuery({
@@ -217,10 +231,21 @@ export const useCheckoutContent = ({ slug }: Props) => {
 
   const hasUnavailableItems = !!cart?.items.some((item) => !item.active);
 
-  // Only meaningful once there is a default address; without one the quote is
-  // never fetched and the freight is calculated on confirm instead.
+  const isDeliveryQuoteFailed = !!deliveryQuoteError;
+
   const isDeliveryUnavailable =
-    hasDefaultAddress && !isLoadingDeliveryQuote && !deliveryQuote?.available;
+    isDeliveryQuoteEnabled &&
+    !isLoadingDeliveryQuote &&
+    !isDeliveryQuoteFailed &&
+    !deliveryQuote?.available;
+
+  const isPostalCodeMissing =
+    !isLoadingAddresses && !hasDefaultAddress && !postalCode;
+
+  const isPaymentMethodMissing =
+    !isLoadingPaymentMethods &&
+    paymentMethods.length > 0 &&
+    !selectedPaymentMethodId;
 
   const canConfirm =
     !!selectedPaymentMethodId &&
@@ -228,7 +253,7 @@ export const useCheckoutContent = ({ slug }: Props) => {
     (cart?.itemCount ?? 0) > 0 &&
     !hasMissingCustomFieldAnswers &&
     !hasUnavailableItems &&
-    !isDeliveryUnavailable &&
+    !!deliveryQuote?.available &&
     !isEstablishmentClosed;
 
   return {
@@ -245,6 +270,7 @@ export const useCheckoutContent = ({ slug }: Props) => {
 
     deliveryQuote,
     isLoadingDeliveryQuote,
+    isDeliveryQuoteEnabled,
 
     paymentMethods,
     isLoadingPaymentMethods,
@@ -257,6 +283,9 @@ export const useCheckoutContent = ({ slug }: Props) => {
     hasMissingCustomFieldAnswers,
     hasUnavailableItems,
     isDeliveryUnavailable,
+    isDeliveryQuoteFailed,
+    isPostalCodeMissing,
+    isPaymentMethodMissing,
     isEstablishmentClosed,
   };
 };

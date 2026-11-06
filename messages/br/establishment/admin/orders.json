@@ -106,6 +106,12 @@
         "actions": "Ações"
       },
       "emptyState": "Nenhum status encontrado.",
+      "deleteDialog": {
+        "title": "Remover status",
+        "description": "Tem certeza que deseja remover este status? Esta ação não pode ser desfeita.",
+        "confirm": "Remover",
+        "deleting": "Removendo..."
+      },
       "systemBadge": "(Sistema)",
       "finalBadge": "(Entrega)",
       "yes": "Sim",
@@ -131,6 +137,7 @@
       "orderFinalizeSuccess": "Pedido finalizado com sucesso",
       "orderFinishedPrefix": "Pedido entregue:",
       "orderCanceledPrefix": "Pedido cancelado:",
+      "viewOrders": "Ver pedidos",
       "statusCreateSuccess": "Status criado com sucesso",
       "statusUpdateSuccess": "Status atualizado com sucesso",
       "statusDeleteSuccess": "Status removido com sucesso"

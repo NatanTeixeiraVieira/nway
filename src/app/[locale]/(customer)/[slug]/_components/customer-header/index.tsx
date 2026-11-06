@@ -5,11 +5,15 @@ import { getTranslations } from '@/i18n/get-translations';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import { TranslationCustomerStorefrontConstants } from '../../_constants/translation';
-import { EstablishmentPublic, PublishedPage } from '../../_types/customer-storefront';
+import {
+  EstablishmentPublic,
+  PublishedPage,
+} from '../../_types/customer-storefront';
 import CustomerAuthGate from './customer-auth-gate';
 import HeaderAccountMenu from './header-account-menu';
 import HeaderCartIcon from './header-cart-icon';
 import HeaderFavoritesIcon from './header-favorites-icon';
+import HeaderMobileMenu from './header-mobile-menu';
 import HeaderSearchInput from './header-search-input';
 import { getCustomerAuthState } from '@/utils/customer-auth';
 
@@ -29,8 +33,14 @@ export default async function CustomerHeader({
 
   return (
     <header className="bg-card border-b">
-      <div className="mx-auto flex h-[78px] max-w-[1240px] items-center gap-6 px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex min-h-[78px] max-w-[1240px] flex-wrap items-center gap-x-2 gap-y-3 px-4 py-3 sm:flex-nowrap sm:gap-x-6 sm:px-8 sm:py-0">
+        <HeaderMobileMenu
+          slug={slug}
+          establishmentName={establishment.name}
+          pages={pages}
+        />
+
+        <div className="flex min-w-0 flex-1 items-center gap-3 sm:flex-none">
           <div className="bg-muted flex size-[42px] shrink-0 items-center justify-center overflow-hidden rounded-lg border">
             {establishment.logoImagePath ? (
               <Image
@@ -44,13 +54,13 @@ export default async function CustomerHeader({
               <Icon name="Store" className="text-muted-foreground size-4" />
             )}
           </div>
-          <div className="flex flex-col gap-1">
-            <span className="text-[16.5px] leading-none font-semibold tracking-[-0.02em]">
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className="truncate text-[16.5px] leading-none font-semibold tracking-[-0.02em]">
               {establishment.name}
             </span>
             <span
               className={cn(
-                'inline-flex items-center gap-1.5 text-[12.5px]',
+                'flex min-w-0 items-center gap-1.5 text-[12.5px]',
                 establishment.isOpenNow
                   ? 'text-success-foreground'
                   : 'text-muted-foreground-soft',
@@ -58,32 +68,34 @@ export default async function CustomerHeader({
             >
               <span
                 className={cn(
-                  'size-1.5 rounded-full',
+                  'size-1.5 shrink-0 rounded-full',
                   establishment.isOpenNow
                     ? 'bg-success'
                     : 'bg-muted-foreground-soft',
                 )}
               />
-              {establishment.isOpenNow
-                ? establishment.nextBoundaryTime
-                  ? t('openingHours.openWithBoundary').replace(
-                      '{time}',
-                      establishment.nextBoundaryTime,
-                    )
-                  : t('openingHours.open')
-                : establishment.nextBoundaryTime
-                  ? establishment.nextBoundaryWeekdayName
-                    ? t('openingHours.closedWithBoundaryAndWeekday')
-                        .replace(
-                          '{weekday}',
-                          establishment.nextBoundaryWeekdayName.toLowerCase(),
-                        )
-                        .replace('{time}', establishment.nextBoundaryTime)
-                    : t('openingHours.closedWithBoundary').replace(
+              <span className="truncate">
+                {establishment.isOpenNow
+                  ? establishment.nextBoundaryTime
+                    ? t('openingHours.openWithBoundary').replace(
                         '{time}',
                         establishment.nextBoundaryTime,
                       )
-                  : t('openingHours.closed')}
+                    : t('openingHours.open')
+                  : establishment.nextBoundaryTime
+                    ? establishment.nextBoundaryWeekdayName
+                      ? t('openingHours.closedWithBoundaryAndWeekday')
+                          .replace(
+                            '{weekday}',
+                            establishment.nextBoundaryWeekdayName.toLowerCase(),
+                          )
+                          .replace('{time}', establishment.nextBoundaryTime)
+                      : t('openingHours.closedWithBoundary').replace(
+                          '{time}',
+                          establishment.nextBoundaryTime,
+                        )
+                    : t('openingHours.closed')}
+              </span>
             </span>
           </div>
         </div>
@@ -110,7 +122,7 @@ export default async function CustomerHeader({
           ))}
         </nav>
 
-        <div className="flex-1" />
+        <div className="hidden flex-1 sm:block" />
 
         <div className="flex items-center gap-1.5">
           <CustomerAuthGate
@@ -127,14 +139,19 @@ export default async function CustomerHeader({
                 <Link
                   href="/customer/login"
                   animated={false}
-                  className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }))}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                  )}
                 >
                   {t('auth.login')}
                 </Link>
                 <Link
                   href="/customer/register"
                   animated={false}
-                  className={cn(buttonVariants({ variant: 'default', size: 'sm' }))}
+                  className={cn(
+                    buttonVariants({ variant: 'default', size: 'sm' }),
+                    'hidden sm:inline-flex',
+                  )}
                 >
                   {t('auth.register')}
                 </Link>

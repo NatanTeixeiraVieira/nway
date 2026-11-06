@@ -38,7 +38,7 @@ export type Baseline = {
   deliveryPriceTiers: { radiusKm: number; price: number }[];
   establishments: Record<'a' | 'b' | 'c' | 'd', EstablishmentBaseline>;
   customers: Record<
-    '1' | '2',
+    '1' | '2' | '3',
     { id: string; email: string; addressId: string | null }
   >;
 };
@@ -60,5 +60,6 @@ export const AUTH_STATE = {
   establishmentD: path.join(__dirname, '../.auth/establishment-d.json'),
   customer1: path.join(__dirname, '../.auth/customer-1.json'),
   customer2: path.join(__dirname, '../.auth/customer-2.json'),
+  customer3: path.join(__dirname, '../.auth/customer-3.json'),
   superAdmin: path.join(__dirname, '../.auth/super-admin.json'),
 } as const;

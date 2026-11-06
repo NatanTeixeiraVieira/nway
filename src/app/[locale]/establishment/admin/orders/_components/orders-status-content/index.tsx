@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -56,7 +57,9 @@ export default function OrdersStatusContent() {
     setCurrentPage,
     handleOpenCreateDialog,
     handleEdit,
-    deleteStatus,
+    statusToDelete,
+    setStatusToDelete,
+    handleConfirmDelete,
     resetDialog,
   } = useOrdersStatus();
 
@@ -282,7 +285,7 @@ export default function OrdersStatusContent() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            onClick={() => deleteStatus(status.id)}
+                            onClick={() => setStatusToDelete(status)}
                             disabled={
                               isDeleting || status.isSystem || status.isFinal
                             }
@@ -332,6 +335,52 @@ export default function OrdersStatusContent() {
           )}
         </CardContent>
       </Card>
+
+      <Dialog
+        open={!!statusToDelete}
+        onOpenChange={(open) => {
+          if (!open) setStatusToDelete(null);
+        }}
+      >
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('status.deleteDialog.title')}</DialogTitle>
+            <DialogDescription>
+              {t('status.deleteDialog.description')}
+            </DialogDescription>
+          </DialogHeader>
+
+          {statusToDelete && (
+            <div className="rounded-md border bg-muted/30 px-3 py-2 text-sm">
+              <span className="text-muted-foreground">
+                {t('status.nameLabel')}:
+              </span>{' '}
+              <span className="font-medium">{statusToDelete.name}</span>
+            </div>
+          )}
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setStatusToDelete(null)}
+              disabled={isDeleting}
+            >
+              {t('status.cancel')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={handleConfirmDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting
+                ? t('status.deleteDialog.deleting')
+                : t('status.deleteDialog.confirm')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

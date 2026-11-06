@@ -38,6 +38,8 @@ export const usePaymentMethodsContent = () => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingPaymentMethod, setEditingPaymentMethod] =
     useState<PaymentMethod | null>(null);
+  const [paymentMethodToDelete, setPaymentMethodToDelete] =
+    useState<PaymentMethod | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [defaultPaymentMethods, setDefaultPaymentMethods] =
@@ -194,9 +196,15 @@ export const usePaymentMethodsContent = () => {
     onSuccess: () => {
       invalidatePaymentMethods();
       toast.success(t('toasts.deleteSuccess'));
+      setPaymentMethodToDelete(null);
     },
   });
   useErrorHandling({ error: deleteError });
+
+  const handleConfirmDelete = () => {
+    if (!paymentMethodToDelete) return;
+    deletePaymentMethod(paymentMethodToDelete.id);
+  };
 
   const {
     mutate: changeActivation,
@@ -295,7 +303,9 @@ export const usePaymentMethodsContent = () => {
     itemsPerPage,
     handleOpenCreateDialog,
     handleEdit,
-    deletePaymentMethod,
+    paymentMethodToDelete,
+    setPaymentMethodToDelete,
+    handleConfirmDelete,
     resetDialog,
     handleToggleCustomPaymentMethod,
     handleToggleDefaultPaymentMethod,

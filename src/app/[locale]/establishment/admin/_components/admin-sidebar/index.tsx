@@ -59,8 +59,20 @@ export function DashboardSidebar() {
   return (
     <Sidebar collapsible="offcanvas" className="border-0">
       <SidebarHeader className="gap-0 p-0">
-        <div className="flex items-center gap-3 px-6 pt-7 pb-8">
+        <div className="flex flex-col items-start gap-3 px-6 pt-7 pb-8">
           <Logo inverted />
+          {isLoading ? (
+            <Skeleton className="h-4 w-32" />
+          ) : (
+            user?.establishmentName && (
+              <span
+                className="text-sidebar-foreground w-full truncate text-sm font-medium"
+                title={user.establishmentName}
+              >
+                {user.establishmentName}
+              </span>
+            )
+          )}
         </div>
       </SidebarHeader>
 

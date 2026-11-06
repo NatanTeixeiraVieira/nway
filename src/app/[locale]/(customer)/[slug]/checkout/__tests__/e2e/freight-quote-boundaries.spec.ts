@@ -15,6 +15,10 @@ import { AUTH_STATE, API_BASE_URL, readBaseline } from '@e2e/fixtures/baseline';
 // addresses at a live-verified precise distance, which isn't practical to
 // pin down without querying the real geocoding API ourselves.
 
+// Same postal code as the seeded establishments, so distance ≈ 0km.
+const IN_RANGE_POSTAL_CODE = '01310100';
+const OUT_OF_RANGE_POSTAL_CODE = '20040020';
+
 async function resetCartWithProduct(storageState: string, productId: string) {
   const api = await request.newContext({ baseURL: API_BASE_URL, storageState });
   const existingCart = await (await api.get('v1/customer/cart')).json();
@@ -64,6 +68,14 @@ test.describe('beyond every tier', () => {
 
     expect(quote.available).toBe(false);
     expect(quote.price).toBeNull();
+
+    // The default address is what create-order delivers to, so an in-range
+    // postal code must not make it look deliverable.
+    const quoteWithPostalCode = await (
+      await api.get(`v1/customer/cart/delivery-price?postalCode=${IN_RANGE_POSTAL_CODE}`)
+    ).json();
+
+    expect(quoteWithPostalCode.available).toBe(false);
     await api.dispose();
 
     // The cookie-consent notice renders fixed bottom-left and intercepts
@@ -113,5 +125,89 @@ test.describe('beyond every tier', () => {
       'DELIVERY_NOT_AVAILABLE_FOR_ADDRESS',
     );
     await directApi.dispose();
+  });
+});
+
+test.describe('customer without a saved address', () => {
+  test.use({ storageState: AUTH_STATE.customer3 });
+
+  test('quotes the typed postal code and charges the displayed total', async ({
+    page,
+  }) => {
+    const baseline = readBaseline();
+    const api = await resetCartWithProduct(
+      AUTH_STATE.customer3,
+      baseline.establishments.a.productId!,
+    );
+
+    const invalid = await api.get(
+      'v1/customer/cart/delivery-price?postalCode=123',
+    );
+    expect(invalid.ok()).toBe(false);
+
+    await page.context().addCookies([
+      {
+        name: 'cookie_consent',
+        value: 'acknowledged',
+        url: 'http://localhost:3000',
+      },
+    ]);
+
+    await page.goto(`/br/${baseline.establishments.a.slug}/checkout`);
+
+    const confirmButton = page.getByRole('button', {
+      name: 'Confirmar Pedido',
+    });
+    const postalCodeInput = page.getByPlaceholder('00000-000');
+
+    await expect(page.getByText('Informe o CEP para calcular')).toBeVisible();
+    await expect(
+      page.getByText('Informe o CEP do endereço de entrega para continuar.'),
+    ).toBeVisible();
+    await expect(confirmButton).toBeDisabled();
+
+    await page.getByText('Cartão de Crédito', { exact: true }).click();
+
+    await postalCodeInput.fill(OUT_OF_RANGE_POSTAL_CODE);
+    await postalCodeInput.blur();
+    await expect(
+      page.getByText(
+        'Não entregamos neste CEP. Informe outro endereço para continuar.',
+      ),
+    ).toBeVisible();
+    await expect(confirmButton).toBeDisabled();
+
+    await postalCodeInput.fill(IN_RANGE_POSTAL_CODE);
+    await postalCodeInput.blur();
+
+    // Seeded product (R$25) + the 5km delivery tier (R$5.90).
+    await expect(page.getByText(/R\$\s*30,90/)).toBeVisible();
+    await expect(confirmButton).toBeEnabled();
+
+    await page.getByLabel('Nome do endereço').fill('Casa');
+    await page.getByLabel('Número').fill('900');
+
+    await confirmButton.click();
+    await page.waitForURL(/\/order-confirmation\/\d+/);
+
+    const orderNumber = page.url().match(/order-confirmation\/(\d+)/)?.[1];
+
+    const adminApi = await request.newContext({
+      baseURL: API_BASE_URL,
+      storageState: AUTH_STATE.establishmentA,
+    });
+    const { items } = await (
+      await adminApi.get(`v1/order?page=1&limit=10&search=${orderNumber}`)
+    ).json();
+    const order = items.find(
+      (item: { orderNumber: number }) =>
+        String(item.orderNumber) === orderNumber,
+    );
+
+    expect(order.deliveryValue).toBe(5.9);
+    expect(order.finalValue).toBe(30.9);
+
+    await adminApi.dispose();
+    await api.dispose();
   });
 });

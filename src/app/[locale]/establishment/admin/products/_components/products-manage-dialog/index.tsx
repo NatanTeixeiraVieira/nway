@@ -57,6 +57,7 @@ import {
   PRODUCT_MAX_IMAGES,
   useProductManageDialog,
 } from './product-manage-dialog';
+import { UnsavedChangesDialog } from '@/components/unsaved-changes-dialog';
 import SortableProductImage from './sortable-product-image';
 
 export type ProductManageDialogProps = {
@@ -111,10 +112,20 @@ export default function ProductManageDialog({
     handleImageDragEnd,
     calculatePromotionalPrice,
     handleSubmit,
-  } = useProductManageDialog({ isOpen, editingProductId, onSubmit, error });
+    handleDialogOpenChange,
+    isDiscardDialogOpen,
+    setIsDiscardDialogOpen,
+    handleConfirmDiscard,
+  } = useProductManageDialog({
+    isOpen,
+    onOpenChange,
+    editingProductId,
+    onSubmit,
+    error,
+  });
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+    <Dialog open={isOpen} onOpenChange={handleDialogOpenChange}>
       <DialogContent className="max-w-4xl!">
         <DialogHeader>
           <DialogTitle>
@@ -756,7 +767,7 @@ export default function ProductManageDialog({
             <Button
               type="button"
               variant="outline"
-              onClick={() => onOpenChange(false)}
+              onClick={() => handleDialogOpenChange(false)}
               disabled={isLoading}
             >
               {t('cancel')}
@@ -773,6 +784,12 @@ export default function ProductManageDialog({
           </div>
         </Form>
       </DialogContent>
+
+      <UnsavedChangesDialog
+        open={isDiscardDialogOpen}
+        onConfirm={handleConfirmDiscard}
+        onCancel={() => setIsDiscardDialogOpen(false)}
+      />
     </Dialog>
   );
 }

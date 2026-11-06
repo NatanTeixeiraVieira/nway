@@ -15,12 +15,16 @@ type Props = {
   hasDefaultAddress: boolean;
   deliveryQuote: CartDeliveryQuote | undefined;
   isLoadingDeliveryQuote: boolean;
+  isDeliveryQuoteEnabled: boolean;
   onConfirm: () => void;
   isConfirming: boolean;
   canConfirm: boolean;
   hasMissingCustomFieldAnswers: boolean;
   hasUnavailableItems: boolean;
   isDeliveryUnavailable: boolean;
+  isDeliveryQuoteFailed: boolean;
+  isPostalCodeMissing: boolean;
+  isPaymentMethodMissing: boolean;
   isEstablishmentClosed: boolean;
 };
 
@@ -30,28 +34,35 @@ export default function OrderSummaryPanel({
   hasDefaultAddress,
   deliveryQuote,
   isLoadingDeliveryQuote,
+  isDeliveryQuoteEnabled,
   onConfirm,
   isConfirming,
   canConfirm,
   hasMissingCustomFieldAnswers,
   hasUnavailableItems,
   isDeliveryUnavailable,
+  isDeliveryQuoteFailed,
+  isPostalCodeMissing,
+  isPaymentMethodMissing,
   isEstablishmentClosed,
 }: Props) {
   const subtotal = cart?.subtotal ?? 0;
 
   const freteValue =
-    hasDefaultAddress && deliveryQuote?.available && deliveryQuote.price != null
+    isDeliveryQuoteEnabled &&
+    deliveryQuote?.available &&
+    deliveryQuote.price != null
       ? deliveryQuote.price
       : null;
 
-  const freteLabel = !hasDefaultAddress
-    ? t('summary.deliveryCalculatedOnConfirm')
-    : isLoadingDeliveryQuote
-      ? '...'
-      : freteValue != null
-        ? formatCurrency(freteValue)
-        : t('summary.deliveryUnavailable');
+  const getFreteLabel = () => {
+    if (!isDeliveryQuoteEnabled) return t('summary.deliveryEnterPostalCode');
+    if (isLoadingDeliveryQuote) return '...';
+    if (isDeliveryQuoteFailed) return t('summary.deliveryQuoteFailedLabel');
+    if (freteValue != null) return formatCurrency(freteValue);
+
+    return t('summary.deliveryUnavailable');
+  };
 
   const total = subtotal + (freteValue ?? 0);
 
@@ -99,7 +110,7 @@ export default function OrderSummaryPanel({
 
         <div className="text-muted-foreground flex items-center justify-between text-sm">
           <span>{t('summary.delivery')}</span>
-          <span className="text-foreground">{freteLabel}</span>
+          <span className="text-foreground">{getFreteLabel()}</span>
         </div>
 
         <div className="flex items-end justify-between border-t pt-3.5">
@@ -135,9 +146,29 @@ export default function OrderSummaryPanel({
           </p>
         )}
 
+        {!canConfirm && isPaymentMethodMissing && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.paymentMethodMissing')}
+          </p>
+        )}
+
+        {!canConfirm && isPostalCodeMissing && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.postalCodeMissing')}
+          </p>
+        )}
+
         {!canConfirm && isDeliveryUnavailable && (
           <p className="text-destructive text-center text-[12.5px]">
-            {t('summary.deliveryUnavailableBlock')}
+            {hasDefaultAddress
+              ? t('summary.deliveryUnavailableBlock')
+              : t('summary.deliveryUnavailableForPostalCode')}
+          </p>
+        )}
+
+        {!canConfirm && isDeliveryQuoteFailed && (
+          <p className="text-destructive text-center text-[12.5px]">
+            {t('summary.deliveryQuoteFailed')}
           </p>
         )}
 

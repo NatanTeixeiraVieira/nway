@@ -1,6 +1,12 @@
 {
   "ui": {
     "close": "Fechar",
+    "unsavedChanges": {
+      "title": "Descartar alterações?",
+      "description": "Você tem alterações que ainda não foram salvas. Se sair agora, elas serão perdidas.",
+      "stay": "Continuar editando",
+      "discard": "Descartar"
+    },
     "pagination": {
       "label": "paginação",
       "previous": "Anterior",

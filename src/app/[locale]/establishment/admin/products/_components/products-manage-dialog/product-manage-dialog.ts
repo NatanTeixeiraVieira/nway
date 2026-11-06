@@ -3,6 +3,7 @@ import { urlToFile } from '@/utils/file';
 import { AppError } from '@/errors/app-error';
 import { useDragReorder } from '@/hooks/use-drag-reorder';
 import { useEditLock } from '@/hooks/use-edit-lock';
+import { useBeforeUnloadGuard } from '@/hooks/use-unsaved-changes-guard';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { useGetTranslations } from '@/i18n/get-translations';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -78,11 +79,12 @@ const isAllowedImage = (file: File) => {
 
 type UseProductManageDialogProps = Pick<
   ProductManageDialogProps,
-  'isOpen' | 'editingProductId' | 'onSubmit' | 'error'
+  'isOpen' | 'onOpenChange' | 'editingProductId' | 'onSubmit' | 'error'
 >;
 
 export const useProductManageDialog = ({
   isOpen,
+  onOpenChange,
   editingProductId,
   onSubmit,
   error,
@@ -94,6 +96,8 @@ export const useProductManageDialog = ({
   const [activeTab, setActiveTab] = useState<ProductDialogTab>('produto');
   const [imageError, setImageError] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const [hasImageChanges, setHasImageChanges] = useState(false);
+  const [isDiscardDialogOpen, setIsDiscardDialogOpen] = useState(false);
   const t = useGetTranslations(TranslationAdminProductsConstants.path);
   const tEditLock = useGetTranslations('common.editLock');
   const { productSchema } = useProductSchema();
@@ -149,6 +153,25 @@ export const useProductManageDialog = ({
       customFields: [],
     },
   });
+
+  const hasUnsavedChanges =
+    isOpen && !isReadOnly && (form.formState.isDirty || hasImageChanges);
+
+  useBeforeUnloadGuard(hasUnsavedChanges);
+
+  const handleDialogOpenChange = (open: boolean) => {
+    if (!open && hasUnsavedChanges) {
+      setIsDiscardDialogOpen(true);
+      return;
+    }
+
+    onOpenChange(open);
+  };
+
+  const handleConfirmDiscard = () => {
+    setIsDiscardDialogOpen(false);
+    onOpenChange(false);
+  };
 
   const customFieldsArray = useFieldArray({
     control: form.control,
@@ -222,6 +245,8 @@ export const useProductManageDialog = ({
 
   useEffect(() => {
     const loadInitialData = async () => {
+      setHasImageChanges(false);
+
       if (editingProduct) {
         const hasPromotion = !!editingProduct.promotion;
         setIsPromotionActive(hasPromotion);
@@ -292,10 +317,10 @@ export const useProductManageDialog = ({
   const handlePromotionToggle = (active: boolean) => {
     setIsPromotionActive(active);
     if (!active) {
-      form.setValue('promotion', undefined);
+      form.setValue('promotion', undefined, { shouldDirty: true });
     } else {
-      form.setValue('promotion.type', 'percent');
-      form.setValue('promotion.active', true);
+      form.setValue('promotion.type', 'percent', { shouldDirty: true });
+      form.setValue('promotion.active', true, { shouldDirty: true });
     }
   };
 
@@ -323,6 +348,8 @@ export const useProductManageDialog = ({
             : null,
     );
 
+    if (files.length > 0) setHasImageChanges(true);
+
     const newImages = files.map((file) => URL.createObjectURL(file));
     setUploadedImages((prev) =>
       [...prev, ...newImages].slice(0, PRODUCT_MAX_IMAGES),
@@ -333,6 +360,7 @@ export const useProductManageDialog = ({
   };
 
   const removeImage = (index: number) => {
+    setHasImageChanges(true);
     setUploadedImages((prev) => {
       const newImages = [...prev];
       const imageToRemove = newImages[index];
@@ -353,6 +381,7 @@ export const useProductManageDialog = ({
     items: uploadedImages,
     getId: (image) => image,
     onReorder: (oldIndex, newIndex) => {
+      setHasImageChanges(true);
       setUploadedImages((prev) => arrayMove(prev, oldIndex, newIndex));
       setUploadedFiles((prev) =>
         oldIndex < prev.length && newIndex < prev.length
@@ -384,6 +413,8 @@ export const useProductManageDialog = ({
     setUploadedImages([]);
     setUploadedFiles([]);
     setOpenCategories(false);
+    setHasImageChanges(false);
+    setIsDiscardDialogOpen(false);
   };
 
   const wasOpenRef = useRef(isOpen);
@@ -454,5 +485,9 @@ export const useProductManageDialog = ({
     resetDialog,
     calculatePromotionalPrice,
     handleSubmit,
+    handleDialogOpenChange,
+    isDiscardDialogOpen,
+    setIsDiscardDialogOpen,
+    handleConfirmDiscard,
   };
 };

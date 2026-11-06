@@ -60,6 +60,7 @@ export default getRequestConfig(async () => {
       ...(await getFile('establishment/forgot-password')),
       ...(await getFile('establishment/reset-password')),
       ...(await getFile('establishment/reactivate')),
+      ...(await getFile('establishment/error')),
       admin: {
         ...(await getFile('establishment/admin/categories')),
         ...(await getFile('establishment/admin/products')),

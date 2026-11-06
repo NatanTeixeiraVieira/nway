@@ -33,6 +33,7 @@ import { Icon } from '@/components/icon';
 import Image from 'next/image';
 import { FindAllFonts } from '../../_types/personalization';
 import { PersonalizationFormData } from '../../_types/personalization-form-data';
+import { UnsavedChangesDialog } from '@/components/unsaved-changes-dialog';
 import { usePersonalizationContent } from './personalization-content';
 
 const colorFieldNames: Array<keyof PersonalizationFormData> = [
@@ -69,6 +70,7 @@ export function Personalization({ fonts }: PersonalizationProps) {
     handleFaviconChange,
     isCreating,
     handleSubmit,
+    unsavedChangesGuard,
   } = usePersonalizationContent({ fonts });
 
   return (
@@ -449,6 +451,12 @@ export function Personalization({ fonts }: PersonalizationProps) {
           </Button>
         </div>
       </Form>
+
+      <UnsavedChangesDialog
+        open={unsavedChangesGuard.isLeaveDialogOpen}
+        onConfirm={unsavedChangesGuard.confirmLeave}
+        onCancel={unsavedChangesGuard.cancelLeave}
+      />
     </div>
   );
 }
