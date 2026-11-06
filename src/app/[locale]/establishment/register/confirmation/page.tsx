@@ -6,6 +6,7 @@ export default async function ConfirmationPage() {
 
   return (
     <ConfirmationForm
+      email={data?.login?.email ?? ''}
       initialLastCodeSentAt={data?.confirmation?.lastCodeSentAt ?? 0}
     />
   );

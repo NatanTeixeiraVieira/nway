@@ -17,10 +17,12 @@ import {
 import { useConfirmationForm } from './confirmation-form';
 
 type ConfirmationFormProps = {
+  email: string;
   initialLastCodeSentAt: number;
 };
 
 export default function ConfirmationForm({
+  email,
   initialLastCodeSentAt,
 }: ConfirmationFormProps) {
   const {
@@ -37,7 +39,9 @@ export default function ConfirmationForm({
     <Form form={form} onSubmit={handleSubmit}>
       <div className="text-center mb-6">
         <h2 className="text-lg font-medium text-gray-800 mb-2">{t('title')}</h2>
-        <p className="text-gray-500 text-sm">{t('subtitle')} email@email.com</p>
+        <p className="text-gray-500 text-sm">
+          {t('subtitle')} {email}
+        </p>
       </div>
 
       <div className="flex justify-center gap-2">

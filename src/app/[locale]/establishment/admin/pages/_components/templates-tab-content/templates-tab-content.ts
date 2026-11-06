@@ -28,7 +28,9 @@ export const useTemplatesTabContent = () => {
     },
   });
 
-  const { createPage, isSubmitting, createError } = useCreatePage();
+  const { createPage, isSubmitting, createError } = useCreatePage(() =>
+    setTemplateToCreate(null),
+  );
 
   const handlePreview = (template: PageTemplate) => {
     setPreviewTemplate(template);

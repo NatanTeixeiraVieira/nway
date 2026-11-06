@@ -8,11 +8,14 @@ import { pageService } from '@/app/[locale]/establishment/(admin-editor)/admin/p
 import { AppError } from '@/errors/app-error';
 import { useErrorHandling } from '@/hooks/use-error-handling';
 import { ProjectData } from '@grapesjs/studio-sdk';
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { PagesQueryKeys } from '../_constants/query-keys';
 import { applyPageMetadata } from '../_utils/apply-page-metadata';
 import { PagesFormData } from '../_types/pages-form-data';
 
-export const useCreatePage = () => {
+export const useCreatePage = (onCreated?: () => void) => {
+  const queryClient = useQueryClient();
+
   const {
     mutate: mutateSetContent,
     isPending: isSettingContent,
@@ -37,6 +40,10 @@ export const useCreatePage = () => {
       }
     },
     onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: PagesQueryKeys.findAllEstablishmentPages(),
+      });
+      onCreated?.();
       window.open(`pages/editor/${variables.id}`, '_blank');
     },
   });

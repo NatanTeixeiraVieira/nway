@@ -11,6 +11,7 @@
     "title": "Usuários",
     "description": "Gerencie os usuários e suas funções",
     "newUser": "Novo Usuário",
+    "adminRoleLabel": "Administrador",
     "table": {
       "name": "Nome",
       "email": "Email",

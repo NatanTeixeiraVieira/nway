@@ -95,7 +95,11 @@ export default function UsersContent() {
               <TableRow key={user.id}>
                 <TableCell>{user.name}</TableCell>
                 <TableCell>{user.email}</TableCell>
-                <TableCell>{user.role.name}</TableCell>
+                <TableCell>
+                  {user.role.name === ESTABLISHMENT_ADMIN_ROLE_NAME
+                    ? t('adminRoleLabel')
+                    : user.role.name}
+                </TableCell>
                 <TableCell>
                   <Badge variant={user.active ? 'default' : 'secondary'}>
                     {user.active ? t('status.active') : t('status.inactive')}

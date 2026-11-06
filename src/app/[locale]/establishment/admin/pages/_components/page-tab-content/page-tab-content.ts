@@ -21,7 +21,11 @@ export const usePageTabContent = () => {
 
   const queryClient = useQueryClient();
 
-  const { createPage, isSubmitting: isCreating, createError } = useCreatePage();
+  const {
+    createPage,
+    isSubmitting: isCreating,
+    createError,
+  } = useCreatePage(() => setIsDialogOpen(false));
 
   const {
     mutate: mutateDelete,
