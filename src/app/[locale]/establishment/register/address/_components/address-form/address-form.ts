@@ -12,9 +12,9 @@ import { useWizardFieldErrors } from '../../../_hooks/use-wizard-field-errors';
 import { useStepsStore } from '../../../_store/steps';
 import { AddressQueryKeys } from '../../_constants/query-keys';
 import { TranslationRegisterEstablishmentAddressConstants } from '../../_constants/translation';
-import { postalCodeInfosService } from '../../_services/postal-code-infos';
 import { AddressFormData } from '../../_types/address';
 import { useAddressSchema } from '../../_validations/address-schema';
+import { postalCodeInfosService } from '@/services/postal-code-infos.service';
 
 type Props = Pick<AddressFormProps, 'states'>;
 
