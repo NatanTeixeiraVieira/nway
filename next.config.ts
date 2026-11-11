@@ -20,6 +20,7 @@ const toOrigin = (url: string | undefined): string => {
 
 const storageOrigin = toOrigin(storageBaseUrl);
 const apiOrigin = toOrigin(apiBaseUrl);
+const postalCodeApiOrigin = 'https://cep.awesomeapi.com.br';
 
 // The GrapesJS editor and the published-page renderer both evaluate content
 // the establishment authored, which is why 'unsafe-eval'/'unsafe-inline' are
@@ -31,7 +32,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
   "font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br https://cdn.jsdelivr.net",
   `img-src 'self' data: blob: ${storageOrigin} https://vlibras.gov.br https://cdn.jsdelivr.net`.trim(),
-  `connect-src 'self' ${apiOrigin} ${storageOrigin} https://cdn.jsdelivr.net https://vlibras.gov.br`
+  `connect-src 'self' ${apiOrigin} ${storageOrigin} ${postalCodeApiOrigin} https://cdn.jsdelivr.net https://vlibras.gov.br`
     .replace(/\s+/g, ' ')
     .trim(),
   "frame-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net",
