@@ -25,7 +25,7 @@ export default async function RegisterEstablishmentLayout({
           <RestartFormButton />
         </div>
 
-        <div className="bg-card flex h-168 flex-col rounded-xl border p-8">
+        <div className="bg-card flex md:h-168 flex-col rounded-xl border p-8">
           <StepperInfos />
           <SetStepStore stepStore={data} />
 
